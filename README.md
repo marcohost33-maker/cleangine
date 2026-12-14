@@ -70,6 +70,8 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py`, Python 3.12, 26 modules | 497 tests: 487 pass, 7 host-bound, 2 skipped, **1 error** (load-sensitive, see below) |
 | A17 modules alone, Python 3.12 / 3.13 | 109/109 pass / 108/109 pass (1 load-sensitive error) |
 | one `unittest discover` process, Python 3.13 | 28 of 459 red -- cross-module interference plus load, **not** a supported mode |
+| GitHub CI at `6352eb1` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 497 tests, 488 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
+| `test_a17f` alone, 3 repeats on the loaded laptop | 17/18, 18/18, 18/18 -- the one red test differed from the earlier one (load) |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
