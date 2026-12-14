@@ -1,0 +1,1299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-response-v1"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "certificate_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_head": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "response_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latest_operation": {
+          "enum": [
+            "RESERVED",
+            "RUNNING",
+            "COMMITTED",
+            "FAILED",
+            "ABANDONED"
+          ]
+        },
+        "source_commit_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "result_is_previous_commit": {
+          "type": "boolean"
+        },
+        "dimension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "epsilon": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+          "maxLength": 2048
+        },
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+            "maxLength": 2048
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "reserved": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "remaining": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "assurance": {
+          "const": "AUTHENTICATED_STORED_DUAL_REPLAY"
+        },
+        "fresh_replay": {
+          "const": false
+        },
+        "formal": {
+          "const": "NOT_RUN"
+        },
+        "optimization": {
+          "const": "NOT_PROVEN_OPTIMAL"
+        },
+        "release": {
+          "const": "HOLD"
+        },
+        "consumer": {
+          "const": "research-engine"
+        },
+        "operation": {
+          "const": "area_interval"
+        },
+        "scope": {
+          "const": "CLOSED_EPSILON_PSEUDOSPECTRUM_IN_DOMAIN"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "window": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "maxLength": 2048
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "window_area": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "interval": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "maxLength": 2048
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "inside_area": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "outside_area": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "unknown_area": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "unknown_fraction": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            }
+          },
+          "required": [
+            "window",
+            "window_area",
+            "interval",
+            "inside_area",
+            "outside_area",
+            "unknown_area",
+            "unknown_fraction"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "request_sha256",
+        "claim_sha256",
+        "certificate_digest",
+        "receipt_sha256",
+        "snapshot_sha256",
+        "source_head",
+        "response_sha256",
+        "sequence",
+        "latest_operation",
+        "source_commit_index",
+        "result_is_previous_commit",
+        "dimension",
+        "epsilon",
+        "domain",
+        "reserved",
+        "remaining",
+        "assurance",
+        "fresh_replay",
+        "formal",
+        "optimization",
+        "release",
+        "consumer",
+        "operation",
+        "scope",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-response-v1"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "certificate_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_head": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "response_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latest_operation": {
+          "enum": [
+            "RESERVED",
+            "RUNNING",
+            "COMMITTED",
+            "FAILED",
+            "ABANDONED"
+          ]
+        },
+        "source_commit_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "result_is_previous_commit": {
+          "type": "boolean"
+        },
+        "dimension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "epsilon": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+          "maxLength": 2048
+        },
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+            "maxLength": 2048
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "reserved": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "remaining": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "assurance": {
+          "const": "AUTHENTICATED_STORED_DUAL_REPLAY"
+        },
+        "fresh_replay": {
+          "const": false
+        },
+        "formal": {
+          "const": "NOT_RUN"
+        },
+        "optimization": {
+          "const": "NOT_PROVEN_OPTIMAL"
+        },
+        "release": {
+          "const": "HOLD"
+        },
+        "consumer": {
+          "const": "q-forge"
+        },
+        "operation": {
+          "const": "window_interval"
+        },
+        "scope": {
+          "const": "BOUNDED_WINDOW_ONLY_NOT_GLOBAL_STABILITY"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "window": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "maxLength": 2048
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "window_area": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "interval": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "maxLength": 2048
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "inside_area": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "outside_area": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "unknown_area": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "unknown_fraction": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "closed_window_excluded": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "window",
+            "window_area",
+            "interval",
+            "inside_area",
+            "outside_area",
+            "unknown_area",
+            "unknown_fraction",
+            "closed_window_excluded"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "request_sha256",
+        "claim_sha256",
+        "certificate_digest",
+        "receipt_sha256",
+        "snapshot_sha256",
+        "source_head",
+        "response_sha256",
+        "sequence",
+        "latest_operation",
+        "source_commit_index",
+        "result_is_previous_commit",
+        "dimension",
+        "epsilon",
+        "domain",
+        "reserved",
+        "remaining",
+        "assurance",
+        "fresh_replay",
+        "formal",
+        "optimization",
+        "release",
+        "consumer",
+        "operation",
+        "scope",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-response-v1"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "certificate_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_head": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "response_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latest_operation": {
+          "enum": [
+            "RESERVED",
+            "RUNNING",
+            "COMMITTED",
+            "FAILED",
+            "ABANDONED"
+          ]
+        },
+        "source_commit_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "result_is_previous_commit": {
+          "type": "boolean"
+        },
+        "dimension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "epsilon": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+          "maxLength": 2048
+        },
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+            "maxLength": 2048
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "reserved": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "remaining": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "assurance": {
+          "const": "AUTHENTICATED_STORED_DUAL_REPLAY"
+        },
+        "fresh_replay": {
+          "const": false
+        },
+        "formal": {
+          "const": "NOT_RUN"
+        },
+        "optimization": {
+          "const": "NOT_PROVEN_OPTIMAL"
+        },
+        "release": {
+          "const": "HOLD"
+        },
+        "consumer": {
+          "const": "liouscope"
+        },
+        "operation": {
+          "const": "point_resolvent"
+        },
+        "scope": {
+          "const": "MATRIX_2_NORM_POINT_ONLY_NOT_TRANSIENT_BOUND"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "point": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "maxLength": 2048
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "classification": {
+              "enum": [
+                "INSIDE",
+                "OUTSIDE",
+                "UNKNOWN"
+              ]
+            },
+            "sigma_min_relation": {
+              "enum": [
+                "LE",
+                "GT",
+                "NOT_ESTABLISHED"
+              ]
+            },
+            "epsilon": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+              "maxLength": 2048
+            },
+            "resolvent_2norm": {
+              "type": "object",
+              "properties": {
+                "relation": {
+                  "enum": [
+                    "GE",
+                    "LT",
+                    "SINGULAR",
+                    "NONSINGULAR",
+                    "NOT_ESTABLISHED"
+                  ]
+                },
+                "threshold": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                      "maxLength": 2048
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "singular_convention": {
+                  "const": "INFINITE_RESOLVENT_NORM"
+                }
+              },
+              "required": [
+                "relation",
+                "threshold",
+                "singular_convention"
+              ],
+              "additionalProperties": false
+            },
+            "boundary_rule": {
+              "const": "ANY_CERTIFIED_CLOSED_CELL_CONTRADICTION_REJECTED"
+            }
+          },
+          "required": [
+            "point",
+            "classification",
+            "sigma_min_relation",
+            "epsilon",
+            "resolvent_2norm",
+            "boundary_rule"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "request_sha256",
+        "claim_sha256",
+        "certificate_digest",
+        "receipt_sha256",
+        "snapshot_sha256",
+        "source_head",
+        "response_sha256",
+        "sequence",
+        "latest_operation",
+        "source_commit_index",
+        "result_is_previous_commit",
+        "dimension",
+        "epsilon",
+        "domain",
+        "reserved",
+        "remaining",
+        "assurance",
+        "fresh_replay",
+        "formal",
+        "optimization",
+        "release",
+        "consumer",
+        "operation",
+        "scope",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-response-v1"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "certificate_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_head": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "response_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latest_operation": {
+          "enum": [
+            "RESERVED",
+            "RUNNING",
+            "COMMITTED",
+            "FAILED",
+            "ABANDONED"
+          ]
+        },
+        "source_commit_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "result_is_previous_commit": {
+          "type": "boolean"
+        },
+        "dimension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "epsilon": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+          "maxLength": 2048
+        },
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+            "maxLength": 2048
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "reserved": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "remaining": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "assurance": {
+          "const": "AUTHENTICATED_STORED_DUAL_REPLAY"
+        },
+        "fresh_replay": {
+          "const": false
+        },
+        "formal": {
+          "const": "NOT_RUN"
+        },
+        "optimization": {
+          "const": "NOT_PROVEN_OPTIMAL"
+        },
+        "release": {
+          "const": "HOLD"
+        },
+        "consumer": {
+          "const": "validator-engine"
+        },
+        "operation": {
+          "const": "evidence"
+        },
+        "scope": {
+          "const": "STORED_EVIDENCE_NOT_FRESH_REPLAY"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "committed_replayed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "history": {
+              "const": "DUAL_MATH_REPLAYED"
+            },
+            "historical_observations": {
+              "const": "SCHEMA_AND_CONSISTENCY_ONLY"
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "snapshot_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "certificate_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "inner_job_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source_runtime_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "committed_replayed",
+            "history",
+            "historical_observations",
+            "receipt_sha256",
+            "snapshot_sha256",
+            "certificate_sha256",
+            "inner_job_sha256",
+            "source_runtime_sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "request_sha256",
+        "claim_sha256",
+        "certificate_digest",
+        "receipt_sha256",
+        "snapshot_sha256",
+        "source_head",
+        "response_sha256",
+        "sequence",
+        "latest_operation",
+        "source_commit_index",
+        "result_is_previous_commit",
+        "dimension",
+        "epsilon",
+        "domain",
+        "reserved",
+        "remaining",
+        "assurance",
+        "fresh_replay",
+        "formal",
+        "optimization",
+        "release",
+        "consumer",
+        "operation",
+        "scope",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-response-v1"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "certificate_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_head": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "response_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latest_operation": {
+          "enum": [
+            "RESERVED",
+            "RUNNING",
+            "COMMITTED",
+            "FAILED",
+            "ABANDONED"
+          ]
+        },
+        "source_commit_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "result_is_previous_commit": {
+          "type": "boolean"
+        },
+        "dimension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "epsilon": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+          "maxLength": 2048
+        },
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+            "maxLength": 2048
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "reserved": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "remaining": {
+          "type": "object",
+          "properties": {
+            "probes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arithmetic_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "probes",
+            "cpu_s",
+            "wall_s",
+            "arithmetic_calls"
+          ],
+          "additionalProperties": false
+        },
+        "assurance": {
+          "const": "AUTHENTICATED_STORED_DUAL_REPLAY"
+        },
+        "fresh_replay": {
+          "const": false
+        },
+        "formal": {
+          "const": "NOT_RUN"
+        },
+        "optimization": {
+          "const": "NOT_PROVEN_OPTIMAL"
+        },
+        "release": {
+          "const": "HOLD"
+        },
+        "consumer": {
+          "const": "3d-factory"
+        },
+        "operation": {
+          "const": "partition"
+        },
+        "scope": {
+          "const": "COMPLEX_PLANE_RECTANGLES_NOT_3D_GEOMETRY"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "maxLength": 2048
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "cells": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[0123]{0,6}$"
+                  },
+                  "box": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                      "maxLength": 2048
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  "tag": {
+                    "enum": [
+                      "INSIDE",
+                      "OUTSIDE",
+                      "UNKNOWN"
+                    ]
+                  }
+                },
+                "required": [
+                  "path",
+                  "box",
+                  "tag"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "area": {
+              "type": "object",
+              "properties": {
+                "window": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                    "maxLength": 2048
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "window_area": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                  "maxLength": 2048
+                },
+                "interval": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                    "maxLength": 2048
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "inside_area": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                  "maxLength": 2048
+                },
+                "outside_area": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                  "maxLength": 2048
+                },
+                "unknown_area": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                  "maxLength": 2048
+                },
+                "unknown_fraction": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "window",
+                "window_area",
+                "interval",
+                "inside_area",
+                "outside_area",
+                "unknown_area",
+                "unknown_fraction"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "domain",
+            "cells",
+            "area"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "request_sha256",
+        "claim_sha256",
+        "certificate_digest",
+        "receipt_sha256",
+        "snapshot_sha256",
+        "source_head",
+        "response_sha256",
+        "sequence",
+        "latest_operation",
+        "source_commit_index",
+        "result_is_previous_commit",
+        "dimension",
+        "epsilon",
+        "domain",
+        "reserved",
+        "remaining",
+        "assurance",
+        "fresh_replay",
+        "formal",
+        "optimization",
+        "release",
+        "consumer",
+        "operation",
+        "scope",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

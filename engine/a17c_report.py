@@ -1,0 +1,20 @@
+"""Self-contained historical scientific comparison report; no network or solver."""
+from html import escape as E
+from fractions import Fraction as F
+from a17c_sweep import validate_report
+from cg_contract import area,parse
+
+def render(r):
+    validate_report(r);p=r['plan'];c=r['comparison'];by={x['id']:x for x in p['cases']};rec={x['id']:x for x in r['records']};A=area(parse(p['cases'][0]['claim']).domain)
+    h=['<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cleangine A17c | Experiment</title><style>body{margin:0;background:#edf1f5;color:#172839;font:16px system-ui}main{max-width:1040px;margin:auto;padding:24px}header{background:#172839;color:white;padding:26px;border-radius:14px}section{background:white;border:1px solid #d4dce4;border-radius:12px;margin:18px 0;padding:20px}h1,h2{margin-top:0}small,code{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #dae2e9}th{background:#eef3f6}.scroll{overflow:auto}.bar{position:relative;height:20px;background:#d7dde4;border-radius:4px;min-width:140px}.known,.uncertain{position:absolute;height:100%}.known{background:#247c68;left:0}.uncertain{background:#b0b9c2}.note{color:#46596c} @media(max-width:600px){main{padding:12px}section{padding:12px}}</style><main><header><h1>Cleangine Studio · A17c</h1><p>Scientific Modeling / Vergleichsexperiment</p><small>HISTORISCH · kein frischer Replay · nicht authentifiziert beim Öffnen · RELEASE HOLD</small></header>']
+    h+=['<section><h2>Experimentvertrag</h2><p>'+str(len(p['cases']))+' Modelle × bis zu '+str(p['epochs'])+' Epochen; '+str(p['work'])+' Zellprüfungen je Epoche. Gemeinsame Fensterfläche: '+E(str(A))+'</p><p>Geplante Reservierung: '+E(str(p['total']))+'</p><p>Plan SHA-256: <code>'+E(r['plan_sha256'])+'</code></p></section>']
+    h+=['<section><h2>Exakte Flächenintervalle</h2><p class="note">Grün: abgeleitete Untergrenze. Grau: ungeklärte Fläche bis zur Obergrenze. Original und abgeleitete Grenzen sind getrennt. Ableitung gilt nur unter der Gültigkeit der ursprünglichen Zertifikate.</p><div class="scroll"><table><thead><tr><th>Modell</th><th>Original [L; U]</th><th>Abgeleitet [L; U]</th><th>Flächenanteile</th><th>Gewinn</th></tr></thead><tbody>']
+    for row in c['rows']:
+        L,U=map(F,row['derived']);w=float(100*L/A);v=float(100*(U-L)/A);h.append(f'<tr><td>{E(by[row["id"]]["label"])}</td><td>{E("; ".join(row["raw"]))}</td><td>{E("; ".join(row["derived"]))}</td><td><div class="bar" role="img" aria-label="{E(str(L))} bis {E(str(U))} von {E(str(A))}"><span class="known" style="width:{w:.9f}%"></span><span class="uncertain" style="left:{w:.9f}%;width:{v:.9f}%"></span></div></td><td>{E(row["gain"])}</td></tr>')
+    h+=['</tbody></table></div></section><section><h2>Paarweise Flächendifferenzen B − A</h2><p>Keine Rangfolge, falls das Intervall null enthält. Nur identische Matrix und gemeinsames Fenster erlauben Epsilon-Schachtelung.</p><div class="scroll"><table><tr><th>A</th><th>B</th><th>Intervall</th><th>Schachtelung</th></tr>']
+    for x in c['differences']:h.append(f'<tr><td>{E(by[x["a"]]["label"])}</td><td>{E(by[x["b"]]["label"])}</td><td>{E("; ".join(x["interval"]))}</td><td>{"Ja" if x["nested"] else "Nein"}</td></tr>')
+    h+=['</table></div></section><section><h2>Nachweis- und Ausführungsregister</h2>']
+    for x in p['cases']:
+        v=rec.get(x['id']);h.append('<p><strong>'+E(x['label'])+'</strong> · '+(E(v['outcome'])+' · '+str(v['epochs'])+' Commits · Antwort aus Epoche '+str(v['response_epoch']) if v else 'NICHT GESTARTET')+'</p>')
+        if v and v['response']:h.append('<p><small>Zertifikat: <code>'+E(v['response']['certificate_digest'])+'</code><br>Register-Pin (historisch): <code>'+E(str(v['register_pin']))+'</code></small></p>')
+    h+=['<p>Report SHA-256: <code>'+E(r['report_sha256'])+'</code></p><p>Keine globale Stabilitätsaussage, kein Browser-Solver, kein formaler Lean-Nachweis.</p></section></main></html>'];return ''.join(h)

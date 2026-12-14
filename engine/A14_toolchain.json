@@ -1,0 +1,10 @@
+{
+  "python": "3.13.5",
+  "lean_path": null,
+  "lake_path": null,
+  "flint_available": false,
+  "lean_source_sha256": "d15975260f65c778df42f722b81f33a21fac2339c06b5df0a9d1e29992e717fd",
+  "formal": "NOT_RUN",
+  "flint": "NOT_RUN",
+  "release": "HOLD"
+}

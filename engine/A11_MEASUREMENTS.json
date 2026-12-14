@@ -1,0 +1,94 @@
+{
+  "baseline": "A10",
+  "flint": "NOT_INSTALLED / NOT_RUN",
+  "microbench": [
+    {
+      "input_generator_bits": 32,
+      "median_paired_speedup": 0.9253638512252768,
+      "n": 4,
+      "native_us": 51.068,
+      "pairs": 31,
+      "python_us": 47.734
+    },
+    {
+      "input_generator_bits": 32,
+      "median_paired_speedup": 1.2306957156434937,
+      "n": 8,
+      "native_us": 234.777,
+      "pairs": 31,
+      "python_us": 265.76
+    },
+    {
+      "input_generator_bits": 32,
+      "median_paired_speedup": 1.983054969268903,
+      "n": 16,
+      "native_us": 1006.084,
+      "pairs": 31,
+      "python_us": 1899.196
+    },
+    {
+      "input_generator_bits": 128,
+      "median_paired_speedup": 3.5872986448700135,
+      "n": 16,
+      "native_us": 1842.285,
+      "pairs": 31,
+      "python_us": 6600.919
+    }
+  ],
+  "release": "HOLD",
+  "repeat_grcar8": {
+    "cases_with_native_pd": 7,
+    "exact_certificates": 7,
+    "median_a10_ms": 1943.197287,
+    "median_a11_ms": 1997.758093,
+    "median_paired_runner_speedup": 0.9461005431558815,
+    "median_paired_verifier_wall_speedup": 1.0006989767528556,
+    "native_pd_calls": 280,
+    "pairs": 7
+  },
+  "runtime": {
+    "code_sha256": {
+      "a10_arithmetic.py": "6dfcc88c3cad7ec3e1f3fed4cd51c849e78a4d1c643e49a7025decc0d3611840",
+      "a10_integer.py": "6ad0e8002694b6b0b8c02e0c71e8726d9565b0d609b63daeb9d39a3d9b0d6ae7",
+      "a11_job.py": "2e0afe1cee250db540431ace54d6bc3a059326a23a1b860de13a90b907e18e63",
+      "a11_native.py": "4c043c69113be63b8d10578c83f3ecfb8df03d63de132816b091ede86a451f1a",
+      "a11_worker.py": "e8642084df563f13f4a34ad6e63f7d595bb101d1396878ada4887654cd2eda32",
+      "a8_basis.py": "59451dc1a0fccc03e3e887c13232892347e0787be902c7cde7fa8cdf61aa2004",
+      "a8_reference.py": "961e7c5eef8f1093aa1defc9fb0d26456d535d1761a866d862f4c722c30d4f37",
+      "a9_partition.py": "d4c33d07083aad721d00073073b7cdb696c32cdb7c4e6d4048a3040f52a596df",
+      "a9_runner.py": "b8499afb2b1170924bef2d34b5fa261f0a656bd56b143ea9a9b1c8aae8673f2a",
+      "a9_search.py": "5fea48db5ed12d7d1e9e71a3c11459d2be59638b6cda7552f1dbb84a5bb3cfb4",
+      "cg_contract.py": "67ae4e7116834e283ed68ad38e27ebcf15fa1f7e2a1c1356b92b49365a99e68b",
+      "cg_generate.py": "11955dedfacb7eef0ab99e815ae4023cb5f9223a96f42d87a8a600694f9019ef",
+      "cg_math.py": "383c95bce5b4eddae94458eb4620709b1347ee865f8a26d6c70ad34f7effb666",
+      "cg_verify.py": "c59942b8d434b4ffb39b1965abd249cf6c9777a6b9c6e45b8cd0f24bc60ba951",
+      "coupled_bernstein.py": "f926d9273b0d7ea764a79c5d351898781304d7ec597672390e766f9c9db289a3",
+      "native/bareiss.cpp": "f9e8f6d03b2d2c68c49566ba88d9065e9083f9ce5e0e8580601512e62a65e32c",
+      "native/libcg_gmp.so": "76a563decc19017ce1d465f2607820595456bb144e11d8ece6fa8923bea69803",
+      "poly_cert.py": "f835c3e74d0b1abac11677cd115ecda45498faecf30933dd2054deed1cdeef4d",
+      "poly_generate.py": "63dac591f09878f4167087880b3f2c633acbb50e9bcf9b57f6492406403d3361"
+    },
+    "gmp_dependencies": {
+      "/usr/lib/x86_64-linux-gnu/libgmp.so.10.5.0": "d15e1585c6c267296459570c8ac217ca9123044bcd4e896d2f686b32333445d2"
+    },
+    "gmp_version": "6.3.0",
+    "machine": "x86_64",
+    "python": "3.13.5"
+  },
+  "suite": {
+    "cases_with_native_pd": 16,
+    "exact_certificates": 24,
+    "median_a10_ms": 740.3465,
+    "median_a11_ms": 705.2934025,
+    "median_paired_runner_speedup": 1.0020612853856803,
+    "median_paired_verifier_wall_speedup": 1.0006247658397267,
+    "native_pd_calls": 225,
+    "pairs": 24
+  },
+  "test_methods": {
+    "a10_regression_passed": 24,
+    "matrix_oracle_cases": 144,
+    "passed_per_mode": 16,
+    "skipped_per_mode": 1
+  }
+}

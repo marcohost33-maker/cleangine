@@ -1,0 +1,74 @@
+{
+  "baseline_archive_sha256": "d2c022fb0702a7ae3eeffe3fc5cffb371133f89277e03950fa73c09179a3be4e",
+  "baseline_manifest_files": 417,
+  "test_methods_each_mode": 19,
+  "regression_a14": 20,
+  "cache_differentials": 120,
+  "full": {
+    "pairs": 24,
+    "identical": 24,
+    "a13_median_ms": 491.7576815,
+    "a15_median_ms": 682.7886265,
+    "median_paired_overhead": 1.4392450616469308,
+    "a15_slower": 24,
+    "cache_max_sum_of_peaks_bytes": 2456084,
+    "independent_max_metered_calls": 474057,
+    "cache_evictions": 660,
+    "cache_oversize": 0
+  },
+  "repeat_companion_8": {
+    "pairs": 5,
+    "identical": 5,
+    "a13_median_ms": 1099.174002,
+    "a15_median_ms": 1360.153345,
+    "median_paired_overhead": 1.2414148692516898,
+    "a15_slower": 5,
+    "cache_max_sum_of_peaks_bytes": 2456084,
+    "independent_max_metered_calls": 46284,
+    "cache_evictions": 1830,
+    "cache_oversize": 0
+  },
+  "cache_accounting_limit_bytes": 3932160,
+  "cache_scope": "four A13 norm caches only; recursive object sizes plus fixed entry overhead; not RSS",
+  "example": {
+    "certificate_digest": "0ee55762bcc39e0971bbb6f34643643ae29bbef8ed6a10b37783c4696bdafe0f",
+    "epochs": 4,
+    "history": "DUAL_MATH_REPLAYED",
+    "inspection_scope": "SEPARATE_FROM_JOB_RESOURCE_RESERVATIONS",
+    "interval": [
+      "63/4",
+      "36"
+    ],
+    "job_sha256": "cbbaa851d9d568d1e967608e2b1ac87f366acde204150f8ca9a4093c67cd641b",
+    "last_status": "COMMITTED",
+    "limits": {
+      "arithmetic_calls": 240000000,
+      "cpu_s": 180,
+      "probes": 68,
+      "wall_s": 120
+    },
+    "release": "HOLD",
+    "reserved": {
+      "arithmetic_calls": 240000000,
+      "cpu_s": 180,
+      "probes": 68,
+      "wall_s": 120
+    }
+  },
+  "toolchain": {
+    "python": "3.13.5",
+    "lean_path": null,
+    "lake_path": null,
+    "flint_available": false,
+    "lean_source_sha256": "d15975260f65c778df42f722b81f33a21fac2339c06b5df0a9d1e29992e717fd",
+    "formal": "NOT_RUN",
+    "flint": "NOT_RUN",
+    "release": "HOLD"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "system": "Linux",
+    "machine": "x86_64",
+    "pinned_cpu": 0
+  }
+}

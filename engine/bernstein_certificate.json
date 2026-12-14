@@ -1,0 +1,71 @@
+{
+  "schema": "cg-a3-certificate-v1",
+  "claim": {
+    "schema": "cg-a3-claim-v1",
+    "matrix": [
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ]
+    ],
+    "domain": [
+      "1",
+      "5/2",
+      "1/2",
+      "3/2"
+    ],
+    "epsilon": "1/2",
+    "depth": 0,
+    "budget": 1,
+    "target_unknown": "0"
+  },
+  "claim_sha256": "39cb8763c15222c5066d81581ee8d48a0af75e2b22f90959aa6e8df71f8b18c8",
+  "classifier": "DIAGONAL_JORDAN_VECTOR_AFFINE_BERNSTEIN_V1",
+  "front": [
+    {
+      "leaves": 1,
+      "unknown_fraction": "0",
+      "tree": {
+        "tag": "OUTSIDE",
+        "method": "BERNSTEIN22"
+      }
+    }
+  ],
+  "quality_index": 0,
+  "efficiency_index": 0,
+  "states": 1,
+  "root_merkle": "b9745e29d45f8a10c5b7db8a86d570654b2f1299fdeb0e78f5c47f80c6cc4c18",
+  "search_map": [
+    {
+      "box": [
+        "1",
+        "5/2",
+        "1/2",
+        "3/2"
+      ],
+      "remaining_depth": 0,
+      "leaf": {
+        "tag": "OUTSIDE",
+        "method": "BERNSTEIN22"
+      }
+    }
+  ],
+  "optimality": "GENERATOR_FIXED_CLASSIFIER_CLAIM",
+  "release": "HOLD"
+}

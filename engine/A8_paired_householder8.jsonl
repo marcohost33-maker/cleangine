@@ -1,0 +1,2 @@
+{"id": "householder-8", "rep": 0, "a7": {"total_ms": 3300.169314, "unknown": "1/2", "leaves": 8, "states": 115}, "a8": {"generation_ms": 831.340778, "verification_ms": 59.916211, "total_ms": 891.256989, "unknown": "1/2", "leaves": 12, "probes": 45, "bytes": 12169, "coupled": 2}}
+{"id": "householder-8", "rep": 1, "a7": {"total_ms": 3004.263185, "unknown": "1/2", "leaves": 8, "states": 115}, "a8": {"generation_ms": 838.970613, "verification_ms": 62.284859, "total_ms": 901.255472, "unknown": "1/2", "leaves": 12, "probes": 45, "bytes": 12169, "coupled": 2}}

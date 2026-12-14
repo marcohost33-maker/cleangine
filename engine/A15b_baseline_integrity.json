@@ -1,0 +1,17 @@
+{
+  "A13": {
+    "manifest_refs": 395,
+    "sha256": "ac9a7b7a7d156cd15ec25666b83f20da611fada2156767376a4c87e63c2ca487",
+    "inventory_match": true
+  },
+  "A14": {
+    "manifest_refs": 417,
+    "sha256": "d2c022fb0702a7ae3eeffe3fc5cffb371133f89277e03950fa73c09179a3be4e",
+    "inventory_match": true
+  },
+  "A15": {
+    "manifest_refs": 438,
+    "sha256": "829519236547cd8c141f9bf407545a90f98fedf2fb78e3d7f842d5694420a23b",
+    "inventory_match": true
+  }
+}

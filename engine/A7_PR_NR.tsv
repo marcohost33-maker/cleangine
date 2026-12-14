@@ -1,0 +1,12 @@
+ID	TYPE	FINDING	EVIDENCE	LIMIT
+CG-A7-P01	PR	Coupled polynomial margin cancels shared terms	coupled_bernstein.py; test_a7.py	Strict sufficient condition only
+CG-A7-P02	PR	Exact integer-scaled dyadic Bernstein subdivision	coupled_bernstein.py; 84 direct evaluations	No formal kernel proof
+CG-A7-P03	PR	Adaptive polynomial bank Pareto integration	a7_generate.py; a7_verify.py	Optimality for declared bank and fixed policy
+CG-A7-P04	PR	8/24 improve versus fixed grid, 6/24 versus adaptive A6	A7_MEASUREMENTS.json	Same maximum leaf budget, unequal compute cost
+CG-A7-P05	PR	20 leaf higher-budget companion-6 result	a7_runner_example.json	One case, 3/32 UNKNOWN
+CG-A7-N01	NR	Adaptive full map much more expensive than uniform grid	24 triples and 9 repeat triples	No general speedup
+CG-A7-N02	NR	Bank completeness not proven	a7_verify.py receipt	No global optimization claim
+CG-A7-N03	NR	Shared proof kernels remain in trust base	imports and direct evaluation tests	Lean NOT_RUN
+CG-A7-N04	NR	First benchmark batch deadline exceeded	18 completed then remaining 6 separately	All 24 completed; no uninterrupted batch claim
+CG-A7-M01	METHOD	Separate baseline, adaptive A6 and coupled A7 comparison	benchmark_a7.py	One triple per case; 9 repeated for companion-4
+CG-A7-C01	COMPLIANCE	Synthetic data only, no original repo or Drive write	local execution	Applicability of privacy law depends on future input

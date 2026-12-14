@@ -1,0 +1,163 @@
+{
+  "schema": "cg-a17g-benchmark-v1",
+  "python": "3.13.5",
+  "cpu": 0,
+  "pairs": [
+    {
+      "prefix": 10.594449,
+      "exhaustive": 127.06421,
+      "front_size": 8,
+      "ratio": 11.993470354144893
+    },
+    {
+      "exhaustive": 121.712615,
+      "prefix": 7.648159,
+      "front_size": 8,
+      "ratio": 15.91397550704686
+    },
+    {
+      "prefix": 75.05181,
+      "exhaustive": 107.982041,
+      "front_size": 8,
+      "ratio": 1.438766646667149
+    },
+    {
+      "exhaustive": 105.555302,
+      "prefix": 8.514681,
+      "front_size": 8,
+      "ratio": 12.396859259906508
+    },
+    {
+      "prefix": 6.924712,
+      "exhaustive": 95.348126,
+      "front_size": 8,
+      "ratio": 13.769255096818465
+    },
+    {
+      "exhaustive": 110.755546,
+      "prefix": 10.455309,
+      "front_size": 8,
+      "ratio": 10.593235073205392
+    },
+    {
+      "prefix": 8.310885,
+      "exhaustive": 100.456917,
+      "front_size": 8,
+      "ratio": 12.087391054021323
+    },
+    {
+      "exhaustive": 101.616781,
+      "prefix": 9.284579,
+      "front_size": 8,
+      "ratio": 10.944683760028322
+    },
+    {
+      "prefix": 12.416848,
+      "exhaustive": 108.435943,
+      "front_size": 8,
+      "ratio": 8.732968544029854
+    },
+    {
+      "exhaustive": 113.863524,
+      "prefix": 9.860766,
+      "front_size": 8,
+      "ratio": 11.547127677504973
+    },
+    {
+      "prefix": 12.17863,
+      "exhaustive": 113.53488,
+      "front_size": 8,
+      "ratio": 9.322467305435833
+    },
+    {
+      "exhaustive": 111.594533,
+      "prefix": 9.129606,
+      "front_size": 8,
+      "ratio": 12.223367908757506
+    },
+    {
+      "prefix": 9.735557,
+      "exhaustive": 108.12108,
+      "front_size": 8,
+      "ratio": 11.105792919706598
+    },
+    {
+      "exhaustive": 163.133295,
+      "prefix": 57.807704,
+      "front_size": 8,
+      "ratio": 2.821999209655516
+    },
+    {
+      "prefix": 7.178864,
+      "exhaustive": 134.136114,
+      "front_size": 8,
+      "ratio": 18.684866296394524
+    },
+    {
+      "exhaustive": 101.040044,
+      "prefix": 7.764123,
+      "front_size": 8,
+      "ratio": 13.013709854931458
+    },
+    {
+      "prefix": 9.645712,
+      "exhaustive": 88.731227,
+      "front_size": 8,
+      "ratio": 9.199033415055313
+    },
+    {
+      "exhaustive": 91.649725,
+      "prefix": 7.60903,
+      "front_size": 8,
+      "ratio": 12.044863142871037
+    },
+    {
+      "prefix": 8.040319,
+      "exhaustive": 96.101874,
+      "front_size": 8,
+      "ratio": 11.952495168413094
+    },
+    {
+      "exhaustive": 104.112328,
+      "prefix": 9.800175,
+      "front_size": 8,
+      "ratio": 10.623517233110634
+    },
+    {
+      "prefix": 7.498764,
+      "exhaustive": 96.134799,
+      "front_size": 8,
+      "ratio": 12.820085950164586
+    }
+  ],
+  "median_prefix_ms": 9.284579,
+  "median_exhaustive_ms": 107.982041,
+  "median_paired_speedup": 11.952495168413094,
+  "scope": "12 candidates, 3 uniform profiles, synthetic opportunity rows; compares full plan creation against objective-only enumeration; not solver benchmark",
+  "real": {
+    "prior_ms": 1376.15595,
+    "design_ms": 25.791388,
+    "initialize_execute_ms": 631.22663,
+    "compare_ms": 39.806799,
+    "rows": [
+      {
+        "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+        "before": [
+          "0",
+          "18"
+        ],
+        "after": [
+          "0",
+          "18"
+        ],
+        "observed_width_reduction": "0"
+      }
+    ],
+    "cost": {
+      "probes": 9,
+      "cpu_s": 24,
+      "wall_s": 40,
+      "arithmetic_calls": 10000000
+    }
+  }
+}

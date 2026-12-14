@@ -1,0 +1,13 @@
+id	kind	finding	evidence	status_or_limit
+CG-A9-P01	PR	Actual resume of verified partition; parent binding and exact refinement	a9_partition.py; a9_search.py; checkpoint_chain	LOCAL_PASS_SCOPED; no historical chain without archived parent
+CG-A9-P02	PR	Linux per-worker address/CPU/file limits and deadline	a9_worker.py; a9_runner.py; test_a9.py	LOCAL_TESTED; not sandbox or aggregate/bit limit
+CG-A9-P03	PR	Atomic checkpoint commit and fail-closed uncertain durability	a9_runner.py; test_a9.py	LOCAL_TESTED; real power loss NOT_RUN
+CG-A9-P04	PR	Fresh stored receipt recheck; verifier identity and separate inspect	a9_partition.py; a9_runner.py; a9_inspect.py	LOCAL_TESTED; no external trust authority
+CG-A9-P05	PR	24/24 quality/probe/leaf parity A8 versus staged A9	A9_MEASUREMENTS.json; A9_cases.jsonl	Synthetic fixed suite; not general guarantee
+CG-A9-P06	PR	No-progress epochs preserve checkpoint bytes and digest	test_a9.py; checkpoint_chain	LOCAL_TESTED
+CG-A9-N01	NR	A8 trace counter can be altered and still yield unverified telemetry	test_a8_telemetry_scope	Expected scope; no false partition found
+CG-A9-N02	NR	Default Python site startup conflicts with 256 MiB AS in local environment	local initial experiment; -S worker	Mitigated for stdlib worker; platform specific
+CG-A9-N03	NR	Staged replay costs additional runtime	A9_MEASUREMENTS.json	Median 415.38 vs 269.71 ms; no general performance claim
+CG-A9-N04	NR	Combined benchmark reached outer limit before saving raw times	A9_benchmark_aborted.log	Fixed by per-case persistence and split run
+CG-A9-N05	NR	Formal, native, original R30, OS/platform, physical crash and consumer gates still open	A9_AUDIT.md	RELEASE_HOLD
+CG-A9-M01	METHOD	Verified current state vs historical transition vs resource telemetry	a9_partition.py; a9_runner.py	Transfer candidate, not target adoption

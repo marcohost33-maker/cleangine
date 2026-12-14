@@ -1,0 +1,1391 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "benchmark_cpu_affinity": [
+    2
+  ],
+  "native_flint": "NOT_RUN_NOT_INSTALLED",
+  "lean": "NOT_RUN_NOT_INSTALLED",
+  "saved_proofs_reverified": 20,
+  "new_test_methods": 19,
+  "combined_test_methods": 77,
+  "samples_in_saved_poly_proofs": 1692,
+  "a5_archive_sha256": "80a53d07fe08cee6cb49c8bf5bb5c5ad971e2950b9eed719c3139d5ed2c02a32",
+  "series": {
+    "benchmark_k2.jsonl": {
+      "pairs": 15,
+      "improved": 15,
+      "regressed": 0,
+      "unique_cases": 5,
+      "results": [
+        {
+          "id": "householder-6",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 38.77837799973349,
+            "verify_ms": 0.8120900001813425,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "2323267aae29743aaa78275cfffb2143f7d99389bb0e1c4160f3756f9201b19f",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 134.2466220003189,
+            "verify_ms": 3.6113759997533634,
+            "summary": {
+              "counts": {
+                "INSIDE": 4,
+                "OUTSIDE": 0,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "1/4",
+              "upper_fraction": "1",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "7058abd9bd635d6849f78746ddcdec0eb2ab41835a3d51162f3396d9f5abef62",
+            "bytes": 1774,
+            "poly_cells": 4
+          }
+        },
+        {
+          "id": "householder-8",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 78.21270400017966,
+            "verify_ms": 0.8014750001166249,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "84d474d3cf2115da5d6cb5cdb04edc4321af451f12635997c80585b88d640ca1",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 233.88267800055473,
+            "verify_ms": 6.3147199998638825,
+            "summary": {
+              "counts": {
+                "INSIDE": 6,
+                "OUTSIDE": 0,
+                "UNKNOWN": 10
+              },
+              "lower_fraction": "3/8",
+              "upper_fraction": "1",
+              "unknown_fraction": "5/8"
+            },
+            "proof_sha256": "0668a3c1a3e81517ab7dbf7f26adb9f2237307622869a439837dd69cfd04d81b",
+            "bytes": 2393,
+            "poly_cells": 6
+          }
+        },
+        {
+          "id": "companion-4",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 22.85728900005779,
+            "verify_ms": 0.5171039993001614,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "7c0a94b4ced400b3e5ffab1db2a018ed59828883782a0835ca47cfd8bb6b7881",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 53.21928800003661,
+            "verify_ms": 1.4881409997542505,
+            "summary": {
+              "counts": {
+                "INSIDE": 2,
+                "OUTSIDE": 0,
+                "UNKNOWN": 14
+              },
+              "lower_fraction": "1/8",
+              "upper_fraction": "1",
+              "unknown_fraction": "7/8"
+            },
+            "proof_sha256": "4f8c25eb44871a668c515ce17a95343b95813dec39c4ecff6f9459546009be09",
+            "bytes": 1171,
+            "poly_cells": 2
+          }
+        },
+        {
+          "id": "companion-6",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 27.263015999778872,
+            "verify_ms": 0.727708000340499,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "1e5fb86c1c411b99228fcf84356114300f7ce12b04b32058f84d1dc5825eb052",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 128.5508460005076,
+            "verify_ms": 7.7447339999707765,
+            "summary": {
+              "counts": {
+                "INSIDE": 4,
+                "OUTSIDE": 0,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "1/4",
+              "upper_fraction": "1",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "2a177105315b3a4ebc7b658ef15da1bcfdf71823fa92ce445ffcda08d453836d",
+            "bytes": 1521,
+            "poly_cells": 4
+          }
+        },
+        {
+          "id": "companion-8",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 50.38109799988888,
+            "verify_ms": 0.7811469995431253,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "e351a1e1ee488f34ebfb4be1db115d964cdd8d1a428ab48d2328147fdb7ef515",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 336.9608090006295,
+            "verify_ms": 13.625206999677175,
+            "summary": {
+              "counts": {
+                "INSIDE": 4,
+                "OUTSIDE": 0,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "1/4",
+              "upper_fraction": "1",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "bba6bdbd3de7ea93f21489ad40fcbb4bb430234715f69c5926d7af8a8beedd76",
+            "bytes": 1958,
+            "poly_cells": 4
+          }
+        }
+      ]
+    },
+    "benchmark_k3.jsonl": {
+      "pairs": 5,
+      "improved": 5,
+      "regressed": 0,
+      "unique_cases": 5,
+      "results": [
+        {
+          "id": "householder-6",
+          "k": 3,
+          "baseline": {
+            "generate_ms": 244.87105800017162,
+            "verify_ms": 52.07698899994284,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 6,
+                "UNKNOWN": 58
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "29/32",
+              "unknown_fraction": "29/32"
+            },
+            "proof_sha256": "0a3b1fdb1cf0886f7ccb1f44b22cbbb02ffc90f467ab4039a2ff71a2e3f4b05c",
+            "bytes": 2493,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 321.2105889997474,
+            "verify_ms": 62.4302380001609,
+            "summary": {
+              "counts": {
+                "INSIDE": 30,
+                "OUTSIDE": 6,
+                "UNKNOWN": 28
+              },
+              "lower_fraction": "15/32",
+              "upper_fraction": "29/32",
+              "unknown_fraction": "7/16"
+            },
+            "proof_sha256": "547d3afbc227af7156f08abb1f2526b048907523a4101d18561f08769908a1c4",
+            "bytes": 3862,
+            "poly_cells": 30
+          }
+        },
+        {
+          "id": "householder-8",
+          "k": 3,
+          "baseline": {
+            "generate_ms": 400.3346909994434,
+            "verify_ms": 50.57764800039877,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 2,
+                "UNKNOWN": 62
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "31/32",
+              "unknown_fraction": "31/32"
+            },
+            "proof_sha256": "3faf2206cadf7addff545c066586e657e384a463bd2d386d29046cad1c6bc920",
+            "bytes": 2475,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 609.4435300001351,
+            "verify_ms": 70.13286799974594,
+            "summary": {
+              "counts": {
+                "INSIDE": 36,
+                "OUTSIDE": 2,
+                "UNKNOWN": 26
+              },
+              "lower_fraction": "9/16",
+              "upper_fraction": "31/32",
+              "unknown_fraction": "13/32"
+            },
+            "proof_sha256": "7793ea6b0b5cc86673d141e5492ba3ddfe67e5cc50d2f733f6644d3d7fec76a0",
+            "bytes": 4527,
+            "poly_cells": 36
+          }
+        },
+        {
+          "id": "companion-4",
+          "k": 3,
+          "baseline": {
+            "generate_ms": 99.29105500032165,
+            "verify_ms": 47.3054329995648,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 18,
+                "UNKNOWN": 46
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "23/32",
+              "unknown_fraction": "23/32"
+            },
+            "proof_sha256": "0ee4e2cde61fea3f2a31b0e012b99b094973c7f2602bff4234805658eea36eb6",
+            "bytes": 2538,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 161.13056299946038,
+            "verify_ms": 113.45889600033843,
+            "summary": {
+              "counts": {
+                "INSIDE": 18,
+                "OUTSIDE": 18,
+                "UNKNOWN": 28
+              },
+              "lower_fraction": "9/32",
+              "upper_fraction": "23/32",
+              "unknown_fraction": "7/16"
+            },
+            "proof_sha256": "53dee622a4299bda25f285f599bc856f7406cd2b2e4c4159d349d0fa7fcd7770",
+            "bytes": 3474,
+            "poly_cells": 18
+          }
+        },
+        {
+          "id": "companion-6",
+          "k": 3,
+          "baseline": {
+            "generate_ms": 106.69398200025171,
+            "verify_ms": 0.9903219997795532,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 64
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "7ebdc6244977dcb3efd37b9b1a35e3af3a0bf7b7535c2e149a06e96a0f83d339",
+            "bytes": 2453,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 422.1092050001971,
+            "verify_ms": 29.09329300018726,
+            "summary": {
+              "counts": {
+                "INSIDE": 24,
+                "OUTSIDE": 0,
+                "UNKNOWN": 40
+              },
+              "lower_fraction": "3/8",
+              "upper_fraction": "1",
+              "unknown_fraction": "5/8"
+            },
+            "proof_sha256": "adaa3a982abb1f3bb9a19a324e935b3e2b776a4d649c490fa650cef910f27a6c",
+            "bytes": 3953,
+            "poly_cells": 24
+          }
+        },
+        {
+          "id": "companion-8",
+          "k": 3,
+          "baseline": {
+            "generate_ms": 215.75412999936816,
+            "verify_ms": 1.3451849999910337,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 64
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "4c103e8244081eeee357e9cdfed5332db0bbfdd097e67dd197652825ae483fdf",
+            "bytes": 2453,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 902.7140560001499,
+            "verify_ms": 80.86198500041064,
+            "summary": {
+              "counts": {
+                "INSIDE": 34,
+                "OUTSIDE": 0,
+                "UNKNOWN": 30
+              },
+              "lower_fraction": "17/32",
+              "upper_fraction": "1",
+              "unknown_fraction": "15/32"
+            },
+            "proof_sha256": "38071404baace5a5db3bdfda0d25c0509ef40ced82fa61ccaa66e0ab06949f1f",
+            "bytes": 5532,
+            "poly_cells": 34
+          }
+        }
+      ]
+    },
+    "benchmark_all_k2.jsonl": {
+      "pairs": 24,
+      "improved": 7,
+      "regressed": 0,
+      "unique_cases": 24,
+      "results": [
+        {
+          "id": "grcar-3",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 24.4947150004009,
+            "verify_ms": 10.606238000036683,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "9f882e08b768a2a530f3db82179415f5effeef2ad4bd2ad1bc5e6bab272febc1",
+            "bytes": 859,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 22.521281000081217,
+            "verify_ms": 11.157169000398426,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "9f882e08b768a2a530f3db82179415f5effeef2ad4bd2ad1bc5e6bab272febc1",
+            "bytes": 859,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "grcar-4",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 35.482051000144565,
+            "verify_ms": 20.809509999708098,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 14,
+                "UNKNOWN": 2
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/8",
+              "unknown_fraction": "1/8"
+            },
+            "proof_sha256": "745bbc910d1c5236e6c51c348db06854c540715394ca00086babba52ef954b52",
+            "bytes": 863,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 46.046107000620395,
+            "verify_ms": 19.389123000109976,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 14,
+                "UNKNOWN": 2
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/8",
+              "unknown_fraction": "1/8"
+            },
+            "proof_sha256": "745bbc910d1c5236e6c51c348db06854c540715394ca00086babba52ef954b52",
+            "bytes": 863,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "grcar-6",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 90.9445510005753,
+            "verify_ms": 37.50358999968739,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 16,
+                "UNKNOWN": 0
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "0",
+              "unknown_fraction": "0"
+            },
+            "proof_sha256": "3780ed74494fb85d3bac7ad80f1c096c5527a51829c331db07b3007d17e1ce7b",
+            "bytes": 853,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 101.18083599991223,
+            "verify_ms": 37.03196400056186,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 16,
+                "UNKNOWN": 0
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "0",
+              "unknown_fraction": "0"
+            },
+            "proof_sha256": "3780ed74494fb85d3bac7ad80f1c096c5527a51829c331db07b3007d17e1ce7b",
+            "bytes": 853,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "grcar-8",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 218.38031300012517,
+            "verify_ms": 90.1124889996936,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 16,
+                "UNKNOWN": 0
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "0",
+              "unknown_fraction": "0"
+            },
+            "proof_sha256": "f84298998edeef1e8bc4188f2d0341b598c2e90cb3db87d30af9163395af823d",
+            "bytes": 863,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 270.18635100012034,
+            "verify_ms": 126.22172300052625,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 16,
+                "UNKNOWN": 0
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "0",
+              "unknown_fraction": "0"
+            },
+            "proof_sha256": "f84298998edeef1e8bc4188f2d0341b598c2e90cb3db87d30af9163395af823d",
+            "bytes": 863,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "kahan-3",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 26.55439899990597,
+            "verify_ms": 21.245381999506208,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "dc52ad42cbd9a64920e0e66cfd618bf4c3aab7a7efd00b9e853ba9177d33f106",
+            "bytes": 879,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 27.699194999513566,
+            "verify_ms": 15.68332199985889,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "dc52ad42cbd9a64920e0e66cfd618bf4c3aab7a7efd00b9e853ba9177d33f106",
+            "bytes": 879,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "kahan-4",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 57.5012119998064,
+            "verify_ms": 31.703517999631003,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "6f4c0d016bcaa2adfe55711d75d9213d9c913081f4ed377ecae5fd6e41c70a63",
+            "bytes": 879,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 68.59891699969012,
+            "verify_ms": 33.650100000159,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "6f4c0d016bcaa2adfe55711d75d9213d9c913081f4ed377ecae5fd6e41c70a63",
+            "bytes": 879,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "kahan-6",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 136.85798100050306,
+            "verify_ms": 75.8535059994756,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "f0865b452fa7d6dae4c0e08fcb8ccc52c728f1a1e8a20d1ee99e1997e4a2f72d",
+            "bytes": 879,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 167.14787199998682,
+            "verify_ms": 71.92175300042436,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "f0865b452fa7d6dae4c0e08fcb8ccc52c728f1a1e8a20d1ee99e1997e4a2f72d",
+            "bytes": 879,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "kahan-8",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 229.36059400035447,
+            "verify_ms": 102.71172799912165,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 10,
+                "UNKNOWN": 6
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "3/8",
+              "unknown_fraction": "3/8"
+            },
+            "proof_sha256": "3ff60d680c31aed8997eb9ab0aa937ec620da525c4d96ae88f07f3da895fc417",
+            "bytes": 865,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 374.511053999413,
+            "verify_ms": 112.00453100082086,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 10,
+                "UNKNOWN": 6
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "3/8",
+              "unknown_fraction": "3/8"
+            },
+            "proof_sha256": "3ff60d680c31aed8997eb9ab0aa937ec620da525c4d96ae88f07f3da895fc417",
+            "bytes": 865,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "perturbed_jordan-3",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 18.278947999533557,
+            "verify_ms": 12.044196000715601,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 14,
+                "UNKNOWN": 2
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/8",
+              "unknown_fraction": "1/8"
+            },
+            "proof_sha256": "af483f658823f1963d8f0c023fdbbbfb4964adcf5d047d1455cfe3d01f1a9674",
+            "bytes": 863,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 25.745531000211486,
+            "verify_ms": 12.764830999913102,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 14,
+                "UNKNOWN": 2
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/8",
+              "unknown_fraction": "1/8"
+            },
+            "proof_sha256": "af483f658823f1963d8f0c023fdbbbfb4964adcf5d047d1455cfe3d01f1a9674",
+            "bytes": 863,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "perturbed_jordan-4",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 35.5165439996199,
+            "verify_ms": 19.65607500005717,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "d8e2d3d04e520cb148b3e30308936e54959f22894074c5f586196303142300b7",
+            "bytes": 859,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 47.68453700035025,
+            "verify_ms": 17.08077300008881,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "d8e2d3d04e520cb148b3e30308936e54959f22894074c5f586196303142300b7",
+            "bytes": 859,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "perturbed_jordan-6",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 84.66125399991142,
+            "verify_ms": 45.05248800069239,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 10,
+                "UNKNOWN": 6
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "3/8",
+              "unknown_fraction": "3/8"
+            },
+            "proof_sha256": "4e1b1a6840d147f3b0d09bc58c695f22f7d9952ee9eb468d9da262e0faa93f0c",
+            "bytes": 855,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 134.26632699975016,
+            "verify_ms": 36.87826400073391,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 10,
+                "UNKNOWN": 6
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "3/8",
+              "unknown_fraction": "3/8"
+            },
+            "proof_sha256": "4e1b1a6840d147f3b0d09bc58c695f22f7d9952ee9eb468d9da262e0faa93f0c",
+            "bytes": 855,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "perturbed_jordan-8",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 131.5264209997622,
+            "verify_ms": 39.8189249999632,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 8,
+                "UNKNOWN": 8
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/2",
+              "unknown_fraction": "1/2"
+            },
+            "proof_sha256": "2b2905cae37476ee695d7ed01011ac4a369a60c4a5388844d941b23082d4160c",
+            "bytes": 840,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 274.3141529999775,
+            "verify_ms": 41.85775000041758,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 8,
+                "UNKNOWN": 8
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/2",
+              "unknown_fraction": "1/2"
+            },
+            "proof_sha256": "2b2905cae37476ee695d7ed01011ac4a369a60c4a5388844d941b23082d4160c",
+            "bytes": 840,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "hatano_nelson-3",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 21.27662400016561,
+            "verify_ms": 15.023089999885997,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 13,
+                "UNKNOWN": 3
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "3/16",
+              "unknown_fraction": "3/16"
+            },
+            "proof_sha256": "5ab26247586d5e2292595f6112189bcfafcedcd8093ea404bb324826197c93a0",
+            "bytes": 868,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 28.190236000227742,
+            "verify_ms": 17.25095199981297,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 13,
+                "UNKNOWN": 3
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "3/16",
+              "unknown_fraction": "3/16"
+            },
+            "proof_sha256": "5ab26247586d5e2292595f6112189bcfafcedcd8093ea404bb324826197c93a0",
+            "bytes": 868,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "hatano_nelson-4",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 39.03212200020789,
+            "verify_ms": 23.98575300048833,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "a720fb525b62c6601e34235eda9a67ff961f0c7d719728092cff3f2ea753cf5a",
+            "bytes": 864,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 56.04894299995067,
+            "verify_ms": 24.76714099975652,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 12,
+                "UNKNOWN": 4
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1/4",
+              "unknown_fraction": "1/4"
+            },
+            "proof_sha256": "a720fb525b62c6601e34235eda9a67ff961f0c7d719728092cff3f2ea753cf5a",
+            "bytes": 864,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "hatano_nelson-6",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 85.42956099972798,
+            "verify_ms": 30.650474000140093,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 9,
+                "UNKNOWN": 7
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "7/16",
+              "unknown_fraction": "7/16"
+            },
+            "proof_sha256": "11e5e45e6d28b3b19f0ff34dbe8c3f8d0563dc709e467a413cabf6dc87e7d527",
+            "bytes": 849,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 164.60784999981115,
+            "verify_ms": 31.001813000330003,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 9,
+                "UNKNOWN": 7
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "7/16",
+              "unknown_fraction": "7/16"
+            },
+            "proof_sha256": "11e5e45e6d28b3b19f0ff34dbe8c3f8d0563dc709e467a413cabf6dc87e7d527",
+            "bytes": 849,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "hatano_nelson-8",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 172.69963000035204,
+            "verify_ms": 54.86341799951333,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 9,
+                "UNKNOWN": 7
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "7/16",
+              "unknown_fraction": "7/16"
+            },
+            "proof_sha256": "2bdc5d2b4c5364a954e40711cf01e919cf893a89eba81d2aefc37036077529bf",
+            "bytes": 849,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 408.4887159997379,
+            "verify_ms": 54.03602900059923,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 9,
+                "UNKNOWN": 7
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "7/16",
+              "unknown_fraction": "7/16"
+            },
+            "proof_sha256": "2bdc5d2b4c5364a954e40711cf01e919cf893a89eba81d2aefc37036077529bf",
+            "bytes": 849,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "householder-3",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 16.259390000413987,
+            "verify_ms": 5.823683999551577,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 2,
+                "UNKNOWN": 14
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "7/8",
+              "unknown_fraction": "7/8"
+            },
+            "proof_sha256": "45dc31b30971f796376e8236f68fe70837f536a15551f38dfc350ba38c770483",
+            "bytes": 839,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 25.21464500023285,
+            "verify_ms": 5.773316000158957,
+            "summary": {
+              "counts": {
+                "INSIDE": 2,
+                "OUTSIDE": 2,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "1/8",
+              "upper_fraction": "7/8",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "d7f56a5e20e5b12386e2dbfec5c2eb3df76e554588ab7215b4e9d57527a21bf2",
+            "bytes": 1146,
+            "poly_cells": 2
+          }
+        },
+        {
+          "id": "householder-4",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 26.02205299990601,
+            "verify_ms": 9.233454999957758,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 2,
+                "UNKNOWN": 14
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "7/8",
+              "unknown_fraction": "7/8"
+            },
+            "proof_sha256": "30cbc3ea2852bd03b160743381adfdb9f0fb799fabd21b12a5a650dab414f72d",
+            "bytes": 839,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 44.109047000347346,
+            "verify_ms": 9.117949000028602,
+            "summary": {
+              "counts": {
+                "INSIDE": 2,
+                "OUTSIDE": 2,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "1/8",
+              "upper_fraction": "7/8",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "be4bb4fb573ea6456a8e848312c2e5cddf5787fc0ed90cc53a62ce03a5d35ed2",
+            "bytes": 1300,
+            "poly_cells": 2
+          }
+        },
+        {
+          "id": "householder-6",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 38.87385500001983,
+            "verify_ms": 0.6332749999273801,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "2323267aae29743aaa78275cfffb2143f7d99389bb0e1c4160f3756f9201b19f",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 97.04768100073125,
+            "verify_ms": 2.195324999775039,
+            "summary": {
+              "counts": {
+                "INSIDE": 4,
+                "OUTSIDE": 0,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "1/4",
+              "upper_fraction": "1",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "7058abd9bd635d6849f78746ddcdec0eb2ab41835a3d51162f3396d9f5abef62",
+            "bytes": 1774,
+            "poly_cells": 4
+          }
+        },
+        {
+          "id": "householder-8",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 67.50218300021515,
+            "verify_ms": 1.7046470002242131,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "84d474d3cf2115da5d6cb5cdb04edc4321af451f12635997c80585b88d640ca1",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 213.12780400057818,
+            "verify_ms": 6.846166999821435,
+            "summary": {
+              "counts": {
+                "INSIDE": 6,
+                "OUTSIDE": 0,
+                "UNKNOWN": 10
+              },
+              "lower_fraction": "3/8",
+              "upper_fraction": "1",
+              "unknown_fraction": "5/8"
+            },
+            "proof_sha256": "0668a3c1a3e81517ab7dbf7f26adb9f2237307622869a439837dd69cfd04d81b",
+            "bytes": 2393,
+            "poly_cells": 6
+          }
+        },
+        {
+          "id": "companion-3",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 13.04446399990411,
+            "verify_ms": 4.009154000414128,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 4,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "3/4",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "b0c6d5d5422be3db55f38baf4b509c10e4f9fffd2dccbfcd6c09209e365a3c78",
+            "bytes": 833,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 22.175336000145762,
+            "verify_ms": 3.670559000056528,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 4,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "3/4",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "b0c6d5d5422be3db55f38baf4b509c10e4f9fffd2dccbfcd6c09209e365a3c78",
+            "bytes": 833,
+            "poly_cells": 0
+          }
+        },
+        {
+          "id": "companion-4",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 15.83832899996196,
+            "verify_ms": 0.4511860006459756,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "7c0a94b4ced400b3e5ffab1db2a018ed59828883782a0835ca47cfd8bb6b7881",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 46.36363099962182,
+            "verify_ms": 1.0863280003832188,
+            "summary": {
+              "counts": {
+                "INSIDE": 2,
+                "OUTSIDE": 0,
+                "UNKNOWN": 14
+              },
+              "lower_fraction": "1/8",
+              "upper_fraction": "1",
+              "unknown_fraction": "7/8"
+            },
+            "proof_sha256": "4f8c25eb44871a668c515ce17a95343b95813dec39c4ecff6f9459546009be09",
+            "bytes": 1171,
+            "poly_cells": 2
+          }
+        },
+        {
+          "id": "companion-6",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 24.558935999266396,
+            "verify_ms": 0.9605700006432016,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "1e5fb86c1c411b99228fcf84356114300f7ce12b04b32058f84d1dc5825eb052",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 165.02211100032582,
+            "verify_ms": 5.010230999687337,
+            "summary": {
+              "counts": {
+                "INSIDE": 4,
+                "OUTSIDE": 0,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "1/4",
+              "upper_fraction": "1",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "2a177105315b3a4ebc7b658ef15da1bcfdf71823fa92ce445ffcda08d453836d",
+            "bytes": 1521,
+            "poly_cells": 4
+          }
+        },
+        {
+          "id": "companion-8",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 56.073047999234404,
+            "verify_ms": 0.9604810002201702,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "e351a1e1ee488f34ebfb4be1db115d964cdd8d1a428ab48d2328147fdb7ef515",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 300.58549900059006,
+            "verify_ms": 11.012961999767867,
+            "summary": {
+              "counts": {
+                "INSIDE": 4,
+                "OUTSIDE": 0,
+                "UNKNOWN": 12
+              },
+              "lower_fraction": "1/4",
+              "upper_fraction": "1",
+              "unknown_fraction": "3/4"
+            },
+            "proof_sha256": "bba6bdbd3de7ea93f21489ad40fcbb4bb430234715f69c5926d7af8a8beedd76",
+            "bytes": 1958,
+            "poly_cells": 4
+          }
+        }
+      ]
+    },
+    "benchmark_repeat.jsonl": {
+      "pairs": 31,
+      "improved": 31,
+      "regressed": 0,
+      "unique_cases": 1,
+      "results": [
+        {
+          "id": "householder-8",
+          "k": 2,
+          "baseline": {
+            "generate_ms": 68.99500100007572,
+            "verify_ms": 1.0210649998043664,
+            "summary": {
+              "counts": {
+                "INSIDE": 0,
+                "OUTSIDE": 0,
+                "UNKNOWN": 16
+              },
+              "lower_fraction": "0",
+              "upper_fraction": "1",
+              "unknown_fraction": "1"
+            },
+            "proof_sha256": "84d474d3cf2115da5d6cb5cdb04edc4321af451f12635997c80585b88d640ca1",
+            "bytes": 821,
+            "poly_cells": 0
+          },
+          "poly": {
+            "generate_ms": 205.45812900036253,
+            "verify_ms": 5.544328999349091,
+            "summary": {
+              "counts": {
+                "INSIDE": 6,
+                "OUTSIDE": 0,
+                "UNKNOWN": 10
+              },
+              "lower_fraction": "3/8",
+              "upper_fraction": "1",
+              "unknown_fraction": "5/8"
+            },
+            "proof_sha256": "0668a3c1a3e81517ab7dbf7f26adb9f2237307622869a439837dd69cfd04d81b",
+            "bytes": 2393,
+            "poly_cells": 6
+          }
+        }
+      ],
+      "timings": {
+        "baseline": {
+          "median_ms": 71.74985500023467,
+          "q1_ms": 69.81915850019504,
+          "q3_ms": 75.84357850009837
+        },
+        "poly": {
+          "median_ms": 213.2571590000225,
+          "q1_ms": 209.0936370000236,
+          "q3_ms": 223.68680350018622
+        }
+      },
+      "process_peak_rss_kib": 98568
+    }
+  }
+}

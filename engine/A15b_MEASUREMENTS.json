@@ -1,0 +1,85 @@
+{
+  "historical_archives": {
+    "A13": {
+      "manifest_refs": 395,
+      "sha256": "ac9a7b7a7d156cd15ec25666b83f20da611fada2156767376a4c87e63c2ca487",
+      "inventory_match": true
+    },
+    "A14": {
+      "manifest_refs": 417,
+      "sha256": "d2c022fb0702a7ae3eeffe3fc5cffb371133f89277e03950fa73c09179a3be4e",
+      "inventory_match": true
+    },
+    "A15": {
+      "manifest_refs": 438,
+      "sha256": "829519236547cd8c141f9bf407545a90f98fedf2fb78e3d7f842d5694420a23b",
+      "inventory_match": true
+    }
+  },
+  "manifest_references": 1250,
+  "new_test_methods_each_mode": 20,
+  "inherited_regression_methods_normal": 53,
+  "historical_telemetry_red_green": 3,
+  "benchmark": {
+    "1": {
+      "pairs": 3,
+      "matched": 3,
+      "legacy_median_ms": 112.804761,
+      "bounded_median_ms": 244.969923,
+      "median_paired_cost_ratio": 2.170169458581027,
+      "worker_maxrss_max_kib": 18704,
+      "worker_cpu_median_us": 137958,
+      "supervisor_cpu_delta_median_us": 1826,
+      "supervisor_process_maxrss_max_kib": 16364,
+      "meter_calls_max": 26598
+    },
+    "2": {
+      "pairs": 3,
+      "matched": 3,
+      "legacy_median_ms": 149.680091,
+      "bounded_median_ms": 340.150315,
+      "median_paired_cost_ratio": 2.2832104170754413,
+      "worker_maxrss_max_kib": 18724,
+      "worker_cpu_median_us": 237190,
+      "supervisor_cpu_delta_median_us": 1868,
+      "supervisor_process_maxrss_max_kib": 16360,
+      "meter_calls_max": 85831
+    },
+    "4": {
+      "pairs": 7,
+      "matched": 7,
+      "legacy_median_ms": 290.015023,
+      "bounded_median_ms": 741.131417,
+      "median_paired_cost_ratio": 2.5758151259633197,
+      "worker_maxrss_max_kib": 18828,
+      "worker_cpu_median_us": 627914,
+      "supervisor_cpu_delta_median_us": 2648,
+      "supervisor_process_maxrss_max_kib": 16496,
+      "meter_calls_max": 323564
+    }
+  },
+  "crash": {
+    "signal": -9,
+    "prior_certificate_preserved": true,
+    "stale_pin_rejected": true,
+    "after_kill_status": "RESERVED",
+    "after_recovery_statuses": [
+      "COMMITTED",
+      "ABANDONED",
+      "COMMITTED"
+    ],
+    "reserved_cpu_s": 135,
+    "replayed_commits": 2,
+    "interval": [
+      "45/4",
+      "36"
+    ],
+    "recovery_pin_policy": "EXPLICIT_TEST_FIXTURE_APPROVAL",
+    "physical_power_loss": "NOT_RUN"
+  },
+  "formal": {
+    "lean": "NOT_RUN_UNAVAILABLE",
+    "flint": "NOT_RUN_UNAVAILABLE"
+  },
+  "release": "HOLD"
+}

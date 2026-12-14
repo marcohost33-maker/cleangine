@@ -1,0 +1,32 @@
+{
+  "pairs": [
+    {
+      "old_ms": 1871.349897,
+      "new_ms": 1854.693747,
+      "same_certificates": 2
+    },
+    {
+      "old_ms": 1459.86543,
+      "new_ms": 1920.118557,
+      "same_certificates": 2
+    },
+    {
+      "old_ms": 1921.938936,
+      "new_ms": 1648.005695,
+      "same_certificates": 2
+    },
+    {
+      "old_ms": 1747.905304,
+      "new_ms": 2040.045326,
+      "same_certificates": 2
+    },
+    {
+      "old_ms": 1935.225518,
+      "new_ms": 2056.29915,
+      "same_certificates": 2
+    }
+  ],
+  "median_old_ms": 1871.349897,
+  "median_new_ms": 1920.118557,
+  "median_ratio": 1.0625630609321057
+}

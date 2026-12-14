@@ -1,0 +1,14 @@
+id	kind	finding	evidence	boundary
+A16d-P01	PR	Full outer authority backup including maintenance ledger	9 roundtrips	register and key separate
+A16d-P02	PR	Pinned activation retains original authority head and budgets	test_activate_continue	cooperating wrapper only
+A16d-P03	PR	Persistent independent recovery reservations before work	test_budget; test_meter	not global system consumption
+A16d-P04	PR	Crash after reservation retains debit	test_crash_reserve	operator reconciliation
+A16d-P05	PR	Crash after publication does not activate orphan	test_crash_publication	manual quarantine
+A16d-P06	PR	Lost final response inspectable	test_lost_final_response	operator approval, not freshness
+A16d-P07	PR	Existing advanced active file rejected	test_existing_active_advanced	trusted paths/cooperation
+A16d-N01	NR	Old register and old pin still accepted	test_rollback_limit	independent latest pin required
+A16d-N02	NR	Direct legacy API remains callable	test_legacy_bypass_limit	not ACL or global fencing
+A16d-N03	NR	Initial fixture comparison contained extra receipt	A16d_tests_initial.log	corrected fixture only
+A16d-N04	NR	No unified resource cap	A16d_README.md	separate recovery budget
+A16d-N05	NR	Independent register/key loss not recovered	A16d_README.md	open
+A16d-N06	NR	Lean FLINT physical Windows R30 not qualified	A16d_AUDIT.md	HOLD

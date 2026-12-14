@@ -1,0 +1,320 @@
+{
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "cpu_affinity": [
+    0
+  ],
+  "compute": [
+    {
+      "case": "companion-4",
+      "i": 0,
+      "ms": {
+        "direct": 698.395575,
+        "authority": 669.799435
+      },
+      "certificate_equal": true,
+      "reserved_equal": true,
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "authority_bytes": 32768,
+      "direct_bytes": 16384
+    },
+    {
+      "case": "companion-4",
+      "i": 1,
+      "ms": {
+        "authority": 649.744119,
+        "direct": 643.009268
+      },
+      "certificate_equal": true,
+      "reserved_equal": true,
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "authority_bytes": 32768,
+      "direct_bytes": 16384
+    },
+    {
+      "case": "companion-4",
+      "i": 2,
+      "ms": {
+        "direct": 686.556462,
+        "authority": 650.753609
+      },
+      "certificate_equal": true,
+      "reserved_equal": true,
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "authority_bytes": 32768,
+      "direct_bytes": 16384
+    },
+    {
+      "case": "grcar-4",
+      "i": 0,
+      "ms": {
+        "direct": 689.331348,
+        "authority": 700.336833
+      },
+      "certificate_equal": true,
+      "reserved_equal": true,
+      "interval": [
+        "0",
+        "9"
+      ],
+      "authority_bytes": 32768,
+      "direct_bytes": 16384
+    },
+    {
+      "case": "grcar-4",
+      "i": 1,
+      "ms": {
+        "authority": 654.740215,
+        "direct": 684.357606
+      },
+      "certificate_equal": true,
+      "reserved_equal": true,
+      "interval": [
+        "0",
+        "9"
+      ],
+      "authority_bytes": 32768,
+      "direct_bytes": 16384
+    },
+    {
+      "case": "grcar-4",
+      "i": 2,
+      "ms": {
+        "direct": 802.108165,
+        "authority": 825.67323
+      },
+      "certificate_equal": true,
+      "reserved_equal": true,
+      "interval": [
+        "0",
+        "9"
+      ],
+      "authority_bytes": 32768,
+      "direct_bytes": 16384
+    },
+    {
+      "case": "diagonal-1",
+      "i": 0,
+      "ms": {
+        "direct": 546.71317,
+        "authority": 513.233878
+      },
+      "certificate_equal": true,
+      "reserved_equal": true,
+      "interval": [
+        "0",
+        "27/2"
+      ],
+      "authority_bytes": 32768,
+      "direct_bytes": 16384
+    },
+    {
+      "case": "diagonal-1",
+      "i": 1,
+      "ms": {
+        "authority": 501.227252,
+        "direct": 441.05624
+      },
+      "certificate_equal": true,
+      "reserved_equal": true,
+      "interval": [
+        "0",
+        "27/2"
+      ],
+      "authority_bytes": 32768,
+      "direct_bytes": 16384
+    },
+    {
+      "case": "diagonal-1",
+      "i": 2,
+      "ms": {
+        "direct": 485.211811,
+        "authority": 606.30502
+      },
+      "certificate_equal": true,
+      "reserved_equal": true,
+      "interval": [
+        "0",
+        "27/2"
+      ],
+      "authority_bytes": 32768,
+      "direct_bytes": 16384
+    }
+  ],
+  "compute_summary": {
+    "pairs": 9,
+    "direct_median_ms": 684.357606,
+    "authority_median_ms": 650.753609,
+    "paired_overhead_median": 1.0104739563411704
+  },
+  "compute_cases": {
+    "companion-4": {
+      "pairs": 3,
+      "direct_median_ms": 686.556462,
+      "authority_median_ms": 650.753609,
+      "paired_overhead_median": 0.9590545229327949
+    },
+    "grcar-4": {
+      "pairs": 3,
+      "direct_median_ms": 689.331348,
+      "authority_median_ms": 700.336833,
+      "paired_overhead_median": 1.0159654497534905
+    },
+    "diagonal-1": {
+      "pairs": 3,
+      "direct_median_ms": 485.211811,
+      "authority_median_ms": 513.233878,
+      "paired_overhead_median": 1.1364248060519448
+    }
+  },
+  "query": [
+    {
+      "i": 0,
+      "ms": {
+        "direct": 164.691402,
+        "authority": 136.434743
+      },
+      "same_response": true,
+      "reserved": {
+        "probes": 17,
+        "cpu_s": 24,
+        "wall_s": 40,
+        "arithmetic_calls": 10000000
+      },
+      "authority_bytes": 45056
+    },
+    {
+      "i": 1,
+      "ms": {
+        "authority": 145.181501,
+        "direct": 114.575514
+      },
+      "same_response": true,
+      "reserved": {
+        "probes": 17,
+        "cpu_s": 26,
+        "wall_s": 45,
+        "arithmetic_calls": 10000000
+      },
+      "authority_bytes": 49152
+    },
+    {
+      "i": 2,
+      "ms": {
+        "direct": 115.311122,
+        "authority": 140.616777
+      },
+      "same_response": true,
+      "reserved": {
+        "probes": 17,
+        "cpu_s": 28,
+        "wall_s": 50,
+        "arithmetic_calls": 10000000
+      },
+      "authority_bytes": 57344
+    },
+    {
+      "i": 3,
+      "ms": {
+        "authority": 137.135905,
+        "direct": 114.504024
+      },
+      "same_response": true,
+      "reserved": {
+        "probes": 17,
+        "cpu_s": 30,
+        "wall_s": 55,
+        "arithmetic_calls": 10000000
+      },
+      "authority_bytes": 61440
+    },
+    {
+      "i": 4,
+      "ms": {
+        "direct": 114.594779,
+        "authority": 138.520685
+      },
+      "same_response": true,
+      "reserved": {
+        "probes": 17,
+        "cpu_s": 32,
+        "wall_s": 60,
+        "arithmetic_calls": 10000000
+      },
+      "authority_bytes": 65536
+    },
+    {
+      "i": 5,
+      "ms": {
+        "authority": 139.398646,
+        "direct": 115.098506
+      },
+      "same_response": true,
+      "reserved": {
+        "probes": 17,
+        "cpu_s": 34,
+        "wall_s": 65,
+        "arithmetic_calls": 10000000
+      },
+      "authority_bytes": 69632
+    },
+    {
+      "i": 6,
+      "ms": {
+        "direct": 114.545679,
+        "authority": 143.477463
+      },
+      "same_response": true,
+      "reserved": {
+        "probes": 17,
+        "cpu_s": 36,
+        "wall_s": 70,
+        "arithmetic_calls": 10000000
+      },
+      "authority_bytes": 77824
+    }
+  ],
+  "query_summary": {
+    "pairs": 7,
+    "direct_median_ms": 114.594779,
+    "authority_median_ms": 139.398646,
+    "paired_overhead_median": 1.2111247212887368
+  },
+  "maintenance": [
+    {
+      "i": 0,
+      "backup_ms": 206.337274,
+      "restore_check_ms": 205.534072,
+      "same_inner": true,
+      "database_bytes": 16384
+    },
+    {
+      "i": 1,
+      "backup_ms": 204.382554,
+      "restore_check_ms": 205.395014,
+      "same_inner": true,
+      "database_bytes": 16384
+    },
+    {
+      "i": 2,
+      "backup_ms": 214.984498,
+      "restore_check_ms": 204.786677,
+      "same_inner": true,
+      "database_bytes": 16384
+    }
+  ],
+  "maintenance_medians": {
+    "backup_ms": 206.337274,
+    "restore_check_ms": 205.395014
+  },
+  "scope": "One compute epoch per paired case; query direct A16b bounded worker versus A16c reserve+perform; maintenance timing includes ledger transactions; no live keys or DBs in report."
+}

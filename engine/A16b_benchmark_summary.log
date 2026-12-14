@@ -1,0 +1,30 @@
+{
+  "sqlite": "3.46.1",
+  "python": "3.13.5",
+  "cpu_affinity": 0,
+  "maintenance_medians": {
+    "0": {
+      "backup_ms": 14.789817,
+      "restore_ms": 5.40918,
+      "bytes": 8192
+    },
+    "1": {
+      "backup_ms": 175.563956,
+      "restore_ms": 171.078237,
+      "bytes": 16384
+    },
+    "2": {
+      "backup_ms": 278.829282,
+      "restore_ms": 376.34376,
+      "bytes": 40960
+    }
+  },
+  "query_medians": {
+    "direct_ms": 7.293389,
+    "bounded_ms": 166.027092,
+    "worker_rss_kib": 102152,
+    "worker_cpu_us": 118583
+  },
+  "paired_query_overhead": 22.95697281469561,
+  "scope": "Single synthetic companion-4; no power-loss test; per-call maintenance"
+}

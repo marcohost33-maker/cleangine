@@ -1,0 +1,22 @@
+test_bad_domain (test_a17c.Tests.test_bad_domain) ... ok
+test_conflict (test_a17c.Tests.test_conflict) ... ok
+test_demo (test_a17c.Tests.test_demo) ... ok
+test_different_matrix_no_transfer (test_a17c.Tests.test_different_matrix_no_transfer) ... ok
+test_equal_epsilon (test_a17c.Tests.test_equal_epsilon) ... ok
+test_html (test_a17c.Tests.test_html) ... ok
+test_oracle_real (test_a17c.Tests.test_oracle_real) ... ok
+test_order (test_a17c.Tests.test_order) ... ok
+test_outside_transfer (test_a17c.Tests.test_outside_transfer) ... ok
+test_plan (test_a17c.Tests.test_plan) ... ok
+test_random_oracle (test_a17c.Tests.test_random_oracle) ... ok
+test_real_run_and_no_overwrite (test_a17c.Tests.test_real_run_and_no_overwrite) ... ok
+test_real_transfer (test_a17c.Tests.test_real_transfer) ... ok
+test_report_mutation (test_a17c.Tests.test_report_mutation) ... ok
+test_spatial_gain (test_a17c.Tests.test_spatial_gain) ... ok
+test_stop_after_commit (test_a17c.Tests.test_stop_after_commit) ... ok
+test_stop_before (test_a17c.Tests.test_stop_before) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.498s
+
+OK

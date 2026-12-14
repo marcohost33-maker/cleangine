@@ -1,0 +1,17 @@
+test_atomic_export_fail (test_a17b.Tests.test_atomic_export_fail) ... ok
+test_budget_preflight (test_a17b.Tests.test_budget_preflight) ... ok
+test_empty_query_red_green (test_a17b.Tests.test_empty_query_red_green) ... ok
+test_geometry_exact_match (test_a17b.Tests.test_geometry_exact_match) ... ok
+test_invalid_create (test_a17b.Tests.test_invalid_create) ... ok
+test_metadata_red_green (test_a17b.Tests.test_metadata_red_green) ... ok
+test_missing_authority_red_green (test_a17b.Tests.test_missing_authority_red_green) ... ok
+test_pending_reconcile (test_a17b.Tests.test_pending_reconcile) ... ok
+test_query_budget_after_commit (test_a17b.Tests.test_query_budget_after_commit) ... ok
+test_stale_pin (test_a17b.Tests.test_stale_pin) ... ok
+test_stop_after (test_a17b.Tests.test_stop_after) ... ok
+test_stop_before (test_a17b.Tests.test_stop_before) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 7.088s
+
+OK

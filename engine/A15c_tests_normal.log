@@ -1,0 +1,27 @@
+test_actual_meter_exhaustion (test_a15c.Store.test_actual_meter_exhaustion) ... ok
+test_actual_process_crash (test_a15c.Store.test_actual_process_crash) ... ok
+test_bool_config (test_a15c.Store.test_bool_config) ... ok
+test_budget_reject_before_work (test_a15c.Store.test_budget_reject_before_work) ... ok
+test_concurrent_reservation (test_a15c.Store.test_concurrent_reservation) ... ok
+test_existing_init (test_a15c.Store.test_existing_init) ... ok
+test_genesis (test_a15c.Store.test_genesis) ... ok
+test_journal_settings (test_a15c.Store.test_journal_settings) ... ok
+test_key_creation (test_a15c.Store.test_key_creation) ... ok
+test_metadata_tamper (test_a15c.Store.test_metadata_tamper) ... ok
+test_missing_store_not_created (test_a15c.Store.test_missing_store_not_created) ... ok
+test_no_snapshot_view (test_a15c.Store.test_no_snapshot_view) ... ok
+test_old_database_rejected_by_latest_pin (test_a15c.Store.test_old_database_rejected_by_latest_pin) ... ok
+test_old_pin_not_freshness_proof (test_a15c.Store.test_old_pin_not_freshness_proof) ... ok
+test_pending_and_abandon (test_a15c.Store.test_pending_and_abandon) ... ok
+test_post_replay_failure_retains_snapshot (test_a15c.Store.test_post_replay_failure_retains_snapshot) ... ok
+test_recovery_after_lost_final_response (test_a15c.Store.test_recovery_after_lost_final_response) ... ok
+test_reservation_includes_replay (test_a15c.Store.test_reservation_includes_replay) ... ok
+test_snapshot_tamper (test_a15c.Store.test_snapshot_tamper) ... ok
+test_transaction_rollback (test_a15c.Store.test_transaction_rollback) ... ok
+test_two_epochs_and_view (test_a15c.Store.test_two_epochs_and_view) ... ok
+test_wrong_key_and_pin (test_a15c.Store.test_wrong_key_and_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 9.138s
+
+OK

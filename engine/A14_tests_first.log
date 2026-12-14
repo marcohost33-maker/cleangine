@@ -1,0 +1,68 @@
+test_all_24_archives (test_a14.TestA14.test_all_24_archives) ... ERROR
+test_axis_mixed_geometrically_valid (test_a14.TestA14.test_axis_mixed_geometrically_valid) ... ok
+test_bounded_gate (test_a14.TestA14.test_bounded_gate) ... ok
+test_diagonal_boundary (test_a14.TestA14.test_diagonal_boundary) ... ok
+test_dyadic_geometry (test_a14.TestA14.test_dyadic_geometry) ... ok
+test_false_coupled (test_a14.TestA14.test_false_coupled) ... ok
+test_independent_controls (test_a14.TestA14.test_independent_controls) ... ok
+test_invalid_basis (test_a14.TestA14.test_invalid_basis) ... ok
+test_invalid_factor (test_a14.TestA14.test_invalid_factor) ... ok
+test_invalid_interval (test_a14.TestA14.test_invalid_interval) ... ok
+test_jordan (test_a14.TestA14.test_jordan) ... ok
+test_ldl_differential (test_a14.TestA14.test_ldl_differential) ... ok
+test_ldl_integer_and_invalid (test_a14.TestA14.test_ldl_integer_and_invalid) ... ok
+test_overlap_and_cover (test_a14.TestA14.test_overlap_and_cover) ... ok
+test_real_histories (test_a14.TestA14.test_real_histories) ... ERROR
+test_refinement (test_a14.TestA14.test_refinement) ... ok
+test_sqrt_brackets (test_a14.TestA14.test_sqrt_brackets) ... ok
+test_vector (test_a14.TestA14.test_vector) ... ok
+
+======================================================================
+ERROR: test_all_24_archives (test_a14.TestA14.test_all_24_archives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/CG_Assurance_A14/test_a14.py", line 19, in test_all_24_archives
+    a=A.verify(d['claim'],d['certificate']);self.assertEqual(a['interval'],d['receipt']['interval']);self.assertEqual(a['unknown_fraction'],d['receipt']['unknown_fraction'])
+  File "/mnt/data/CG_Assurance_A14/a14_checker.py", line 166, in verify
+    t=leaf(q,b,row['proof'],bank);m=row['proof']['method'];counts[m]=counts.get(m,0)+1;a=area(b);lo+=a if t=='INSIDE' else 0;un+=a if t=='UNKNOWN' else 0
+  File "/mnt/data/CG_Assurance_A14/a14_checker.py", line 155, in leaf
+    need(t=='OUTSIDE','A14_BERNSTEIN_TAG');dx=b[1]-b[0];dy=b[3]-b[2];ok=all(positive(gram(q,(b[0]+dx*i/2,b[2]+dy*j/2),(dx**2 if i==1 else 0)/4+(dy**2 if j==1 else 0)/4)) for i in range(3) for j in range(3))
+                                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A14/a14_checker.py", line 155, in <genexpr>
+    need(t=='OUTSIDE','A14_BERNSTEIN_TAG');dx=b[1]-b[0];dy=b[3]-b[2];ok=all(positive(gram(q,(b[0]+dx*i/2,b[2]+dy*j/2),(dx**2 if i==1 else 0)/4+(dy**2 if j==1 else 0)/4)) for i in range(3) for j in range(3))
+                                                                            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A14/a14_checker.py", line 121, in positive
+    need(all(type(x) in (int,F) for row in h for x in row),'A14_EXACT_MATRIX');h=[[F(x) for x in row] for row in h]
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A14/cg_contract.py", line 10, in need
+    if not ok: raise Invalid(reason)
+               ^^^^^^^^^^^^^^^^^^^^^
+cg_contract.Invalid: A14_EXACT_MATRIX
+
+======================================================================
+ERROR: test_real_histories (test_a14.TestA14.test_real_histories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/CG_Assurance_A14/test_a14.py", line 82, in test_real_histories
+    A.verify(o,c,old);old=c
+    ~~~~~~~~^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A14/a14_checker.py", line 166, in verify
+    t=leaf(q,b,row['proof'],bank);m=row['proof']['method'];counts[m]=counts.get(m,0)+1;a=area(b);lo+=a if t=='INSIDE' else 0;un+=a if t=='UNKNOWN' else 0
+  File "/mnt/data/CG_Assurance_A14/a14_checker.py", line 155, in leaf
+    need(t=='OUTSIDE','A14_BERNSTEIN_TAG');dx=b[1]-b[0];dy=b[3]-b[2];ok=all(positive(gram(q,(b[0]+dx*i/2,b[2]+dy*j/2),(dx**2 if i==1 else 0)/4+(dy**2 if j==1 else 0)/4)) for i in range(3) for j in range(3))
+                                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A14/a14_checker.py", line 155, in <genexpr>
+    need(t=='OUTSIDE','A14_BERNSTEIN_TAG');dx=b[1]-b[0];dy=b[3]-b[2];ok=all(positive(gram(q,(b[0]+dx*i/2,b[2]+dy*j/2),(dx**2 if i==1 else 0)/4+(dy**2 if j==1 else 0)/4)) for i in range(3) for j in range(3))
+                                                                            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A14/a14_checker.py", line 121, in positive
+    need(all(type(x) in (int,F) for row in h for x in row),'A14_EXACT_MATRIX');h=[[F(x) for x in row] for row in h]
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A14/cg_contract.py", line 10, in need
+    if not ok: raise Invalid(reason)
+               ^^^^^^^^^^^^^^^^^^^^^
+cg_contract.Invalid: A14_EXACT_MATRIX
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.701s
+
+FAILED (errors=2)

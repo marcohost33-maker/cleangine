@@ -1,0 +1,22 @@
+test_cross_schema (test_a11.Job.test_cross_schema) ... ok
+test_failed_budget (test_a11.Job.test_failed_budget) ... ok
+test_full_runner_and_resume (test_a11.Job.test_full_runner_and_resume) ... ok
+test_missing_library_no_fallback (test_a11.Job.test_missing_library_no_fallback) ... ok
+test_runtime_pin (test_a11.Job.test_runtime_pin) ... ok
+test_1x1 (test_a11.Native.test_1x1) ... ok
+test_asymmetric (test_a11.Native.test_asymmetric) ... ok
+test_bad_shape (test_a11.Native.test_bad_shape) ... ok
+test_flint_optional (test_a11.Native.test_flint_optional) ... skipped 'FLINT_NOT_INSTALLED'
+test_input_bits (test_a11.Native.test_input_bits) ... ok
+test_intermediate_bits (test_a11.Native.test_intermediate_bits) ... ok
+test_library (test_a11.Native.test_library) ... ok
+test_meter_accumulates (test_a11.Native.test_meter_accumulates) ... ok
+test_meter_peak (test_a11.Native.test_meter_peak) ... ok
+test_noninteger (test_a11.Native.test_noninteger) ... ok
+test_operation_count (test_a11.Native.test_operation_count) ... ok
+test_reference_corpus (test_a11.Native.test_reference_corpus) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.386s
+
+OK (skipped=1)

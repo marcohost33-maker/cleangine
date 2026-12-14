@@ -1,0 +1,19 @@
+id	kind	finding	evidence	boundary
+CG-A17E-P01	PR	Exact perturbation threshold via Hermitian PSD including equality	test_exact_boundary;test_psd_singular	Closed 2-norm epsilon pseudospectra
+CG-A17E-P02	PR	160 exact threshold comparisons agree with independent characteristic coefficient reference	test_random_independent_threshold	Finite deterministic sample n1-4
+CG-A17E-P03	PR	60 synthetic overlays agree and contain 180 truth areas	test_random_overlay	Synthetic set logic not proof certificates
+CG-A17E-P04	PR	Real different-matrix target bound improves [0,36] to [9,36]	A17e_MEASUREMENTS.json	Already computed cases; no extra solve
+CG-A17E-P05	PR	47/80 exact thresholds accepted vs 36/80 Frobenius	A17e_MEASUREMENTS.json	Designed fixtures not general rate
+CG-A17E-P06	PR	21 paired comparisons equal independent overlay	A17e_MEASUREMENTS.json	Reference has different validation workload
+CG-A17E-P07	PR	Completed reserved case reconciliation preserves reservation	test_reconcile	Independently retained report/register pins required; simulated interruption
+CG-A17E-P08	PR	Detached proof archive replays 3 committed certificates after source/key removal	A17e_demo/fresh_replay.json	Mathematical replay not authority authentication
+CG-A17E-P09	PR	Wrong pin, changed job bytes, rehashed wrong partition fail	test_proof_export_and_replay	Trusted local filesystem
+CG-A17E-N01	NR	A17c cannot transfer evidence between distinct matrices	A17e_MEASUREMENTS.json	Fixed by new overlay only
+CG-A17E-N02	NR	Frobenius sufficient test rejects 11 admissible cases	A17e_MEASUREMENTS.json	80 designed cases only
+CG-A17E-N03	NR	A17e median paired overhead 12.6553 percent vs A17c	A17e_MEASUREMENTS.json	More general analysis, no solver speed claim
+CG-A17E-N04	NR	A17d loss of independent final pins still prevents reconciliation	A17e_README.md	No automatic re-enrolment
+CG-A17E-N05	NR	Derived proof package does not authenticate historic authority	A17e_demo/fresh_replay.json	External pin and original keys needed for authority
+CG-A17E-N06	NR	One requested example epoch unchanged, not new certificate	A17e_demo/proof/case-02-job.json	3 commits across 4 requested epochs
+CG-A17E-N07	NR	No global read/replay/supervisor quota or independent anchor	A17e_RELEASE_GATES.json	Release hold
+CG-A17E-N08	NR	Full adaptive scheduling and Pareto optimization not implemented	A17e_README.md	Advisory opportunity only
+CG-A17E-N09	NR	Lean/Lake/FLINT and Windows qualification absent	A17e_RELEASE_GATES.json	No formal/production claim

@@ -1,0 +1,13 @@
+id	kind	finding	evidence	boundary
+A17-P01	PR	Real offline desktop workflow	smoke_studio_a17.py	Tk X11 dialog selections patched
+A17-P02	PR	Exact geometry and area validation	test_a17.py	Does not prove cell labels independently
+A17-P03	PR	Budgeted query and replay	test_a17.py	Inherited selected resource reservations
+A17-P04	PR	Create-only HTML export	test_a17.py	Historical view not authenticated at open
+A17-P05	PR	Recovery then continuation	smoke_studio_a17.py; test_a17.py	Current backup only
+A17-P06	PR	Serial background work and GUI polling	A17_ui_smoke.json	Not hard responsiveness bound
+A17-N01	NR	Claim API takes path not dict	A17_AUDIT.md	Fixed in controller
+A17-N02	NR	Editor clipping at 1280x900	A17_AUDIT.md	Adjusted and smoke rerun
+A17-N03	NR	No physical trusted anchor	A17_README.md	OPEN
+A17-N04	NR	No cancellation or guided reconciliation	A17_README.md	OPEN
+A17-N05	NR	No Windows/mobile compute or accessibility qualification	A17_README.md	OPEN
+A17-N06	NR	Lean FLINT R30 not qualified	A17_AUDIT.md	OPEN

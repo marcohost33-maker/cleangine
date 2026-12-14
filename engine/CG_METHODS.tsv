@@ -1,0 +1,21 @@
+ID	Method_or_standard	Implementation_and_use	Consumer	Limit_or_gate
+CG-M01	Claim first / strict lexical JSON	Explicit rational strings, reject floats, bools, duplicate keys; canonical profiles	CodeFactory; VeroMode	Not full RFC8785/JCS; input size != arithmetic bound
+CG-M02	Independent proof generation and replay	Schur vs realified Bareiss; separate polynomial Horner/convolution	Validator; Q-Forge; SciForge	Shared parser/basis and parts of proof stack; formal NOT_RUN
+CG-M03	Positive/negative/mutation controls	Run exact counterexamples, check failure reason and optimized interpreter	CodeFactory; 3D-Factory; 3D-GameEngine	No mutation score without denominator and equivalent-mutant analysis
+CG-M04	Evidence-preserving package	Preserve original ZIP and SHA; fresh extraction; no in-place rewrite	ARK; GlobalArchiv; VeroMode	SHA not authenticity; external pin/attestation open
+CG-M05	Complete search vs heuristic	Full DP when proof of optimality needed, budgeted partition when quality/time tradeoff acceptable	IGAL; GameEngine; 3D-Factory	Do not label heuristic as optimal or real-time safe
+CG-M06	Geometric reference clipping	Check signed containment or calculate intersection before comparison	3D-Factory; GameEngine; Forschungsengine	Analytic circle formula only on stated geometry
+CG-M07	Nested region certificates	Exact rectangle partition with INSIDE OUTSIDE UNKNOWN and interval	3D-Factory; GameEngine; SciForge	2D parameter domains, not arbitrary mesh/3D collision proof
+CG-M08	Pareto tie-break	Exact deterministic ordering and separate independent leaf-count oracle	IGAL; CodeFactory	Policy must be versioned; no physical accuracy claim
+CG-M09	Separate semantic ID and proof ID	Bind canonical claim, evidence and receipt; preserve different witnesses	Mendoza; GlobalArchiv; VeroMode	No independent trust authority
+CG-M10	Numerical candidates / exact acceptance	Optional basis hints, adjugate candidate generation, rational validation	Q-Forge; LiouScope; Forschungsengine	Only declared bank, not complete
+CG-M11	Resource-aware routing	Use work-count caps, fallback UNKNOWN, common process deadline	CodeFactory; GameEngine; VeroMode	No hard real-time guarantee, process tree/RSS isolation open
+CG-M12	Measure performance fairly	Cold caches, CPU affinity, alternate paired order, include verification, record failed batches	All factories	A8 n=5 and n=2 pairs; no confidence interval or broad speed claim
+CG-M13	No double counting learning	Original IDs/rows preserved, dedup ID/hash, new observations separate from regressions	007acc2; CodeFactory	No fleet-wide adoption claim
+CG-M14	Context-bound review	0Meta 4, README, exact version, immutable inputs, red/green, receipt and owner release	VeroMode; ARK; Mendoza	No automatic merge or K7 release
+CG-M15	NIST IR 8397 / SSDF	Historical, structural, automatic and negative tests; dependency inventory	CodeFactory; all factories	Guidance, not certification; fuzz and deployment tests open
+CG-M16	Native FLINT candidate route	fmpq(p,q); numerator/denominator; Dixon exact solve; rational replay	Q-Forge; CodeFactory	Native dependency not installed; no qualified adapter performance
+CG-M17	Lean comparator protocol	Pin challenge, toolchain, axiom policy; record individual checker status and abort	Validator; VeroMode	Lean not installed; no formal verification claim
+CG-M18	Data minimization and applicability-first	Synthetic fixtures; privacy class, retention, roles, third-party assessment	All; Mendoza; GlobalArchiv	Drive archive is cloud, not offline runtime
+CG-M19	Failure/partial result separation	Return only independently verified partition; timeout is failure, no automatic safe partial return	VeroMode; CodeFactory	Verified intermediate checkpoints still prospective
+CG-M20	Non-normality controls	Distinguish spectral stability, transient growth, point resolvent estimates and rigorous lower bound	LiouScope; Q-Forge	Finite fixture suite, no empirical hardware claim

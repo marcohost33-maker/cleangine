@@ -1,0 +1,24 @@
+Metric	Value	Unit_or_scope	Evidence
+Unique_register_IDs	109	Retained records (including A8; not unique discoveries)	CG_CONSOLIDATED_REGISTER.tsv
+PR_records	48	Historical + A8	CG_CONSOLIDATED_REGISTER.tsv
+NR_records	50	Historical + A8	CG_CONSOLIDATED_REGISTER.tsv
+Other_records	11	7 methods, 2 compliance, 2 formulas	CG_CONSOLIDATED_REGISTER.tsv
+Formula_records	30	Consolidated; not newly discovered	CG_FORMULAS.tsv
+Method_records	20	Consolidated; not newly discovered	CG_METHODS.tsv
+Compliance_mappings	12	Conditional; not legal certification	CG_COMPLIANCE.tsv
+Code_versions	55	Unique SHA256 of .py bytes across A1–A8	CG_CODE_INVENTORY.tsv
+New_A8_test_methods	17	Each passed normal and optimized; count once	A8_tests_normal.log; A8_tests_optimized.log
+Fresh_inherited_regression_methods	97	Normal, separate A3–A5 and A6–A7 runs	A8_regression_A3_A5.log; A8_regression_A6_A7.log
+Archived_A7_coupled_proofs_rechecked	90	Cell-state proofs; not test methods	test_a8.py
+Coefficient_comparison_instances	30	Exact rational differential cases	test_a8.py
+New_benchmark_certificates	48	24 instances x 2 work budgets; all verified	proofs_a8
+Fresh_paired_timings	7	Companion4 5 + Householder8 2; no broad speed guarantee	A8_paired*.jsonl
+Automatic_basis_cases	4	Real rational Householder-Jordan fixtures; no hints	test_a8.py
+Archived_manifest_entries	340	A4–A7 entries; overlapping	A4–A7 manifests
+A8_quality_mean_work17	40.1041666667	Percent classified area; equal fixture weight	A8_MEASUREMENTS.json
+A8_quality_mean_work65	64.84375	Percent classified area; equal fixture weight	A8_MEASUREMENTS.json
+A7_quality_mean_archived	66.40625	Percent classified area; historical equal fixture weight	A7_MEASUREMENTS.json
+A8_quality_equal_A7	21	Cases out of 24 at work65	A8_MEASUREMENTS.json
+A8_quality_lower_A7	3	Cases out of 24 at work65	A8_MEASUREMENTS.json
+Target_repo_adoptions	0	No changes to target repos; candidates only	A8_AUDIT.md
+Formal_native_hardware_qualification	NOT_RUN	Release gate not satisfied	A8_AUDIT.md

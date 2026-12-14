@@ -1,0 +1,20 @@
+{
+  "kind": "compute",
+  "args": {
+    "audit": {
+      "bits": 8192,
+      "cpu": 10,
+      "memory": 256,
+      "ops": 4000000,
+      "seconds": 20
+    },
+    "compute": {
+      "bits": 8192,
+      "cpu": 4,
+      "memory": 256,
+      "ops": 2000000,
+      "seconds": 15,
+      "work": 17
+    }
+  }
+}

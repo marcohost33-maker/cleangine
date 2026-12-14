@@ -1,0 +1,13 @@
+id	kind	finding	evidence	boundary
+A15-P01	PR	Mandatory independent reference before commit	a15_job.py; test_a15	Partition soundness only
+A15-P02	PR	Three-worker durable reservation	a15_examples/job.json	Worker allowances not actual global resource use
+A15-P03	PR	Dual history replay	a15_examples/replay.json	Separate unmetered inspection
+A15-P04	PR	Third worker failure and disagreement reject commit	test_a15.py	Injected failures; direct independent worker limit also tested
+A15-P05	PR	Weighted immutable exact cache	a15_cache.py; 120 differential cases	Accounted size not RSS
+A15-P06	PR	29/29 identical certificate bytes	A15_bench*.jsonl	24 distinct plus 5 repeats
+A15-P07	PR	Recomputed semantic hash and receipt counts	test_a15.py	Not origin authentication
+A15-N01	NR	Extra verification overhead 1.439x median across 24 pairs	A15_MEASUREMENTS.json	Not a speedup
+A15-N02	NR	Other caches, transient and native allocation not fully accounted	A15_AUDIT.md	OPEN
+A15-N03	NR	Lean and FLINT unavailable	A15_toolchain.json	NOT_RUN
+A15-N04	NR	Historical replay and supervisor not in worker budget	A15_AUDIT.md	OPEN
+A15-N05	NR	Platform and physical durability and consumer qualification absent	A15_AUDIT.md	RELEASE_HOLD

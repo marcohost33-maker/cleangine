@@ -1,0 +1,15 @@
+id	kind	finding	evidence	boundary
+A16b-P01	PR	SQLite pinned online snapshot	benchmark_a16b.py; test_a16b.py	Trusted local read transaction
+A16b-P02	PR	Fresh dual replay before create-only publication	a16b_recovery.py	No writer activation
+A16b-P03	PR	Exact backup hash and HMAC head binding	test_wrong_backup_hash; test_wrong_key	Requires independent current reference
+A16b-P04	PR	Nine roundtrips preserve state and bytes	A16b_MEASUREMENTS.json	One synthetic case
+A16b-P05	PR	Bounded query response identical to A16	A16b_MEASUREMENTS.json	Per-call only
+A16b-P06	PR	Real query lock timeout	test_bounded_query_actual_lock_timeout	Trusted worker not sandbox
+A16b-P07	PR	Legacy exact byte archive with replay	test_legacy_archive	Not runnable migration
+A16b-N01	NR	Old backup and old pin still accepted	test_old_pin_not_freshness	External freshness required
+A16b-N02	NR	Two restored copies can diverge	test_restore_is_not_writer_authorization	External fencing open
+A16b-N03	NR	Maintenance budgets not persistent	a16b_recovery.py; a16b_query.py	Open
+A16b-N04	NR	Bounded query subprocess overhead	A16b_MEASUREMENTS.json	No speedup claim
+A16b-N05	NR	Legacy ledger migration not qualified	a16b_legacy.py	Archive only
+A16b-N06	NR	Physical crash Windows Lean FLINT unavailable	A16b_AUDIT.md	Not run
+A16b-N07	NR	Backup file not encrypted	A16b_README.md	Privacy policy external

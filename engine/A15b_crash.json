@@ -1,0 +1,19 @@
+{
+  "signal": -9,
+  "prior_certificate_preserved": true,
+  "stale_pin_rejected": true,
+  "after_kill_status": "RESERVED",
+  "after_recovery_statuses": [
+    "COMMITTED",
+    "ABANDONED",
+    "COMMITTED"
+  ],
+  "reserved_cpu_s": 135,
+  "replayed_commits": 2,
+  "interval": [
+    "45/4",
+    "36"
+  ],
+  "recovery_pin_policy": "EXPLICIT_TEST_FIXTURE_APPROVAL",
+  "physical_power_loss": "NOT_RUN"
+}

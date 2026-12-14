@@ -1,0 +1,11 @@
+id	kind	finding	evidence	boundary
+A13-P01	PR	Integer complex Horner translation with positive common denominator	a13_norm.py; test_taylor_exact	Same rounding grid, exact arithmetic; conservative prechecks may reject extra cases
+A13-P02	PR	Bounded per-worker memoization of immutable polynomial/root/box keys	test_cache_key_is_box_and_roots; test_bounded_cache	Entry counts not byte bounds; no persistent or cross-worker cache
+A13-P03	PR	Reused exact squared factor distances	A13_bench_hard.jsonl; test_factor_exact	Only validated factor representations in integrated path
+A13-P04	PR	Metered integer square-root preparation and exact outward rounding	test_square_root_grid; test_worker_meter_and_bit_limit	Not complete arithmetic or CPU accounting
+A13-P05	PR	Separate existing A12 verifier preserved	A13_bench*.jsonl; test_resume_and_separate_verifier	Generator-local verification uses optimized norm path; separate verifier does not
+A13-P06	PR	31 complete paired full-runner comparisons with identical certificate bytes	A13_bench*.jsonl; A13_repeat*.jsonl	Fixed synthetic corpus and work 17; not universal speedup
+A13-N01	NR	Single Kahan-3 pair slightly slower	A13_bench_other.jsonl	Single pair not statistically robust
+A13-N02	NR	Combined repeated benchmark timed out after four complete pairs	A13_repeat_companion8.jsonl; A13_repeat_companion8_cont.jsonl	Interrupted incomplete pair excluded; three later pairs restart order
+A13-N03	NR	Unreduced Taylor denominators can increase bit bounds	a13_norm.py	Conservative rejection acceptable; no silent fallback or relaxed limits
+A13-N04	NR	Native FLINT/Lean and production platform qualification still open	A13_AUDIT.md	NOT_RUN; RELEASE HOLD

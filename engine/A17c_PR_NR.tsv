@@ -1,0 +1,13 @@
+id	type	finding	evidence
+CG-A17C-PR01	PR	Exakte getrennte Modellbudgets	9 reale Fälle / 18 Epochen
+CG-A17C-PR02	PR	Epsilon-Nesting und räumlicher Schrankenübertrag	Heterogener Companion-Vergleich [0,36] -> [9,36]
+CG-A17C-PR03	PR	Bitmasken beschleunigen Vergleich	31 Paare / 6.54646 median
+CG-A17C-PR04	PR	Direkte Referenz und synthetische Wahrheitsflächen	120 Serien / 360 Flächen
+CG-A17C-PR05	PR	GUI-Experimenttab funktioniert	Xvfb / 2 echte Fälle / Export / Reopen
+CG-A17C-PR06	PR	Gleiche Engine-Ergebnisse	3 gepaarte Workflows
+CG-A17C-NR01	NR	Homogene Suite kein zusätzlicher marginaler Gewinn	9/9 unveränderte Intervalle
+CG-A17C-NR02	NR	Historischer Report nicht authentifiziert	Eigendigest / kein Replay
+CG-A17C-NR03	NR	Batch keine automatische Wiederaufnahme	Stopp/Fehler beendet Serie
+CG-A17C-NR04	NR	Keine umfassende globale Ressourcenbilanz	Nur neue geplante Compute+Query-Operationen
+CG-A17C-NR05	NR	Keine allgemeine Solver-Beschleunigung	3 vollständige Paare / kleine Stichprobe
+CG-A17C-NR06	NR	Formal und Plattformqualifikation offen	Lean FLINT Windows Original-R30 NOT_RUN

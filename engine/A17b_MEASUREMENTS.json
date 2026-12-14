@@ -1,0 +1,1586 @@
+{
+  "pairs": [
+    {
+      "model": "diagonal",
+      "repeat": 0,
+      "a17_ms": 1029.820907,
+      "a17b_ms": 799.324652,
+      "same_certificate_and_data": true
+    },
+    {
+      "model": "diagonal",
+      "repeat": 1,
+      "a17_ms": 816.856357,
+      "a17b_ms": 740.677401,
+      "same_certificate_and_data": true
+    },
+    {
+      "model": "diagonal",
+      "repeat": 2,
+      "a17_ms": 1017.103115,
+      "a17b_ms": 857.149253,
+      "same_certificate_and_data": true
+    },
+    {
+      "model": "jordan",
+      "repeat": 0,
+      "a17_ms": 731.398044,
+      "a17b_ms": 727.902344,
+      "same_certificate_and_data": true
+    },
+    {
+      "model": "jordan",
+      "repeat": 1,
+      "a17_ms": 772.036446,
+      "a17b_ms": 755.057443,
+      "same_certificate_and_data": true
+    },
+    {
+      "model": "jordan",
+      "repeat": 2,
+      "a17_ms": 737.549369,
+      "a17b_ms": 669.168527,
+      "same_certificate_and_data": true
+    },
+    {
+      "model": "companion-4",
+      "repeat": 0,
+      "a17_ms": 885.669215,
+      "a17b_ms": 939.296753,
+      "same_certificate_and_data": true
+    },
+    {
+      "model": "companion-4",
+      "repeat": 1,
+      "a17_ms": 879.063127,
+      "a17b_ms": 872.734465,
+      "same_certificate_and_data": true
+    },
+    {
+      "model": "companion-4",
+      "repeat": 2,
+      "a17_ms": 832.187615,
+      "a17b_ms": 828.566068,
+      "same_certificate_and_data": true
+    }
+  ],
+  "geometry_pairs": [
+    {
+      "model": "diagonal",
+      "old_ns": 365354,
+      "cached_ns": 283
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 248017,
+      "cached_ns": 244
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 236814,
+      "cached_ns": 119
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 236961,
+      "cached_ns": 115
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 357760,
+      "cached_ns": 115
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 234887,
+      "cached_ns": 130
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 216004,
+      "cached_ns": 103
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 220190,
+      "cached_ns": 103
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 415386,
+      "cached_ns": 156
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 228379,
+      "cached_ns": 132
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 214566,
+      "cached_ns": 98
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 630486,
+      "cached_ns": 132
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 238215,
+      "cached_ns": 145
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 226230,
+      "cached_ns": 115
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 241692,
+      "cached_ns": 102
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 214168,
+      "cached_ns": 103
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 223800,
+      "cached_ns": 110
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 219788,
+      "cached_ns": 117
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 251538,
+      "cached_ns": 113
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 218691,
+      "cached_ns": 132
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 217757,
+      "cached_ns": 113
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 213338,
+      "cached_ns": 120
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 360043,
+      "cached_ns": 223
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 338201,
+      "cached_ns": 157
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 229018,
+      "cached_ns": 118
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 319952,
+      "cached_ns": 147
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 292770,
+      "cached_ns": 111
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 302134,
+      "cached_ns": 125
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 324393,
+      "cached_ns": 129
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 249702,
+      "cached_ns": 108
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 219873,
+      "cached_ns": 109
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 299414,
+      "cached_ns": 108
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 219359,
+      "cached_ns": 119
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 336900,
+      "cached_ns": 147
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 228018,
+      "cached_ns": 116
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 293780,
+      "cached_ns": 135
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 287446,
+      "cached_ns": 133
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 221875,
+      "cached_ns": 117
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 211230,
+      "cached_ns": 117
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 291506,
+      "cached_ns": 183
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 320321,
+      "cached_ns": 145
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 227070,
+      "cached_ns": 123
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 216297,
+      "cached_ns": 115
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 218856,
+      "cached_ns": 117
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 234584,
+      "cached_ns": 116
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 215175,
+      "cached_ns": 114
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 334955,
+      "cached_ns": 123
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 218676,
+      "cached_ns": 102
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 242955,
+      "cached_ns": 134
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 292914,
+      "cached_ns": 117
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 244608,
+      "cached_ns": 120
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 215226,
+      "cached_ns": 112
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 290058,
+      "cached_ns": 168
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 436036,
+      "cached_ns": 116
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 355347,
+      "cached_ns": 110
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 365987,
+      "cached_ns": 148
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 306868,
+      "cached_ns": 112
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 222700,
+      "cached_ns": 114
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 304514,
+      "cached_ns": 116
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 308939,
+      "cached_ns": 114
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 212933,
+      "cached_ns": 121
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 223418,
+      "cached_ns": 126
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 247474,
+      "cached_ns": 153
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 623824,
+      "cached_ns": 172
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 235701,
+      "cached_ns": 108
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 328795,
+      "cached_ns": 109
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 496992,
+      "cached_ns": 139
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 396477,
+      "cached_ns": 112
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 218704,
+      "cached_ns": 101
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 212471,
+      "cached_ns": 140
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 357333,
+      "cached_ns": 125
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 399560,
+      "cached_ns": 114
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 215895,
+      "cached_ns": 119
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 292062,
+      "cached_ns": 140
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 588303,
+      "cached_ns": 220
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 255414,
+      "cached_ns": 122
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 416192,
+      "cached_ns": 150
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 234572,
+      "cached_ns": 111
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 220842,
+      "cached_ns": 116
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 300132,
+      "cached_ns": 114
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 289931,
+      "cached_ns": 116
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 216571,
+      "cached_ns": 110
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 210027,
+      "cached_ns": 111
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 212245,
+      "cached_ns": 125
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 232953,
+      "cached_ns": 112
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 240774,
+      "cached_ns": 115
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 221231,
+      "cached_ns": 114
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 217294,
+      "cached_ns": 114
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 250184,
+      "cached_ns": 111
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 312689,
+      "cached_ns": 147
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 216863,
+      "cached_ns": 145
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 209633,
+      "cached_ns": 114
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 288891,
+      "cached_ns": 124
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 217716,
+      "cached_ns": 108
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 214053,
+      "cached_ns": 111
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 210699,
+      "cached_ns": 118
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 210673,
+      "cached_ns": 92
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 266267,
+      "cached_ns": 104
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 311898,
+      "cached_ns": 112
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 207332,
+      "cached_ns": 101
+    },
+    {
+      "model": "diagonal",
+      "old_ns": 226929,
+      "cached_ns": 111
+    },
+    {
+      "model": "jordan",
+      "old_ns": 235546,
+      "cached_ns": 1727
+    },
+    {
+      "model": "jordan",
+      "old_ns": 513752,
+      "cached_ns": 224
+    },
+    {
+      "model": "jordan",
+      "old_ns": 239016,
+      "cached_ns": 114
+    },
+    {
+      "model": "jordan",
+      "old_ns": 217012,
+      "cached_ns": 110
+    },
+    {
+      "model": "jordan",
+      "old_ns": 244571,
+      "cached_ns": 125
+    },
+    {
+      "model": "jordan",
+      "old_ns": 836647,
+      "cached_ns": 227
+    },
+    {
+      "model": "jordan",
+      "old_ns": 274590,
+      "cached_ns": 147
+    },
+    {
+      "model": "jordan",
+      "old_ns": 232371,
+      "cached_ns": 127
+    },
+    {
+      "model": "jordan",
+      "old_ns": 233244,
+      "cached_ns": 132
+    },
+    {
+      "model": "jordan",
+      "old_ns": 222196,
+      "cached_ns": 135
+    },
+    {
+      "model": "jordan",
+      "old_ns": 267567,
+      "cached_ns": 125
+    },
+    {
+      "model": "jordan",
+      "old_ns": 213064,
+      "cached_ns": 112
+    },
+    {
+      "model": "jordan",
+      "old_ns": 211660,
+      "cached_ns": 113
+    },
+    {
+      "model": "jordan",
+      "old_ns": 218791,
+      "cached_ns": 113
+    },
+    {
+      "model": "jordan",
+      "old_ns": 258468,
+      "cached_ns": 103
+    },
+    {
+      "model": "jordan",
+      "old_ns": 290810,
+      "cached_ns": 134
+    },
+    {
+      "model": "jordan",
+      "old_ns": 215459,
+      "cached_ns": 116
+    },
+    {
+      "model": "jordan",
+      "old_ns": 215787,
+      "cached_ns": 109
+    },
+    {
+      "model": "jordan",
+      "old_ns": 231228,
+      "cached_ns": 121
+    },
+    {
+      "model": "jordan",
+      "old_ns": 418957,
+      "cached_ns": 137
+    },
+    {
+      "model": "jordan",
+      "old_ns": 218636,
+      "cached_ns": 103
+    },
+    {
+      "model": "jordan",
+      "old_ns": 213024,
+      "cached_ns": 111
+    },
+    {
+      "model": "jordan",
+      "old_ns": 243204,
+      "cached_ns": 105
+    },
+    {
+      "model": "jordan",
+      "old_ns": 208783,
+      "cached_ns": 106
+    },
+    {
+      "model": "jordan",
+      "old_ns": 211132,
+      "cached_ns": 110
+    },
+    {
+      "model": "jordan",
+      "old_ns": 215069,
+      "cached_ns": 116
+    },
+    {
+      "model": "jordan",
+      "old_ns": 282107,
+      "cached_ns": 116
+    },
+    {
+      "model": "jordan",
+      "old_ns": 221286,
+      "cached_ns": 113
+    },
+    {
+      "model": "jordan",
+      "old_ns": 214413,
+      "cached_ns": 102
+    },
+    {
+      "model": "jordan",
+      "old_ns": 215275,
+      "cached_ns": 110
+    },
+    {
+      "model": "jordan",
+      "old_ns": 292398,
+      "cached_ns": 146
+    },
+    {
+      "model": "jordan",
+      "old_ns": 216506,
+      "cached_ns": 113
+    },
+    {
+      "model": "jordan",
+      "old_ns": 211730,
+      "cached_ns": 98
+    },
+    {
+      "model": "jordan",
+      "old_ns": 207726,
+      "cached_ns": 107
+    },
+    {
+      "model": "jordan",
+      "old_ns": 533059,
+      "cached_ns": 212
+    },
+    {
+      "model": "jordan",
+      "old_ns": 234885,
+      "cached_ns": 122
+    },
+    {
+      "model": "jordan",
+      "old_ns": 213113,
+      "cached_ns": 114
+    },
+    {
+      "model": "jordan",
+      "old_ns": 207955,
+      "cached_ns": 94
+    },
+    {
+      "model": "jordan",
+      "old_ns": 235781,
+      "cached_ns": 110
+    },
+    {
+      "model": "jordan",
+      "old_ns": 416226,
+      "cached_ns": 134
+    },
+    {
+      "model": "jordan",
+      "old_ns": 214499,
+      "cached_ns": 115
+    },
+    {
+      "model": "jordan",
+      "old_ns": 348252,
+      "cached_ns": 117
+    },
+    {
+      "model": "jordan",
+      "old_ns": 310856,
+      "cached_ns": 137
+    },
+    {
+      "model": "jordan",
+      "old_ns": 218591,
+      "cached_ns": 120
+    },
+    {
+      "model": "jordan",
+      "old_ns": 205470,
+      "cached_ns": 126
+    },
+    {
+      "model": "jordan",
+      "old_ns": 253178,
+      "cached_ns": 140
+    },
+    {
+      "model": "jordan",
+      "old_ns": 219789,
+      "cached_ns": 127
+    },
+    {
+      "model": "jordan",
+      "old_ns": 321023,
+      "cached_ns": 121
+    },
+    {
+      "model": "jordan",
+      "old_ns": 212668,
+      "cached_ns": 123
+    },
+    {
+      "model": "jordan",
+      "old_ns": 245297,
+      "cached_ns": 121
+    },
+    {
+      "model": "jordan",
+      "old_ns": 304883,
+      "cached_ns": 120
+    },
+    {
+      "model": "jordan",
+      "old_ns": 296222,
+      "cached_ns": 121
+    },
+    {
+      "model": "jordan",
+      "old_ns": 214889,
+      "cached_ns": 113
+    },
+    {
+      "model": "jordan",
+      "old_ns": 319724,
+      "cached_ns": 131
+    },
+    {
+      "model": "jordan",
+      "old_ns": 215680,
+      "cached_ns": 112
+    },
+    {
+      "model": "jordan",
+      "old_ns": 364042,
+      "cached_ns": 114
+    },
+    {
+      "model": "jordan",
+      "old_ns": 280797,
+      "cached_ns": 128
+    },
+    {
+      "model": "jordan",
+      "old_ns": 468322,
+      "cached_ns": 171
+    },
+    {
+      "model": "jordan",
+      "old_ns": 238731,
+      "cached_ns": 137
+    },
+    {
+      "model": "jordan",
+      "old_ns": 245537,
+      "cached_ns": 130
+    },
+    {
+      "model": "jordan",
+      "old_ns": 217808,
+      "cached_ns": 108
+    },
+    {
+      "model": "jordan",
+      "old_ns": 214476,
+      "cached_ns": 103
+    },
+    {
+      "model": "jordan",
+      "old_ns": 215177,
+      "cached_ns": 116
+    },
+    {
+      "model": "jordan",
+      "old_ns": 206741,
+      "cached_ns": 123
+    },
+    {
+      "model": "jordan",
+      "old_ns": 335251,
+      "cached_ns": 150
+    },
+    {
+      "model": "jordan",
+      "old_ns": 239898,
+      "cached_ns": 122
+    },
+    {
+      "model": "jordan",
+      "old_ns": 219129,
+      "cached_ns": 121
+    },
+    {
+      "model": "jordan",
+      "old_ns": 605479,
+      "cached_ns": 162
+    },
+    {
+      "model": "jordan",
+      "old_ns": 217794,
+      "cached_ns": 128
+    },
+    {
+      "model": "jordan",
+      "old_ns": 475146,
+      "cached_ns": 124
+    },
+    {
+      "model": "jordan",
+      "old_ns": 344717,
+      "cached_ns": 135
+    },
+    {
+      "model": "jordan",
+      "old_ns": 209793,
+      "cached_ns": 118
+    },
+    {
+      "model": "jordan",
+      "old_ns": 209703,
+      "cached_ns": 120
+    },
+    {
+      "model": "jordan",
+      "old_ns": 234079,
+      "cached_ns": 116
+    },
+    {
+      "model": "jordan",
+      "old_ns": 280978,
+      "cached_ns": 134
+    },
+    {
+      "model": "jordan",
+      "old_ns": 216539,
+      "cached_ns": 119
+    },
+    {
+      "model": "jordan",
+      "old_ns": 209501,
+      "cached_ns": 125
+    },
+    {
+      "model": "jordan",
+      "old_ns": 206673,
+      "cached_ns": 92
+    },
+    {
+      "model": "jordan",
+      "old_ns": 468552,
+      "cached_ns": 143
+    },
+    {
+      "model": "jordan",
+      "old_ns": 241520,
+      "cached_ns": 110
+    },
+    {
+      "model": "jordan",
+      "old_ns": 230734,
+      "cached_ns": 119
+    },
+    {
+      "model": "jordan",
+      "old_ns": 317787,
+      "cached_ns": 116
+    },
+    {
+      "model": "jordan",
+      "old_ns": 317864,
+      "cached_ns": 111
+    },
+    {
+      "model": "jordan",
+      "old_ns": 298845,
+      "cached_ns": 157
+    },
+    {
+      "model": "jordan",
+      "old_ns": 289957,
+      "cached_ns": 130
+    },
+    {
+      "model": "jordan",
+      "old_ns": 228162,
+      "cached_ns": 124
+    },
+    {
+      "model": "jordan",
+      "old_ns": 214524,
+      "cached_ns": 154
+    },
+    {
+      "model": "jordan",
+      "old_ns": 210069,
+      "cached_ns": 119
+    },
+    {
+      "model": "jordan",
+      "old_ns": 225545,
+      "cached_ns": 126
+    },
+    {
+      "model": "jordan",
+      "old_ns": 210351,
+      "cached_ns": 129
+    },
+    {
+      "model": "jordan",
+      "old_ns": 204474,
+      "cached_ns": 107
+    },
+    {
+      "model": "jordan",
+      "old_ns": 205803,
+      "cached_ns": 110
+    },
+    {
+      "model": "jordan",
+      "old_ns": 204564,
+      "cached_ns": 113
+    },
+    {
+      "model": "jordan",
+      "old_ns": 220076,
+      "cached_ns": 112
+    },
+    {
+      "model": "jordan",
+      "old_ns": 296775,
+      "cached_ns": 136
+    },
+    {
+      "model": "jordan",
+      "old_ns": 224130,
+      "cached_ns": 113
+    },
+    {
+      "model": "jordan",
+      "old_ns": 526393,
+      "cached_ns": 143
+    },
+    {
+      "model": "jordan",
+      "old_ns": 619886,
+      "cached_ns": 141
+    },
+    {
+      "model": "jordan",
+      "old_ns": 339638,
+      "cached_ns": 136
+    },
+    {
+      "model": "jordan",
+      "old_ns": 301869,
+      "cached_ns": 140
+    },
+    {
+      "model": "jordan",
+      "old_ns": 221403,
+      "cached_ns": 122
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 798077,
+      "cached_ns": 2260
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 290077,
+      "cached_ns": 174
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 277827,
+      "cached_ns": 141
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 306057,
+      "cached_ns": 146
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 693359,
+      "cached_ns": 193
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 390989,
+      "cached_ns": 132
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 289563,
+      "cached_ns": 125
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 594369,
+      "cached_ns": 190
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 371025,
+      "cached_ns": 112
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 463353,
+      "cached_ns": 159
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 480672,
+      "cached_ns": 122
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 270438,
+      "cached_ns": 125
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 573747,
+      "cached_ns": 186
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 283393,
+      "cached_ns": 115
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 270884,
+      "cached_ns": 114
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 2156756,
+      "cached_ns": 160
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 304821,
+      "cached_ns": 125
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 285562,
+      "cached_ns": 114
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 300855,
+      "cached_ns": 108
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 557912,
+      "cached_ns": 129
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 280604,
+      "cached_ns": 120
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 374970,
+      "cached_ns": 120
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 283492,
+      "cached_ns": 107
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 277409,
+      "cached_ns": 111
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 757652,
+      "cached_ns": 226
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 347535,
+      "cached_ns": 108
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 401204,
+      "cached_ns": 150
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 283787,
+      "cached_ns": 117
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 270813,
+      "cached_ns": 123
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 429273,
+      "cached_ns": 135
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 375781,
+      "cached_ns": 124
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 282209,
+      "cached_ns": 116
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 449555,
+      "cached_ns": 142
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 5272708,
+      "cached_ns": 162
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 472082,
+      "cached_ns": 119
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 361078,
+      "cached_ns": 130
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 378965,
+      "cached_ns": 128
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 382485,
+      "cached_ns": 136
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 301528,
+      "cached_ns": 112
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 505501,
+      "cached_ns": 162
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 285749,
+      "cached_ns": 121
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 273880,
+      "cached_ns": 117
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 431043,
+      "cached_ns": 114
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 271326,
+      "cached_ns": 140
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 261884,
+      "cached_ns": 130
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 264604,
+      "cached_ns": 111
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 285747,
+      "cached_ns": 107
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 275750,
+      "cached_ns": 103
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 272026,
+      "cached_ns": 130
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 287508,
+      "cached_ns": 115
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 369069,
+      "cached_ns": 133
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 296203,
+      "cached_ns": 116
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 272828,
+      "cached_ns": 121
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 386623,
+      "cached_ns": 124
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 276349,
+      "cached_ns": 113
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 270114,
+      "cached_ns": 112
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 330719,
+      "cached_ns": 114
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 273124,
+      "cached_ns": 111
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 264536,
+      "cached_ns": 121
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 298229,
+      "cached_ns": 132
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 380985,
+      "cached_ns": 158
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 346751,
+      "cached_ns": 154
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 44825593,
+      "cached_ns": 181
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 304248,
+      "cached_ns": 112
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 309168,
+      "cached_ns": 120
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 274251,
+      "cached_ns": 129
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 278449,
+      "cached_ns": 119
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 319254,
+      "cached_ns": 137
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 279886,
+      "cached_ns": 110
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 280850,
+      "cached_ns": 130
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 313119,
+      "cached_ns": 116
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 1698505,
+      "cached_ns": 286
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 405332,
+      "cached_ns": 125
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 298223,
+      "cached_ns": 137
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 286992,
+      "cached_ns": 120
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 302311,
+      "cached_ns": 125
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 323686,
+      "cached_ns": 128
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 275552,
+      "cached_ns": 118
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 285339,
+      "cached_ns": 118
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 287774,
+      "cached_ns": 116
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 263610,
+      "cached_ns": 115
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 262270,
+      "cached_ns": 120
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 284273,
+      "cached_ns": 119
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 266256,
+      "cached_ns": 109
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 275376,
+      "cached_ns": 115
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 331335,
+      "cached_ns": 110
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 302250,
+      "cached_ns": 126
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 466024,
+      "cached_ns": 115
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 279642,
+      "cached_ns": 113
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 325433,
+      "cached_ns": 111
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 275311,
+      "cached_ns": 109
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 264651,
+      "cached_ns": 117
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 284781,
+      "cached_ns": 119
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 346854,
+      "cached_ns": 151
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 285418,
+      "cached_ns": 112
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 310281,
+      "cached_ns": 120
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 277538,
+      "cached_ns": 111
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 274299,
+      "cached_ns": 109
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 267454,
+      "cached_ns": 113
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 566901,
+      "cached_ns": 103
+    },
+    {
+      "model": "companion-4",
+      "old_ns": 269148,
+      "cached_ns": 115
+    }
+  ],
+  "median_overhead": 0.9780075110599119,
+  "scope": "full compute+query+status; separate geometry access microbenchmark; not GUI rendering"
+}

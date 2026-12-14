@@ -1,0 +1,6 @@
+/usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=25227) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+----------------------------------------------------------------------
+Ran 22 tests in 8.355s
+
+OK

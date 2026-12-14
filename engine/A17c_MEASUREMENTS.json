@@ -1,0 +1,155 @@
+{
+  "comparison_pairs": [
+    {
+      "reference": 173.577183,
+      "packed": 20.952216
+    },
+    {
+      "packed": 26.614202,
+      "reference": 172.342726
+    },
+    {
+      "reference": 161.31412,
+      "packed": 22.288802
+    },
+    {
+      "packed": 23.430244,
+      "reference": 168.644309
+    },
+    {
+      "reference": 167.78841,
+      "packed": 24.325597
+    },
+    {
+      "packed": 24.765553,
+      "reference": 162.567069
+    },
+    {
+      "reference": 182.688363,
+      "packed": 29.761285
+    },
+    {
+      "packed": 20.321605,
+      "reference": 169.911769
+    },
+    {
+      "reference": 167.101306,
+      "packed": 23.686047
+    },
+    {
+      "packed": 30.154647,
+      "reference": 159.42607
+    },
+    {
+      "reference": 184.160411,
+      "packed": 31.37708
+    },
+    {
+      "packed": 176.069541,
+      "reference": 197.892435
+    },
+    {
+      "reference": 201.136836,
+      "packed": 32.999946
+    },
+    {
+      "packed": 34.067227,
+      "reference": 187.985394
+    },
+    {
+      "reference": 196.214821,
+      "packed": 34.341553
+    },
+    {
+      "packed": 28.546936,
+      "reference": 191.231808
+    },
+    {
+      "reference": 192.519622,
+      "packed": 23.798727
+    },
+    {
+      "packed": 24.903723,
+      "reference": 152.968252
+    },
+    {
+      "reference": 173.397939,
+      "packed": 22.347008
+    },
+    {
+      "packed": 20.679387,
+      "reference": 150.117485
+    },
+    {
+      "reference": 114.057197,
+      "packed": 12.277471
+    },
+    {
+      "packed": 23.544715,
+      "reference": 131.998451
+    },
+    {
+      "reference": 122.522684,
+      "packed": 19.708521
+    },
+    {
+      "packed": 17.723426,
+      "reference": 108.768548
+    },
+    {
+      "reference": 117.547925,
+      "packed": 21.668202
+    },
+    {
+      "packed": 14.309767,
+      "reference": 107.454956
+    },
+    {
+      "reference": 119.926582,
+      "packed": 22.700159
+    },
+    {
+      "packed": 17.417437,
+      "reference": 114.022556
+    },
+    {
+      "reference": 121.687958,
+      "packed": 13.747789
+    },
+    {
+      "packed": 13.926017,
+      "reference": 117.254445
+    },
+    {
+      "reference": 91.374524,
+      "packed": 18.964024
+    }
+  ],
+  "workflow_pairs": [
+    {
+      "model": "diagonal",
+      "direct": 1265.411666,
+      "sweep": 1155.725527,
+      "same": true
+    },
+    {
+      "model": "jordan",
+      "sweep": 1231.905564,
+      "direct": 1043.459527,
+      "same": true
+    },
+    {
+      "model": "companion-4",
+      "direct": 1677.044361,
+      "sweep": 1111.524729,
+      "same": true
+    }
+  ],
+  "scope": "comparison includes validation, grid creation and all pair differences; workflow includes session creation, compute, query, report publication; pinned one CPU; no overall engine speedup claim",
+  "median_comparison": {
+    "reference": 162.567069,
+    "packed": 23.430244
+  },
+  "median_paired_speedup": 6.546460079057556,
+  "median_workflow_ratio": 0.9133197978593632
+}

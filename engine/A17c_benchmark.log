@@ -1,0 +1,2 @@
+{'reference': 162.567069, 'packed': 23.430244} 6.546460079057556 0.9133197978593632
+[{'model': 'diagonal', 'direct': 1265.411666, 'sweep': 1155.725527, 'same': True}, {'model': 'jordan', 'sweep': 1231.905564, 'direct': 1043.459527, 'same': True}, {'model': 'companion-4', 'direct': 1677.044361, 'sweep': 1111.524729, 'same': True}]

@@ -1,0 +1,31 @@
+test_actual_replay_budget_failure (test_a16b.Recovery.test_actual_replay_budget_failure) ... ok
+test_backup_read_only_source (test_a16b.Recovery.test_backup_read_only_source) ... ok
+test_bounded_query_actual_lock_timeout (test_a16b.Recovery.test_bounded_query_actual_lock_timeout) ... ok
+test_bounded_query_equivalence (test_a16b.Recovery.test_bounded_query_equivalence) ... ok
+test_bounded_query_wrong_head (test_a16b.Recovery.test_bounded_query_wrong_head) ... ok
+test_corrupt_backup (test_a16b.Recovery.test_corrupt_backup) ... ok
+test_dangling_destination_symlink (test_a16b.Recovery.test_dangling_destination_symlink) ... ok
+test_empty_store (test_a16b.Recovery.test_empty_store) ... ok
+test_existing_destination (test_a16b.Recovery.test_existing_destination) ... ok
+test_legacy_archive (test_a16b.Recovery.test_legacy_archive) ... ok
+test_legacy_wrong_pin (test_a16b.Recovery.test_legacy_wrong_pin) ... ok
+test_newest_head_blocks_old_backup (test_a16b.Recovery.test_newest_head_blocks_old_backup) ... ok
+test_old_pin_not_freshness (test_a16b.Recovery.test_old_pin_not_freshness) ... ok
+test_oversize (test_a16b.Recovery.test_oversize) ... ok
+test_pending_reject (test_a16b.Recovery.test_pending_reject) ... ok
+test_publish_race_no_overwrite (test_a16b.Recovery.test_publish_race_no_overwrite) ... ok
+test_receipt_digest (test_a16b.Recovery.test_receipt_digest) ... ok
+test_restore_is_not_writer_authorization (test_a16b.Recovery.test_restore_is_not_writer_authorization) ... ok
+test_restore_source_sidecar (test_a16b.Recovery.test_restore_source_sidecar) ... ok
+test_roundtrip (test_a16b.Recovery.test_roundtrip) ... ok
+test_schema_extra_table (test_a16b.Recovery.test_schema_extra_table) ... ok
+test_sidecar (test_a16b.Recovery.test_sidecar) ... ok
+test_source_symlink (test_a16b.Recovery.test_source_symlink) ... ok
+test_wrong_backup_hash (test_a16b.Recovery.test_wrong_backup_hash) ... ok
+test_wrong_head (test_a16b.Recovery.test_wrong_head) ... ok
+test_wrong_key (test_a16b.Recovery.test_wrong_key) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 3.851s
+
+OK

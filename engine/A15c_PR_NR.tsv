@@ -1,0 +1,13 @@
+id	kind	finding	evidence	boundary
+A15c-P01	PR	Persistent precharge includes pre/post replay	reservation tests; benchmark	managed worker reservation only
+A15c-P02	PR	Atomic publication of latest snapshot and ledger	SQLite transaction rollback test	local trusted filesystem
+A15c-P03	PR	Real SIGKILL retains prior snapshot and charge	test_actual_process_crash	not power loss
+A15c-P04	PR	Concurrent reserve single winner	test_concurrent_reservation	local database CAS
+A15c-P05	PR	HMAC and external head detect mutations and stale DB	tamper and rollback tests	key and latest head independently trusted
+A15c-P06	PR	Stored consumer interval with explicit nonfresh scope	test_two_epochs_and_view	no target repo integration
+A15c-P07	PR	Five paired two-epoch histories with identical certs	A15c_MEASUREMENTS.json	one synthetic case
+A15c-N01	NR	Old DB and old pin still accepted	test_old_pin_not_freshness_proof	no hardware monotonic anchor
+A15c-N02	NR	Extra replays increase elapsed time	A15c_MEASUREMENTS.json	one case, five pairs
+A15c-N03	NR	Supervisor/read-only calls not in persistent budget	code review	open
+A15c-N04	NR	Lean FLINT unavailable	local inventory	NOT_RUN
+A15c-N05	NR	No migration, power-loss, Windows or consumer production acceptance	README	open

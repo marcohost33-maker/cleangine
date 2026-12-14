@@ -1,0 +1,176 @@
+{
+  "schema": "cg-a17f-benchmark-v1",
+  "python": "3.13.5",
+  "cpu": 0,
+  "scope": "full case init/reserve/compute/query/finalize; read-only comparison outside timer; no GUI or operator time",
+  "pairs": [
+    {
+      "model": "diagonal",
+      "A17d": {
+        "ms": 1714.819764,
+        "cert": "f19902baa8096bb9e8ee36398aa34acefb2270f7ca043ab36fe8746216b6343e",
+        "interval": [
+          "0",
+          "9"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "A17f": {
+        "ms": 1700.018399,
+        "cert": "f19902baa8096bb9e8ee36398aa34acefb2270f7ca043ab36fe8746216b6343e",
+        "interval": [
+          "0",
+          "9"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "equal": true,
+      "ratio": 0.9913685593607375
+    },
+    {
+      "model": "companion-4",
+      "A17f": {
+        "ms": 2263.027646,
+        "cert": "975a7ae4cac6721bc0bdcd710a100610cc66617222b2aec4aeb6c35ed50c6b96",
+        "interval": [
+          "9/2",
+          "36"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "A17d": {
+        "ms": 1938.336102,
+        "cert": "975a7ae4cac6721bc0bdcd710a100610cc66617222b2aec4aeb6c35ed50c6b96",
+        "interval": [
+          "9/2",
+          "36"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "equal": true,
+      "ratio": 1.167510445513025
+    },
+    {
+      "model": "diagonal",
+      "A17d": {
+        "ms": 1735.727128,
+        "cert": "f19902baa8096bb9e8ee36398aa34acefb2270f7ca043ab36fe8746216b6343e",
+        "interval": [
+          "0",
+          "9"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "A17f": {
+        "ms": 2112.566111,
+        "cert": "f19902baa8096bb9e8ee36398aa34acefb2270f7ca043ab36fe8746216b6343e",
+        "interval": [
+          "0",
+          "9"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "equal": true,
+      "ratio": 1.2171072727509966
+    },
+    {
+      "model": "companion-4",
+      "A17f": {
+        "ms": 2117.698471,
+        "cert": "975a7ae4cac6721bc0bdcd710a100610cc66617222b2aec4aeb6c35ed50c6b96",
+        "interval": [
+          "9/2",
+          "36"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "A17d": {
+        "ms": 2698.596008,
+        "cert": "975a7ae4cac6721bc0bdcd710a100610cc66617222b2aec4aeb6c35ed50c6b96",
+        "interval": [
+          "9/2",
+          "36"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "equal": true,
+      "ratio": 0.7847408299434496
+    },
+    {
+      "model": "diagonal",
+      "A17d": {
+        "ms": 2059.240203,
+        "cert": "f19902baa8096bb9e8ee36398aa34acefb2270f7ca043ab36fe8746216b6343e",
+        "interval": [
+          "0",
+          "9"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "A17f": {
+        "ms": 2714.835172,
+        "cert": "f19902baa8096bb9e8ee36398aa34acefb2270f7ca043ab36fe8746216b6343e",
+        "interval": [
+          "0",
+          "9"
+        ],
+        "reserved": {
+          "probes": 18,
+          "cpu_s": 58,
+          "wall_s": 100,
+          "arithmetic_calls": 24000000
+        }
+      },
+      "equal": true,
+      "ratio": 1.3183674095158486
+    }
+  ],
+  "median_a17d_ms": 1938.336102,
+  "median_a17f_ms": 2117.698471,
+  "median_paired_ratio": 1.167510445513025
+}

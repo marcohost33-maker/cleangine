@@ -1,0 +1,11 @@
+# A17d — Scientific Workspace (14.12.2026)
+Linux/POSIX, trusted directories, cooperative clients; inherits A17c. Release HOLD. A17b/c GUI unchanged; A17d is a new CLI/API, not yet a GUI. Plan schema is A17c. Max 12 cases, 3 epochs each. Each case is conservatively reserved at its full planned budget before running; failed/abandoned cases consume their allocation. Separate reserve and perform calls let the operator retain each head externally. Only COMPLETE cases enter the comparison; other partial case artifacts remain for manual audit, never automatically retried. No intra-case continuation.
+
+1. `python -B -m unittest -q test_a17d`
+2. Generate a key with `python -B a16c_authority.py keygen /trusted/workspace.key` (outside workspace, protected, no cloud upload).
+3. `python -B a17d_workspace.py init /local/new-workspace --key /trusted/workspace.key --plan plan.json`
+4. Save the returned `head` independently; `python -B a17d_workspace.py reserve /local/new-workspace --key /trusted/workspace.key --head HEAD`
+5. Save the reservation head independently, then `python -B a17d_workspace.py perform /local/new-workspace --key /trusted/workspace.key --head RESERVED_HEAD`. Save returned head. Repeat for remaining cases; `inspect` retrieves comparison after authenticating stored receipts.
+6. On interruption, do not retry if a case directory exists. Inspect independently verified reservation head; `abandon` explicitly forfeits that case, retaining its allocation. If the terminal response was lost, manual authenticated state reconciliation is required; do not trust arbitrary self-reported heads. No automatic recovery or re-enrolment.
+
+`inspect` verifies the workspace pin, case report digest, case register pin, actual authenticated authority ledger, exact final query receipt and the complete compute/query sequence. It does not rerun the mathematics. The workspace key and case session keys must stay private; the case session keys are stored in their private local directories by inherited Studio. No full protection against copies/rollback of trusted anchors, malicious same-user clients, physical loss, or historical entrypoints. No global OS/supervisor/read budget. See audit and transfer records.

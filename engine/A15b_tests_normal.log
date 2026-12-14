@@ -1,0 +1,25 @@
+test_archived_dual_replay (test_a15b.TestA15b.test_archived_dual_replay) ... ok
+test_budget_exhaustion_readonly (test_a15b.TestA15b.test_budget_exhaustion_readonly) ... ok
+test_claim_mismatch (test_a15b.TestA15b.test_claim_mismatch) ... ok
+test_empty_observations_red_green (test_a15b.TestA15b.test_empty_observations_red_green) ... ok
+test_failed_abandoned_reserved (test_a15b.TestA15b.test_failed_abandoned_reserved) ... ok
+test_false_probe_scope (test_a15b.TestA15b.test_false_probe_scope) ... ok
+test_historical_receipt_replay (test_a15b.TestA15b.test_historical_receipt_replay) ... ok
+test_invalid_cache_red_green (test_a15b.TestA15b.test_invalid_cache_red_green) ... ok
+test_invalid_meter_red_green (test_a15b.TestA15b.test_invalid_meter_red_green) ... ok
+test_invalid_resource_types (test_a15b.TestA15b.test_invalid_resource_types) ... ok
+test_locked_snapshot (test_a15b.TestA15b.test_locked_snapshot) ... ok
+test_nonregular_input (test_a15b.TestA15b.test_nonregular_input) ... ok
+test_observation_stage_prefix (test_a15b.TestA15b.test_observation_stage_prefix) ... ok
+test_pin_missing_invalid (test_a15b.TestA15b.test_pin_missing_invalid) ... ok
+test_pinned_recomputed_digest_rejected (test_a15b.TestA15b.test_pinned_recomputed_digest_rejected) ... ok
+test_resume_cas_real (test_a15b.TestA15b.test_resume_cas_real) ... ok
+test_resume_compare_and_swap (test_a15b.TestA15b.test_resume_compare_and_swap) ... ok
+test_resume_does_not_run_after_failure (test_a15b.TestA15b.test_resume_does_not_run_after_failure) ... ok
+test_timeout_readonly (test_a15b.TestA15b.test_timeout_readonly) ... ok
+test_wrong_pin (test_a15b.TestA15b.test_wrong_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.766s
+
+OK

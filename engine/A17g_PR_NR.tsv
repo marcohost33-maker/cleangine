@@ -1,0 +1,15 @@
+ID	Type	Result	Evidence	Scope
+CG-A17g-PR01	PR	Exact historical operation-profile check rejects 8+10 for 9+9 plan	test_legacy_wrong_work_profile	Real authenticated execution; new ingress only
+CG-A17g-PR02	PR	Exact candidate transfer matches reference and truth area	test_reference_random	40 synthetic fixtures
+CG-A17g-PR03	PR	Uniform-profile prefix frontier equals exhaustive reference	test_exhaustive_pareto	80 synthetic cases
+CG-A17g-PR04	PR	21 paired objective fronts equal; median 11.95x speedup	A17g_MEASUREMENTS.json	Planner only; unequal output work
+CG-A17g-PR05	PR	New midpoint selected and executed through A17f	A17g_EXAMPLE.json; test_real_adaptive	Real local diagonal model
+CG-A17g-PR06	PR	All four reservation dimensions checked; exact semantic dedup and contradiction guard	test_budget; test_semantic_duplicate; test_contradiction	Planning ceiling only
+CG-A17g-PR07	PR	New evidence enclosure cannot widen	A17g_EXAMPLE.json; compare_rounds	Two separately pinned workspaces
+CG-A17g-NR01	NR	Legacy A17d report check accepted wrong per-epoch profile with same total	test_legacy_wrong_work_profile	No invalid math claim; old APIs unchanged
+CG-A17g-NR02	NR	Real selected midpoint did not improve width	A17g_MEASUREMENTS.json	[0,18] before and after
+CG-A17g-NR03	NR	Uncertainty opportunity not predicted information gain	A17g_README.md	No optimization of actual convergence
+CG-A17g-NR04	NR	No cumulative multi-workspace budget or one-time activation	A17g_README.md	Repeated new destinations possible
+CG-A17g-NR05	NR	Uniform profiles only; lowest cost can dominate deeper profiles	A17g_AUDIT.md	No mixed-profile optimization or quality model
+CG-A17g-NR06	NR	Legacy direct readers still permit weaker execution checks	A17g_AUDIT.md	A17h integration and migration open
+CG-A17g-NR07	NR	Original R30, Lean, FLINT, Windows and global quota remain open	A17g_RELEASE_GATES.json	Release HOLD

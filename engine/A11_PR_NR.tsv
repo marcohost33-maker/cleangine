@@ -1,0 +1,11 @@
+id	kind	finding	evidence	boundary
+A11-P01	PR	Native GMP exact positive definiteness with conservative selected operation checks	native/bareiss.cpp; test_a11.py	Linux trusted local worker; no full GMP internal accounting
+A11-P02	PR	144 matrix cases agree with rational LDL and A10	test_a11.py	Fixed seeded corpus; correlated repeat across modes
+A11-P03	PR	31 paired complete runs produce byteidentical certificates	A11_MEASUREMENTS.json	24 distinct claims plus seven repeats
+A11-P04	PR	124 kernel pairs match operation counts and peak bound	A11_native_micro.jsonl	Four fixed SPD matrices; selected integer meter
+A11-P05	PR	Explicit native runtime identity and pure Python replay	a11_job.py; test_a11.py	Not signed or complete loader attestation
+A11-N01	NR	FLINT module and library absent	A11_MEASUREMENTS.json	Optional oracle NOT_RUN
+A11-N02	NR	No overall speedup demonstrated	A11_bench_*.jsonl; A11_repeat_grcar8.jsonl	Small paired sample per claim
+A11-N03	NR	Eight cases do not invoke the native PD kernel	A11_MEASUREMENTS.json	Need profiling of polynomial paths
+A11-N04	NR	Small native kernel slower in fixed 4x4 fixture	A11_native_micro.jsonl	No general routing threshold inferred
+A11-N05	NR	Native binary trust and full resource metering unresolved	A11_AUDIT.md	RELEASE HOLD

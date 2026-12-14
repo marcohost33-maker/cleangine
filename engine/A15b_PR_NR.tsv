@@ -1,0 +1,13 @@
+id	kind	finding	evidence	boundary
+CG-A15b-N01	NR	A15 historical dual replay accepts missing observations	test_empty_observations_red_green	Operational not mathematical
+CG-A15b-N02	NR	A15 historical replay accepts over-budget selected counter	test_invalid_meter_red_green	Operational not mathematical
+CG-A15b-N03	NR	A15 historical replay accepts excess cache peak	test_invalid_cache_red_green	Operational not mathematical
+CG-A15b-P01	PR	Bounded complete historical replay	a15b_replay.py; a15b_worker.py	Separate per-call budget
+CG-A15b-P02	PR	Externally pinned replay-before-CAS resume	test_resume_cas_real; test_resume_compare_and_swap	Caller must independently trust pin
+CG-A15b-P03	PR	Strict operational observations and stage prefix	20 test methods	Consistency not actual historical usage
+CG-A15b-P04	PR	Local real SIGKILL preserves previous result and reservation	A15b_crash.json	Not power loss
+CG-A15b-P05	PR	Separate Linux worker and supervisor resource observations	A15b_MEASUREMENTS.json	RSS high water not combined memory
+CG-A15b-P06	PR	Reject nonregular snapshot input	test_nonregular_input	Trusted local filesystem only
+CG-A15b-N04	NR	Bounded replay incurs median 2.576x four-epoch overhead	A15b_bench_4.jsonl	One fixture 7 pairs
+CG-A15b-N05	NR	Replay budget not in persistent global ledger	A15b_AUDIT.md	OPEN
+CG-A15b-N06	NR	Formal tools unavailable	A15b_MEASUREMENTS.json	NOT_RUN

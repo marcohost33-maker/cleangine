@@ -1,0 +1,1 @@
+{'stop': 'STOPPED_AFTER_COMMIT', 'interval': ['45/4', '36'], 'checks': ['create', 'stop', 'query_or_compute', 'second_compute', 'cached_plot', 'export', 'backup', 'missing_authority_attach', 'recovery_status', 'activate', 'query_after_restore'], 'release': 'HOLD'}

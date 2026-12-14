@@ -1,0 +1,136 @@
+{
+  "schema": "cg-a15c-benchmark-v1",
+  "case": "companion-4, two epochs, work17 each",
+  "cpu": 0,
+  "sqlite": "3.46.1",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "profile": {
+    "compute": {
+      "work": 17,
+      "cpu": 4,
+      "seconds": 15,
+      "ops": 2000000,
+      "bits": 8192,
+      "memory": 256
+    },
+    "audit": {
+      "cpu": 10,
+      "seconds": 20,
+      "ops": 4000000,
+      "bits": 8192,
+      "memory": 256
+    }
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "order": "A15b,A15c",
+      "baseline_ms": 1421.761548,
+      "candidate_ms": 1722.933509,
+      "ratio": 1.2118301493127734,
+      "equal": true,
+      "commits": 2,
+      "baseline_bytes": 14272,
+      "candidate_db_bytes": 40960,
+      "interval": [
+        "45/4",
+        "36"
+      ],
+      "reserved": {
+        "probes": 34,
+        "cpu_s": 54,
+        "wall_s": 90,
+        "arithmetic_calls": 24000000
+      }
+    },
+    {
+      "pair": 2,
+      "order": "A15c,A15b",
+      "baseline_ms": 1226.404365,
+      "candidate_ms": 1909.446241,
+      "ratio": 1.556946709823558,
+      "equal": true,
+      "commits": 2,
+      "baseline_bytes": 14272,
+      "candidate_db_bytes": 40960,
+      "interval": [
+        "45/4",
+        "36"
+      ],
+      "reserved": {
+        "probes": 34,
+        "cpu_s": 54,
+        "wall_s": 90,
+        "arithmetic_calls": 24000000
+      }
+    },
+    {
+      "pair": 3,
+      "order": "A15b,A15c",
+      "baseline_ms": 1329.399383,
+      "candidate_ms": 1657.766654,
+      "ratio": 1.2470042300297954,
+      "equal": true,
+      "commits": 2,
+      "baseline_bytes": 14272,
+      "candidate_db_bytes": 40960,
+      "interval": [
+        "45/4",
+        "36"
+      ],
+      "reserved": {
+        "probes": 34,
+        "cpu_s": 54,
+        "wall_s": 90,
+        "arithmetic_calls": 24000000
+      }
+    },
+    {
+      "pair": 4,
+      "order": "A15c,A15b",
+      "baseline_ms": 1288.49906,
+      "candidate_ms": 1933.50702,
+      "ratio": 1.5005886150976313,
+      "equal": true,
+      "commits": 2,
+      "baseline_bytes": 14272,
+      "candidate_db_bytes": 40960,
+      "interval": [
+        "45/4",
+        "36"
+      ],
+      "reserved": {
+        "probes": 34,
+        "cpu_s": 54,
+        "wall_s": 90,
+        "arithmetic_calls": 24000000
+      }
+    },
+    {
+      "pair": 5,
+      "order": "A15b,A15c",
+      "baseline_ms": 1278.003151,
+      "candidate_ms": 1765.541017,
+      "ratio": 1.3814840875928327,
+      "equal": true,
+      "commits": 2,
+      "baseline_bytes": 14272,
+      "candidate_db_bytes": 40960,
+      "interval": [
+        "45/4",
+        "36"
+      ],
+      "reserved": {
+        "probes": 34,
+        "cpu_s": 54,
+        "wall_s": 90,
+        "arithmetic_calls": 24000000
+      }
+    }
+  ],
+  "baseline_median_ms": 1288.49906,
+  "candidate_median_ms": 1765.541017,
+  "median_paired_ratio": 1.3814840875928327,
+  "equal_pairs": 5,
+  "scope": "full local API two epochs including A15c init and durable reservations; export/result outside timing; same mathematical certificates; A15b initial A15 and A15b resume; additional post-replays in A15c; not a pure database microbenchmark"
+}

@@ -1,0 +1,11 @@
+id	kind	finding	evidence	boundary
+A14-P01	PR	Independent direct normalized complex multinomial margin	20-test suite; 27 full control-table comparisons	Shared Python/Fraction and input contract
+A14-P02	PR	Independent complex Gram then realification and LDL	120 LDL and 108 matrix-control comparisons	No formal proof of executable implementation
+A14-P03	PR	Independent dyadic geometry and cover plus tree grammar	341 paths; 24 archived partitions	Mathematical partition scope only
+A14-P04	PR	Independent exact replay of 7 checkpoint transitions	3 archived chains; 12 snapshots	Not ledger or physical durability qualification
+A14-P05	PR	Bounded opt-in post-verification gate	a14_examples/gate_receipt.json	Not integrated into A13 commit or ledger
+A14-N01	NR	New implementation accidentally produced float in zero shift	A14_tests_first.log; exact types regression	Fixed in A14 only
+A14-N02	NR	Third checker slower than baseline	A14_benchmark.jsonl	1.73x median paired cost; Companion8 5.13x
+A14-N03	NR	Lean and FLINT unavailable	A14_toolchain.json	NOT_RUN; no qualification
+A14-M01	METHOD	Five Lean lemma candidates and explicit qualification contract	formal/Cleangine.lean; formal/README.md	Uncompiled; no formal status
+A14-N04	NR	No complete arithmetic meter or integrated ledger for gate	A14_AUDIT.md	Open A15

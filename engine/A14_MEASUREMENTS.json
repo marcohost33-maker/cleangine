@@ -1,0 +1,76 @@
+{
+  "baseline_archive_sha256": "ac9a7b7a7d156cd15ec25666b83f20da611fada2156767376a4c87e63c2ca487",
+  "baseline_manifest_files": 395,
+  "new_tests_each_mode": 20,
+  "regression_a13": 14,
+  "archived_partition_methods": {
+    "AFFINE": 35,
+    "NONE": 135,
+    "BERNSTEIN22": 57,
+    "COUPLED_BERNSTEIN": 27,
+    "POLY_VECTOR": 7
+  },
+  "differentials": {
+    "LDL": 120,
+    "matrix_bernstein_controls": 108,
+    "normalized_polynomial_points": 40,
+    "sqrt_bounds": 256,
+    "dyadic_paths": 341,
+    "coupled_control_tables": 27
+  },
+  "full": {
+    "pairs": 24,
+    "matched": 24,
+    "baseline_median_ms": 27.496486,
+    "a14_median_ms": 48.422282499999994,
+    "median_paired_overhead": 1.7316245035820854
+  },
+  "repeat": {
+    "pairs": 7,
+    "matched": 7,
+    "baseline_median_ms": 112.123449,
+    "a14_median_ms": 575.610452,
+    "median_paired_overhead": 5.128330607082391
+  },
+  "chains": [
+    {
+      "name": "companion-4",
+      "snapshots": 4,
+      "distinct_verified": 4,
+      "verified_transitions": 3,
+      "unchanged_snapshots": 0
+    },
+    {
+      "name": "grcar-4",
+      "snapshots": 4,
+      "distinct_verified": 2,
+      "verified_transitions": 1,
+      "unchanged_snapshots": 2
+    },
+    {
+      "name": "householder-6",
+      "snapshots": 4,
+      "distinct_verified": 4,
+      "verified_transitions": 3,
+      "unchanged_snapshots": 0
+    }
+  ],
+  "toolchain": {
+    "python": "3.13.5",
+    "lean_path": null,
+    "lake_path": null,
+    "flint_available": false,
+    "lean_source_sha256": "d15975260f65c778df42f722b81f33a21fac2339c06b5df0a9d1e29992e717fd",
+    "formal": "NOT_RUN",
+    "flint": "NOT_RUN",
+    "release": "HOLD"
+  },
+  "gate_example": {
+    "receipt_sha256": "f8e42c544eb01ec963c46e8328725b0c523e1048a6d1a0d5c3dbc31c4306d2de",
+    "interval": [
+      "27",
+      "36"
+    ]
+  },
+  "release": "HOLD"
+}

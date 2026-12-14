@@ -1,0 +1,14 @@
+ID	Kind	Finding	Evidence	Boundary
+A10-P01	PR	Durable pre-execution resource reservation across epochs	a10_job.py; test_budget_exhaustion	Trusted local filesystem, allocation not actual use
+A10-P02	PR	Failed or abandoned work remains charged	test_actual_op_abort; test_real_crash_after_reservation	Process exit before worker start, not physical power loss
+A10-P03	PR	Full committed certificate history and receipt replay	test_historical_receipt_replay; a10_examples/job.json	Explicit replay separate from job reservation
+A10-P04	PR	Conservative exact arithmetic precheck	a10_arithmetic.py; a10_integer.py	Selected Fraction methods and integer kernels only
+A10-P05	PR	Byte-identical A9/A10 certificates	A10_bench_*.jsonl	24 fixture pairs, work=17; 7 companion repeats
+A10-P06	PR	Complete job pin distinguishes failed/no-op epochs	test_expected_job_includes_failed_epoch	Requires externally retained trusted digest; no authentication
+A10-P07	PR	Exact selected integer kernel differential	80 Bareiss + 160 de Casteljau + 4 Gram cases	Generated correlated comparisons, not formal proof
+A10-N01	NR	A9 per-worker budget does not persist total allocations	A9_README.md; A10 ledger	Closed for A10 reserved allocations only
+A10-N02	NR	A9 certificate digest does not capture uncommitted work	A9 no-op and failure paths; test_expected_job_includes_failed_epoch	A10 job pin separate from certificate pin
+A10-N03	NR	Meter adds computational overhead	A10_MEASUREMENTS.json	Measured median paired ratio 1.61, not speedup
+A10-N04	NR	Unmetered arithmetic and supervisor overhead remain	Source review	No global universal operation/bit bound or process-tree sandbox
+A10-N05	NR	Job self-hash not authority or rollback protection	Design review	External digest required; no signatures or trusted counter
+A10-N06	NR	Physical crash, FLINT, Lean, Windows, original R30, consumer gates open	NOT_RUN	RELEASE HOLD

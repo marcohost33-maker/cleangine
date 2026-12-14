@@ -1,0 +1,16 @@
+id	kind	finding	evidence	boundary
+A17b-N01	NR	Empty query produces pending register in A17	test_empty_query_red_green	A17b preflight only
+A17b-N02	NR	Missing authority prevents original attach	test_missing_authority_red_green	Recovery requires exact pin and latest backup
+A17b-N03	NR	Metadata inconsistencies accepted structurally	test_metadata_red_green	Not proof of source authenticity
+A17b-N04	NR	Direct export may leave partial file	old.publish_new; test_atomic_export_fail	Post-publication fsync uncertainty remains
+A17b-N05	NR	Invisible tree despite populated rows	GUI screenshots and smoke	Visual testing needed
+A17b-N06	NR	Compact layout hides controls	GUI scroll-to-end	No mobile or full accessibility qualification
+A17b-N07	NR	No immediate cancel or hardware rollback protection	A17b_AUDIT.md	Open
+A17b-P01	PR	Read-only preflight before reserve	test_budget_preflight; test_empty_query_red_green	Concurrent failures still possible
+A17b-P02	PR	Recovery-only attach and explicit reconcile	test_pending_reconcile; test_missing_authority_red_green	No automatic freshness
+A17b-P03	PR	Cooperative stop at safe epoch boundary	test_stop_before; test_stop_after; GUI	Not in-flight kill
+A17b-P04	PR	Preserve commit when query budget unavailable	test_query_budget_after_commit	Admission failure only
+A17b-P05	PR	Atomic create-only staged export	test_atomic_export_fail	Trusted local filesystem
+A17b-P06	PR	Correct visible tree and scroll layout	A17b_result.png; smoke_a17b.py	X11 only
+A17b-P07	PR	Cache validated display geometry	303 microbenchmarks	Not GUI render benchmark
+A17b-P08	PR	Identical certificates and data	9 paired runs	No generalized speedup

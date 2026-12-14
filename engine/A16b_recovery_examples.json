@@ -1,0 +1,190 @@
+{
+  "backup": {
+    "schema": "cg-a16b-recovery-v1",
+    "action": "backup",
+    "head": "93312084610e08f7347632ad4b91af62b2eb71879ee62232df8a907d14ee312c",
+    "store_id": "d4e9fd8edbfb57ac40cc0e42f479eb60c47c242732c1f70fcc275fac988a4c4f",
+    "sequence": 6,
+    "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+    "snapshot_sha256": "23decbb95b9afdeb2ba18a495494e492d974c3c4f7c35bc26a34e8a0492b974f",
+    "database_sha256": "529f6e26be9f610dab33acb980563a553bc4393553a8d740c08a19710963df2a",
+    "database_bytes": 40960,
+    "reserved": {
+      "probes": 34,
+      "cpu_s": 54,
+      "wall_s": 90,
+      "arithmetic_calls": 24000000
+    },
+    "remaining": {
+      "probes": 86,
+      "cpu_s": 446,
+      "wall_s": 410,
+      "arithmetic_calls": 76000000
+    },
+    "math": "FRESH_DUAL_REPLAY",
+    "replay": {
+      "schema": "cg-a15b-replay-v1",
+      "audit_profile": {
+        "cpu": 15,
+        "seconds": 29,
+        "ops": 20000000,
+        "bits": 8192,
+        "memory": 256
+      },
+      "expected_job_sha256": "3a6587c49536a0b4f7e914240d56146f53f9a17a550e8990bff600deae60cfc2",
+      "snapshot_sha256": "23decbb95b9afdeb2ba18a495494e492d974c3c4f7c35bc26a34e8a0492b974f",
+      "claim_raw_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+      "result": {
+        "certificate_digest": "a2da318aec3c39ff81bfd210f9e16c0a8028db2520d82805ebdb567248b0aa93",
+        "committed_replayed": 2,
+        "epochs": 2,
+        "formal": "NOT_RUN",
+        "historical_observations": "SCHEMA_AND_CONSISTENCY_ONLY",
+        "history": "DUAL_MATH_REPLAYED",
+        "interval": [
+          "45/4",
+          "36"
+        ],
+        "job_sha256": "3a6587c49536a0b4f7e914240d56146f53f9a17a550e8990bff600deae60cfc2",
+        "last_status": "COMMITTED",
+        "limits": {
+          "arithmetic_calls": 100000000,
+          "cpu_s": 500,
+          "probes": 120,
+          "wall_s": 500
+        },
+        "release": "HOLD",
+        "reserved": {
+          "arithmetic_calls": 12000000,
+          "cpu_s": 24,
+          "probes": 34,
+          "wall_s": 30
+        }
+      },
+      "meter": {
+        "bit_bound_limit": 8192,
+        "limit": 20000000,
+        "method_calls": 85831,
+        "peak_conservative_bits": 54,
+        "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+      },
+      "worker_usage": {
+        "cpu_us": 246145,
+        "maxrss_kib": 102152,
+        "scope": "LINUX_RUSAGE_SELF_PRE_OUTPUT"
+      },
+      "supervisor_usage": {
+        "cpu_us_delta": 1690,
+        "maxrss_kib_process_lifetime": 102152,
+        "scope": "LINUX_SUPERVISOR_SELF_PRE_RECEIPT"
+      },
+      "supervisor_wall_us": 265682,
+      "scope": "TRUSTED_LOCAL_SNAPSHOT_PER_CALL_NOT_GLOBAL_LEDGER",
+      "code_sha256": {
+        "a15b_replay.py": "a9d08beefbdb40a2dc2bdcd45b7fb760da958ed1f335f226ecd2b2b3e0506825",
+        "a15b_worker.py": "b6300048c944853c0b4ebd54686e5edf340b441ee2f42eb3d080e1cabb01feca"
+      },
+      "release": "HOLD",
+      "receipt_sha256": "d022ceda47b2b197effac45990001057832902643f83faba922386d35eceaabf"
+    },
+    "writer_activation": "NOT_AUTHORIZED_RETIRE_OTHER_WRITERS",
+    "maintenance_budget": "PER_CALL_NOT_PERSISTENT",
+    "formal": "NOT_RUN",
+    "release": "HOLD",
+    "receipt_sha256": "8c8413da738da2794661073d0f1ff8b4ca78c8c35f1e599db8381abfbadf738a"
+  },
+  "restore": {
+    "schema": "cg-a16b-recovery-v1",
+    "action": "restore",
+    "head": "93312084610e08f7347632ad4b91af62b2eb71879ee62232df8a907d14ee312c",
+    "store_id": "d4e9fd8edbfb57ac40cc0e42f479eb60c47c242732c1f70fcc275fac988a4c4f",
+    "sequence": 6,
+    "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+    "snapshot_sha256": "23decbb95b9afdeb2ba18a495494e492d974c3c4f7c35bc26a34e8a0492b974f",
+    "database_sha256": "529f6e26be9f610dab33acb980563a553bc4393553a8d740c08a19710963df2a",
+    "database_bytes": 40960,
+    "reserved": {
+      "probes": 34,
+      "cpu_s": 54,
+      "wall_s": 90,
+      "arithmetic_calls": 24000000
+    },
+    "remaining": {
+      "probes": 86,
+      "cpu_s": 446,
+      "wall_s": 410,
+      "arithmetic_calls": 76000000
+    },
+    "math": "FRESH_DUAL_REPLAY",
+    "replay": {
+      "schema": "cg-a15b-replay-v1",
+      "audit_profile": {
+        "cpu": 15,
+        "seconds": 29,
+        "ops": 20000000,
+        "bits": 8192,
+        "memory": 256
+      },
+      "expected_job_sha256": "3a6587c49536a0b4f7e914240d56146f53f9a17a550e8990bff600deae60cfc2",
+      "snapshot_sha256": "23decbb95b9afdeb2ba18a495494e492d974c3c4f7c35bc26a34e8a0492b974f",
+      "claim_raw_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+      "result": {
+        "certificate_digest": "a2da318aec3c39ff81bfd210f9e16c0a8028db2520d82805ebdb567248b0aa93",
+        "committed_replayed": 2,
+        "epochs": 2,
+        "formal": "NOT_RUN",
+        "historical_observations": "SCHEMA_AND_CONSISTENCY_ONLY",
+        "history": "DUAL_MATH_REPLAYED",
+        "interval": [
+          "45/4",
+          "36"
+        ],
+        "job_sha256": "3a6587c49536a0b4f7e914240d56146f53f9a17a550e8990bff600deae60cfc2",
+        "last_status": "COMMITTED",
+        "limits": {
+          "arithmetic_calls": 100000000,
+          "cpu_s": 500,
+          "probes": 120,
+          "wall_s": 500
+        },
+        "release": "HOLD",
+        "reserved": {
+          "arithmetic_calls": 12000000,
+          "cpu_s": 24,
+          "probes": 34,
+          "wall_s": 30
+        }
+      },
+      "meter": {
+        "bit_bound_limit": 8192,
+        "limit": 20000000,
+        "method_calls": 85831,
+        "peak_conservative_bits": 54,
+        "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+      },
+      "worker_usage": {
+        "cpu_us": 310416,
+        "maxrss_kib": 102152,
+        "scope": "LINUX_RUSAGE_SELF_PRE_OUTPUT"
+      },
+      "supervisor_usage": {
+        "cpu_us_delta": 4171,
+        "maxrss_kib_process_lifetime": 102152,
+        "scope": "LINUX_SUPERVISOR_SELF_PRE_RECEIPT"
+      },
+      "supervisor_wall_us": 368168,
+      "scope": "TRUSTED_LOCAL_SNAPSHOT_PER_CALL_NOT_GLOBAL_LEDGER",
+      "code_sha256": {
+        "a15b_replay.py": "a9d08beefbdb40a2dc2bdcd45b7fb760da958ed1f335f226ecd2b2b3e0506825",
+        "a15b_worker.py": "b6300048c944853c0b4ebd54686e5edf340b441ee2f42eb3d080e1cabb01feca"
+      },
+      "release": "HOLD",
+      "receipt_sha256": "6318afa1d9fbdeb8de377577ab5c7f5fe23cb9bb8aa9afe8a33b4bc145bca1f5"
+    },
+    "writer_activation": "NOT_AUTHORIZED_RETIRE_OTHER_WRITERS",
+    "maintenance_budget": "PER_CALL_NOT_PERSISTENT",
+    "formal": "NOT_RUN",
+    "release": "HOLD",
+    "receipt_sha256": "ea041a59c73dfeef93a7c5c8e16980c80c8d9184c7f3cb917901aff755c02ab2"
+  }
+}

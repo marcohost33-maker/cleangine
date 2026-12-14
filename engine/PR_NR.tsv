@@ -1,0 +1,11 @@
+id	kind	finding	evidence	boundary
+A6-P01	PR	Variable polynomial vector witness	poly_cert.py; poly_generate.py	Exact rational sufficient criterion; not complete
+A6-P02	PR	Verified orthogonal basis hint	poly_cert.py	Known Householder fixture basis; no automatic search
+A6-P03	PR	Fixed grid coverage and area receipt	grid_verify.py; run_a6.py	Soundness, no global optimality
+A6-P04	PR	Seven of 24 cases improved with same grid	benchmark_all_k2.jsonl	One pair each; no extrapolation
+A6-N01	NR	Zero polynomial allowed meaningless roots	tests_a6_before.log; test_a6.py	Fixed factor degree, no false region observed
+A6-N02	NR	Polynomial method costs extra time	benchmark_repeat.jsonl	31 pairs, one case, CPU pinned
+A6-N03	NR	Remaining UNKNOWN on five hard cases	benchmark_k3.jsonl	64 cells; no complete classification
+A6-N04	NR	Native FLINT and Lean unavailable	MEASUREMENTS.json	NOT_RUN
+A6-M01	METHOD	Exact interval norm enclosure via factorization or Taylor	poly_cert.py	Outward rational rounding
+A6-M02	METHOD	Separate proof and semantic hashes	grid_verify.py	Not origin authentication

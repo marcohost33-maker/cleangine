@@ -1,0 +1,19 @@
+# A17 Audit — 14.12.2026
+Scope: actual local desktop workbench, inherited A16d authority unchanged. No full production release.
+
+## Architecture and evidence
+- `a17_studio.py` Tk GUI; serial non-daemon background task and queue polling via Tk main thread. No network server. Long work never in GUI event handler; no auto-retry. A17 core calls A16d register transitions, uses A16c read-only status/receipt at exact head. A query is a reserved operation. No direct bypass of A16d for mutations.
+- `a17_studio_core.py` canonical matrix/claim validation, explicit session pin, create-only files, fail-closed session on ambiguous mutation, clear historical view on operation. Geometry checks claim and response digest, dyadic boxes and complete binary partition, exact area sums. Does not independently prove leaf tags; authenticated source and inherited dual verification provide math evidence. Untrusted exported file cannot authenticate its own origin. Coordinate floats are rendering only; bounds and text exact. No global stability or optimality claims.
+- `a17_viewer.py` static responsive HTML with labels and exact table; no script or external assets. A display artifact, not an independent proof or browser solver.
+- Actual UI smoke: new session, 2 compute epochs, tree selection, HTML export, full backup, activation, query and identical recovered data. GUI event-loop polling observed while compute was running. Dialog choices patched, not a human usability test. Initial editor clipping found visually, adjusted layout and horizontal scrollbar, smoke rerun. Initial integration passed claim object to API requiring path; corrected and tested.
+- 18 tests normal and optimized; 20 inherited A16d regression methods. Tests cover rejected malformed canonical rationals, tampered geometry/area/scope even with recomputed digest, missing/duplicate leaves, wrong claim, stale pins, create-only output, no-snapshot export, real recovery and subsequent compute, exact query and replay reservations.
+- 9 API workflow measurements, 3 independent fresh sessions/model, CPU pinned, fixed work 17. Measurements not GUI timings, not A16d performance differential. Three repeats each produce matching certificate digests; actual two-epoch UI Companion4 interval [45/4,36], UNKNOWN 11/16. See raw JSON.
+
+## Sources and transfer
+- Python Tkinter threading model, https://docs.python.org/3/library/tkinter.html — event loop must not be blocked by long computation; use queue + background worker, Tk calls main thread.
+- TkDocs event loop, https://tkdocs.com/tutorial/eventloop.html — event-driven architecture; GUI smoke observes repeated main-loop polls, not hard responsiveness guarantee.
+- WCAG 2.2, https://www.w3.org/TR/WCAG22/ — color-independent labels/table and focus indications in HTML; no claim of conformance or formal accessibility audit.
+- Transfer: CodeFactory/VeroMode: model identity and state-aware UI; Q-Forge/LiouScope: honest parameter-space rendering; 3D-Factory: exact cells vs approximate drawing; GlobalArchiv: create-only recovery controls; ResearchEngine: local asynchronous workbench. No target repository changes.
+
+## Residual limitations
+Local trusted directories and cooperative users only. Default key/register co-located with session initially; independent protection explicitly required, not enforced. No hardware rollback, no physical power-loss testing, no cancellation or guided pending reconciliation, no Windows/mobile solver, no global budget or production release. Inherited fork regression emits Python deprecation warning for multithreaded fork; new UI does not use that test-only fork path directly. Lean/FLINT/R30 not qualified. Status/admission/GUI/export costs are not fully resource-metered. UI tested at 1280x900 virtual display only; no screen reader/HiDPI manual acceptance. No auto-refresh of authoritative latest head. No production target integrations or Drive changes.

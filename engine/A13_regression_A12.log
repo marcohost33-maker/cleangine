@@ -1,0 +1,19 @@
+test_bad_shape (test_a12.TestA12.test_bad_shape) ... ok
+test_bad_type (test_a12.TestA12.test_bad_type) ... ok
+test_bit_input (test_a12.TestA12.test_bit_input) ... ok
+test_bit_product (test_a12.TestA12.test_bit_product) ... ok
+test_clear (test_a12.TestA12.test_clear) ... ok
+test_complex_rational (test_a12.TestA12.test_complex_rational) ... ok
+test_native_exact (test_a12.TestA12.test_native_exact) ... ok
+test_ops (test_a12.TestA12.test_ops) ... ok
+test_rational_fixtures (test_a12.TestA12.test_rational_fixtures) ... ok
+test_route (test_a12.TestA12.test_route) ... ok
+test_runner_resume (test_a12.TestA12.test_runner_resume) ... ok
+test_runtime_binding (test_a12.TestA12.test_runtime_binding) ... ok
+test_tensor_oracle (test_a12.TestA12.test_tensor_oracle) ... ok
+test_zero (test_a12.TestA12.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.062s
+
+OK

@@ -1,0 +1,24 @@
+test_abandoned_reservation (test_a15.TestA15.test_abandoned_reservation) ... ok
+test_cache_exact_differential (test_a15.TestA15.test_cache_exact_differential) ... ok
+test_changed_independent_method_counts (test_a15.TestA15.test_changed_independent_method_counts) ... ok
+test_changed_standard_semantic (test_a15.TestA15.test_changed_standard_semantic) ... ok
+test_commit_and_replay (test_a15.TestA15.test_commit_and_replay) ... ok
+test_invalid_cache_telemetry (test_a15.TestA15.test_invalid_cache_telemetry) ... ok
+test_job_pin (test_a15.TestA15.test_job_pin) ... ok
+test_missing_independent_receipt (test_a15.TestA15.test_missing_independent_receipt) ... ok
+test_oversize_not_retained (test_a15.TestA15.test_oversize_not_retained) ... ok
+test_reference_budget_and_no_commit (test_a15.TestA15.test_reference_budget_and_no_commit) ... ok
+test_reference_disagreement (test_a15.TestA15.test_reference_disagreement) ... ok
+test_reference_real_arithmetic_limit (test_a15.TestA15.test_reference_real_arithmetic_limit) ... ok
+test_reject_two_worker_budget (test_a15.TestA15.test_reject_two_worker_budget) ... ok
+test_reservation_three_workers (test_a15.TestA15.test_reservation_three_workers) ... ok
+test_same_certificate_as_a13 (test_a15.TestA15.test_same_certificate_as_a13) ... ok
+test_second_epoch (test_a15.TestA15.test_second_epoch) ... ok
+test_strict_cache_key (test_a15.TestA15.test_strict_cache_key) ... ok
+test_third_worker_failure_preserves_previous (test_a15.TestA15.test_third_worker_failure_preserves_previous) ... ok
+test_weighted_cache_bounds_and_eviction (test_a15.TestA15.test_weighted_cache_bounds_and_eviction) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 6.991s
+
+OK

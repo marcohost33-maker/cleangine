@@ -1,0 +1,15 @@
+ID	Type	Result	Evidence	Scope
+CG-A17f-PR01	PR	Exact case prefix continuation	test_full_resume	2 epochs
+CG-A17f-PR02	PR	No duplicate compute after committed compute	test_restart_after_compute	Query-only continuation
+CG-A17f-PR03	PR	Actual process loss after reserve recoverable	test_real_process_loss_after_reserve	SIGKILL after reserve not during worker
+CG-A17f-PR04	PR	Pending register reconciliation	test_pending_register_reconcile	Injected error before finish
+CG-A17f-PR05	PR	Staged report idempotent finalization	test_staged_report_recovery	Exact reconstructed report
+CG-A17f-PR06	PR	Detached proof replay compatible	test_export_fresh_replay; A17f_gui.log	Fresh dual replay
+CG-A17f-PR07	PR	5 final mathematical digests intervals and budgets equal	A17f_MEASUREMENTS.json	Paired synthetic suite
+CG-A17f-NR01	NR	Stale pins and invalid step rejected	test_stale_session; test_wrong_action	Trusted local clients
+CG-A17f-NR02	NR	Wrong compute profile rejected	test_wrong_profile	Historical direct API still callable
+CG-A17f-NR03	NR	Partial report conflict fails closed	test_staged_report_conflict	No overwrite
+CG-A17f-NR04	NR	Abandon retains complete case charge	test_no_refund	No automatic retry
+CG-A17f-NR05	NR	Additional validation overhead	A17f_MEASUREMENTS.json	Median paired 16.75 percent
+CG-A17f-NR06	NR	Initial screenshot tool missing X11 delegate	A17f_AUDIT.md	Corrected to Pillow
+CG-A17f-NR07	NR	No automatic recovery of RUNNING or partial genesis	A17f_README.md	HOLD

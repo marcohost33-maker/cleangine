@@ -1,0 +1,25 @@
+test_all_24_archives (test_a14.TestA14.test_all_24_archives) ... ok
+test_axis_mixed_geometrically_valid (test_a14.TestA14.test_axis_mixed_geometrically_valid) ... ok
+test_bounded_gate (test_a14.TestA14.test_bounded_gate) ... ok
+test_diagonal_boundary (test_a14.TestA14.test_diagonal_boundary) ... ok
+test_dyadic_geometry (test_a14.TestA14.test_dyadic_geometry) ... ok
+test_false_coupled (test_a14.TestA14.test_false_coupled) ... ok
+test_gram_controls_exact (test_a14.TestA14.test_gram_controls_exact) ... ok
+test_independent_controls (test_a14.TestA14.test_independent_controls) ... ok
+test_invalid_basis (test_a14.TestA14.test_invalid_basis) ... ok
+test_invalid_factor (test_a14.TestA14.test_invalid_factor) ... ok
+test_invalid_interval (test_a14.TestA14.test_invalid_interval) ... ok
+test_jordan (test_a14.TestA14.test_jordan) ... ok
+test_ldl_differential (test_a14.TestA14.test_ldl_differential) ... ok
+test_ldl_integer_and_invalid (test_a14.TestA14.test_ldl_integer_and_invalid) ... ok
+test_normalized_complex_polynomial (test_a14.TestA14.test_normalized_complex_polynomial) ... ok
+test_overlap_and_cover (test_a14.TestA14.test_overlap_and_cover) ... ok
+test_real_histories (test_a14.TestA14.test_real_histories) ... ok
+test_refinement (test_a14.TestA14.test_refinement) ... ok
+test_sqrt_brackets (test_a14.TestA14.test_sqrt_brackets) ... ok
+test_vector (test_a14.TestA14.test_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 5.113s
+
+OK

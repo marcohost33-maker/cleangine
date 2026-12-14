@@ -1,0 +1,86 @@
+{
+  "cpu": 0,
+  "median_ms": {
+    "old": 11.157706,
+    "new": 12.003655,
+    "reference": 55.190842
+  },
+  "paired_new_over_old": 1.126553071301358,
+  "paired_reference_over_new": 4.583165717698137,
+  "norm_summary": {
+    "cases": 80,
+    "frobenius_accepted": 36,
+    "exact_accepted": 47,
+    "methods": {
+      "FROBENIUS_UPPER": 36,
+      "ROW_COLUMN_LOWER": 27,
+      "EXACT_HERMITIAN_PSD": 7,
+      "GRAM_GERSHGORIN_UPPER": 10
+    }
+  },
+  "real_example": {
+    "case_ms": [
+      2453.449488,
+      1878.49063
+    ],
+    "inspect_ms": 30.249492,
+    "old": [
+      {
+        "id": "case-01",
+        "epsilon": "1/4",
+        "raw": [
+          "9",
+          "36"
+        ],
+        "derived": [
+          "9",
+          "36"
+        ],
+        "unknown": "27",
+        "gain": "0"
+      },
+      {
+        "id": "case-02",
+        "epsilon": "1/2",
+        "raw": [
+          "0",
+          "36"
+        ],
+        "derived": [
+          "0",
+          "36"
+        ],
+        "unknown": "36",
+        "gain": "0"
+      }
+    ],
+    "new": [
+      {
+        "id": "case-01",
+        "raw": [
+          "9",
+          "36"
+        ],
+        "derived": [
+          "9",
+          "36"
+        ],
+        "unknown": "27",
+        "gain": "0"
+      },
+      {
+        "id": "case-02",
+        "raw": [
+          "0",
+          "36"
+        ],
+        "derived": [
+          "9",
+          "36"
+        ],
+        "unknown": "27",
+        "gain": "9"
+      }
+    ]
+  }
+}

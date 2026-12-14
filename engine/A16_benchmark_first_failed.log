@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/mnt/data/CG_Assurance_A16/benchmark_a16.py", line 35, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/CG_Assurance_A16/benchmark_a16.py", line 19, in main
+    z=S.init(p,key,cp,T)
+  File "/mnt/data/CG_Assurance_A16/a15c_store.py", line 113, in init
+    claim=canonical(load(B.regular_read(claim_path,MAX_INPUT)));need(len(claim)<=MAX_INPUT,'CLAIM_SIZE');J.A9.admission(load(claim),256);total=J.limits(total)
+                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A16/a15b_replay.py", line 55, in regular_read
+    fd=os.open(path,os.O_RDONLY|os.O_NONBLOCK)
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/CG_Assurance_A16/examples/grcar-4.json'

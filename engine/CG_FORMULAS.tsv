@@ -1,0 +1,31 @@
+ID	Formula_or_algorithm	Expression_or_rule	Scope_and_assumptions	Implementation_or_evidence
+CG-F01	Closed pseudospectrum	Lambda_eps(A)={z:sigma_min(zI-A)<=eps}	eps>=0; Euclidean spectral norm; exact finite matrix	cg_math.py; cg_verify.py
+CG-F02	Gram criterion	H(z)=(zI-A)^*(zI-A)-eps^2 I; z inside iff H not positive definite	Hermitian H; boundary belongs inside	cg_verify.py
+CG-F03	Cached Gram	H=A^*A-conj(z)A-zA^*+(abs(z)^2-eps^2)I	After A^*A precompute O(n^2) matrix formation, not total solver complexity	cg_generate.py; A5
+CG-F04	Realification	R(A)=[[Re A,-Im A],[Im A,Re A]]; R(A^*)=R(A)^T	Alternative consistent sign convention valid; never omit minus	cg_verify.py
+CG-F05	Bareiss	B_ij'=(p B_ij-B_ik B_kj)/p_prev	Exact division for integer matrix, positive pivots for symmetric PD criterion	cg_verify.py
+CG-F06	Schur PD	H positive definite iff p>0 and Schur complement positive definite	Hermitian; recursive pivot; dimension and budgets explicit	cg_math.py
+CG-F07	Jordan disk	r^2=eps^2+eps|b| for 2x2 equal diagonal triangular Jordan family	Closed disk including eps=0; not higher Jordan blocks	geometry.py; cg_verify.py
+CG-F08	Clipped Jordan reference	A=17*pi/4-17*atan(1/4)/4+1=13.310609459467...; excluded segment 0.041159318289...	A=[[-1,8],[0,-1]], eps=1/2, D=[-3,3]^2	geometry.py; historical oracle
+CG-F09	Disk containment	Each signed distance d to rectangle edge >=0 and d^2>=r^2; strict d>0 and d^2>r^2	Check sign, nonnegative radius squared and ordered rectangle	math_rules.py
+CG-F10	Area enclosure	L=A_inside; U=L+A_unknown=A_D-A_outside; u=(U-L)/A_D	Full nonoverlapping partition except measure-zero boundaries; positive area	cg_verify.py; grid_verify.py; a8_verify.py
+CG-F11	Midpoint error bound	|A_true-(L+U)/2|<=(U-L)/2	Only with valid area enclosure; not error against uncut disk	Revision3 audit
+CG-F12	Diagonal distance extremes	d_near^2=sum(max(l_i-c_i,c_i-h_i,0)^2); d_far^2=sum(max((l_i-c_i)^2,(h_i-c_i)^2))	Ordered rectangle; exact rational coordinates	cg_verify.py
+CG-F13	Fixed witness	||v||^2>0 and max_corner ||(zI-A)v||^2<=eps^2||v||^2	Convex squared norm; fixed nonzero v	cg_verify.py
+CG-F14	Affine outside bound	H_corner-r_cell^2 I positive definite for every corner; r_cell^2=(dx^2+dy^2)/4	Bilinear interpolation error bounded by r_cell^2; strict PD	cg_verify.py
+CG-F15	Matrix Bernstein	H=sum w_ij H_ij; weights>=0,sum=1; each control PD implies H PD	Sufficient only; exact controls	cg_verify.py; A3/A5
+CG-F16	Polynomial witness	v(z)=sum v_j z^j; r(z)=(zI-A)v(z); H>=||r||^2, 0<L<=||v||^2; H<=eps^2 L	Conservative factor/Taylor bounds; exact orthogonal basis optional	poly_cert.py; poly_generate.py
+CG-F17	Coupled margin	m(z)=eps^2||v(z)||^2-||r(z)||^2; min Bernstein coeff>0 => v(z) nonzero and INSIDE	Strict sufficient; zero margin alone insufficient; candidate bank not exhaustive	coupled_bernstein.py; a8_reference.py
+CG-F18	Power to Bernstein	b_k=sum_{j<=k} a_j binom(k,j)/binom(m,j) after affine map to [0,1]; tensor product in 2D	Degree >= polynomial degree; exact rational arithmetic	a8_reference.py; coupled_bernstein.py
+CG-F19	Dyadic de Casteljau	c_i^(r)=c_i^(r-1)+c_(i+1)^(r-1); scale each edge by 2^(m-r)	Positive scaling preserves signs; homogeneous integer representation	coupled_bernstein.py
+CG-F20	Ritz Frobenius bound	||P-Q||_F^2<=min(2min(k,n-k),2||HV-V(V^*HV)||_F^2/delta^2)	Hermitian H; V orthonormal; invariant Q equal rank; certified separation delta>0	math_rules.py; historical LE24-F16 already squared
+CG-F21	Sturm endpoint convention	N_(a,b]=V(a)-V(b); N_(a,b)=V(a)-V(b)-1{p(b)=0}	Square-free polynomial or correctly reduced chain; a<b; no multiplicity claim	Claude V04 historical; full fresh run timeout in A4
+CG-F22	Kreiss lower point bound	K(A)^2 >= (Re z)^2 ||v||^2 / ||(zI-A)v||^2	Re z>0; invertible resolvent; nonzero v; no global maximum	kreiss.py; A5
+CG-F23	Pareto recursion	F(C,k)=min over stop or both axes and admissible child leaf counts; add unknown and inside masses	Fixed dyadic policy/depth/budget/bank; completeness of map required	a4.py; a7_verify.py
+CG-F24	Tie break	For exact leaf count: minimize UNKNOWN, maximize INSIDE, minimize preorder code; prune dominated leaf counts	Determinism not better area accuracy; different tie policy needs version	a4.py
+CG-F25	Quality vs Efficiency	Quality=min unknown then deterministic tie; Efficiency=min leaves meeting u<=tau	Return both; no quality regression at completion	a7_verify.py
+CG-F26	Semantic and proof identity	H_proof=SHA256(canonical bytes); H_sem=SHA256(domain separator+canonical claim/tags or front)	Semantic profile scoped; not origin, no blanket equivalence across profiles	a5_assure.py; a7_verify.py; a8_verify.py
+CG-F27	Rational basis recovery	alpha=trace(A)/n; N=A-alpha I; q1 in ker N; normalize rational Gram-Schmidt on N^T q_i	Real rational rank n-1, exact rational square roots; Q^TQ=I, Q^TNQ upper bidiagonal with nonzero superdiagonal	a8_basis.py
+CG-F28	Anytime bound	Refine only UNKNOWN; L nondecreasing, U nonincreasing; count unique cell probes<=limit	Final leaf soundness separate from scheduling; not Pareto optimal	a8_anytime.py; a8_verify.py
+CG-F29	Benchmark rates	classified=1-u; speed ratio=t_baseline/t_candidate; paired median plus sample count	Same claim, explicit policy, compute budget and measured scope; no timing extrapolation	benchmark_a8.py; repeat_a8.py
+CG-F30	Release gate	RELEASE requires exact subject AND complete local/target tests AND formal/native qualification if required AND owner approval	Project governance; all current releases HOLD	All receipts; 007acc2 README

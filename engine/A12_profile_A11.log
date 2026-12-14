@@ -1,0 +1,44 @@
+a11 cd1e4ec711073f5374f133168fc4cb23c39618ffbfd5000ffd4ffc3448541c83 {'method_calls': 1194220, 'limit': 20000000, 'bit_bound_limit': 8192, 'peak_conservative_bits': 611, 'scope': 'FRACTION_AND_SELECTED_INTEGER_KERNELS'}
+         32879966 function calls (32845849 primitive calls) in 12.816 seconds
+
+   Ordered by: cumulative time
+   List reduced from 250 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   12.855   12.855 /mnt/data/CG_Assurance_A12/a9_search.py:6(generate)
+       17    0.001    0.000   11.877    0.699 /mnt/data/CG_Assurance_A12/a9_search.py:13(classify)
+   798290    1.515    0.000   11.157    0.000 /mnt/data/CG_Assurance_A12/a10_arithmetic.py:42(wrapped)
+      128    0.004    0.000    6.250    0.049 /mnt/data/CG_Assurance_A12/coupled_bernstein.py:76(prove)
+10704/5472    0.049    0.000    6.186    0.001 {built-in method builtins.sum}
+    94/81    0.002    0.000    5.322    0.066 /mnt/data/CG_Assurance_A12/coupled_bernstein.py:62(controls)
+  2522893    3.071    0.000    5.044    0.000 /mnt/data/CG_Assurance_A12/a10_arithmetic.py:19(pair)
+    53256    0.148    0.000    4.698    0.000 /mnt/data/CG_Assurance_A12/poly_cert.py:12(mul)
+      129    0.002    0.000    4.673    0.036 /mnt/data/CG_Assurance_A12/poly_cert.py:88(prove)
+        8    0.005    0.001    4.597    0.575 /mnt/data/CG_Assurance_A12/coupled_bernstein.py:41(root_controls)
+   798290    0.865    0.000    4.191    0.000 /mnt/data/CG_Assurance_A12/a10_arithmetic.py:24(bound)
+     2064    0.027    0.000    4.154    0.002 /mnt/data/CG_Assurance_A12/poly_cert.py:51(bounds)
+        8    0.066    0.008    3.423    0.428 /mnt/data/CG_Assurance_A12/coupled_bernstein.py:12(margin_power)
+   705500    0.565    0.000    2.875    0.000 /usr/lib/python3.13/fractions.py:663(forward)
+     5114    0.033    0.000    2.736    0.001 /mnt/data/CG_Assurance_A12/poly_cert.py:15(cs)
+    18354    0.022    0.000    1.780    0.000 /mnt/data/CG_Assurance_A12/poly_cert.py:61(<genexpr>)
+    33376    0.033    0.000    1.370    0.000 /mnt/data/CG_Assurance_A12/poly_cert.py:14(sm)
+  4808567    0.710    0.000    1.043    0.000 {built-in method builtins.isinstance}
+        1    0.002    0.002    0.964    0.964 /mnt/data/CG_Assurance_A12/poly_generate.py:20(candidates)
+   165308    0.267    0.000    0.962    0.000 /mnt/data/CG_Assurance_A12/a10_arithmetic.py:50(construct)
+       17    0.000    0.000    0.953    0.056 /mnt/data/CG_Assurance_A12/cg_generate.py:58(classify)
+     2048    0.009    0.000    0.859    0.000 /mnt/data/CG_Assurance_A12/coupled_bernstein.py:80(evaluate)
+   372233    0.404    0.000    0.798    0.000 /usr/lib/python3.13/fractions.py:792(_mul)
+     2277    0.006    0.000    0.783    0.000 /mnt/data/CG_Assurance_A12/poly_cert.py:40(dist2)
+    10328    0.031    0.000    0.781    0.000 /mnt/data/CG_Assurance_A12/cg_math.py:40(__mul__)
+3149362/3120682    0.598    0.000    0.761    0.000 {built-in method builtins.max}
+       86    0.005    0.000    0.708    0.008 /mnt/data/CG_Assurance_A12/coupled_bernstein.py:58(subdivide)
+     1462    0.094    0.000    0.701    0.000 /mnt/data/CG_Assurance_A12/a10_integer.py:39(half)
+  5125520    0.661    0.000    0.661    0.000 {method 'bit_length' of 'int' objects}
+       16    0.004    0.000    0.631    0.039 /mnt/data/CG_Assurance_A12/poly_cert.py:74(residual)
+  1194220    0.454    0.000    0.626    0.000 /mnt/data/CG_Assurance_A12/a10_arithmetic.py:13(charge)
+   198832    0.194    0.000    0.577    0.000 /mnt/data/CG_Assurance_A12/a10_integer.py:10(add)
+     1260    0.002    0.000    0.563    0.000 /mnt/data/CG_Assurance_A12/coupled_bernstein.py:60(<genexpr>)
+   769915    0.393    0.000    0.539    0.000 /usr/lib/python3.13/fractions.py:334(_from_coprime_ints)
+        8    0.000    0.000    0.458    0.057 /mnt/data/CG_Assurance_A12/poly_cert.py:80(_prepared)
+
+

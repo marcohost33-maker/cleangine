@@ -1,0 +1,27 @@
+[
+  {
+    "version": "A16",
+    "entries": 504,
+    "sha256": "35c976cd1c0fd506f581b39c84f95dc2642b0da887b38b50317572583495d599"
+  },
+  {
+    "version": "A16b",
+    "entries": 520,
+    "sha256": "ab0415d6e7067a7d0fddb7d6dd68ef6afd41f62317c519d0b916d6a02f0bd899"
+  },
+  {
+    "version": "A16c",
+    "entries": 537,
+    "sha256": "48e9e8db95124d46dceca359eb3056cd705094f55e390e9055d19e956c3d8c7e"
+  },
+  {
+    "version": "A16d",
+    "entries": 552,
+    "sha256": "ada064592521273c7f15ada285a8afd97f475814e38b7bb0d707de57ace4c801"
+  },
+  {
+    "version": "A17",
+    "entries": 574,
+    "sha256": "95b33d17a262c9397d13e47cf17d784f0a4fda080652b741890e18553a80e374"
+  }
+]

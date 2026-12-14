@@ -1,0 +1,11 @@
+id	kind	finding	evidence	boundary
+A12-P01	PR	Denominator-cleared margin with conjugate symmetry	a12_poly.py; test_a12.py	Exact reference equality on 54 cases
+A12-P02	PR	Metered GMP tensor contraction	native/tensor.cpp; A12_tensor.jsonl	Selected operations only
+A12-P03	PR	Independent existing A8 replay preserved	a12_worker.py; a9_partition.py	Common input/preparation code remains
+A12-P04	PR	Byte-identical full certificates	A12_bench*.jsonl; A12_repeat_companion8.jsonl	31 paired runs, same workload
+A12-P05	PR	Persistent runtime binding and resume	test_runner_resume	Linux local trusted writer
+A12-N01	NR	Small native tensor may be slower	A12_tensor.jsonl	Fixed synthetic fixtures
+A12-N02	NR	Separate norm bounds now dominate hard generator profile	A12_profile_A12.log	Diagnostic not timing benchmark
+A12-N03	NR	Routing threshold not calibrated broadly	a12_poly.py	Heuristic n>=9
+A12-N04	NR	FLINT and Lean still unqualified	A12_regression_A11.log	FLINT skipped; formal NOT_RUN
+A12-N05	NR	No complete native metering or deployment qualification	A12_AUDIT.md	RELEASE HOLD

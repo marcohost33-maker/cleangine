@@ -1,0 +1,16 @@
+id	kind	finding	evidence	status_or_limit
+CG-A8-P01	PR	Separate real-polynomial Horner and convolution independently reconstruct coupled Bernstein controls	test_reference_all_archived; test_direct_coefficients	90 archived states plus 30 coefficient comparisons; shared basis/parser/degree contract; Lean NOT_RUN
+CG-A8-P02	PR	Deterministic probe-budget adaptive heuristic with nested area intervals	a8_anytime.py; test_prefix	Work unit is unique rectangle classification, not time or memory guarantee; no optimality
+CG-A8-P03	PR	Independent final partition verification rejects missing, overlapping or duplicate leaf, false proof, wrong interval	a8_verify.py; test_a8.py	Soundness only; scheduling and work count not attested
+CG-A8-P04	PR	Recover rational orthogonal Jordan-chain basis from matrix alone	a8_basis.py; test_auto_basis	Four Householder fixtures; no generic Schur or arbitrary rational normalization claim
+CG-A8-P05	PR	24-case comparison with 17 and 65 probes	A8_MEASUREMENTS.json; proofs_a8	48 verified certificates; 65 probes matches A7 in 21/24, inferior 3/24; A7 time historical
+CG-A8-P06	PR	Fresh alternating A7/A8 paired timings	repeat_a8.py; A8_paired_companion4.jsonl; A8_paired_householder8.jsonl	5 pairs and 2 pairs respectively; small n; process startup excluded
+CG-A8-P07	PR	Separate local two-worker runner and common deadline	run_a8.py; test_runner	Trusted local processes; no OS sandbox; timeout does not yield partial verified receipt
+CG-A8-N01	NR	A7 full-map replay shares coupled polynomial proof kernel with generator	a7_generate.py; a7_verify.py; A8 reference	Mitigated for A8 coupled leaf proofs and 90 archived A7 states; full A7 policy not replaced
+CG-A8-N02	NR	Heuristic can miss best Pareto tree	A8_MEASUREMENTS.json; grcar-4, kahan-3, kahan-4	Keep A7 optimal mode; no global or policy optimality in A8
+CG-A8-N03	NR	Work counter is not runtime/bit-growth budget and generator telemetry is not independently attested	a8_verify.py receipt; code review	Trace consistency checked, actual resource use not certified
+CG-A8-N04	NR	Rational basis recovery only for certified real Jordan-chain special case	test_non_jordan_basis_declines; test_irrational_normalization_declines	General basis search remains open
+CG-A8-N05	NR	Initial combined timing command exceeded outer deadline	partial stdout; separate JSONL reruns	Discard incomplete batch, use 7 persisted completed pairs only
+CG-A8-N06	NR	Native FLINT, Lean, original R30 and platform/hardware remain unavailable	local module check and history	NOT_RUN / RELEASE HOLD
+CG-A8-M01	METHOD	Separate bounded heuristic from complete DP and replay, record monotone trace	a8_anytime.py; a8_verify.py	Do not substitute heuristic for proof of optimality
+CG-A8-M02	METHOD	Read original archives, preserve evidence and hash deduplicate code inventory	A7_SHA256SUMS.txt; CG_CODE_INVENTORY.tsv	Integrity not origin or authority

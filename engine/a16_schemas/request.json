@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-request-v1"
+        },
+        "consumer": {
+          "const": "research-engine"
+        },
+        "operation": {
+          "const": "area_interval"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "consumer",
+        "operation",
+        "claim_sha256",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-request-v1"
+        },
+        "consumer": {
+          "const": "q-forge"
+        },
+        "operation": {
+          "const": "window_interval"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "window": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "maxLength": 48
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": [
+            "window"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "consumer",
+        "operation",
+        "claim_sha256",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-request-v1"
+        },
+        "consumer": {
+          "const": "liouscope"
+        },
+        "operation": {
+          "const": "point_resolvent"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "point": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                "maxLength": 48
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "point"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "consumer",
+        "operation",
+        "claim_sha256",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-request-v1"
+        },
+        "consumer": {
+          "const": "validator-engine"
+        },
+        "operation": {
+          "const": "evidence"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "consumer",
+        "operation",
+        "claim_sha256",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "cg-a16-request-v1"
+        },
+        "consumer": {
+          "const": "3d-factory"
+        },
+        "operation": {
+          "const": "partition"
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "consumer",
+        "operation",
+        "claim_sha256",
+        "params"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+id	formula_method	statement	implementation	boundary
+CG-F43	Exact spectral threshold	g>=0 AND g^2 I-D*D PSD iff ||D||_2<=g	a17e_transfer.py	D=B-A same dimension
+CG-F44	Cross-matrix inclusion	g=eps_B-eps_A, threshold true => Lambda_A subset Lambda_B	a17e_transfer.py	Closed 2-norm epsilon sets
+CG-F45	Hermitian Schur PSD	p>0: H_rest-H_col H_row/p; p=0 requires zero row; p<0 rejects	a17e_transfer.py	Exact rational complex
+CG-F46	PSD coefficient oracle	det(tI+H) all coefficients nonnegative iff Hermitian H PSD	a17e_reference.py	Realification exact reference
+CG-F47	Advisory opportunity	(U-L)/reserved_probes	a17e_transfer.py	Maximum possible reduction not expected gain
+CG-M33	Proof-only evidence export	Claim and job bytes pinned; manifest last; fresh dual replay	a17e_evidence.py	No key or historical authority auth
+CG-M34	Completed-case reconciliation	External report and register pins; verify before terminal write	a17e_transfer.py	No retry/refund; reserved only

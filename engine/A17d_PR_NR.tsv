@@ -1,0 +1,10 @@
+id	kind	finding	evidence	boundary
+CG-A17D-P01	PR	Persistent case-level reservation across experiment restarts	test_real_resume; test_abandon_no_refund	No intra-case resume; no refund
+CG-A17D-P02	PR	External expected head and HMAC authenticate workspace metadata	test_stale; test_wrong_key; test_tamper_state	Trusted local key and newest pin required
+CG-A17D-P03	PR	Full case report bound to exact stored authority query receipt	test_scope_receipt_binding; test_report_tamper	Stored evidence, not fresh math replay
+CG-A17D-P04	PR	Exact benchmark equivalence across two-case workflows	A17d_MEASUREMENTS.json	Five paired local observations only
+CG-A17D-N01	NR	A17c report accepts modified previous-commit flag with recomputed own hashes	test_report_tamper and test_scope_receipt_binding	Not a math counterexample; A17c documented historical scope; A17d rejects unbound receipt
+CG-A17D-N02	NR	A17c whole-experiment plan has no persistent cross-case ledger	A17c run; A17d workspace	Fixed for cooperating A17d entrypoint only
+CG-A17D-N03	NR	Incomplete case cannot safely be replayed without explicit reconciliation	test_no_retry_partial_directory	Reserve remains; abandon explicitly; no automatic case retry
+CG-A17D-N04	NR	Supervisor and repeated inspection not globally budgeted	Source inspection	Open production gate
+CG-A17D-N05	NR	Formal Lean and FLINT unavailable	Tool inventory	NOT_RUN; no formal assurance claim

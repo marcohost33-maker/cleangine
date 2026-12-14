@@ -1,0 +1,76 @@
+{
+  "full": {
+    "pairs": 24,
+    "exact": 24,
+    "a12_median_ms": 565.994678,
+    "a13_median_ms": 491.4097905,
+    "median_paired_speedup": 1.1726916138070003,
+    "faster": 23,
+    "generator_a12_median_calls": 198763.5,
+    "generator_a13_median_calls": 155825.5,
+    "same_verifier_meter": 24,
+    "norm": {
+      "cache_hits": 14445,
+      "cache_misses": 7417,
+      "distance_hits": 7673,
+      "distance_misses": 1134,
+      "factor_calls": 3544,
+      "taylor_calls": 3873
+    },
+    "max_a13_generator_peak_bound_bits": 762
+  },
+  "hard": {
+    "pairs": 8,
+    "exact": 8,
+    "a12_median_ms": 541.2152925,
+    "a13_median_ms": 462.67757400000005,
+    "median_paired_speedup": 1.1617550164285302,
+    "faster": 8,
+    "generator_a12_median_calls": 196564.5,
+    "generator_a13_median_calls": 167037.5,
+    "same_verifier_meter": 8,
+    "norm": {
+      "cache_hits": 5346,
+      "cache_misses": 2662,
+      "distance_hits": 3315,
+      "distance_misses": 558,
+      "factor_calls": 1523,
+      "taylor_calls": 1139
+    },
+    "max_a13_generator_peak_bound_bits": 611
+  },
+  "repeat_companion8": {
+    "pairs": 7,
+    "exact": 7,
+    "a12_median_ms": 1598.877961,
+    "a13_median_ms": 1115.678524,
+    "median_paired_speedup": 1.4260389312647557,
+    "faster": 7,
+    "generator_a12_median_calls": 937526,
+    "generator_a13_median_calls": 826823,
+    "same_verifier_meter": 7,
+    "norm": {
+      "cache_hits": 6986,
+      "cache_misses": 7462,
+      "distance_hits": 8484,
+      "distance_misses": 1183,
+      "factor_calls": 2716,
+      "taylor_calls": 4746
+    },
+    "max_a13_generator_peak_bound_bits": 611
+  },
+  "repeat_note": "Initial combined command timed out after 4 complete repeat pairs; three further pairs in a new command, pair order restarts; no incomplete pair counted.",
+  "test_methods": 14,
+  "regression_a12": 14,
+  "a12_manifest_entries": 377,
+  "taylor_differentials": 180,
+  "factor_differentials": 120,
+  "exact_point_samples": 450,
+  "sqrt_differentials": 256,
+  "fixture_witnesses": 42,
+  "fixture_component_bound_comparisons": 500,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "cpu_affinity": 0,
+  "release": "HOLD"
+}

@@ -1,0 +1,24 @@
+/usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=28851) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+======================================================================
+ERROR: test_two_authority_copies_can_fork (test_a16c.Authority.test_two_authority_copies_can_fork)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/CG_Assurance_A16c/test_a16c.py", line 125, in test_two_authority_copies_can_fork
+    other=self.d/'other';shutil.copyfile(self.p,other);self.reserve('replay',REPLAY);v=X.abandon(self.p,K,self.z['head']);w=X.reserve(other,K,self.done['head'],'query',self.query_args());w=X.abandon(other,K,w['head']);self.assertNotEqual(v['head'],w['head']);self.assertEqual(v['sequence'],w['sequence'])
+                                                                                                                                                                        ~~~~~~~~~~~~~~~^^
+  File "/mnt/data/CG_Assurance_A16c/test_a16c.py", line 33, in query_args
+    with X.tx(self.p) as db:s,_,_,_=X.fetch(db,K,self.z['head'])
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A16c/a16c_authority.py", line 120, in fetch
+    raw,b,h=db.execute('SELECT meta,image,head FROM authority WHERE id=1').fetchone();s=load(raw,META);need(hmac.compare_digest(ident(key,s),S.B.pin(h)),'AUTHORITY_HMAC');need(hmac.compare_digest(expected,h),'STALE_AUTHORITY_HEAD');ready=validate(s,b);return s,b,h,ready
+                                                                                                                                                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A16c/cg_contract.py", line 10, in need
+    if not ok: raise Invalid(reason)
+               ^^^^^^^^^^^^^^^^^^^^^
+cg_contract.Invalid: STALE_AUTHORITY_HEAD
+
+----------------------------------------------------------------------
+Ran 32 tests in 8.046s
+
+FAILED (errors=1)

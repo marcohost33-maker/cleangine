@@ -1,0 +1,107 @@
+{
+  "paired_reads": 33,
+  "matching": 33,
+  "real_stores": 3,
+  "epochs_each": 2,
+  "adapter_calls": 15,
+  "cpu_affinity": [
+    0
+  ],
+  "case_results": {
+    "companion-4": {
+      "pairs": 11,
+      "a15c_median_ms": 1.388821,
+      "a16_median_ms": 5.559144,
+      "paired_overhead_median": 3.9288302507619646
+    },
+    "grcar-4": {
+      "pairs": 11,
+      "a15c_median_ms": 1.545335,
+      "a16_median_ms": 5.439929,
+      "paired_overhead_median": 3.475160594859403
+    },
+    "diagonal": {
+      "pairs": 11,
+      "a15c_median_ms": 1.31192,
+      "a16_median_ms": 4.838392,
+      "paired_overhead_median": 3.6035352689988596
+    }
+  },
+  "adapter_latency_single_observation": [
+    {
+      "case": "companion-4",
+      "consumer": "research-engine",
+      "ms": 7.156902
+    },
+    {
+      "case": "companion-4",
+      "consumer": "q-forge",
+      "ms": 5.740735
+    },
+    {
+      "case": "companion-4",
+      "consumer": "liouscope",
+      "ms": 4.989507
+    },
+    {
+      "case": "companion-4",
+      "consumer": "validator-engine",
+      "ms": 5.276783
+    },
+    {
+      "case": "companion-4",
+      "consumer": "3d-factory",
+      "ms": 5.640073
+    },
+    {
+      "case": "grcar-4",
+      "consumer": "research-engine",
+      "ms": 6.037653
+    },
+    {
+      "case": "grcar-4",
+      "consumer": "q-forge",
+      "ms": 4.9789
+    },
+    {
+      "case": "grcar-4",
+      "consumer": "liouscope",
+      "ms": 6.437859
+    },
+    {
+      "case": "grcar-4",
+      "consumer": "validator-engine",
+      "ms": 5.111248
+    },
+    {
+      "case": "grcar-4",
+      "consumer": "3d-factory",
+      "ms": 5.210849
+    },
+    {
+      "case": "diagonal",
+      "consumer": "research-engine",
+      "ms": 5.557416
+    },
+    {
+      "case": "diagonal",
+      "consumer": "q-forge",
+      "ms": 7.086653
+    },
+    {
+      "case": "diagonal",
+      "consumer": "liouscope",
+      "ms": 9.79537
+    },
+    {
+      "case": "diagonal",
+      "consumer": "validator-engine",
+      "ms": 4.474147
+    },
+    {
+      "case": "diagonal",
+      "consumer": "3d-factory",
+      "ms": 4.680743
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+/usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=30608) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+======================================================================
+FAIL: test_activate_continue (test_a16d.Recovery.test_activate_continue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/CG_Assurance_A16d/test_a16d.py", line 37, in test_activate_continue
+    r=self.backup();z=self.activate(r);self.assertNotIn('error',z);self.assertEqual(z['generation'],1);self.assertEqual(D.digest(self.b),D.digest(self.dst));self.assertEqual(z['reserved']['calls'],2);self.op('reserve',ARGS);self.op('perform');self.assertEqual(self.z['authority']['status'],'COMMITTED');self.assertEqual(X.status(self.p,K,self.done['head']),self.done)
+                                                                                                                                                                                                                                                                                                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sch[855 chars]HOLD'} != {'sch[855 chars]HOLD', 'receipt': {'view': {'schema': 'cg-a15c[2459 chars]AY'}}
+Diff is 5680 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_full_ledger (test_a16d.Recovery.test_full_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/CG_Assurance_A16d/test_a16d.py", line 35, in test_full_ledger
+    r=self.backup();self.assertEqual(r['authority'],self.done);self.assertEqual(r['math'],'FRESH_DUAL_REPLAY');self.assertEqual(X.status(self.b,K,self.done['head']),self.done);self.assertNotEqual(self.done['reserved'],self.done['inner_reserved'])
+                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'sch[855 chars]HOLD'} != {'sch[855 chars]HOLD', 'receipt': {'view': {'schema': 'cg-a15c[2459 chars]AY'}}
+Diff is 5680 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 18 tests in 5.705s
+
+FAILED (failures=2)

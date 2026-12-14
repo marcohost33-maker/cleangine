@@ -1,0 +1,205 @@
+{
+  "sqlite": "3.46.1",
+  "python": "3.13.5",
+  "cpu_affinity": 0,
+  "maintenance": [
+    {
+      "epochs": 0,
+      "repeat": 0,
+      "backup_ms": 14.302906,
+      "restore_ms": 4.31264,
+      "bytes": 8192,
+      "state_equal": true,
+      "bytes_equal": true,
+      "math": "NO_SNAPSHOT",
+      "replay_cpu_us": null
+    },
+    {
+      "epochs": 0,
+      "repeat": 1,
+      "backup_ms": 27.761153,
+      "restore_ms": 5.40918,
+      "bytes": 8192,
+      "state_equal": true,
+      "bytes_equal": true,
+      "math": "NO_SNAPSHOT",
+      "replay_cpu_us": null
+    },
+    {
+      "epochs": 0,
+      "repeat": 2,
+      "backup_ms": 14.789817,
+      "restore_ms": 5.95961,
+      "bytes": 8192,
+      "state_equal": true,
+      "bytes_equal": true,
+      "math": "NO_SNAPSHOT",
+      "replay_cpu_us": null
+    },
+    {
+      "epochs": 1,
+      "repeat": 0,
+      "backup_ms": 174.357926,
+      "restore_ms": 170.99316,
+      "bytes": 16384,
+      "state_equal": true,
+      "bytes_equal": true,
+      "math": "FRESH_DUAL_REPLAY",
+      "replay_cpu_us": 140967
+    },
+    {
+      "epochs": 1,
+      "repeat": 1,
+      "backup_ms": 175.563956,
+      "restore_ms": 176.392668,
+      "bytes": 16384,
+      "state_equal": true,
+      "bytes_equal": true,
+      "math": "FRESH_DUAL_REPLAY",
+      "replay_cpu_us": 150473
+    },
+    {
+      "epochs": 1,
+      "repeat": 2,
+      "backup_ms": 178.360275,
+      "restore_ms": 171.078237,
+      "bytes": 16384,
+      "state_equal": true,
+      "bytes_equal": true,
+      "math": "FRESH_DUAL_REPLAY",
+      "replay_cpu_us": 142930
+    },
+    {
+      "epochs": 2,
+      "repeat": 0,
+      "backup_ms": 664.698258,
+      "restore_ms": 381.258994,
+      "bytes": 40960,
+      "state_equal": true,
+      "bytes_equal": true,
+      "math": "FRESH_DUAL_REPLAY",
+      "replay_cpu_us": 553986
+    },
+    {
+      "epochs": 2,
+      "repeat": 1,
+      "backup_ms": 278.729946,
+      "restore_ms": 272.733916,
+      "bytes": 40960,
+      "state_equal": true,
+      "bytes_equal": true,
+      "math": "FRESH_DUAL_REPLAY",
+      "replay_cpu_us": 246389
+    },
+    {
+      "epochs": 2,
+      "repeat": 2,
+      "backup_ms": 278.829282,
+      "restore_ms": 376.34376,
+      "bytes": 40960,
+      "state_equal": true,
+      "bytes_equal": true,
+      "math": "FRESH_DUAL_REPLAY",
+      "replay_cpu_us": 246145
+    }
+  ],
+  "query": [
+    {
+      "repeat": 0,
+      "direct_ms": 10.823884,
+      "bounded_ms": 165.889785,
+      "equal": true,
+      "worker_rss_kib": 102152,
+      "worker_cpu_us": 114492
+    },
+    {
+      "repeat": 1,
+      "direct_ms": 5.221752,
+      "bounded_ms": 166.027092,
+      "equal": true,
+      "worker_rss_kib": 102152,
+      "worker_cpu_us": 107758
+    },
+    {
+      "repeat": 2,
+      "direct_ms": 6.03094,
+      "bounded_ms": 166.091803,
+      "equal": true,
+      "worker_rss_kib": 102152,
+      "worker_cpu_us": 121707
+    },
+    {
+      "repeat": 3,
+      "direct_ms": 5.641955,
+      "bounded_ms": 165.001798,
+      "equal": true,
+      "worker_rss_kib": 102152,
+      "worker_cpu_us": 118583
+    },
+    {
+      "repeat": 4,
+      "direct_ms": 6.991914,
+      "bounded_ms": 164.932423,
+      "equal": true,
+      "worker_rss_kib": 102152,
+      "worker_cpu_us": 118164
+    },
+    {
+      "repeat": 5,
+      "direct_ms": 7.981034,
+      "bounded_ms": 170.459694,
+      "equal": true,
+      "worker_rss_kib": 102152,
+      "worker_cpu_us": 125411
+    },
+    {
+      "repeat": 6,
+      "direct_ms": 7.293389,
+      "bounded_ms": 167.434133,
+      "equal": true,
+      "worker_rss_kib": 102152,
+      "worker_cpu_us": 115669
+    },
+    {
+      "repeat": 7,
+      "direct_ms": 8.916442,
+      "bounded_ms": 165.796605,
+      "equal": true,
+      "worker_rss_kib": 102280,
+      "worker_cpu_us": 133767
+    },
+    {
+      "repeat": 8,
+      "direct_ms": 12.110279,
+      "bounded_ms": 216.671046,
+      "equal": true,
+      "worker_rss_kib": 102280,
+      "worker_cpu_us": 152282
+    }
+  ],
+  "maintenance_medians": {
+    "0": {
+      "backup_ms": 14.789817,
+      "restore_ms": 5.40918,
+      "bytes": 8192
+    },
+    "1": {
+      "backup_ms": 175.563956,
+      "restore_ms": 171.078237,
+      "bytes": 16384
+    },
+    "2": {
+      "backup_ms": 278.829282,
+      "restore_ms": 376.34376,
+      "bytes": 40960
+    }
+  },
+  "query_medians": {
+    "direct_ms": 7.293389,
+    "bounded_ms": 166.027092,
+    "worker_rss_kib": 102152,
+    "worker_cpu_us": 118583
+  },
+  "paired_query_overhead": 22.95697281469561,
+  "scope": "Single synthetic companion-4; no power-loss test; per-call maintenance"
+}

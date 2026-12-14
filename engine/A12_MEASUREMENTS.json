@@ -1,0 +1,105 @@
+{
+  "full": {
+    "pairs": 24,
+    "exact": 24,
+    "a11_median_ms": 644.2512745,
+    "a12_median_ms": 566.2838744999999,
+    "median_paired_speedup": 1.1241817023690963,
+    "faster": 20,
+    "native_tensor_calls": 72,
+    "python_tensor_calls": 12,
+    "generator_a11_median_calls": 213778.5,
+    "generator_a12_median_calls": 198763.5
+  },
+  "hard": {
+    "pairs": 8,
+    "exact": 8,
+    "a11_median_ms": 614.3910915,
+    "a12_median_ms": 514.2808975,
+    "median_paired_speedup": 1.1596006638184706,
+    "faster": 8,
+    "native_tensor_calls": 35,
+    "python_tensor_calls": 6,
+    "generator_a11_median_calls": 238560.5,
+    "generator_a12_median_calls": 196564.5
+  },
+  "repeat_companion8": {
+    "pairs": 7,
+    "exact": 7,
+    "a11_median_ms": 2098.003503,
+    "a12_median_ms": 1492.265468,
+    "median_paired_speedup": 1.3822159556473819,
+    "faster": 6,
+    "native_tensor_calls": 56,
+    "python_tensor_calls": 0,
+    "generator_a11_median_calls": 1194230,
+    "generator_a12_median_calls": 937526
+  },
+  "tensor": [
+    {
+      "n": 3,
+      "bits": 32,
+      "pairs": 31,
+      "python_us": 25.831,
+      "gmp_us": 31.893,
+      "median_paired_speedup": 0.7561119486137511
+    },
+    {
+      "n": 7,
+      "bits": 32,
+      "pairs": 31,
+      "python_us": 297.826,
+      "gmp_us": 165.588,
+      "median_paired_speedup": 1.8251654378284303
+    },
+    {
+      "n": 9,
+      "bits": 32,
+      "pairs": 31,
+      "python_us": 632.065,
+      "gmp_us": 362.629,
+      "median_paired_speedup": 1.7020246689295786
+    },
+    {
+      "n": 13,
+      "bits": 32,
+      "pairs": 31,
+      "python_us": 1774.535,
+      "gmp_us": 889.843,
+      "median_paired_speedup": 2.147764722201351
+    },
+    {
+      "n": 17,
+      "bits": 32,
+      "pairs": 31,
+      "python_us": 3879.602,
+      "gmp_us": 1730.87,
+      "median_paired_speedup": 2.310561468726662
+    },
+    {
+      "n": 17,
+      "bits": 128,
+      "pairs": 31,
+      "python_us": 5758.054,
+      "gmp_us": 2662.163,
+      "median_paired_speedup": 2.128532554785088
+    }
+  ],
+  "test_methods": 14,
+  "a11_regression_pass": 16,
+  "a11_flint_skip": 1,
+  "a11_manifest_entries": 351,
+  "coefficient_fixture_cases": 54,
+  "native_python_tensor_cases": 36,
+  "direct_tensor_oracles": 3,
+  "profile": {
+    "a11_calls": 1194220,
+    "a12_calls": 937516,
+    "a11_root_cumulative_s": 4.597,
+    "a11_bernstein_prove_cumulative_s": 6.25,
+    "a12_bernstein_prove_cumulative_s": 1.941,
+    "a12_separate_bounds_cumulative_s": 4.042,
+    "scope": "diagnostic profiling; not benchmark"
+  },
+  "release": "HOLD"
+}

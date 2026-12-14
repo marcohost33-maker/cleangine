@@ -1,0 +1,19 @@
+test_bounded_cache (test_a13.TestA13.test_bounded_cache) ... ok
+test_cache_key_is_box_and_roots (test_a13.TestA13.test_cache_key_is_box_and_roots) ... ok
+test_factor_exact (test_a13.TestA13.test_factor_exact) ... ok
+test_fixture_witnesses (test_a13.TestA13.test_fixture_witnesses) ... ok
+test_guarded_exact (test_a13.TestA13.test_guarded_exact) ... ok
+test_point_enclosure (test_a13.TestA13.test_point_enclosure) ... ok
+test_reject_bad_sqrt (test_a13.TestA13.test_reject_bad_sqrt) ... ok
+test_repeated_boundary_roots (test_a13.TestA13.test_repeated_boundary_roots) ... ok
+test_resume_and_separate_verifier (test_a13.TestA13.test_resume_and_separate_verifier) ... ok
+test_runtime_binding (test_a13.TestA13.test_runtime_binding) ... ok
+test_square_root_grid (test_a13.TestA13.test_square_root_grid) ... ok
+test_taylor_exact (test_a13.TestA13.test_taylor_exact) ... ok
+test_worker_meter_and_bit_limit (test_a13.TestA13.test_worker_meter_and_bit_limit) ... ok
+test_zero_and_constant (test_a13.TestA13.test_zero_and_constant) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.184s
+
+OK

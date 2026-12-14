@@ -1,0 +1,13 @@
+id	kind	finding	evidence	boundary
+A16-P01	PR	Versioned immutable capability registry	a16_consumer.py	Selectors not ACL
+A16-P02	PR	Single authenticated pinned transaction	a16_consumer.py query	Trusted local store; read-write connection
+A16-P03	PR	Exact clipped area bounds	test_a16.py; a16_examples	2D complex domain
+A16-P04	PR	Point boundary and epsilon-zero semantics	test_a16.py	No global transient bound
+A16-P05	PR	Stored source provenance and older commit marker	test_a16.py	No fresh proof or detached signature
+A16-P06	PR	33 matched paired reads	A16_benchmark.jsonl	Three stores
+A16-P07	PR	Structural schemas and strict lexical parser	a16_schemas; test_a16.py	Schema not proof
+A16-N01	NR	Extra checks increase read latency	A16_MEASUREMENTS.json	No speedup
+A16-N02	NR	Zero area does not imply set exclusion	A16_AUDIT.md	Conservative touching-cell gate
+A16-N03	NR	Benchmark fixture path missing	A16_benchmark_first_failed.log	Corrected fixture; full rerun
+A16-N04	NR	Global read budgets and external anchor remain open	A16_README.md	A16b
+A16-N05	NR	No actual target repository integration	A16_AUDIT.md	Local reference adapters only

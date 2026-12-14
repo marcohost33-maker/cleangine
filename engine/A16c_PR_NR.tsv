@@ -1,0 +1,17 @@
+id	kind	finding	evidence	boundary
+A16c-P01	PR	Atomic authority image and outer ledger	a16c_authority.py; test_compute	One shared local DB
+A16c-P02	PR	Persistent maintenance reservation	test_query_and_receipt; test_replay	Supervisor excluded
+A16c-P03	PR	Failed and abandoned operations keep charges	test_failed_compute_keeps_budget; test_real_crash	Process kill not power failure
+A16c-P04	PR	One reservation accepted under concurrency	test_concurrent_reservation	Same canonical authority
+A16c-P05	PR	Imported reservation baseline retained	test_migration; test_migration_failed_replay	A15c standalone only
+A16c-P06	PR	Receipt stored and bound	test_query_receipt_rebinding_rejected	Trusted HMAC key and code
+A16c-P07	PR	9/9 matching compute certs and 7/7 queries	A16c_MEASUREMENTS.json	Small local samples
+A16c-P08	PR	Backup delivery separated from commit	test_backup_publication_failure	Delivery may be uncertain
+A16c-N01	NR	Authority copies can fork	test_two_authority_copies_can_fork	No distributed service
+A16c-N02	NR	Old authority and old pin accepted	test_old_authority_copy_with_current_pin	External latest anchor needed
+A16c-N03	NR	Inner backups omit outer ledger	A16c_README.md	Full authority recovery open
+A16c-N04	NR	Query overhead median 1.21x	A16c_MEASUREMENTS.json	7 pairs
+A16c-N05	NR	Supervisor and storage not fully metered	a16c_authority.py	No global hard bound
+A16c-N06	NR	Legacy JSON migration not executed	A16c_README.md	Archive only
+A16c-N07	NR	Test harness stale head corrected	A16c_test_harness_before.log	Not a math defect
+A16c-N08	NR	Lean FLINT platform and R30 remain open	A16c_AUDIT.md	HOLD

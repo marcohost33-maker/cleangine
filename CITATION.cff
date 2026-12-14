@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Cleangine: exact-arithmetic certificates for matrix pseudospectra"
+message: "If you use this software, please cite it as below."
+type: software
+version: "A17g"
+date-released: 2026-12-14
+license: Apache-2.0
+repository-code: "https://github.com/marcohost33-maker/cleangine"
+authors:
+  - name: "Coworker Research / Coworkerz"
+keywords:
+  - pseudospectra
+  - exact arithmetic
+  - certified computation
+  - area enclosure
+  - Bernstein polynomials
+  - provenance
+abstract: >
+  Cleangine computes certified inside/outside/unknown classifications of
+  closed 2-norm pseudospectra of small exact rational matrices on a
+  rectangular domain and derives rigorous lower and upper area bounds.
+  Certificates are re-checked by an independent exact verifier. Later
+  stages add an authenticated workspace ledger, recovery at operation
+  boundaries, exact perturbation transfer between matrices and an
+  adaptive planner. Standard-library Python, offline. Research software,
+  release hold.

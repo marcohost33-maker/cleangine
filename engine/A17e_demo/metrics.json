@@ -1,0 +1,8 @@
+{
+  "export_ms": 61.446019,
+  "replay_ms": 639.624146,
+  "cases": 2,
+  "epochs": 3,
+  "manifest_digest": "f7baa4100be37ddf56d1d4ad35f39334c6a9bb63e4eb136dbaa2c479d10592d1",
+  "scope": "synthetic models; source workspace removed before replay"
+}

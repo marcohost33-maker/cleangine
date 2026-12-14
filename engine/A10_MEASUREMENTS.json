@@ -1,0 +1,1499 @@
+{
+  "cases": [
+    {
+      "a10_ms": 401.073302,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 55285,
+            "peak_conservative_bits": 328,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 259911,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 279235
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 17162,
+            "peak_conservative_bits": 63,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 100129,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114194
+        }
+      },
+      "a9_ms": 307.855197,
+      "claim_sha256": "e6066971d3e37cb0f94743555e5a58c8b923dd2559c21580101711af84427ba8",
+      "exact_certificate": true,
+      "id": "grcar-3",
+      "interval": [
+        "0",
+        "9"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 435.934908,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 103312,
+            "peak_conservative_bits": 340,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 266852,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 314503
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 20482,
+            "peak_conservative_bits": 120,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 81112,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114317
+        }
+      },
+      "a9_ms": 287.08634,
+      "claim_sha256": "cf5f8dfc3a0a5caef9e00b58e67cbbec0074b6ef8346f96cbb4c60c6ede4c90f",
+      "exact_certificate": true,
+      "id": "grcar-4",
+      "interval": [
+        "0",
+        "9"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 897.906342,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 318240,
+            "peak_conservative_bits": 508,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 684334,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 725130
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 77457,
+            "peak_conservative_bits": 191,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 122043,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 164595
+        }
+      },
+      "a9_ms": 437.970635,
+      "claim_sha256": "1f4d173583c417b64dbc6a4109ba6c8c44116ccf7f73ad5d68df8f855e281fb4",
+      "exact_certificate": true,
+      "id": "grcar-6",
+      "interval": [
+        "0",
+        "9/2"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 1940.512261,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 787316,
+            "peak_conservative_bits": 676,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 1542434,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 1567498
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 328723,
+            "peak_conservative_bits": 215,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 360439,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 365257
+        }
+      },
+      "a9_ms": 792.479713,
+      "claim_sha256": "c0721280cbce87d8456b1642711f4ce782b3d095b5847931a667408a7fdf4237",
+      "exact_certificate": true,
+      "id": "grcar-8",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 336.570954,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 54795,
+            "peak_conservative_bits": 107,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 188277,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 214415
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 5131,
+            "peak_conservative_bits": 152,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 66984,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114168
+        }
+      },
+      "a9_ms": 291.916743,
+      "claim_sha256": "eb79b1ebce3cf2825f24c3e4684e3d6e591d700ce0c9619d03c92baa6d67ed52",
+      "exact_certificate": true,
+      "id": "kahan-3",
+      "interval": [
+        "0",
+        "27"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 489.742436,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 118462,
+            "peak_conservative_bits": 168,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 306389,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 314533
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 10887,
+            "peak_conservative_bits": 277,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 128961,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 165871
+        }
+      },
+      "a9_ms": 285.983244,
+      "claim_sha256": "34cb18ab05e861b775142b686f9f45fa333430bd36399e785b4cfb381b97057f",
+      "exact_certificate": true,
+      "id": "kahan-4",
+      "interval": [
+        "0",
+        "27"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 993.489412,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 398171,
+            "peak_conservative_bits": 334,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 863143,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 871549
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 33612,
+            "peak_conservative_bits": 641,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 102187,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114213
+        }
+      },
+      "a9_ms": 485.895436,
+      "claim_sha256": "5b386a562e14f98a5794ed318572eadb050e20a0c056abb1e3fa5e0dd4d2ca08",
+      "exact_certificate": true,
+      "id": "kahan-6",
+      "interval": [
+        "0",
+        "27"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 2296.815835,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 1061981,
+            "peak_conservative_bits": 522,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 2062122,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 2072691
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 78221,
+            "peak_conservative_bits": 1154,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 166301,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 214566
+        }
+      },
+      "a9_ms": 1347.537195,
+      "claim_sha256": "b5de23ee8c5de812c83b8c0f233f9ee050ca78f19345e0c09b63f930ff3680ac",
+      "exact_certificate": true,
+      "id": "kahan-8",
+      "interval": [
+        "0",
+        "27"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 549.37091,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 47612,
+            "peak_conservative_bits": 89,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 293101,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 321097
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 2333,
+            "peak_conservative_bits": 20,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 161724,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 216400
+        }
+      },
+      "a9_ms": 490.400387,
+      "claim_sha256": "d63d67c3a0a94c310ae356c23d3d9191b947143f6a6a3f5e82bfc3d9969567c6",
+      "exact_certificate": true,
+      "id": "householder-3",
+      "interval": [
+        "0",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 599.324086,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 101770,
+            "peak_conservative_bits": 117,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 412312,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 420871
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 13814,
+            "peak_conservative_bits": 44,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 144543,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 165620
+        }
+      },
+      "a9_ms": 441.467003,
+      "claim_sha256": "7fbc2c014df3e62842eb3553010d46acbfd7dc247be136e59f917539cd232c49",
+      "exact_certificate": true,
+      "id": "householder-4",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 1367.216072,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 363476,
+            "peak_conservative_bits": 213,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 1114244,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 1136590
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 27457,
+            "peak_conservative_bits": 37,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 205249,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 220543
+        }
+      },
+      "a9_ms": 544.463203,
+      "claim_sha256": "45f081e40c29df952f90515db124be00fd85747f563c50b77195c873be19c13c",
+      "exact_certificate": true,
+      "id": "householder-6",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 2987.309747,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 924701,
+            "peak_conservative_bits": 282,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 2350147,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 2403728
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 152159,
+            "peak_conservative_bits": 111,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 553589,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 567434
+        }
+      },
+      "a9_ms": 1261.807322,
+      "claim_sha256": "0ef13417c01d5a7190e998c90841b92e525e9bbd2dc4f643fa6b99cc303260c6",
+      "exact_certificate": true,
+      "id": "householder-8",
+      "interval": [
+        "27/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 497.224619,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 51612,
+            "peak_conservative_bits": 168,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 274650,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 318153
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 1403,
+            "peak_conservative_bits": 8,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 118770,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 168694
+        }
+      },
+      "a9_ms": 339.159794,
+      "claim_sha256": "d306ad9f24139693114e894bceee32fa0331ce46b5d3d230760c5035dcc86ca2",
+      "exact_certificate": true,
+      "id": "companion-3",
+      "interval": [
+        "0",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 645.21038,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 113645,
+            "peak_conservative_bits": 252,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 426926,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 467443
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 10145,
+            "peak_conservative_bits": 49,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 147027,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 168771
+        }
+      },
+      "a9_ms": 440.706102,
+      "claim_sha256": "781634ac352a7e4afb7bd1778cd57ca7f9a2b37bac67e346dadc597245d8dd29",
+      "exact_certificate": true,
+      "id": "companion-4",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 1462.205187,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 439284,
+            "peak_conservative_bits": 422,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 1204469,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 1230064
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 33093,
+            "peak_conservative_bits": 64,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 206412,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 221046
+        }
+      },
+      "a9_ms": 743.26837,
+      "claim_sha256": "76bdc6acb3fbea3a5a0ef15439739011f58faceed41969572f06905c027c931d",
+      "exact_certificate": true,
+      "id": "companion-6",
+      "interval": [
+        "9",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 3274.523001,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 1194230,
+            "peak_conservative_bits": 611,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 2961894,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 2997871
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 39526,
+            "peak_conservative_bits": 526,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 231721,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 266171
+        }
+      },
+      "a9_ms": 1344.409589,
+      "claim_sha256": "99e2ef96a3bfa775fb2d7d1974c42b42c44c8c79a971d3668f0cc7b33d3179b5",
+      "exact_certificate": true,
+      "id": "companion-8",
+      "interval": [
+        "9",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 286.242026,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 46207,
+            "peak_conservative_bits": 264,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 163456,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 164185
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 17211,
+            "peak_conservative_bits": 141,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 98598,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114180
+        }
+      },
+      "a9_ms": 299.68038,
+      "claim_sha256": "4bdc1682ff9516d434f5ee595b60716f0a0a14ebb25cfe28fd358c0ea7fb51ba",
+      "exact_certificate": true,
+      "id": "perturbed_jordan-3",
+      "interval": [
+        "0",
+        "9"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 549.367112,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 83057,
+            "peak_conservative_bits": 349,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 353813,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 373474
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 15575,
+            "peak_conservative_bits": 199,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 136636,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 164454
+        }
+      },
+      "a9_ms": 454.470175,
+      "claim_sha256": "b0a90300184ca2f8f615a416a22890ccafef2f95bdd0fb0dbfc6b6b3c01f6466",
+      "exact_certificate": true,
+      "id": "perturbed_jordan-4",
+      "interval": [
+        "0",
+        "18"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 956.687824,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 301903,
+            "peak_conservative_bits": 520,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 729557,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 776092
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 80897,
+            "peak_conservative_bits": 314,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 158935,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 167948
+        }
+      },
+      "a9_ms": 692.742303,
+      "claim_sha256": "de3ca5925fc7d222079dc47d9f97d2e858d66bca88bacddcea338aeb65f69708",
+      "exact_certificate": true,
+      "id": "perturbed_jordan-6",
+      "interval": [
+        "0",
+        "18"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 1847.861136,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 825903,
+            "peak_conservative_bits": 691,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 1532180,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 1572431
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 175943,
+            "peak_conservative_bits": 427,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 241831,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 267234
+        }
+      },
+      "a9_ms": 789.29809,
+      "claim_sha256": "28cbbcd8c016339165ab37ddf192acafd776f08dda7ee52ed57b9eb4c04aabbc",
+      "exact_certificate": true,
+      "id": "perturbed_jordan-8",
+      "interval": [
+        "0",
+        "18"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 336.272716,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 49534,
+            "peak_conservative_bits": 257,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 188555,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 214566
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 7357,
+            "peak_conservative_bits": 101,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 80264,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114342
+        }
+      },
+      "a9_ms": 287.079243,
+      "claim_sha256": "f8710a06f4c2e01d8d6a7320283a999522929a6e5662a362bbc97ff73dcea4cd",
+      "exact_certificate": true,
+      "id": "hatano_nelson-3",
+      "interval": [
+        "0",
+        "18"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 490.73302,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 125654,
+            "peak_conservative_bits": 429,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 328091,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 368149
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 28445,
+            "peak_conservative_bits": 142,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 107255,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114836
+        }
+      },
+      "a9_ms": 336.712811,
+      "claim_sha256": "5247aeeabb97abb164eafb4523dee387d39382e399fbe7268845a7378d8bbc91",
+      "exact_certificate": true,
+      "id": "hatano_nelson-4",
+      "interval": [
+        "0",
+        "18"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 1656.919631,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 441383,
+            "peak_conservative_bits": 566,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 1364270,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 1373793
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 78079,
+            "peak_conservative_bits": 223,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 227797,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 265710
+        }
+      },
+      "a9_ms": 693.309721,
+      "claim_sha256": "1419ff43e61b5b079bddb1c15ece1b2e867dcb1ee3f876c4f3f4d32b1ccb4111",
+      "exact_certificate": true,
+      "id": "hatano_nelson-6",
+      "interval": [
+        "0",
+        "18"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 4018.074604,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 1190231,
+            "peak_conservative_bits": 762,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 3639130,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 3681401
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 103587,
+            "peak_conservative_bits": 305,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 283114,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 321110
+        }
+      },
+      "a9_ms": 1749.756683,
+      "claim_sha256": "88ead3b9f4578685f668e119a9e018d92a3a001b93ee37eea5a45f486cef9b31",
+      "exact_certificate": true,
+      "id": "hatano_nelson-8",
+      "interval": [
+        "0",
+        "27"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    }
+  ],
+  "example": {
+    "epochs": [
+      {
+        "interval": [
+          "9/2",
+          "36"
+        ],
+        "reservation": {
+          "arithmetic_calls": 4000000,
+          "bits": 8192,
+          "cpu_s": 8,
+          "memory_mib": 256,
+          "probes": 17,
+          "wall_s": 30
+        },
+        "status": "COMMITTED"
+      },
+      {
+        "interval": [
+          "45/4",
+          "36"
+        ],
+        "reservation": {
+          "arithmetic_calls": 4000000,
+          "bits": 8192,
+          "cpu_s": 8,
+          "memory_mib": 256,
+          "probes": 16,
+          "wall_s": 30
+        },
+        "status": "COMMITTED"
+      },
+      {
+        "interval": [
+          "27/2",
+          "36"
+        ],
+        "reservation": {
+          "arithmetic_calls": 4000000,
+          "bits": 8192,
+          "cpu_s": 8,
+          "memory_mib": 256,
+          "probes": 16,
+          "wall_s": 30
+        },
+        "status": "COMMITTED"
+      },
+      {
+        "interval": [
+          "27/2",
+          "36"
+        ],
+        "reservation": {
+          "arithmetic_calls": 4000000,
+          "bits": 8192,
+          "cpu_s": 8,
+          "memory_mib": 256,
+          "probes": 16,
+          "wall_s": 30
+        },
+        "status": "COMMITTED"
+      }
+    ],
+    "job_sha256": "88933be7254eb53de6415a5877c4332c09a742eaf5b564c1c77ea940524473c9"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "repeat_cases": [
+    {
+      "a10_ms": 463.360249,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 113645,
+            "peak_conservative_bits": 252,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 325178,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 333269
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 10145,
+            "peak_conservative_bits": 49,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 101744,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 115444
+        }
+      },
+      "a9_ms": 355.07851,
+      "claim_sha256": "781634ac352a7e4afb7bd1778cd57ca7f9a2b37bac67e346dadc597245d8dd29",
+      "exact_certificate": true,
+      "id": "companion-4",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 443.343149,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 113645,
+            "peak_conservative_bits": 252,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 295417,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 317565
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 10145,
+            "peak_conservative_bits": 49,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 89447,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114348
+        }
+      },
+      "a9_ms": 287.228567,
+      "claim_sha256": "781634ac352a7e4afb7bd1778cd57ca7f9a2b37bac67e346dadc597245d8dd29",
+      "exact_certificate": true,
+      "id": "companion-4",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 440.480134,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 113645,
+            "peak_conservative_bits": 252,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 268505,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 315244
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 10145,
+            "peak_conservative_bits": 49,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 92188,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114960
+        }
+      },
+      "a9_ms": 284.162648,
+      "claim_sha256": "781634ac352a7e4afb7bd1778cd57ca7f9a2b37bac67e346dadc597245d8dd29",
+      "exact_certificate": true,
+      "id": "companion-4",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 493.404224,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 113645,
+            "peak_conservative_bits": 252,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 299102,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 314800
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 10145,
+            "peak_conservative_bits": 49,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 122199,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 167784
+        }
+      },
+      "a9_ms": 297.042565,
+      "claim_sha256": "781634ac352a7e4afb7bd1778cd57ca7f9a2b37bac67e346dadc597245d8dd29",
+      "exact_certificate": true,
+      "id": "companion-4",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 495.528377,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 113645,
+            "peak_conservative_bits": 252,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 329420,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 365386
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 10145,
+            "peak_conservative_bits": 49,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 92317,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 117806
+        }
+      },
+      "a9_ms": 284.93888,
+      "claim_sha256": "781634ac352a7e4afb7bd1778cd57ca7f9a2b37bac67e346dadc597245d8dd29",
+      "exact_certificate": true,
+      "id": "companion-4",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 489.836678,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 113645,
+            "peak_conservative_bits": 252,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 292965,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 314999
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 10145,
+            "peak_conservative_bits": 49,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 136625,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 165288
+        }
+      },
+      "a9_ms": 336.275912,
+      "claim_sha256": "781634ac352a7e4afb7bd1778cd57ca7f9a2b37bac67e346dadc597245d8dd29",
+      "exact_certificate": true,
+      "id": "companion-4",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a10_first",
+      "work": 17
+    },
+    {
+      "a10_ms": 438.399063,
+      "a10_observations": {
+        "generate": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 113645,
+            "peak_conservative_bits": 252,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 291884,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 314684
+        },
+        "generator_telemetry": {
+          "attestation": "GENERATOR_REPORT_ONLY",
+          "epoch_probes_reported": 17,
+          "epoch_work_limit": 17
+        },
+        "verify": {
+          "arithmetic": {
+            "bit_bound_limit": 8192,
+            "limit": 20000000,
+            "method_calls": 10145,
+            "peak_conservative_bits": 49,
+            "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+          },
+          "child_cpu_us": 97587,
+          "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+          "worker_wall_us": 114546
+        }
+      },
+      "a9_ms": 284.412284,
+      "claim_sha256": "781634ac352a7e4afb7bd1778cd57ca7f9a2b37bac67e346dadc597245d8dd29",
+      "exact_certificate": true,
+      "id": "companion-4",
+      "interval": [
+        "9/2",
+        "36"
+      ],
+      "leaves": 5,
+      "order": "a9_first",
+      "work": 17
+    }
+  ],
+  "repeat_companion4": {
+    "byte_equal": 7,
+    "max_conservative_bit_bound": 252,
+    "max_worker_arithmetic_calls": 113645,
+    "median_a10_ms": 463.360249,
+    "median_a9_ms": 287.228567,
+    "median_paired_ratio": 1.543520387371497,
+    "pairs": 7
+  },
+  "schema": "cg-a10-measurements-v1",
+  "scope": "24 pairs before final history-receipt tightening, 7 paired repetitions on final source, complete fresh workers; no speedup claim; reservation is not actual elapsed or CPU; tests correlated",
+  "suite": {
+    "byte_equal": 24,
+    "max_conservative_bit_bound": 1154,
+    "max_worker_arithmetic_calls": 1194230,
+    "median_a10_ms": 771.558361,
+    "median_a9_ms": 470.1828055,
+    "median_paired_ratio": 1.6114673235624961,
+    "pairs": 24
+  },
+  "tests": {
+    "a10_normal": 24,
+    "a10_optimized": 24,
+    "a9_normal": 26,
+    "historical_a9_manifest": 307,
+    "integer_differential_cases": {
+      "bareiss": 80,
+      "de_casteljau": 160,
+      "gram": 4
+    }
+  }
+}

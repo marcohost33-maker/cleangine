@@ -1,0 +1,27 @@
+{
+  "ui": "TK_X11_REAL_WIDGETS_DIALOG_SELECTIONS_PATCHED",
+  "checks": [
+    "create",
+    "compute1",
+    "compute2",
+    "cell_selection",
+    "html_export",
+    "backup",
+    "activate",
+    "query_after_restore"
+  ],
+  "interval": [
+    "45/4",
+    "36"
+  ],
+  "unknown_fraction": "11/16",
+  "event_loop_polls": [
+    6,
+    123,
+    154,
+    28,
+    29,
+    24
+  ],
+  "release": "HOLD"
+}

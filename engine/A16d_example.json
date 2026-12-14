@@ -1,0 +1,318 @@
+{
+  "before": {
+    "schema": "cg-a16c-status-v1",
+    "head": "2c63cad5861d1acddf83ab60ffcd36876016bde524622cf45640dc957fda314f",
+    "previous": "de72093cb3e48117ef1a5f213c81dee1b1894bc16c0009a29a1232362172539d",
+    "sequence": 12,
+    "authority_id": "5ec57707e2881edd04b703246abd1afab7a5941f70c78973bebbbd6a3c836be3",
+    "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+    "inner_head": "8c9ddc89c669874626496c5986935ddb7c525648c19225078dee9d035f770e04",
+    "inner_snapshot": "134811db6a7454d875d20cc7cd2c64bf25cb6ce7e3c1058b25b7fb6ea5f224e2",
+    "reserved": {
+      "probes": 34,
+      "cpu_s": 74,
+      "wall_s": 130,
+      "arithmetic_calls": 32000000
+    },
+    "inner_reserved": {
+      "arithmetic_calls": 24000000,
+      "cpu_s": 54,
+      "probes": 34,
+      "wall_s": 90
+    },
+    "remaining": {
+      "probes": 86,
+      "cpu_s": 426,
+      "wall_s": 370,
+      "arithmetic_calls": 68000000
+    },
+    "status": "COMMITTED",
+    "adoption": "READY",
+    "release": "HOLD"
+  },
+  "backup": {
+    "authority": {
+      "schema": "cg-a16c-status-v1",
+      "head": "2c63cad5861d1acddf83ab60ffcd36876016bde524622cf45640dc957fda314f",
+      "previous": "de72093cb3e48117ef1a5f213c81dee1b1894bc16c0009a29a1232362172539d",
+      "sequence": 12,
+      "authority_id": "5ec57707e2881edd04b703246abd1afab7a5941f70c78973bebbbd6a3c836be3",
+      "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+      "inner_head": "8c9ddc89c669874626496c5986935ddb7c525648c19225078dee9d035f770e04",
+      "inner_snapshot": "134811db6a7454d875d20cc7cd2c64bf25cb6ce7e3c1058b25b7fb6ea5f224e2",
+      "reserved": {
+        "probes": 34,
+        "cpu_s": 74,
+        "wall_s": 130,
+        "arithmetic_calls": 32000000
+      },
+      "inner_reserved": {
+        "arithmetic_calls": 24000000,
+        "cpu_s": 54,
+        "probes": 34,
+        "wall_s": 90
+      },
+      "remaining": {
+        "probes": 86,
+        "cpu_s": 426,
+        "wall_s": 370,
+        "arithmetic_calls": 68000000
+      },
+      "status": "COMMITTED",
+      "adoption": "READY",
+      "release": "HOLD"
+    },
+    "database_sha256": "63a63bef78d2f48d818e34192fdf8d5260c3b3c820a62988f9a4bddad410e3c4",
+    "database_bytes": 102400,
+    "math": "FRESH_DUAL_REPLAY",
+    "replay": {
+      "schema": "cg-a15b-replay-v1",
+      "audit_profile": {
+        "cpu": 10,
+        "seconds": 19,
+        "ops": 4000000,
+        "bits": 8192,
+        "memory": 256
+      },
+      "expected_job_sha256": "6098527252ccf63b1af5f4e1ab8d86a8a46de47ff7450b45de35a14ef6e46f20",
+      "snapshot_sha256": "134811db6a7454d875d20cc7cd2c64bf25cb6ce7e3c1058b25b7fb6ea5f224e2",
+      "claim_raw_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+      "result": {
+        "certificate_digest": "a2da318aec3c39ff81bfd210f9e16c0a8028db2520d82805ebdb567248b0aa93",
+        "committed_replayed": 2,
+        "epochs": 2,
+        "formal": "NOT_RUN",
+        "historical_observations": "SCHEMA_AND_CONSISTENCY_ONLY",
+        "history": "DUAL_MATH_REPLAYED",
+        "interval": [
+          "45/4",
+          "36"
+        ],
+        "job_sha256": "6098527252ccf63b1af5f4e1ab8d86a8a46de47ff7450b45de35a14ef6e46f20",
+        "last_status": "COMMITTED",
+        "limits": {
+          "arithmetic_calls": 100000000,
+          "cpu_s": 500,
+          "probes": 120,
+          "wall_s": 500
+        },
+        "release": "HOLD",
+        "reserved": {
+          "arithmetic_calls": 12000000,
+          "cpu_s": 24,
+          "probes": 34,
+          "wall_s": 30
+        }
+      },
+      "meter": {
+        "bit_bound_limit": 8192,
+        "limit": 4000000,
+        "method_calls": 85831,
+        "peak_conservative_bits": 54,
+        "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+      },
+      "worker_usage": {
+        "cpu_us": 231305,
+        "maxrss_kib": 102788,
+        "scope": "LINUX_RUSAGE_SELF_PRE_OUTPUT"
+      },
+      "supervisor_usage": {
+        "cpu_us_delta": 1327,
+        "maxrss_kib_process_lifetime": 102788,
+        "scope": "LINUX_SUPERVISOR_SELF_PRE_RECEIPT"
+      },
+      "supervisor_wall_us": 265019,
+      "scope": "TRUSTED_LOCAL_SNAPSHOT_PER_CALL_NOT_GLOBAL_LEDGER",
+      "code_sha256": {
+        "a15b_replay.py": "a9d08beefbdb40a2dc2bdcd45b7fb760da958ed1f335f226ecd2b2b3e0506825",
+        "a15b_worker.py": "b6300048c944853c0b4ebd54686e5edf340b441ee2f42eb3d080e1cabb01feca"
+      },
+      "release": "HOLD",
+      "receipt_sha256": "f078354884e216d2f9b23b4b11ba8c667c30165d979eec33527b34abc15abccf"
+    },
+    "writer_activation": "ARCHIVE_ONLY",
+    "release": "HOLD"
+  },
+  "activated": {
+    "schema": "cg-a16d-register-v1",
+    "register_head": "11cda23ec696146e6c3bfea0c6bd3daef68345dd4d902c35b4fd05d7fb1575cf",
+    "authority_head": "2c63cad5861d1acddf83ab60ffcd36876016bde524622cf45640dc957fda314f",
+    "authority_id": "5ec57707e2881edd04b703246abd1afab7a5941f70c78973bebbbd6a3c836be3",
+    "active": "/tmp/tmpgs6_ynol/tmpt9pceaji/restored",
+    "generation": 1,
+    "sequence": 4,
+    "reserved": {
+      "calls": 2,
+      "cpu_s": 20,
+      "wall_s": 40,
+      "arithmetic_calls": 8000000
+    },
+    "remaining": {
+      "calls": 10,
+      "cpu_s": 100,
+      "wall_s": 200,
+      "arithmetic_calls": 40000000
+    },
+    "pending": false,
+    "release": "HOLD",
+    "receipt": {
+      "authority": {
+        "schema": "cg-a16c-status-v1",
+        "head": "2c63cad5861d1acddf83ab60ffcd36876016bde524622cf45640dc957fda314f",
+        "previous": "de72093cb3e48117ef1a5f213c81dee1b1894bc16c0009a29a1232362172539d",
+        "sequence": 12,
+        "authority_id": "5ec57707e2881edd04b703246abd1afab7a5941f70c78973bebbbd6a3c836be3",
+        "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+        "inner_head": "8c9ddc89c669874626496c5986935ddb7c525648c19225078dee9d035f770e04",
+        "inner_snapshot": "134811db6a7454d875d20cc7cd2c64bf25cb6ce7e3c1058b25b7fb6ea5f224e2",
+        "reserved": {
+          "probes": 34,
+          "cpu_s": 74,
+          "wall_s": 130,
+          "arithmetic_calls": 32000000
+        },
+        "inner_reserved": {
+          "arithmetic_calls": 24000000,
+          "cpu_s": 54,
+          "probes": 34,
+          "wall_s": 90
+        },
+        "remaining": {
+          "probes": 86,
+          "cpu_s": 426,
+          "wall_s": 370,
+          "arithmetic_calls": 68000000
+        },
+        "status": "COMMITTED",
+        "adoption": "READY",
+        "release": "HOLD"
+      },
+      "database_sha256": "63a63bef78d2f48d818e34192fdf8d5260c3b3c820a62988f9a4bddad410e3c4",
+      "database_bytes": 102400,
+      "math": "FRESH_DUAL_REPLAY",
+      "replay": {
+        "schema": "cg-a15b-replay-v1",
+        "audit_profile": {
+          "cpu": 10,
+          "seconds": 19,
+          "ops": 4000000,
+          "bits": 8192,
+          "memory": 256
+        },
+        "expected_job_sha256": "6098527252ccf63b1af5f4e1ab8d86a8a46de47ff7450b45de35a14ef6e46f20",
+        "snapshot_sha256": "134811db6a7454d875d20cc7cd2c64bf25cb6ce7e3c1058b25b7fb6ea5f224e2",
+        "claim_raw_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+        "result": {
+          "certificate_digest": "a2da318aec3c39ff81bfd210f9e16c0a8028db2520d82805ebdb567248b0aa93",
+          "committed_replayed": 2,
+          "epochs": 2,
+          "formal": "NOT_RUN",
+          "historical_observations": "SCHEMA_AND_CONSISTENCY_ONLY",
+          "history": "DUAL_MATH_REPLAYED",
+          "interval": [
+            "45/4",
+            "36"
+          ],
+          "job_sha256": "6098527252ccf63b1af5f4e1ab8d86a8a46de47ff7450b45de35a14ef6e46f20",
+          "last_status": "COMMITTED",
+          "limits": {
+            "arithmetic_calls": 100000000,
+            "cpu_s": 500,
+            "probes": 120,
+            "wall_s": 500
+          },
+          "release": "HOLD",
+          "reserved": {
+            "arithmetic_calls": 12000000,
+            "cpu_s": 24,
+            "probes": 34,
+            "wall_s": 30
+          }
+        },
+        "meter": {
+          "bit_bound_limit": 8192,
+          "limit": 4000000,
+          "method_calls": 85831,
+          "peak_conservative_bits": 54,
+          "scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS"
+        },
+        "worker_usage": {
+          "cpu_us": 237163,
+          "maxrss_kib": 102788,
+          "scope": "LINUX_RUSAGE_SELF_PRE_OUTPUT"
+        },
+        "supervisor_usage": {
+          "cpu_us_delta": 1359,
+          "maxrss_kib_process_lifetime": 102788,
+          "scope": "LINUX_SUPERVISOR_SELF_PRE_RECEIPT"
+        },
+        "supervisor_wall_us": 268670,
+        "scope": "TRUSTED_LOCAL_SNAPSHOT_PER_CALL_NOT_GLOBAL_LEDGER",
+        "code_sha256": {
+          "a15b_replay.py": "a9d08beefbdb40a2dc2bdcd45b7fb760da958ed1f335f226ecd2b2b3e0506825",
+          "a15b_worker.py": "b6300048c944853c0b4ebd54686e5edf340b441ee2f42eb3d080e1cabb01feca"
+        },
+        "release": "HOLD",
+        "receipt_sha256": "3f9c4903d689e039deb925d6841d5079e9162dddfb26f5c5137d7737aef4d9d7"
+      },
+      "writer_activation": "REGISTER_SWITCH_ONLY",
+      "release": "HOLD"
+    }
+  },
+  "continued": {
+    "schema": "cg-a16d-register-v1",
+    "register_head": "74f0570f84c64a0ba987e46414cceacef3e41d15142442fe377a1fa100e74807",
+    "authority_head": "13f18c53e3300d2fe51cc0e5f84a4e7964d10c7363d7f01e83468e4ba5128bd8",
+    "authority_id": "5ec57707e2881edd04b703246abd1afab7a5941f70c78973bebbbd6a3c836be3",
+    "active": "/tmp/tmpgs6_ynol/tmpt9pceaji/restored",
+    "generation": 1,
+    "sequence": 8,
+    "reserved": {
+      "calls": 2,
+      "cpu_s": 20,
+      "wall_s": 40,
+      "arithmetic_calls": 8000000
+    },
+    "remaining": {
+      "calls": 10,
+      "cpu_s": 100,
+      "wall_s": 200,
+      "arithmetic_calls": 40000000
+    },
+    "pending": false,
+    "release": "HOLD",
+    "authority": {
+      "schema": "cg-a16c-status-v1",
+      "head": "13f18c53e3300d2fe51cc0e5f84a4e7964d10c7363d7f01e83468e4ba5128bd8",
+      "previous": "c4e33f6d9ab93c1b631b1269d38062f7139b5521b0da0aa63bbe5cf417923731",
+      "sequence": 15,
+      "authority_id": "5ec57707e2881edd04b703246abd1afab7a5941f70c78973bebbbd6a3c836be3",
+      "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+      "inner_head": "4ae8a93870788af96cf59667525cc19c76da66333a148d66135d73565f6c5ea7",
+      "inner_snapshot": "a787d1684563b3c55f54c0fcda53828aa6b4d5f900affb2334ad399ca43a441c",
+      "reserved": {
+        "probes": 51,
+        "cpu_s": 106,
+        "wall_s": 185,
+        "arithmetic_calls": 46000000
+      },
+      "inner_reserved": {
+        "probes": 51,
+        "cpu_s": 86,
+        "wall_s": 145,
+        "arithmetic_calls": 38000000
+      },
+      "remaining": {
+        "probes": 69,
+        "cpu_s": 394,
+        "wall_s": 315,
+        "arithmetic_calls": 54000000
+      },
+      "status": "COMMITTED",
+      "adoption": "READY",
+      "release": "HOLD"
+    }
+  },
+  "old_unchanged": true,
+  "scope": "TEST_KEY_ONLY; temporary paths no longer exist"
+}

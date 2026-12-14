@@ -1,0 +1,25 @@
+test_area (test_a16.Consumer.test_area) ... ok
+test_boundary_zero_area_not_exclusion (test_a16.Consumer.test_boundary_zero_area_not_exclusion) ... ok
+test_contradictory_boundary (test_a16.Consumer.test_contradictory_boundary) ... ok
+test_evidence (test_a16.Consumer.test_evidence) ... ok
+test_no_fresh_replay (test_a16.Consumer.test_no_fresh_replay) ... ok
+test_no_snapshot (test_a16.Consumer.test_no_snapshot) ... ok
+test_partition_clipped_exact (test_a16.Consumer.test_partition_clipped_exact) ... ok
+test_point (test_a16.Consumer.test_point) ... ok
+test_point_and_window_contract (test_a16.Consumer.test_point_and_window_contract) ... ok
+test_previous_commit_after_abandon (test_a16.Consumer.test_previous_commit_after_abandon) ... ok
+test_readonly (test_a16.Consumer.test_readonly) ... ok
+test_registry (test_a16.Consumer.test_registry) ... ok
+test_request_binding (test_a16.Consumer.test_request_binding) ... ok
+test_requests (test_a16.Consumer.test_requests) ... ok
+test_schema (test_a16.Consumer.test_schema) ... ok
+test_whole_window (test_a16.Consumer.test_whole_window) ... ok
+test_window_clip (test_a16.Consumer.test_window_clip) ... ok
+test_wrong_claim (test_a16.Consumer.test_wrong_claim) ... ok
+test_wrong_pin_key (test_a16.Consumer.test_wrong_pin_key) ... ok
+test_zero_epsilon (test_a16.Consumer.test_zero_epsilon) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.737s
+
+OK

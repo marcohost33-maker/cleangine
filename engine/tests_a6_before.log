@@ -1,0 +1,16 @@
+======================================================================
+FAIL: test_wrong_factor (test_a6.TestA6.test_wrong_factor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/CG_Assurance_A6/test_a6.py", line 22, in test_wrong_factor
+    def test_wrong_factor(self):self.mutate(lambda c:c['proofs'][0]['residual_roots'].__setitem__(0,[['123','0']]))
+                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/CG_Assurance_A6/test_a6.py", line 14, in mutate
+    with self.assertRaises((Invalid,TypeError)):verify(self.o,c)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'cg_contract.Invalid'>, <class 'TypeError'>) not raised
+
+----------------------------------------------------------------------
+Ran 19 tests in 5.369s
+
+FAILED (failures=1)
