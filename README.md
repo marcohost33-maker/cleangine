@@ -88,6 +88,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | GitHub CI at `6352eb1` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 497 tests, 488 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 | `test_a17f` alone, 3 repeats on the loaded laptop | 17/18, 18/18, 18/18 -- the one red test differed from the earlier one (load) |
 | `run_suite.py` with stage A17g2, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 27 modules, 522 tests, 514 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2b, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 28 modules, 550 tests, 542 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
