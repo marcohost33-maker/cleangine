@@ -7,10 +7,13 @@ Thank you for your interest. Cleangine is research software under RELEASE HOLD.
 - Read `README.md` and `docs/ADR-001_repository-import.md`.
 - Files in `engine/` are pinned by `engine/SHA256SUMS`. **Do not edit historical files in place.**
   A change is a new, additive stage (new module, new test file, new manifest), the way A3 to A17g grew.
+  The stage lists its files in `engine/<STAGE>_SHA256SUMS` (same line format) and pins that manifest with
+  one line in `ci/stage_manifests.sha256`; see `docs/ADR-002_additive-stage-manifests.md`. A17g2 is the
+  first stage added this way.
 
 ## Development setup
 
-Linux or macOS, Python 3.12 or newer, standard library only:
+Linux x86-64, Python 3.12 or newer, standard library only (macOS and Windows are not supported):
 
 ```sh
 (cd engine && sha256sum -c SHA256SUMS --quiet)

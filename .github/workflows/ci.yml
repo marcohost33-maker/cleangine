@@ -35,29 +35,23 @@ jobs:
 
   native-rebuild:
     # The engine loads engine/native/*.so with ctypes. This job rebuilds both libraries from the
-    # sources next to them and requires byte identity with the shipped files (reproduced locally
-    # on 2026-12-14 with g++ (Debian 14.2.0-19)). If Debian ships a newer compiler, this job goes
-    # red: then rebuild, review and re-pin deliberately -- never loosen the comparison.
+    # sources next to them and requires byte identity with the shipped files. The image is pinned
+    # by digest and apt reads a fixed snapshot.debian.org timestamp with exact package versions,
+    # so a newer Debian compiler can no longer turn this job red. ci/native_rebuild.sh separates
+    # "binary differs" (exit 1) from "toolchain drifted" (exit 2) and "no verdict" (exit 3).
     name: native libraries rebuild byte-identically
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Build from source in pinned Debian trixie and compare
+      - name: Build from source with the pinned snapshot toolchain and compare
         run: |
-          docker run --rm --network bridge -v "$PWD/engine/native:/src:ro" \
-            debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 sh -euc '
-              apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends g++ libgmp-dev >/dev/null
-              g++ --version | head -1
-              mkdir /b && cp /src/*.cpp /src/*.sh /b/
-              sh /b/build.sh && sh /b/build_tensor.sh
-              rc=0
-              for f in libcg_gmp.so libcg_tensor.so; do
-                if cmp -s "/b/$f" "/src/$f"; then echo "IDENTICAL $f"; else echo "DIFFERS $f"; sha256sum "/b/$f" "/src/$f"; rc=1; fi
-              done
-              exit $rc'
+          docker run --rm --network bridge \
+            -v "$PWD/engine/native:/src:ro" -v "$PWD/ci:/ci:ro" \
+            debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 \
+            sh /ci/native_rebuild.sh
 
   tests:
     name: tests (python ${{ matrix.python }}${{ matrix.optimize && ', -O' || '' }})
