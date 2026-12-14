@@ -33,7 +33,9 @@ The engine is a local, offline tool. The following are documented limits, not vu
 - Archive integrity (`SHA256SUMS`) shows that bytes are unchanged, not who made them.
 - `engine/native/libcg_gmp.so` and `libcg_tensor.so` are **prebuilt binaries** loaded with `ctypes`.
   Their sources and build scripts sit next to them (`bareiss.cpp`, `tensor.cpp`, `build*.sh`); CI
-  rebuilds them from source on a pinned Debian image and compares the result (job `native-rebuild`).
+  rebuilds them from source on a pinned Debian image with a fixed snapshot.debian.org toolchain
+  (`ci/native_rebuild.sh`, versions in `ci/native_buildinfo.txt`) and requires byte identity
+  (job `native-rebuild`).
   If you do not want to trust the shipped bytes, run the build scripts yourself before using the engine.
 
 Reports that bypass a gate the documentation claims to enforce (for example: a verifier

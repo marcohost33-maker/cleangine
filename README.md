@@ -107,8 +107,8 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   CG_*.tsv           formula, method and compliance registers
 docs/ADR-001_...     why the delivery is kept byte-identical
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
-ci/                  host_bound_tests.txt
-.github/workflows/   CI: manifest check + run_suite.py on Linux (3.12, 3.13, 3.13 -O)
+ci/                  host_bound_tests.txt, engine_manifest.sha256, native_rebuild.sh + native_buildinfo.txt
+.github/workflows/   CI: manifest check, byte-identical native rebuild, run_suite.py on Linux (3.12, 3.13, 3.13 -O)
 ```
 
 ## Lineage
