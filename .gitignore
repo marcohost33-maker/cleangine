@@ -8,6 +8,10 @@ venv/
 # local workspaces, keys and outputs created while running the engine
 /work/
 *.key
+*.pem
+.env
+.env.*
 *.local.json
+suite-report.json
 .DS_Store
 Thumbs.db

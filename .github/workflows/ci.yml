@@ -11,7 +11,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Superseded PR runs are cancelled; runs on main always finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   manifest:
@@ -22,9 +23,41 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Verify delivered bytes against the A17g manifest
-        working-directory: engine
-        run: sha256sum -c SHA256SUMS --quiet
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      # Pinned manifest digest + hashes + inventory: a PR cannot change a delivered file and
+      # its manifest line together, and an unlisted file under engine/ fails.
+      - name: Verify engine/ against the pinned A17g manifest
+        run: python -I -B scripts/check_manifest.py
+      - name: Test the repository tooling
+        run: python -I -B -m unittest discover -s scripts/tests -v
+
+  native-rebuild:
+    # The engine loads engine/native/*.so with ctypes. This job rebuilds both libraries from the
+    # sources next to them and requires byte identity with the shipped files (reproduced locally
+    # on 2026-12-14 with g++ (Debian 14.2.0-19)). If Debian ships a newer compiler, this job goes
+    # red: then rebuild, review and re-pin deliberately -- never loosen the comparison.
+    name: native libraries rebuild byte-identically
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build from source in pinned Debian trixie and compare
+        run: |
+          docker run --rm --network bridge -v "$PWD/engine/native:/src:ro" \
+            debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 sh -euc '
+              apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends g++ libgmp-dev >/dev/null
+              g++ --version | head -1
+              mkdir /b && cp /src/*.cpp /src/*.sh /b/
+              sh /b/build.sh && sh /b/build_tensor.sh
+              rc=0
+              for f in libcg_gmp.so libcg_tensor.so; do
+                if cmp -s "/b/$f" "/src/$f"; then echo "IDENTICAL $f"; else echo "DIFFERS $f"; sha256sum "/b/$f" "/src/$f"; rc=1; fi
+              done
+              exit $rc'
 
   tests:
     name: tests (python ${{ matrix.python }}${{ matrix.optimize && ', -O' || '' }})
@@ -60,3 +93,4 @@ jobs:
           name: suite-report-${{ matrix.python }}${{ matrix.optimize && '-O' || '' }}
           path: suite-report.json
           if-no-files-found: warn
+          retention-days: 30

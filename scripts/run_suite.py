@@ -10,7 +10,7 @@ the system ``libgmp`` and hashes of the shipped native libraries. Replaying
 them on any other host fails closed with ``RUNTIME_IDENTITY`` by design.
 Tests listed in ``ci/host_bound_tests.txt`` are therefore reported as
 HOST_BOUND -- but only if they fail AND the failure text names one of the
-binding markers below. A listed test that fails for any other reason is a
+binding markers below in its FINAL exception line. A listed test that fails for any other reason is a
 real failure; a listed test that passes is reported as an unexpected pass.
 
 Usage (repository root):
@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -33,7 +34,25 @@ REPO = Path(__file__).resolve().parent.parent
 ENGINE = REPO / "engine"
 HELPER = Path(__file__).resolve().parent / "_module_runner.py"
 HOST_BOUND_FILE = REPO / "ci" / "host_bound_tests.txt"
-BINDING_MARKERS = ("RUNTIME_IDENTITY", "GMP_DEPENDENCY_IDENTITY")
+# Only the FINAL exception line counts. A substring search over the whole traceback
+# would also match the source line that merely contains the literal
+# (for example a15_job.py: need(s['runtime']==runtime_identity(),'RUNTIME_IDENTITY')),
+# and so count an unrelated failure as host-bound (Aegis C4, 2026-12-14).
+_MARK = r"(?:RUNTIME_IDENTITY|GMP_DEPENDENCY_IDENTITY)"
+_WORKER = r"(?:AUDIT_WORKER_ERROR:\d+:Invalid: )?"
+BINDING_FINAL_LINE = re.compile(
+    rf"^(?:cg_contract\.)?Invalid: {_WORKER}{_MARK}$"
+    rf"|^AssertionError: \"[A-Z_]+\" does not match \"{_WORKER}{_MARK}\"$"
+)
+
+
+def final_exception_line(detail: str) -> str:
+    lines = [ln.strip() for ln in detail.strip().splitlines() if ln.strip()]
+    return lines[-1] if lines else ""
+
+
+def is_binding_failure(detail: str) -> bool:
+    return BINDING_FINAL_LINE.match(final_exception_line(detail)) is not None
 
 
 def load_host_bound() -> set[str]:
@@ -79,7 +98,8 @@ def main() -> int:
         print("no test modules selected", file=sys.stderr)
         return 2
     host_bound = load_host_bound()
-    flags = ["-OB"] if args.optimize else ["-B"]
+    # -I: isolated mode (no PYTHON* environment, no user site); the helper adds engine/ itself.
+    flags = ["-I", "-OB"] if args.optimize else ["-I", "-B"]
     rows, all_records = [], []
     real, bound, unexpected = [], [], []
     for mod in modules:
@@ -90,7 +110,7 @@ def main() -> int:
         for r in records:
             listed = r["id"] in host_bound
             if r["outcome"] in ("fail", "error"):
-                if listed and any(m in r["detail"] for m in BINDING_MARKERS):
+                if listed and is_binding_failure(r["detail"]):
                     r["class"] = "HOST_BOUND"
                     counts["host_bound"] += 1
                     bound.append(r["id"])
