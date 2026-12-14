@@ -52,6 +52,13 @@ registered single-epoch rule was rejected by one held-out counterexample (arithm
 the coverage objective beat the width rule with an ideal classifier but not with the engine. Priorities and
 their state: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
+**Stage A17g2b** (analysis only, additive, [`engine/A17g2b_README.md`](engine/A17g2b_README.md)) checks
+certified engine cells against an exact union-of-disks reference with a rigorous area enclosure and reads
+back the per-role measurements the engine records. In 120 runs on the diagonal and 2x2 Jordan models no
+certified cell contradicted the reference, and the engine interval equalled the best interval on its own
+leaves in every run. It also reaudits review round R6 ([`engine/A17g2b_AUDIT.md`](engine/A17g2b_AUDIT.md)).
+It closes no gate above.
+
 ## Quickstart
 
 Linux x86-64 (the native libraries are ELF x86-64 and the audit worker reads `/proc`), Python 3.12+, no third-party packages:
@@ -111,6 +118,7 @@ READMEs: [`A17d`](engine/A17d_README.md), [`A17e`](engine/A17e_README.md), [`A17
 engine/              A3 ... A17g, byte-identical delivery (code, tests, examples, proofs, logs, audits)
   SHA256SUMS         manifest over all 693 delivered files
   A17g2_SHA256SUMS   manifest of the additive stage A17g2 (docs/ADR-002)
+  A17g2b_SHA256SUMS  manifest of the additive stage A17g2b
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
@@ -138,6 +146,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17f | resume at durable operation boundaries |
 | A17g | strict execution-profile binding, adaptive Pareto planner, round comparison |
 | A17g2 | pre-registered profile study, midpoint repeat, transfer-aware objective (prototype, analysis only) |
+| A17g2b | analytic oracle for certified cells, measurement read-back, reaudit of review round R6 (analysis only) |
 
 ## Limits worth knowing
 

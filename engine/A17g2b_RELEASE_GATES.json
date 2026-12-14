@@ -1,0 +1,24 @@
+{
+  "schema": "cg-a17g2b-release-gates-v1",
+  "release": "HOLD",
+  "scoped": "PASS",
+  "inherits": "A17g_RELEASE_GATES.json and A17g2_RELEASE_GATES.json (unchanged; every gate listed there keeps its state)",
+  "gates": {
+    "additive_stage_manifest": "PASS_SCOPED",
+    "certified_cells_against_exact_reference": "PASS_SCOPED_DIAGONAL_AND_2X2_JORDAN_120_RUNS",
+    "rigorous_area_enclosure": "PASS_SCOPED_116_DECIDED_4_NOT_SUPPORTED",
+    "independent_recombination": "PASS_SCOPED_MIDPOINT_4_OF_4",
+    "measurement_read_back": "PASS_SCOPED_STORED_RECEIPTS",
+    "r6_reanalysis": "DONE_SEE_AUDIT",
+    "certification_slack_on_covered_models": "ZERO_OBSERVED",
+    "oracle_for_non_normal_higher_dimension": "OPEN",
+    "arithmetic_cost_model_per_probe": "OPEN_DESCRIPTIVE_INPUT_ONLY",
+    "resolution_model_inside_outside": "OPEN",
+    "python_native_operation_split": "OPEN",
+    "a15b_audit_meter_binding": "OPEN",
+    "lean": "NOT_RUN",
+    "flint": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "legal_production_qualification": "OPEN"
+  }
+}
