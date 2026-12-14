@@ -50,11 +50,38 @@ Linux or macOS, Python 3.12+, no third-party packages:
 
 ```sh
 git clone https://github.com/marcohost33-maker/cleangine.git
-cd cleangine/engine
-sha256sum -c SHA256SUMS --quiet                  # delivered bytes unchanged
-python -B  -m unittest discover -p "test_*.py"   # full historical suite
-python -OB -m unittest discover -p "test_*.py"   # same, with assertions stripped
+cd cleangine
+(cd engine && sha256sum -c SHA256SUMS --quiet)   # delivered bytes unchanged
+python -B scripts/run_suite.py                   # every test module in its own interpreter
+python -B scripts/run_suite.py -O                # same, with assertions stripped
+python -B scripts/run_suite.py -k a17            # only modules whose name contains "a17"
 ```
+
+## Tests
+
+The stages were qualified one module (or one stage) at a time; the shipped logs never ran all modules in
+one process. [`scripts/run_suite.py`](scripts/run_suite.py) therefore starts a fresh interpreter per
+`engine/test_*.py` module and writes a per-test JSON report (`--report`).
+
+Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a laptop (8 logical CPUs):
+
+| Run | Result |
+|---|---|
+| `run_suite.py`, Python 3.12, 26 modules | 497 tests: 487 pass, 7 host-bound, 2 skipped, **1 error** (load-sensitive, see below) |
+| A17 modules alone, Python 3.12 / 3.13 | 109/109 pass / 108/109 pass (1 load-sensitive error) |
+| one `unittest discover` process, Python 3.13 | 28 of 459 red -- cross-module interference plus load, **not** a supported mode |
+
+**Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
+(Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
+the host that produced them. On any other host they fail closed with `RUNTIME_IDENTITY`, by design. They are
+listed in [`ci/host_bound_tests.txt`](ci/host_bound_tests.txt); `run_suite.py` counts them as `HOST_BOUND`
+only if the failure names that marker, otherwise as a real failure.
+
+**Load-sensitive tests.** Worker operations run under wall-clock budgets (for example a query: 2 s CPU,
+5 s wall). Under CPU starvation an operation ends `FAILED` instead of `COMMITTED`, and resume tests then stop
+with `OPERATION_NOT_COMMITTED` / `STEP_NOT_ALLOWED`. Reproduced deliberately: `test_a17d` passes 12/12
+unthrottled and fails 2/12 under `docker run --cpus=0.25`. Treat a red resume test on a loaded machine as
+unproven until it is rerun alone; making these budgets load-independent is open work.
 
 A single region proof (A6 profile) and its independent verification:
 
@@ -77,7 +104,9 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A*_PR_NR.tsv       positive and negative results per stage
   CG_*.tsv           formula, method and compliance registers
 docs/ADR-001_...     why the delivery is kept byte-identical
-.github/workflows/   CI: manifest check + full suite on Linux (3.12, 3.13, 3.13 -O)
+scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
+ci/                  host_bound_tests.txt
+.github/workflows/   CI: manifest check + run_suite.py on Linux (3.12, 3.13, 3.13 -O)
 ```
 
 ## Lineage

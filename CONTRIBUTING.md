@@ -13,11 +13,14 @@ Thank you for your interest. Cleangine is research software under RELEASE HOLD.
 Linux or macOS, Python 3.12 or newer, standard library only:
 
 ```sh
-cd engine
-sha256sum -c SHA256SUMS --quiet
-python -B  -m unittest discover -p "test_*.py"
-python -OB -m unittest discover -p "test_*.py"
+(cd engine && sha256sum -c SHA256SUMS --quiet)
+python -B scripts/run_suite.py       # one interpreter per test module
+python -B scripts/run_suite.py -O    # assertions stripped
 ```
+
+Do not judge a change by one `unittest discover` process over all modules: stages share worker state and
+wall-clock budgets (see README, Tests). A new host-bound test belongs in `ci/host_bound_tests.txt` with a
+comment that names its binding marker.
 
 Windows is not supported (the engine uses `fcntl` and `resource`).
 
