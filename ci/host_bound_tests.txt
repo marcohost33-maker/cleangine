@@ -1,0 +1,15 @@
+# Tests that replay archived jobs whose recorded runtime_identity() (Python version,
+# machine, path + SHA-256 of the system libgmp, hashes of the shipped native libraries)
+# belongs to the host that produced them. On any other host they fail closed with
+# RUNTIME_IDENTITY by design. scripts/run_suite.py reports them as HOST_BOUND only if
+# they fail AND the failure names RUNTIME_IDENTITY / GMP_DEPENDENCY_IDENTITY;
+# any other failure of a listed test counts as a real failure.
+# Evidence: isolated run of test_a15b under python:3.13-slim, 2026-12-14 (7 of 20 fail,
+# every failure text names RUNTIME_IDENTITY).
+test_a15b.TestA15b.test_archived_dual_replay
+test_a15b.TestA15b.test_claim_mismatch
+test_a15b.TestA15b.test_empty_observations_red_green
+test_a15b.TestA15b.test_false_probe_scope
+test_a15b.TestA15b.test_invalid_cache_red_green
+test_a15b.TestA15b.test_invalid_meter_red_green
+test_a15b.TestA15b.test_resume_compare_and_swap
