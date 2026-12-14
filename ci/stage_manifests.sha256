@@ -1,0 +1,2 @@
+# One line per stage manifest in engine/: <sha256>  <STAGE>_SHA256SUMS  (docs/ADR-002)
+91422e516a7cb4c05b41190c988d1f77121d29f01dc6f3ddb44c14b904b94808  A17g2_SHA256SUMS

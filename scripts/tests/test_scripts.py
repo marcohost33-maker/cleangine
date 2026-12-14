@@ -102,5 +102,90 @@ class Manifest(unittest.TestCase):
         self.assertTrue(any(p.startswith("UNLISTED_BYTECODE") for p in self.run_check()))
 
 
+class StageManifest(Manifest):
+    """Additive stages (docs/ADR-002): own manifest, own pin, base delivery untouched."""
+
+    def setUp(self):
+        super().setUp()
+        self.stage_pins = self.root / "stage_manifests.sha256"
+        self.add_stage("A18_SHA256SUMS", {"a18_new.py": b"x = 1\n"})
+
+    def add_stage(self, name, files, pin=True):
+        lines = []
+        for rel, data in files.items():
+            if data is not None:
+                (self.engine / rel).write_bytes(data)
+            lines.append(f"{_sha((self.engine / rel).read_bytes())}  ./{rel}")
+        raw = ("\n".join(lines) + "\n").encode()
+        (self.engine / name).write_bytes(raw)
+        if pin:
+            with self.stage_pins.open("a", encoding="ascii") as f:
+                f.write(f"{_sha(raw)}  {name}\n")
+        return raw
+
+    def run_check(self):
+        return CM.check(self.engine, self.manifest, self.pin, self.stage_pins)
+
+    def test_stage_passes_and_base_pin_is_unchanged(self):
+        self.assertEqual(self.run_check(), [])
+        self.assertEqual(self.pin.read_text().strip(), _sha(self.manifest.read_bytes()))
+
+    def test_unpinned_stage_manifest_is_an_unlisted_file(self):
+        self.add_stage("A19_SHA256SUMS", {"a19_new.py": b"y = 2\n"}, pin=False)
+        problems = self.run_check()
+        self.assertIn("UNLISTED_FILE: A19_SHA256SUMS", problems)
+        self.assertIn("UNLISTED_FILE: a19_new.py", problems)
+
+    def test_stage_file_changed_fails(self):
+        (self.engine / "a18_new.py").write_bytes(b"x = 2\n")
+        self.assertIn("HASH_MISMATCH: a18_new.py", self.run_check())
+
+    def test_stage_manifest_edited_with_file_fails_on_stage_pin(self):
+        (self.engine / "a18_new.py").write_bytes(b"x = 2\n")
+        changed = _sha(b"x = 2\n")
+        (self.engine / "A18_SHA256SUMS").write_bytes(f"{changed}  ./a18_new.py\n".encode())
+        problems = self.run_check()
+        self.assertEqual(len(problems), 1)
+        self.assertTrue(problems[0].startswith("STAGE_PIN_MISMATCH: A18_SHA256SUMS"))
+
+    def test_stage_cannot_relist_a_delivered_file(self):
+        # The classic bypass: change a.py and "re-pin" it from a new, validly pinned stage.
+        (self.engine / "a.py").write_bytes(b"print(2)\n")
+        self.add_stage("A19_SHA256SUMS", {"a.py": None})
+        problems = self.run_check()
+        self.assertIn("HASH_MISMATCH: a.py", problems)
+        self.assertIn("STAGE_RELISTS_FILE: a.py (A19_SHA256SUMS after SHA256SUMS)", problems)
+
+    def test_stage_cannot_relist_another_stage_file(self):
+        self.add_stage("A19_SHA256SUMS", {"a18_new.py": None})
+        self.assertIn("STAGE_RELISTS_FILE: a18_new.py (A19_SHA256SUMS after A18_SHA256SUMS)",
+                      self.run_check())
+
+    def test_missing_stage_manifest_fails(self):
+        (self.engine / "A18_SHA256SUMS").unlink()
+        problems = self.run_check()
+        self.assertIn("STAGE_MANIFEST_MISSING: A18_SHA256SUMS", problems)
+        self.assertIn("UNLISTED_FILE: a18_new.py", problems)
+
+    def test_malformed_and_foreign_pin_lines_fail(self):
+        with self.stage_pins.open("a", encoding="ascii") as f:
+            f.write(f"{'0' * 64}  ../outside_SHA256SUMS\n")
+            f.write(f"{'0' * 64}  SHA256SUMS\n")
+        problems = self.run_check()
+        self.assertEqual(sum(p.startswith("STAGE_PIN_LINE_MALFORMED") for p in problems), 2)
+
+    def test_stage_manifest_listed_in_base_is_rejected(self):
+        raw = (self.engine / "A18_SHA256SUMS").read_bytes()
+        self.manifest.write_bytes(self.manifest.read_bytes() + f"{_sha(raw)}  ./A18_SHA256SUMS\n".encode())
+        self.pin.write_text(_sha(self.manifest.read_bytes()) + "\n", encoding="ascii")
+        self.assertIn("STAGE_MANIFEST_LISTED_ELSEWHERE: A18_SHA256SUMS", self.run_check())
+
+    def test_no_stage_pin_file_means_no_stages(self):
+        self.stage_pins.unlink()
+        problems = self.run_check()
+        self.assertIn("UNLISTED_FILE: A18_SHA256SUMS", problems)
+        self.assertIn("UNLISTED_FILE: a18_new.py", problems)
+
+
 if __name__ == "__main__":
     unittest.main()
