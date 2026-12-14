@@ -20,9 +20,9 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 
 | Item | Exit criterion (Rev05) | Status | Evidence / what is missing |
 | --- | --- | --- | --- |
-| Repeat the midpoint experiment | same candidate with 17 probes; width reduction measured and documented whatever the outcome | **partial** (runs in progress) | Stage A17g2, `engine/A17g2_MEASUREMENTS.json` (section `midpoint`), `engine/A17g2_README.md`. |
-| A17g2 empirical optimization | factorial design with equal-probe controls; held-out model family; measured consumption; rule fixed in advance | **partial** (runs in progress) | Pre-registration `engine/A17g2_PREREGISTRATION.json` committed before the runs; runner `engine/a17g2_study.py`; results and limits in `engine/A17g2_README.md` and `engine/A17g2_AUDIT.md`. One run per cell, one host, synthetic models. |
-| Transfer-aware planning | prototype of the coverage objective; comparison against the prefix rule and an exhaustive reference on coupled series | **partial** (comparison runs in progress) | `engine/a17g2_coverage.py`, tests in `engine/test_a17g2.py`, comparison in `engine/A17g2_MEASUREMENTS.json` (section `coverage`). Not wired into the authenticated decision path. |
+| Repeat the midpoint experiment | same candidate with 17 probes; width reduction measured and documented whatever the outcome | **done** | Stage A17g2: width reduction 0 at 9 probes, 9 at 17, 27/2 at 33, 117/8 at 65, each as predicted. The zero gain of A17g was a depth effect. `engine/A17g2_MEASUREMENTS.json` (section `midpoint`). |
+| A17g2 empirical optimization | factorial design with equal-probe controls; held-out model family; measured consumption; rule fixed in advance | **done** (scoped) | Pre-registration `engine/A17g2_PREREGISTRATION.json` committed before the runs; 320 profile runs on 20 models. Equal predicted splits give identical partitions; a second epoch costs measured time and reservation without changing the result. The registered single-epoch rule was **rejected** by one held-out counterexample (arithmetic cap per operation). `engine/A17g2_README.md`, `engine/A17g2_AUDIT.md`. One run per cell, one host, synthetic models. |
+| Transfer-aware planning | prototype of the coverage objective; comparison against the prefix rule and an exhaustive reference on coupled series | **done** (prototype, negative result) | `engine/a17g2_coverage.py`, tests in `engine/test_a17g2.py`, comparison in `engine/A17g2_MEASUREMENTS.json` (section `coverage`). Better than the width rule with an ideal classifier (15 of 15), **not** with the engine at 33 probes (below the reference in 22 of 60). Not wired into the authenticated decision path. |
 | A17h unified studio | matrix, partition, workspace, evidence and planning in one interface; end-to-end tests including keyboard and recovery | **open** | The A17b/c/f consoles stay separate. |
 
 ## P2
@@ -38,11 +38,15 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
    what a decision is allowed to do. That is an authority change, so the design is reviewed
    before code: state machine, what anchors freshness, how a lost response is reconciled, and
    the failure model that the tests must cover.
-2. **Adopt the A17g2 profile rule in planning defaults** (only if the review accepts the study):
-   single-epoch profiles with `work = 1 (mod 4)`. This changes defaults, not a ledger rule.
-3. **Coverage objective behind the authenticated path** (after 1): a decision schema that
-   carries the objective and its model assumptions, replayed byte for byte before
-   initialization, as A17g does for the width rule.
+2. **Arithmetic cost model per probe** (follows from the rejected rule). A single epoch with
+   `work = 1 (mod 4)` is the cheapest profile only while it stays below the per-operation caps,
+   and a failed reservation is not refunded. Needed: metered arithmetic calls per probe as a
+   function of dimension and entries, measured through the ledger, then a registered test of the
+   restricted rule. Until then planning defaults stay as they are.
+3. **Resolution model for the coverage objective.** Separate INSIDE and OUTSIDE rates estimated
+   from the sources, a new pre-registration, series with stored cells. Only if that test is
+   passed: a decision schema that carries the objective and its assumptions, replayed byte for
+   byte before initialization, as A17g does for the width rule (after 1).
 4. **Formal and runtime gates** as soon as the toolchains and the R30 source are available.
 5. **A17h**, then **A18**.
 

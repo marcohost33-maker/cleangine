@@ -1,0 +1,20 @@
+ID	Type	Result	Evidence	Scope
+CG-A17g2-PR01	PR	Plan frozen with digest before the runs; exploratory probe disclosed	A17g2_PREREGISTRATION.json; test_preregistration_is_frozen; commit history	One stage; git timestamp, no external notary
+CG-A17g2-PR02	PR	Equal predicted splits give the identical partition (H1) and 2x11=1x17, 1x22=1x21 (H2)	A17g2_MEASUREMENTS.json training and heldout; test_kernel_follows_the_model	20 synthetic models, 318 completed runs, fresh cases
+CG-A17g2-PR03	PR	Width does not increase with predicted splits (H3)	A17g2_MEASUREMENTS.json	Same models; shipped search kernel
+CG-A17g2-PR04	PR	Two epochs take 2.03x (training, 1.98 to 2.19) and 1.75x (held-out, 1.65 to 1.85) the measured wall time at equal result and reserve more in all four fields (H4)	A17g2_MEASUREMENTS.json; test_single_epoch_reserves_less	Single runs, one host, cluster bootstrap over models
+CG-A17g2-PR05	PR	Midpoint repeat: width reduction 9 at 17 probes, 27/2 at 33, 117/8 at 65, 0 at 9, as predicted	A17g2_MEASUREMENTS.json midpoint	Diagonal model, sources 1/4 and 3/4; real authenticated path
+CG-A17g2-PR06	PR	Coverage objective is monotone submodular; greedy meets the exact bound 1-(1-1/k)^k; expectation equals the mean realized reduction under the model	test_monotone_submodular_and_greedy_bound; test_expectation_is_mean_of_realized	Random preorders up to 5 candidates; model statement
+CG-A17g2-PR07	PR	Rev05 counterexample reproduced exactly: 124 predicted against 168 realized cells, 372 against 252	test_rev05_counterexample	Jordan b=8, exact geometry, 16x16 grid
+CG-A17g2-PR08	PR	With an ideal classifier the greedy batch is above the tie-class average in 15 of 15 cases and optimal in 7 (H6a)	A17g2_MEASUREMENTS.json coverage exact	Exact Jordan geometry only
+CG-A17g2-PR09	PR	Instance from records reproduces the a17g_adaptive.evaluate intervals; certified cells lie on the correct side of the exact Jordan disk	test_engine_binding_matches_a17g; test_certified_cells_agree_with_exact_disk	Structural fixtures; one Jordan model
+CG-A17g2-PR10	PR	Additive stage manifest: a stage cannot be unpinned and cannot relist a delivered file	scripts/tests/test_scripts.py StageManifest	Byte integrity, not authenticity
+CG-A17g2-PR11	PR	Same claim and profile measured in two phases gave the identical partition in 20 of 20 cases; the kernel alone reproduces 30 of 30 registered series rows	A17g2_MEASUREMENTS.json reproducibility; A17g2_POSTHOC.json	Determinism of the partition, not of timings
+CG-A17g2-NR01	NR	Decision rule R rejected: hatano_nelson-8 completes with 2x33 and fails with 1x65	A17g2_MEASUREMENTS.json heldout decision_rule	1 of 25 replacements; arithmetic cap per operation (post hoc)
+CG-A17g2-NR02	NR	With the engine the greedy batch is below the tie-class average in 22 of 60 cases (H6b not supported)	A17g2_MEASUREMENTS.json coverage engine	Profile 1x33; uniform prior and ideal classifier do not describe the engine
+CG-A17g2-NR03	NR	The width sum predicts the realized reduction with a smaller mean absolute error than the coverage expectation at both levels	A17g2_MEASUREMENTS.json D5	Descriptive; the width sum still ties on coupled candidates
+CG-A17g2-NR04	NR	Greedy is not optimal under its own model: chain of five, 11/3 against 4	test_chain_of_five	Known before the runs and registered
+CG-A17g2-NR05	NR	Two held-out runs did not complete and were not repeated; two leaf-count groups saturate	A17g2_MEASUREMENTS.json failures; H5	Kept in the tables as registered
+CG-A17g2-NR06	NR	Series cells of level b are not stored; single-candidate results are recomputable at kernel level only	a17g2_posthoc.py	2x2 models; ledger path not repeated
+CG-A17g2-NR07	NR	No cost model for metered arithmetic per probe; a deep single epoch can fail without refund	A17g2_AUDIT.md	Open
+CG-A17g2-NR08	NR	Original R30, Lean, FLINT, Windows, global quota and single-use decisions remain open	A17g2_RELEASE_GATES.json	Release HOLD

@@ -320,5 +320,36 @@ class Study(unittest.TestCase):
         leaves, _ = kernel(dict(claim, epsilon='1/2'), 1, 9); q = parse(claim)
         self.assertEqual(sorted((x['box'], x['tag']) for x in r['cells']), sorted((list(map(str, box_for(q, p))), t) for p, t in leaves))
 
+    def test_shipped_measurements_are_consistent(self):
+        m = json.loads((ROOT / 'A17g2_MEASUREMENTS.json').read_text())
+        self.assertEqual((m['schema'], m['release'], m['preregistration_digest']), (St.SCHEMA, 'HOLD', DIGEST))
+        self.assertEqual(m['code'], {n: sha((ROOT / n).read_bytes()) for n in m['code']})
+        for part in ('training', 'heldout'):
+            self.assertEqual({(r['model'], r['epochs'], r['work']) for r in m[part]['rows']},
+                             {(label, e, w) for f in ((Dn.HELDOUT,) if part == 'heldout' else Dn.TRAINING) for label, _ in Dn.family(f) for e, w in Dn.PROFILES})
+            for r in m[part]['rows']: self.assertEqual(r['reserved'], G.S.budget(r['epochs'], r['work']))
+        norm = lambda x: json.loads(json.dumps(x))
+        self.assertEqual(m['training']['frozen_digest'], sha(canonical(m['training']['analysis'])))
+        self.assertEqual(m['heldout']['decision_rule'], norm(St.decision_rule(m['heldout']['rows'])))
+        for part in ('training', 'heldout'):
+            a = norm(St.analyze(m[part]['rows']))
+            for k in ('H1', 'H2', 'H3', 'H5', 'D1', 'failures', 'runs', 'complete'): self.assertEqual(m[part]['analysis'][k], a[k], (part, k))
+        self.assertEqual(m['midpoint']['check'], norm(St.midpoint_check(m['midpoint']['rows'], Dn.preregistration()['midpoint_repeat']['prediction'])))
+        self.assertEqual(m['coverage']['exact'], norm(St.coverage_exact()))
+        for level in ('exact', 'engine'):
+            self.assertEqual(m['coverage']['H6a' if level == 'exact' else 'H6b'], norm(St.coverage_check(m['coverage'][level])))
+
+    def test_posthoc_is_labelled_and_reproducible(self):
+        import a17g2_posthoc as P
+        p = json.loads((ROOT / 'A17g2_POSTHOC.json').read_text()); m = json.loads((ROOT / 'A17g2_MEASUREMENTS.json').read_text())
+        self.assertEqual((p['status'], p['release']), ('EXPLORATORY_POST_HOC_NOT_REGISTERED', 'HOLD'))
+        self.assertEqual(p['kernel_reproduces_registered_rows'], dict(rows=30, identical=30))
+        label, claim = Dn.family('diagonal')[0]; inst, outcomes = P.series(claim, 33)
+        shipped = [s for s in p['series'] if s['model'] == label and s['work'] == 33][0]
+        self.assertEqual(shipped['candidates'], P.describe(inst, outcomes))
+        registered = [s for s in m['coverage']['engine'] if s['model'] == label][0]['rows']
+        self.assertEqual([r['realized_greedy'] for r in C.comparison(inst, outcomes, St.BATCH_SIZES)], [r['realized_greedy'] for r in registered])
+
+
 
 if __name__ == '__main__': unittest.main()
