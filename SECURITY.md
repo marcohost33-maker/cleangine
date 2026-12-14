@@ -15,7 +15,8 @@ Please use GitHub's **private vulnerability reporting** ("Security" tab, "Report
 Do not open a public issue for security problems. If that form is unavailable, open a public issue
 titled "security contact" **without any details**, and we will arrange a private channel.
 
-- First answer within 7 days; assessment within 30 days.
+- This is a one-person research project: we aim for a first answer within 7 days and an
+  assessment within 30 days, on a best-effort basis.
 - Coordinated disclosure: we ask for up to 90 days before publication and will credit you unless you
   prefer otherwise.
 - Good-faith research that respects this policy, stays on your own systems and copies of the code, and

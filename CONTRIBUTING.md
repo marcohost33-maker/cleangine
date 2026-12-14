@@ -10,7 +10,7 @@ Thank you for your interest. Cleangine is research software under RELEASE HOLD.
 
 ## Development setup
 
-Linux or macOS, Python 3.12 or newer, standard library only:
+Linux x86-64, Python 3.12 or newer, standard library only (macOS and Windows are not supported):
 
 ```sh
 (cd engine && sha256sum -c SHA256SUMS --quiet)

@@ -5,7 +5,7 @@
 [![ci](https://github.com/marcohost33-maker/cleangine/actions/workflows/ci.yml/badge.svg)](https://github.com/marcohost33-maker/cleangine/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.12%2B%20stdlib%20only-informational)
-![platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-lightgrey)
+![platform](https://img.shields.io/badge/platform-Linux%20x86--64-lightgrey)
 
 Cleangine classifies cells of a rectangular domain as **INSIDE**, **OUTSIDE** or **UNKNOWN** with respect to the
 closed 2-norm pseudospectrum `Λε(A) = { z : σmin(zI − A) ≤ ε }` of a small exact rational matrix and turns
@@ -46,7 +46,7 @@ Release gates from [`engine/A17g_RELEASE_GATES.json`](engine/A17g_RELEASE_GATES.
 
 ## Quickstart
 
-Linux or macOS, Python 3.12+, no third-party packages:
+Linux x86-64 (the native libraries are ELF x86-64 and the audit worker reads `/proc`), Python 3.12+, no third-party packages:
 
 ```sh
 git clone https://github.com/marcohost33-maker/cleangine.git
@@ -69,7 +69,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 |---|---|
 | `run_suite.py`, Python 3.12, 26 modules | 497 tests: 487 pass, 7 host-bound, 2 skipped, **1 error** (load-sensitive, see below) |
 | A17 modules alone, Python 3.12 / 3.13 | 109/109 pass / 108/109 pass (1 load-sensitive error) |
-| one `unittest discover` process, Python 3.13 | 28 of 459 red -- cross-module interference plus load, **not** a supported mode |
+| one `unittest discover` process, Python 3.13 | 28 of 447 red (9 failures, 19 errors) -- cross-module interference plus load, **not** a supported mode |
 | GitHub CI at `6352eb1` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 497 tests, 488 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 | `test_a17f` alone, 3 repeats on the loaded laptop | 17/18, 18/18, 18/18 -- the one red test differed from the earlier one (load) |
 
