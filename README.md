@@ -59,6 +59,15 @@ certified cell contradicted the reference, and the engine interval equalled the 
 leaves in every run. It also reaudits review round R6 ([`engine/A17g2b_AUDIT.md`](engine/A17g2b_AUDIT.md)).
 It closes no gate above.
 
+**Stage A17g2c** (analysis only, additive, [`engine/A17g2c_README.md`](engine/A17g2c_README.md)) explains
+the rejected A17g2 rule and tests a restricted one. Each worker role of a compute operation may spend at
+most 2 000 000 metered arithmetic calls per epoch; the exact demand, measured through the delivered worker,
+decides which runs fail (120 of 120 runs). A cost model per probe, fitted on the training families and
+frozen in a pre-registration pushed before the held-out runs, admitted 44 single epochs on four new
+families: 0 failed, 44 of 44 gave the partition of the two-epoch request, with 0.68 of the metered calls.
+Its calibration hypothesis was rejected for the verify role (56 of 60). The rule is not wired into
+planning; it closes no gate above.
+
 ## Quickstart
 
 Linux x86-64 (the native libraries are ELF x86-64 and the audit worker reads `/proc`), Python 3.12+, no third-party packages:
@@ -89,6 +98,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `test_a17f` alone, 3 repeats on the loaded laptop | 17/18, 18/18, 18/18 -- the one red test differed from the earlier one (load) |
 | `run_suite.py` with stage A17g2, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 27 modules, 522 tests, 514 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2b, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 28 modules, 550 tests, 542 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2c, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 29 modules, 569 tests, 561 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -120,6 +130,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   SHA256SUMS         manifest over all 693 delivered files
   A17g2_SHA256SUMS   manifest of the additive stage A17g2 (docs/ADR-002)
   A17g2b_SHA256SUMS  manifest of the additive stage A17g2b
+  A17g2c_SHA256SUMS  manifest of the additive stage A17g2c
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
@@ -148,6 +159,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g | strict execution-profile binding, adaptive Pareto planner, round comparison |
 | A17g2 | pre-registered profile study, midpoint repeat, transfer-aware objective (prototype, analysis only) |
 | A17g2b | analytic oracle for certified cells, measurement read-back, reaudit of review round R6 (analysis only) |
+| A17g2c | exact arithmetic demand per role, cost model per probe, pre-registered test of the capped single-epoch rule (analysis only) |
 
 ## Limits worth knowing
 

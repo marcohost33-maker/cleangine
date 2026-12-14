@@ -24,6 +24,7 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 | A17g2 empirical optimization | factorial design with equal-probe controls; held-out model family; measured consumption; rule fixed in advance | **done** (scoped) | Pre-registration `engine/A17g2_PREREGISTRATION.json` committed before the runs; 320 profile runs on 20 models. Equal predicted splits give identical partitions; a second epoch costs measured time and reservation without changing the result. The registered single-epoch rule was **rejected** by one held-out counterexample (arithmetic cap per operation). `engine/A17g2_README.md`, `engine/A17g2_AUDIT.md`. One run per cell, one host, synthetic models. |
 | Transfer-aware planning | prototype of the coverage objective; comparison against the prefix rule and an exhaustive reference on coupled series | **done** (prototype, negative result) | `engine/a17g2_coverage.py`, tests in `engine/test_a17g2.py`, comparison in `engine/A17g2_MEASUREMENTS.json` (section `coverage`). Better than the width rule with an ideal classifier (15 of 15), **not** with the engine at 33 probes (below the reference in 22 of 60). Not wired into the authenticated decision path. |
 | Independent reference for certified cells (review round R6) | exact reference applied to real engine cells; recombination checked by a second implementation; recorded measurements read back with stated scopes | **done** (scoped) | Stage A17g2b: union-of-disks oracle with rigorous area enclosure, 120 engine runs on the diagonal and 2x2 Jordan models with 0 violations; engine interval equals the best interval on its own leaves in 120 of 120 runs (no certification slack); independent recombination equals `compare_rounds` on the midpoint; per-role measurements read back bound to `snapshot_sha256`. R6 reaudit with corrections in `engine/A17g2b_AUDIT.md`. Companion and Hatano-Nelson models have no oracle yet. |
+| Arithmetic cost model per probe (follows from the rejected A17g2 rule) | demand per role measured through the ledger path; model as a function of dimension; registered test of a restricted rule | **done** (scoped; calibration rejected) | Stage A17g2c: the per-role limit of 2 000 000 metered calls per epoch decides completion in 120 of 120 held-out runs (exact demand, 171 of 171 epochs equal to the engine meter). Pre-registration pushed before the held-out runs (6e5407c). Capped rule: 44 single epochs admitted on four new families, 0 failed, 44 of 44 same partition, 0.68 of the metered calls, 44 of 55 feasible single epochs used. Calibration hypothesis H4 **rejected** for verify (56 of 60): the n exponents come from the companion family. Not wired into planning. `engine/A17g2c_README.md`, `engine/A17g2c_AUDIT.md`. |
 | A17h unified studio | matrix, partition, workspace, evidence and planning in one interface; end-to-end tests including keyboard and recovery | **open** | The A17b/c/f consoles stay separate. |
 
 ## P2
@@ -31,7 +32,7 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 | Item | Exit criterion (Rev05) | Status | Evidence / what is missing |
 | --- | --- | --- | --- |
 | A18 adapters | typed contracts, reference fixtures and target tests in the consuming projects | **open** | No adapter in this repository. |
-| Register maintenance | merge formulas F22/F31, mark F42 as implemented; consolidate the control register to eleven topics | **partial** | Additive corrections for F31 and F42 and the new entries F55-F58, M45-M46 in `engine/A17g2_FORMULAS_METHODS.tsv`; F61-F63 and M48-M52 in `engine/A17g2b_FORMULAS_METHODS.tsv`. The consolidated register F01-F54 / M01-M44 exists in the report only; the repository holds F01-F30, F43-F46, M01-M20, M33-M34. Bringing the full register into the repository is open. |
+| Register maintenance | merge formulas F22/F31, mark F42 as implemented; consolidate the control register to eleven topics | **partial** | Additive corrections for F31 and F42 and the new entries F55-F58, M45-M46 in `engine/A17g2_FORMULAS_METHODS.tsv`; F61-F63 and M48-M52 in `engine/A17g2b_FORMULAS_METHODS.tsv`; F64-F66 and M53-M54 in `engine/A17g2c_FORMULAS_METHODS.tsv`. The consolidated register F01-F54 / M01-M44 exists in the report only; the repository holds F01-F30, F43-F46, M01-M20, M33-M34. Bringing the full register into the repository is open. |
 
 ## Proposed order of the next stages
 
@@ -39,14 +40,14 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
    what a decision is allowed to do. That is an authority change, so the design is reviewed
    before code: state machine, what anchors freshness, how a lost response is reconciled, and
    the failure model that the tests must cover.
-2. **Arithmetic cost model per probe** (follows from the rejected rule). A single epoch with
-   `work = 1 (mod 4)` is the cheapest profile only while it stays below the per-operation caps,
-   and a failed reservation is not refunded. Needed: metered arithmetic calls per probe as a
-   function of dimension and entries, measured through the ledger, then a registered test of the
-   restricted rule. Until then planning defaults stay as they are. First input from A17g2b
-   (descriptive, companion family n = 3 ... 7): the metered calls per probe grow about like n^3
-   (slope 2.87 to 3.10). The meter count includes the operation counts of the native kernels, so it
-   is the quantity the per-operation cap acts on.
+2. **Calibrated cost model, then a planning decision** (follows from A17g2c). The capped rule was
+   safe and useful on four new families, but the registered calibration failed for verify and the
+   model is conservative at n = 8. Next: leaf count as regressor for verify and independent, a
+   margin calibrated on families not used for the fit (leave one family out, in the sense of
+   split conformal prediction under shift), CPU and wall time beside the arithmetic count, and a
+   new pre-registered test on families never run. Only after that: a design review (ADR) on
+   whether a plan may replace k x w by the admitted single epoch, bound into the decision schema
+   like the A17g width rule. Until then planning defaults stay as they are.
 3. **Resolution model for the coverage objective.** Separate INSIDE and OUTSIDE rates estimated
    from the sources, a new pre-registration, series with stored cells. A17g2b found no
    certification slack on the covered models: the unknown area is CROSSING and TOUCH area of the
