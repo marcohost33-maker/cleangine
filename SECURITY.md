@@ -15,7 +15,8 @@ Please use GitHub's **private vulnerability reporting** ("Security" tab, "Report
 Do not open a public issue for security problems. If that form is unavailable, open a public issue
 titled "security contact" **without any details**, and we will arrange a private channel.
 
-- First answer within 7 days; assessment within 30 days.
+- This is a one-person research project: we aim for a first answer within 7 days and an
+  assessment within 30 days, on a best-effort basis.
 - Coordinated disclosure: we ask for up to 90 days before publication and will credit you unless you
   prefer otherwise.
 - Good-faith research that respects this policy, stays on your own systems and copies of the code, and
@@ -33,7 +34,9 @@ The engine is a local, offline tool. The following are documented limits, not vu
 - Archive integrity (`SHA256SUMS`) shows that bytes are unchanged, not who made them.
 - `engine/native/libcg_gmp.so` and `libcg_tensor.so` are **prebuilt binaries** loaded with `ctypes`.
   Their sources and build scripts sit next to them (`bareiss.cpp`, `tensor.cpp`, `build*.sh`); CI
-  rebuilds them from source on a pinned Debian image and compares the result (job `native-rebuild`).
+  rebuilds them from source on a pinned Debian image with a fixed snapshot.debian.org toolchain
+  (`ci/native_rebuild.sh`, versions in `ci/native_buildinfo.txt`) and requires byte identity
+  (job `native-rebuild`).
   If you do not want to trust the shipped bytes, run the build scripts yourself before using the engine.
 
 Reports that bypass a gate the documentation claims to enforce (for example: a verifier
