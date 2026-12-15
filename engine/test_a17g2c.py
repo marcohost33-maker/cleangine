@@ -134,7 +134,9 @@ class Cost(unittest.TestCase):
     def test_predict_rejects_a_margin_below_one_or_not_finite(self):
         for bad in ('-1.25', '0', '0.0', '0.99', 'nan', 'inf', '-inf'):
             raises(self, 'PREDICT_MARGIN', K.predict, dict(model(), margin=bad), 2, 9)
-        self.assertEqual(K.predict(dict(model(), margin='1.0'), 2, 9)['verify']['upper'], 1.0)    # 1 is allowed: no extra factor
+        try: one = K.predict(dict(model(), margin='1.0'), 2, 9)                                   # 1 is allowed: no extra factor
+        except Invalid as e: self.fail(f'margin 1.0 must be accepted, got {e}')
+        self.assertEqual(one['verify']['upper'], 1.0)
         # The fail-open case: a negative margin made a model 100x over the cap look feasible.
         heavy = dict(model((log(100 * CAP / 33), 0.0, 1.0)), margin='-1.25')
         raises(self, 'PREDICT_MARGIN', K.feasible, heavy, 3, 33)
