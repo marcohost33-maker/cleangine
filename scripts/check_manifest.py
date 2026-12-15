@@ -14,7 +14,10 @@ engine/SHA256SUMS and its pin never change. A stage manifest
 4. must be pinned, must not be listed in another manifest, and
 5. must not list a file that the base manifest or another stage already lists
    (a stage adds files; it cannot re-pin a delivered one).
-Both pin files live under ci/, which CODEOWNERS review sees.
+Both pin files live under ci/. CODEOWNERS requests the owner's review there but does not
+enforce it (the main ruleset requires no code-owner review and no approval). This check
+proves that files, manifests and pins agree; it cannot tell a legitimate pin change from a
+malicious one. That judgment is the owner's merge gate.
 
 Usage (repository root):  python scripts/check_manifest.py
 """

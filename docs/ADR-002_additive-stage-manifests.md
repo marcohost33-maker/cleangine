@@ -23,7 +23,13 @@ a new stage has to live in `engine/` next to the code it builds on.
 2. A stage adds a manifest `engine/<STAGE>_SHA256SUMS` in the same line format
    (`<sha256>  ./<path>`). It lists exactly the files the stage adds.
 3. Every stage manifest is pinned by one line `<sha256>  <STAGE>_SHA256SUMS` in
-   `ci/stage_manifests.sha256`. Both pin files live under `ci/`, which CODEOWNERS review covers.
+   `ci/stage_manifests.sha256`. Both pin files live under `ci/`. `.github/CODEOWNERS` requests the
+   owner's review for a change there, but it does not enforce one: the `main` ruleset requires no
+   code-owner review and no approval (measured 2026-12-15). The checker below proves only that
+   files, manifests and pins agree with each other; a pull request that changes a stage file, its
+   manifest and its pin consistently passes it. Whether such a change is legitimate is decided by
+   the owner at merge. That merge gate, together with this checker and the required CI checks, is
+   the control that carries the rule.
 4. `scripts/check_manifest.py` fails closed on
    - a stage manifest without a pin, or with a different hash than its pin,
    - a stage manifest that another manifest lists,
@@ -36,7 +42,8 @@ a new stage has to live in `engine/` next to the code it builds on.
 ## Consequences
 
 - The A17g audit trail stays verifiable with the original manifest and nothing else.
-- Adding a stage touches two reviewed places: the stage manifest and one pin line.
+- Adding a stage touches two places the merge review has to read: the stage manifest and one pin
+  line.
 - A stage cannot replace or re-pin a delivered file, not even with a correct hash.
 - Corrections to a delivered document (for example a register entry) are written as an additive
   correction file in the next stage. The delivered file keeps its bytes.
