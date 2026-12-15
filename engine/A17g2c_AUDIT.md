@@ -22,6 +22,22 @@ did not change between registration and held-out run. The training file records 
 state (before the regressor change); the demand path did not change, and
 `test_demand_reproduces_a_training_row` reproduces a stored training row with the final code.
 
+## Changes after review (15.12.2026)
+Made after the held-out run and before merge, while the stage is under review (ADR-002, point 5):
+- `predict` rejects a margin that is not finite or below 1 (`PREDICT_MARGIN`). Before, a margin of
+  0 or below made every upper prediction 0 or negative, so any epoch was admitted. The margin is a
+  safety factor on top of the residual envelope; below 1 it would shrink the upper prediction. The
+  registered model has margin 1.25 and passes.
+- Tests: the margin guard, and the two `FIT_DESIGN` conditions that had no test (at least three
+  distinct probe counts; integer probe counts), each violated alone. `test_a17g2b` now asserts the
+  status of the midpoint candidate before it reads `agree` (no engine change).
+
+Consequence for the code binding: `a17g2c_cost.py` no longer has the SHA-256 that the
+pre-registration and the held-out file record (`e6e6001151425ace...`, commit 6e5407c). The held-out
+results were produced by that recorded state. With the current code, `test_heldout` recomputes all
+60 stored predictions and `test_training_and_preregistration` the training envelope; both still
+match.
+
 ## Disclosures
 1. **Known outcomes.** `hatano_nelson` was the A17g2 held-out family. Its A17g2 outcomes up to 2x33
    and 1x66 were known, among them `hatano_nelson-8` failing at 1x65 and completing at 1x33, and

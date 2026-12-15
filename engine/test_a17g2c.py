@@ -114,12 +114,31 @@ class Cost(unittest.TestCase):
         collinear = [dict(r, probes_reported=r['n'] ** 2) for r in rows]                         # log p = 2 log n
         raises(self, 'FIT_SINGULAR', K.fit, collinear)
 
+    def test_fit_design_needs_three_probe_counts(self):
+        rows = synthetic_rows(); two = [r for r in rows if r['probes_reported'] in (9, 17)]       # 8 rows, 4 n, 2 probe counts
+        self.assertEqual(K.fit(two + [rows[-1]])['rows'], 9)                                     # control: a third probe count fits
+        raises(self, 'FIT_DESIGN', K.fit, two)
+
+    def test_fit_design_needs_integer_probe_counts(self):
+        for p in (9.0, True):                                     # not an int; value, row count and distinct counts stay valid
+            bad = copy.deepcopy(synthetic_rows()); bad[0]['probes_reported'] = p
+            raises(self, 'FIT_DESIGN', K.fit, bad)
+
     def test_predict_guards_and_values(self):
         for n, w in ((0, 9), (9, 9), (2, 0), (2, 130), (2.0, 9), (2, 9.0)):
             raises(self, 'PREDICT_ARGUMENT', K.predict, model(), n, w)
         p = K.predict(model((log(10.0), 1.0, 1.0), q=0.5), 2, 9)['generate']
         self.assertAlmostEqual(p['central'], 180.0); self.assertAlmostEqual(p['upper'], 180.0 * exp(0.5) * K.MARGIN)
         self.assertAlmostEqual(K.predict(model(q=-1.0), 2, 9)['verify']['upper'], K.MARGIN)    # a negative envelope is not used
+
+    def test_predict_rejects_a_margin_below_one_or_not_finite(self):
+        for bad in ('-1.25', '0', '0.0', '0.99', 'nan', 'inf', '-inf'):
+            raises(self, 'PREDICT_MARGIN', K.predict, dict(model(), margin=bad), 2, 9)
+        self.assertEqual(K.predict(dict(model(), margin='1.0'), 2, 9)['verify']['upper'], 1.0)    # 1 is allowed: no extra factor
+        # The fail-open case: a negative margin made a model 100x over the cap look feasible.
+        heavy = dict(model((log(100 * CAP / 33), 0.0, 1.0)), margin='-1.25')
+        raises(self, 'PREDICT_MARGIN', K.feasible, heavy, 3, 33)
+        raises(self, 'PREDICT_MARGIN', K.rule, heavy, 3, 2, 17)
 
     def test_rule(self):
         cheap = model()

@@ -26,7 +26,7 @@ Parts:
 No floating point enters a certificate or a ledger. Floats are used for the descriptive fit only;
 coefficients are stored as decimal strings and parsed back exactly the same way.
 """
-from math import exp, log
+from math import exp, isfinite, log
 from pathlib import Path
 import json, subprocess, sys, tempfile
 import a15_job as J
@@ -132,7 +132,9 @@ def fit(rows):
 def predict(model, n, work):
     """Central and upper prediction of the meter count per role (floats), at probes = work."""
     need(type(n) is int and 1 <= n <= 8 and type(work) is int and 1 <= work <= MAX_WORK, 'PREDICT_ARGUMENT')
-    m = float(model['margin']); out = {}
+    # The margin is a safety factor on top of the residual envelope (which is clamped at >= 0 for
+    # the same reason): below 1 it would shrink the upper prediction and admit heavier epochs.
+    m = float(model['margin']); need(isfinite(m) and m >= 1.0, 'PREDICT_MARGIN'); out = {}
     for role in ROLES:
         a, b, c = (float(v) for v in model['roles'][role]['coefficients']); q = float(model['roles'][role]['max_residual'])
         central = exp(a + b * log(n) + c * log(work)); out[role] = dict(central=central, upper=central * exp(max(q, 0.0)) * m)

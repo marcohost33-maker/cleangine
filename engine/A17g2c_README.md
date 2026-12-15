@@ -110,7 +110,7 @@ while testing the code) in its second epoch with independent demand 2 082 033, a
 |---|---|
 | `a17g2c_cost.py` | exact demand through the delivered worker, fit, prediction, feasibility, rule |
 | `a17g2c_study.py` | phases training, register, held-out; analysis H1 to H6; refuses to overwrite |
-| `test_a17g2c.py` | 19 tests; every new guard fails a test when removed |
+| `test_a17g2c.py` | 22 tests; every new guard fails a test when removed (margin guard and two `FIT_DESIGN` conditions covered after review, see `A17g2c_AUDIT.md`) |
 | `A17g2c_TRAINING.json` | 75 training demand rows |
 | `A17g2c_PREREGISTRATION.json` | frozen model, rule, design, hypotheses, disclosures, digest |
 | `A17g2c_HELDOUT.json` | 60 demand rows, 60 chains, 120 engine runs, predictions, analysis |

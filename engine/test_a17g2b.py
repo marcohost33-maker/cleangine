@@ -329,7 +329,10 @@ class Study(unittest.TestCase):
         reg = S2.registered_midpoint()
         with patch.object(S2, 'MIDPOINT_WORK', (17,)): m = S2.midpoint_stored(log=lambda s: None)
         self.assertEqual([s['epsilon'] for s in m['sources']], ['1/4', '3/4'])
-        (row,) = m['candidates']; self.assertTrue(row['agree'])
+        (row,) = m['candidates']
+        # Only a COMPLETE candidate carries 'agree'; under load the run can fail, and the status says so.
+        self.assertEqual(row['status'], 'COMPLETE', f'midpoint candidate did not complete: {row}')
+        self.assertTrue(row['agree'])
         self.assertEqual(row['engine'], {k: reg['1x17'][k] for k in ('before', 'after', 'observed_width_reduction')})
         self.assertEqual(row['containment'], dict(before='CONTAINED', after='CONTAINED')); self.assertEqual(row['oracle']['violations'], [])
 
