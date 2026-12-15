@@ -121,3 +121,13 @@ One run per cell on one shared host. Synthetic benchmark models, one domain, one
 profile phases. The mechanism model describes `a9_search.py` as shipped, not an optimal search.
 Stored receipts, not fresh replay. No formal Lean/FLINT qualification, no Windows, no global
 quota, no authorization. The open gates of `A17g_RELEASE_GATES.json` are unchanged.
+
+Resume provenance (review of 2026-12-15): `a17g2_study.py` reloads an existing phase file from
+`--raw` unchanged, but writes the `host` block from the interpreter that produces the output. A raw
+folder resumed on another host or Python version would therefore mix environments under one `host`
+label, and nothing in the runner detects that. The stored `A17g2_MEASUREMENTS.json` is pinned to the
+exact runner bytes (`test_a17g2.py` compares its `code` hashes with the shipped files), so the runner
+is not changed in this stage: a fix would detach the stored measurement from the code that produced
+it. A rerun of this stage must use a new, empty `--raw` folder. Per-phase provenance (recorded when a
+phase is first written, compared on resume, refused on mismatch) is a requirement for the runner of
+the next stage.
