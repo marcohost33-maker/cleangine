@@ -259,6 +259,43 @@ class StageManifest(Manifest):
         self.symlink_or_skip(self.engine / "A18_SHA256SUMS", real)
         self.assertIn("STAGE_MANIFEST_MISSING: A18_SHA256SUMS", self.run_check())
 
+    def test_stage_cannot_shadow_a_stdlib_module(self):
+        # The reason for the inventory rule (ADR-002, Context) applies to listed files as well.
+        self.add_stage("A19_SHA256SUMS", {"json.py": b"raise SystemExit\n"})
+        self.assertIn("STAGE_SHADOWS_STDLIB: json.py", self.run_check())
+
+    def test_stage_cannot_add_a_stdlib_named_package(self):
+        (self.engine / "email").mkdir()
+        self.add_stage("A19_SHA256SUMS", {"email/__init__.py": b"x = 1\n"})
+        self.assertIn("STAGE_SHADOWS_STDLIB: email/__init__.py", self.run_check())
+
+    def test_stage_data_file_with_a_stdlib_stem_passes(self):
+        # Positive control: token.txt is not importable, so it does not shadow the token module.
+        self.add_stage("A19_SHA256SUMS", {"token.txt": b"data\n", "a19_json_tools.py": b"y = 2\n"})
+        self.assertEqual(self.run_check(), [])
+
+    def test_stage_cannot_add_a_binary_by_suffix(self):
+        (self.engine / "native").mkdir()
+        self.add_stage("A19_SHA256SUMS", {"native/libx.so": b"not even elf\n"})
+        self.assertIn("STAGE_ADDS_BINARY: native/libx.so", self.run_check())
+
+    def test_stage_cannot_add_a_versioned_shared_object(self):
+        (self.engine / "native").mkdir()
+        self.add_stage("A19_SHA256SUMS", {"native/libx.so.1": b"not even elf\n"})
+        self.assertIn("STAGE_ADDS_BINARY: native/libx.so.1", self.run_check())
+
+    def test_stage_cannot_add_a_binary_by_content(self):
+        (self.engine / "native").mkdir()
+        self.add_stage("A19_SHA256SUMS", {"native/libx.bin": b"\x7fELF\x02\x01\x01\x00"})
+        self.assertIn("STAGE_ADDS_BINARY: native/libx.bin", self.run_check())
+
+    def test_base_delivery_binary_is_not_a_stage_problem(self):
+        # Positive control: rules 6 and 7 apply to stages only; the base ships native/*.so.
+        (self.engine / "native").mkdir()
+        (self.engine / "native" / "libcg.so").write_bytes(b"\x7fELF\x02\x01\x01\x00")
+        self.append_to_base_manifest(_entry(b"\x7fELF\x02\x01\x01\x00", "native/libcg.so"))
+        self.assertEqual(self.run_check(), [])
+
     def test_no_stage_pin_file_means_no_stages(self):
         self.stage_pins.unlink()
         problems = self.run_check()

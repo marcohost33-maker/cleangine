@@ -34,6 +34,10 @@ a new stage has to live in `engine/` next to the code it builds on.
    - a stage manifest without a pin, or with a different hash than its pin,
    - a stage manifest that another manifest lists,
    - a stage that lists a file the base delivery or another stage already lists,
+   - a stage that adds a top-level module, package or extension named like a standard library
+     module (a listed `engine/json.py` shadows the standard library just like an unlisted one),
+   - a stage that adds a native binary (`.so`, `.pyd`, `.dll`, `.dylib`, or ELF/Mach-O content);
+     the native rebuild job reproduces only the two libraries of the base delivery,
    - any file in `engine/` that no pinned manifest lists.
 5. While a stage is under review, its manifest and pin change together with its files. With the
    merge the stage is delivered; from then on its files follow the same rule as the base
@@ -48,7 +52,21 @@ a new stage has to live in `engine/` next to the code it builds on.
 - Corrections to a delivered document (for example a register entry) are written as an additive
   correction file in the next stage. The delivered file keeps its bytes.
 - The rule is covered by tests in `scripts/tests/test_scripts.py`; each guard has a test that
-  fails when the guard is removed.
+  fails when the guard is removed. Checked on 2026-12-15 by removing each guard line in turn
+  (one mutant per guard line, every mutant caught by a named test).
+
+## Limits
+
+The checker compares the tree with itself. It has no history, so these are not detected and rest
+on the owner's merge review (point 3):
+
+- Removing a delivered stage completely (its pin line, its manifest and its files together), or
+  re-pinning a delivered stage under a new hash. Point 5 is a convention. Detecting it needs the
+  pins of `main` at check time, which the shallow CI checkout does not have.
+- A pull request that weakens `scripts/check_manifest.py` itself. The `manifest` job runs the
+  checker from the pull request, so it certifies the rules that pull request brings.
+- The standard library names come from the interpreter that runs the check (CI: Python 3.12). A
+  name added to the standard library in a later version is not known to it.
 
 ## Alternatives considered
 
