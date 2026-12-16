@@ -44,6 +44,14 @@ Release gates from [`engine/A17g_RELEASE_GATES.json`](engine/A17g_RELEASE_GATES.
 **No production release.** Results are mathematical statements about synthetic benchmark matrices.
 "PASS (scoped)" means: passed within the stated assumptions, nothing more.
 
+**Stage A17g2** (analysis only, additive, [`engine/A17g2_README.md`](engine/A17g2_README.md)) adds a
+pre-registered profile study and a prototype of a transfer-aware batch objective. It closes no gate above.
+In 318 completed runs on 20 models, profiles with the same predicted number of splits returned the
+identical partition; a second epoch cost measured time and reservation without changing the result. The
+registered single-epoch rule was rejected by one held-out counterexample (arithmetic cap per operation), and
+the coverage objective beat the width rule with an ideal classifier but not with the engine. Priorities and
+their state: [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
 ## Quickstart
 
 Linux x86-64 (the native libraries are ELF x86-64 and the audit worker reads `/proc`), Python 3.12+, no third-party packages:
@@ -72,6 +80,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | one `unittest discover` process, Python 3.13 | 28 of 447 red (9 failures, 19 errors) -- cross-module interference plus load, **not** a supported mode |
 | GitHub CI at `6352eb1` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 497 tests, 488 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 | `test_a17f` alone, 3 repeats on the loaded laptop | 17/18, 18/18, 18/18 -- the one red test differed from the earlier one (load) |
+| `run_suite.py` with stage A17g2, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 27 modules, 522 tests, 514 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -101,13 +110,17 @@ READMEs: [`A17d`](engine/A17d_README.md), [`A17e`](engine/A17e_README.md), [`A17
 ```
 engine/              A3 ... A17g, byte-identical delivery (code, tests, examples, proofs, logs, audits)
   SHA256SUMS         manifest over all 693 delivered files
+  A17g2_SHA256SUMS   manifest of the additive stage A17g2 (docs/ADR-002)
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
   CG_*.tsv           formula, method and compliance registers
 docs/ADR-001_...     why the delivery is kept byte-identical
+docs/ADR-002_...     how a later stage adds files: its own pinned manifest
+docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
-ci/                  host_bound_tests.txt, engine_manifest.sha256, native_rebuild.sh + native_buildinfo.txt
+ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifests.sha256,
+                     native_rebuild.sh + native_buildinfo.txt
 .github/workflows/   CI: manifest check, byte-identical native rebuild, run_suite.py on Linux (3.12, 3.13, 3.13 -O)
 ```
 
@@ -124,13 +137,17 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, native_rebuil
 | A17e | exact perturbation transfer, detached replay, proof export |
 | A17f | resume at durable operation boundaries |
 | A17g | strict execution-profile binding, adaptive Pareto planner, round comparison |
+| A17g2 | pre-registered profile study, midpoint repeat, transfer-aware objective (prototype, analysis only) |
 
 ## Limits worth knowing
 
 - The worker runner trusts local workers; it is not a sandbox.
 - Keys and pins are the operator's responsibility; old APIs remain callable.
 - The planner's objective is an **opportunity proxy** (sum of interval widths), not expected information gain;
-  in the recorded real adaptive case the gain was zero.
+  in the recorded real adaptive case the gain was zero. A17g2 traced that zero to the 9-probe profile (the
+  same candidate gains 9 of 18 at 17 probes) and showed that the sum is not additive over coupled candidates.
+- A profile with several epochs does not improve a result; epochs keep one operation below its caps. A deep
+  single epoch can fail at the arithmetic cap, and failed reservations are not refunded.
 - Archive integrity is not authenticity.
 
 ## Citation

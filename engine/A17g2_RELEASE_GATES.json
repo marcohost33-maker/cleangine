@@ -1,0 +1,27 @@
+{
+  "schema": "cg-a17g2-release-gates-v1",
+  "release": "HOLD",
+  "scoped": "PASS",
+  "inherits": "A17g_RELEASE_GATES.json (unchanged; every gate listed there keeps its state)",
+  "gates": {
+    "additive_stage_manifest": "PASS_SCOPED",
+    "profile_study_preregistered": "PASS_SCOPED_SINGLE_RUNS_ONE_HOST",
+    "equal_probe_controls": "PASS_SCOPED",
+    "heldout_family": "PASS_SCOPED_ONE_FAMILY",
+    "decision_rule_single_epoch": "REJECTED_AS_REGISTERED_ONE_COUNTEREXAMPLE",
+    "midpoint_repeat": "PASS_SCOPED_PREDICTION_MET",
+    "coverage_objective_ideal_classifier": "PASS_SCOPED_EXACT_GEOMETRY",
+    "coverage_objective_engine": "NOT_SUPPORTED",
+    "coverage_objective_in_decision_path": "OPEN_NOT_RECOMMENDED_YET",
+    "resolution_model_inside_outside": "OPEN",
+    "arithmetic_cost_model_per_probe": "OPEN",
+    "mixed_profile_actual_gain_optimization": "OPEN",
+    "cumulative_workspace_budget_and_single_use_decision": "OPEN",
+    "original_R30": "BLOCKED_SOURCE",
+    "lean": "NOT_RUN",
+    "lake": "NOT_RUN",
+    "flint": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "legal_production_qualification": "OPEN"
+  }
+}
