@@ -1,0 +1,205 @@
+{
+ "analysis": "H1 to H6: a17g2c_study.analyze, unchanged code and thresholds. H7, H8: a17g2d_study.analyze. A demand row with an error stays in the file, counts as not feasible and is outside the H4 denominator, as in A17g2c. H1 and H4 are primary. A rejected hypothesis is reported as rejected; no third model is fitted and tested on these families.",
+ "baseline": {
+  "digest": "acbe2d3685e797a95316c3a36859535f5b9fbe6b841fe6c4672e2b37cf44683e",
+  "file": "A17g2c_PREREGISTRATION.json",
+  "model_digest": "2a96f331f79b98a47da4c04b8acbd8d35a9253d413a21db77dce965a96a41e25",
+  "role": "the frozen A17g2c model, evaluated on the same rows for comparison only"
+ },
+ "caps": {
+  "bits": 8192,
+  "calls": 2000000,
+  "cpu_s": 4,
+  "wall_s": 15
+ },
+ "code_sha256": {
+  "a17g2c_cost.py": "f5a72fce5c6aace278bcecb4f1ac067eaf2fc29d9164d0117125175e253dbcbd",
+  "a17g2c_study.py": "6f9444f8cbfa5b49903c825f6327c098c94491f6fec9002b9a8ca6a6567b2278",
+  "a17g2d_cost.py": "b83b7730c96d56e5a9fca93fc9d7e7d1945fba38bf31ef0fcdfd04fb32db3954",
+  "a17g2d_families.py": "17e5b525a2b4960b198c4fc8621f719db0e65e01bb8cb5755812910575a2d824",
+  "a17g2d_study.py": "b5250d67d65bf0d024e81a230b38662cdb50c400daa86dcdd702415df327b004"
+ },
+ "deviations": "This file is not edited after its digest. Any deviation is listed in A17g2d_AUDIT.md with type, reason, timing (before or after the held-out data were seen) and effect on each hypothesis.",
+ "digest": "4b721483dbd7d9ad2404b3c3ab248bba1973117a9e20d0821fb02be74ff7e758",
+ "failed_runs": "A run that does not complete stays in the tables with its status and stored reason; no run is repeated or replaced.",
+ "heldout": {
+  "chains": [
+   [
+    2,
+    17
+   ],
+   [
+    2,
+    33
+   ],
+   [
+    2,
+    65
+   ]
+  ],
+  "demand_work": [
+   33,
+   65,
+   129
+  ],
+  "disclosure": "No result of a demand measurement or engine run of any held-out model was seen before this digest. One incident: during a guard-removal check of this code on 2026-12-17 a mutant without the HELDOUT_CODE_CHANGED guard started the registered loop in a child process. It was stopped after about three minutes at most; its output went to a pipe that was never read or shown, and nothing was written. The check now replaces the job functions by a stop. perturbed_jordan-3, -4, -6, -8 are fixtures of the base delivery (families.suite, depth 2, budget 4) and are exercised by base tests in that small frame; no study has run them in the A17g2 frame (depth 6, budget 64). frank, lesp and dense were written for this study. Code paths were tested on stored A17g2c rows and on one 3x3 pilot matrix that is not a held-out model. The normalisation differs from the Gershgorin shift of the earlier families: it is a deliberate distribution shift.",
+  "epsilon": "1/2",
+  "families": [
+   "perturbed_jordan",
+   "frank",
+   "lesp",
+   "dense"
+  ],
+  "models_sha256": "29782f6811e668d46d190a3c5f485138b72689e58e4489d482f645d518fbea58",
+  "normalisation": "frank, lesp, dense: A -> (A - cI)/s as in a17g2d_families (fixed before any run); perturbed_jordan: delivered fixture unchanged",
+  "pairs": [
+   [
+    [
+     2,
+     17
+    ],
+    [
+     1,
+     33
+    ]
+   ],
+   [
+    [
+     2,
+     33
+    ],
+    [
+     1,
+     65
+    ]
+   ],
+   [
+    [
+     2,
+     65
+    ],
+    [
+     1,
+     129
+    ]
+   ]
+  ],
+  "seed": 20261217,
+  "sizes": [
+   3,
+   4,
+   5,
+   6,
+   8
+  ]
+ },
+ "hypotheses": {
+  "H1": "Safety: every held-out single-epoch engine run that the rule predicts feasible completes (0 failures allowed).",
+  "H2": "Mechanism: an engine run (single or two epochs) completes iff, in every epoch and role, the measured calls are <= caps.calls and the peak bit bound is <= caps.bits (exact agreement expected; a time, CPU or memory failure counts against it).",
+  "H3": "Usefulness: of the held-out single-epoch cases whose measured demand is within the caps in every role, the feasibility test admits at least 75 %.",
+  "H4": "Calibration: for every role, measured demand <= upper prediction in at least 95 % of the held-out demand rows.",
+  "H5": "Descriptive: median ratio measured/central per role, and the partition of every admitted single epoch equals that of its multi-epoch pair (A17g2 H1).",
+  "H6": "Measurement identity: for every committed engine epoch the metered calls per role equal the demand measured with lifted limits (0 differences allowed).",
+  "H7": "Dominance: in every complete held-out demand row the generate role has the largest call count (135 of 135 stored rows).",
+  "H8": "Descriptive comparison: coverage and admissions of this model against the frozen A17g2c model on the same rows; no threshold."
+ },
+ "margin": "1.25",
+ "model": {
+  "envelope": "MAX_OF_IN_SAMPLE_AND_LEAVE_ONE_FAMILY_OUT_RESIDUAL",
+  "families": [
+   "companion",
+   "diagonal",
+   "grcar",
+   "hatano_nelson",
+   "householder",
+   "jordan",
+   "kahan"
+  ],
+  "form": "log calls = a + b*log(n) + c*log(probes), predicted at probes = work",
+  "margin": "1.25",
+  "roles": {
+   "generate": {
+    "coefficients": [
+     "5.549097877230012",
+     "2.5536362438159035",
+     "0.8575344223535681"
+    ],
+    "in_sample_max_residual": "0.424007230251501",
+    "lofo_max_residual": {
+     "companion": "0.5130918005080431",
+     "diagonal": "0.3555302410046952",
+     "grcar": "-0.010443394041034892",
+     "hatano_nelson": "0.4075267192831582",
+     "householder": "-0.06483551741220239",
+     "jordan": "0.06297175557967805",
+     "kahan": "0.17813058830204476"
+    },
+    "max_residual": "0.5130918005080431",
+    "rms_residual": "0.15165353744664373"
+   },
+   "independent": {
+    "coefficients": [
+     "0.8856151764511487",
+     "4.283399810796536",
+     "0.9439173407050953"
+    ],
+    "in_sample_max_residual": "1.0571096932404735",
+    "lofo_max_residual": {
+     "companion": "1.0259825844696078",
+     "diagonal": "0.2793908599856927",
+     "grcar": "0.8918884697369727",
+     "hatano_nelson": "1.0202914340554408",
+     "householder": "0.2779603970117748",
+     "jordan": "0.19100741177152525",
+     "kahan": "1.0763143076754318"
+    },
+    "max_residual": "1.0763143076754318",
+    "rms_residual": "0.4803106262523476"
+   },
+   "verify": {
+    "coefficients": [
+     "1.1807462791992607",
+     "4.138927743182371",
+     "0.8458101750334743"
+    ],
+    "in_sample_max_residual": "1.68306230091871",
+    "lofo_max_residual": {
+     "companion": "1.1768763781189886",
+     "diagonal": "0.20906354003830696",
+     "grcar": "1.5001862896101539",
+     "hatano_nelson": "1.6703234195167518",
+     "householder": "0.8801937196166456",
+     "jordan": "0.14530001205674026",
+     "kahan": "1.8040956639855033"
+    },
+    "max_residual": "1.8040956639855033",
+    "rms_residual": "0.6749510011398747"
+   }
+  },
+  "rows": 135
+ },
+ "model_choice": "Form, regressor (reported probe count, predicted at probes = work), margin 1.25 and the rule are those of A17g2c. Changed after A17g2c rejected its H4 and after the exploration in A17g2d_EXPLORATION.json (stored rows only): the fit pools all seven measured families, and the envelope is the largest residual a family shows against a fit that has not seen it, never below the in-sample envelope. The leaf-count regressor and a fit restricted to n >= 3 were examined and not adopted.",
+ "model_digest": "4572ca39768da3264186689fc0d5003761055a00fe1fbeeabb1686c1b277c17a",
+ "question": "Does a pooled fit with a leave-one-family-out envelope predict the metered arithmetic per worker role of families it has never seen well enough to admit single epochs safely and usefully?",
+ "release": "HOLD",
+ "rule": "replace k x w by 1 x (1 + 4 splits(k, w)) iff every role upper prediction at probes = 1 + 4 splits is <= caps.calls and 1 + 4 splits <= 129; else keep k x w",
+ "schema": "cg-a17g2d-v1-preregistration",
+ "status": "FROZEN_BEFORE_HELDOUT_RUNS",
+ "training": {
+  "families": [
+   "companion",
+   "diagonal",
+   "grcar",
+   "hatano_nelson",
+   "householder",
+   "jordan",
+   "kahan"
+  ],
+  "files": {
+   "A17g2c_HELDOUT.json": "db78444d53605e095ec57d031241e00e9f9a2437ae921aa753d6255a92140a7a",
+   "A17g2c_TRAINING.json": "393e723cbb091d40910b54708924ac1d5e78bdf82793be1547a6f49e18a33e41"
+  },
+  "n_range": "2..8",
+  "rows": 135
+ }
+}
