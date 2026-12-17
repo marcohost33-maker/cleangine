@@ -348,7 +348,13 @@ class Study(unittest.TestCase):
     def test_midpoint_runner_stops_on_failed_steps(self):
         with patch.object(S2.St, 'execute', lambda root, key, head: (head, 'HOLD_FAILED')):
             raises(self, 'MIDPOINT_SOURCE', S2.midpoint_stored, log=lambda s: None)
-        with patch.object(S2.G, 'decide', lambda *a, **k: dict(selected=None, candidates=[])):
+        # The decision guard alone: the source runs are stubbed as COMPLETE with no records, so a
+        # slow host (a real 1x9 run can exceed its 15 s wall cap and end HOLD_FAILED) cannot turn
+        # this into MIDPOINT_SOURCE. Without the guard the run would go on and fail on x['digest'].
+        with patch.object(S2.St, 'execute', lambda root, key, head: (head, 'COMPLETE')), \
+             patch.object(S2.G, 'strict_records', lambda root, key, head: ([], None)), \
+             patch.object(S2.M, 'snapshots', lambda root: {}), \
+             patch.object(S2.G, 'decide', lambda *a, **k: dict(selected=None, candidates=[])):
             raises(self, 'MIDPOINT_DECISION', S2.midpoint_stored, log=lambda s: None)
 
     def test_refuses_to_overwrite(self):

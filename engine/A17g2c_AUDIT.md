@@ -14,7 +14,8 @@ about the synthetic models named in `A17g2c_README.md`; they are single measurem
 | before 20:31 | code written and tested on training models only (`companion-3` 1x33, `companion-7` 1x33, 1x129, 2x65; demand of `hatano_nelson-8` at work 33 and 65, disclosed in the pre-registration) |
 | 20:31 | training phase, 75 rows (`A17g2c_TRAINING.json`) |
 | after 20:31 | regressor changed from work to reported probes after looking at the training rows; analysis extended (chained demand, H6, bit limit in H2); tests written |
-| 20:36:15 | commit 6e5407c with code, training data and `A17g2c_PREREGISTRATION.json` (digest `acbe2d3685e7...`), pushed |
+| 20:36:15 | commit 6e5407c with code, training data and `A17g2c_PREREGISTRATION.json` (digest `acbe2d3685e7...`); the time is the commit time |
+| 20:36:17 | push of 6e5407c (GitHub activity API, `before 8df0a4d`, `after 6e5407c`), 4 s before the held-out phase; its CI run 49386803121 started 20:36:23 and ended green 20:38:42, during the held-out phase |
 | 20:36:21 to 20:45:20 | held-out phase, one pass, nothing repeated (`A17g2c_HELDOUT.json`) |
 
 The code SHA-256 in the pre-registration equals the one recorded by the held-out phase: the code
@@ -31,6 +32,21 @@ Made after the held-out run and before merge, while the stage is under review (A
 - Tests: the margin guard, and the two `FIT_DESIGN` conditions that had no test (at least three
   distinct probe counts; integer probe counts), each violated alone. `test_a17g2b` now asserts the
   status of the midpoint candidate before it reads `agree` (no engine change).
+
+
+Second review round (17.12.2026), same rule:
+- `predict` also rejects a coefficient or a max residual that is not finite (`PREDICT_MODEL`).
+  Before, an intercept of `-inf` made the upper prediction 0 and admitted every epoch, the same
+  fail-open as a margin of 0; `nan` refused without a reason.
+- `predict` returns an infinite prediction where `math.exp` would overflow (exponent above 709),
+  so such a model keeps the requested profile (`PREDICTED_OVER_CAP`) instead of raising
+  `OverflowError`. Below that bound the arithmetic is unchanged, so every stored prediction stays.
+- `fit` requires a positive integer dimension and positive integer meter counts (`FIT_DESIGN`);
+  before, 0 ended in a bare `ValueError` from `math.log` and a float count was fitted silently.
+- `test_a17g2b`: the decision guard of the midpoint runner is tested with the source runs stubbed.
+  Before, the test ran two real 1x9 jobs first; on a loaded host one of them could pass its 15 s wall
+  cap and end `HOLD_FAILED`, which raised `MIDPOINT_SOURCE` and failed the test for the wrong reason.
+- The order-of-events table now separates commit time and push time.
 
 Consequence for the code binding: `a17g2c_cost.py` no longer has the SHA-256 that the
 pre-registration and the held-out file record (`e6e6001151425ace...`, commit 6e5407c). The held-out

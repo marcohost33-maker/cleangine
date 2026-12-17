@@ -142,6 +142,38 @@ class Cost(unittest.TestCase):
         raises(self, 'PREDICT_MARGIN', K.feasible, heavy, 3, 33)
         raises(self, 'PREDICT_MARGIN', K.rule, heavy, 3, 2, 17)
 
+    def test_predict_rejects_a_model_value_that_is_not_finite(self):
+        # The fail-open case: generate intercept -inf made the upper prediction 0, so a model that
+        # says nothing about the demand admitted every single epoch.
+        for role in K.ROLES:
+            for slot in range(4):
+                for bad in ('-inf', 'inf', 'nan'):
+                    m = model(); r = m['roles'][role]
+                    if slot < 3: r['coefficients'][slot] = bad
+                    else: r['max_residual'] = bad
+                    raises(self, 'PREDICT_MODEL', K.predict, m, 3, 33)
+        m = model(); m['roles']['generate']['coefficients'][0] = '-inf'
+        raises(self, 'PREDICT_MODEL', K.feasible, m, 3, 33)
+        raises(self, 'PREDICT_MODEL', K.rule, m, 3, 2, 17)
+        # Control: the same model with a finite intercept is admitted, so the refusal above is the guard.
+        self.assertTrue(K.feasible(model(), 3, 33)[0])
+
+    def test_predict_overflow_is_infeasible_not_an_error(self):
+        # A finite exponent beyond the float range used to raise OverflowError out of math.exp; it
+        # is a demand far over any cap and must keep the requested profile.
+        for over in (model((800.0, 0.0, 0.0)), model(q=800.0)):
+            ok, p = K.feasible(over, 3, 33)
+            self.assertFalse(ok); self.assertEqual(p['generate']['upper'], float('inf'))
+            self.assertEqual(K.rule(over, 3, 2, 17)['reason'], 'PREDICTED_OVER_CAP')
+
+    def test_fit_design_needs_positive_integer_dimension_and_calls(self):
+        for key, bad in (('n', 0), ('n', 2.0), ('calls', 0), ('calls', -5), ('calls', 7.0)):
+            rows = copy.deepcopy(synthetic_rows())
+            if key == 'n': rows[0]['n'] = bad
+            else: rows[0]['roles']['verify']['calls'] = bad
+            raises(self, 'FIT_DESIGN', K.fit, rows)
+        self.assertEqual(K.fit(synthetic_rows())['rows'], 12)                                    # control: the valid rows fit
+
     def test_rule(self):
         cheap = model()
         for (a, b) in S3.PAIRS:

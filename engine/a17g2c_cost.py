@@ -118,6 +118,10 @@ def fit(rows):
     rows = [r for r in rows if r.get('error') is None and set(r['roles']) == set(ROLES)]
     need(len(rows) >= 6 and all(type(r['probes_reported']) is int and r['probes_reported'] >= 1 for r in rows)
          and len({r['n'] for r in rows}) >= 3 and len({r['probes_reported'] for r in rows}) >= 3, 'FIT_DESIGN')
+    # Every logarithm below needs a positive integer; 0, a negative count or a float would
+    # otherwise end in a bare ValueError from math.log or a silently non-integer design.
+    need(all(type(r['n']) is int and r['n'] >= 1 and all(type(r['roles'][x]['calls']) is int and r['roles'][x]['calls'] >= 1
+                                                          for x in ROLES) for r in rows), 'FIT_DESIGN')
     model = dict(form='log calls = a + b*log(n) + c*log(probes), predicted at probes = work', margin=repr(MARGIN), roles={}, rows=len(rows))
     for role in ROLES:
         xs = [(1.0, log(r['n']), log(r['probes_reported'])) for r in rows]; ys = [log(r['roles'][role]['calls']) for r in rows]
@@ -137,7 +141,13 @@ def predict(model, n, work):
     m = float(model['margin']); need(isfinite(m) and m >= 1.0, 'PREDICT_MARGIN'); out = {}
     for role in ROLES:
         a, b, c = (float(v) for v in model['roles'][role]['coefficients']); q = float(model['roles'][role]['max_residual'])
-        central = exp(a + b * log(n) + c * log(work)); out[role] = dict(central=central, upper=central * exp(max(q, 0.0)) * m)
+        # Same class as the margin: a coefficient of -inf made the upper prediction 0 and admitted
+        # every epoch; nan made it nan and refused without a reason.
+        need(all(isfinite(v) for v in (a, b, c, q)), 'PREDICT_MODEL')
+        z = a + b * log(n) + c * log(work)
+        central = exp(z) if z < 709.0 else float('inf')        # math.exp overflows above ~709.78: far over any cap
+        envelope = exp(max(q, 0.0)) if q < 709.0 else float('inf')
+        out[role] = dict(central=central, upper=central * envelope * m)
     return out
 
 
