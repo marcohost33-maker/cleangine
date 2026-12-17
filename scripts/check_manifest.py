@@ -13,8 +13,19 @@ engine/<STAGE>_SHA256SUMS, pinned by one line in ci/stage_manifests.sha256.
 engine/SHA256SUMS and its pin never change. A stage manifest
 4. must be pinned, must not be listed in another manifest, and
 5. must not list a file that the base manifest or another stage already lists
-   (a stage adds files; it cannot re-pin a delivered one).
-Both pin files live under ci/, which CODEOWNERS review sees.
+   (a stage adds files; it cannot re-pin a delivered one),
+6. must not add a top-level module, package or extension whose name is a standard
+   library module (engine/ is first on sys.path; a listed engine/json.py shadows the
+   standard library just like an unlisted one), and
+7. must not add a native binary (.so/.pyd/.dll/.dylib, or ELF/Mach-O content). The
+   native rebuild job reproduces only the two libraries of the base delivery.
+Rules 6 and 7 use the standard library names of the interpreter that runs the check
+(CI: Python 3.12). They catch accidents and make a deliberate exception visible as a
+change to this file; they do not stop a pull request that edits this file as well.
+Both pin files live under ci/. CODEOWNERS requests the owner's review there but does not
+enforce it (the main ruleset requires no code-owner review and no approval). This check
+proves that files, manifests and pins agree; it cannot tell a legitimate pin change from a
+malicious one. That judgment is the owner's merge gate.
 
 Usage (repository root):  python scripts/check_manifest.py
 """
@@ -32,6 +43,10 @@ PIN = REPO / "ci" / "engine_manifest.sha256"
 STAGE_PINS = REPO / "ci" / "stage_manifests.sha256"
 LINE = re.compile(r"^([0-9a-f]{64})  \./(\S(?:.*\S)?)$")
 STAGE_PIN_LINE = re.compile(r"^([0-9a-f]{64})  (A[0-9]+[a-z0-9]*_SHA256SUMS)$")
+# Suffixes the import system loads from a sys.path directory, on any platform.
+IMPORTABLE = (".py", ".pyw", ".pyc", ".so", ".pyd")
+BINARY_SUFFIXES = (".so", ".pyd", ".dll", ".dylib")
+BINARY_MAGIC = (b"\x7fELF", b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe")  # ELF, Mach-O 64/32
 
 
 def sha256(path: Path) -> str:
@@ -95,6 +110,25 @@ def check_entries(engine: Path, manifest: Path, label: str, listed: dict[str, st
     return problems
 
 
+def stage_file_problems(engine: Path, rel: str) -> list[str]:
+    """Rules 6 and 7 for one file a stage manifest lists."""
+    problems: list[str] = []
+    top = rel.split("/", 1)[0]
+    # A top-level directory is a package candidate whatever it contains; a top-level file
+    # only if the import system would load it.
+    if top.split(".", 1)[0] in sys.stdlib_module_names and ("/" in rel or top.endswith(IMPORTABLE)):
+        problems.append(f"STAGE_SHADOWS_STDLIB: {rel}")
+    p = engine / rel
+    name = p.name
+    if name.endswith(BINARY_SUFFIXES) or ".so." in name:
+        problems.append(f"STAGE_ADDS_BINARY: {rel}")
+    elif p.is_file() and not p.is_symlink():
+        with p.open("rb") as f:
+            if f.read(4) in BINARY_MAGIC:
+                problems.append(f"STAGE_ADDS_BINARY: {rel}")
+    return problems
+
+
 def check(engine: Path = ENGINE, manifest: Path = MANIFEST, pin: Path = PIN,
           stage_pins: Path | None = None) -> list[str]:
     if stage_pins is None:
@@ -126,6 +160,9 @@ def check(engine: Path = ENGINE, manifest: Path = MANIFEST, pin: Path = PIN,
     for name in stages:
         if name in listed:
             problems.append(f"STAGE_MANIFEST_LISTED_ELSEWHERE: {name}")
+    for rel, label in listed.items():
+        if label != manifest.name:
+            problems += stage_file_problems(engine, rel)
 
     own = {manifest.name, *stages}
     for p in sorted(engine.rglob("*")):

@@ -1,11 +1,14 @@
 """Tests for the repository tooling (run_suite classification, manifest check). Standard library only."""
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import check_manifest as CM  # noqa: E402
@@ -47,6 +50,11 @@ class Classification(unittest.TestCase):
 
 def _sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+def _entry(data: bytes, rel: str) -> bytes:
+    """One manifest line for a file with content `data` at engine/<rel>."""
+    return f"{_sha(data)}  ./{rel}\n".encode()
 
 
 class Manifest(unittest.TestCase):
@@ -100,6 +108,53 @@ class Manifest(unittest.TestCase):
         (self.engine / "__pycache__").mkdir()
         (self.engine / "__pycache__" / "a.cpython-312.pyc").write_bytes(b"x")
         self.assertTrue(any(p.startswith("UNLISTED_BYTECODE") for p in self.run_check()))
+
+    def append_to_base_manifest(self, raw: bytes):
+        """Append raw lines to the base manifest and re-pin it, so only the new lines can fail."""
+        self.manifest.write_bytes(self.manifest.read_bytes() + raw)
+        self.pin.write_text(_sha(self.manifest.read_bytes()) + "\n", encoding="ascii")
+
+    def symlink_or_skip(self, link: Path, target: Path):
+        try:
+            link.symlink_to(target, target_is_directory=target.is_dir())
+        except (OSError, NotImplementedError) as e:  # Windows without the symlink privilege
+            self.skipTest(f"cannot create a symlink here: {e}")
+
+    def test_malformed_manifest_lines_fail(self):
+        # Line 3 does not match the format, line 4 is not UTF-8: both are reported, neither is skipped.
+        self.append_to_base_manifest(b"not a manifest line\n" + b"\xff" * 64 + b"  ./a.py\n")
+        problems = self.run_check()
+        self.assertIn("MANIFEST_LINE_MALFORMED: SHA256SUMS line 3", problems)
+        self.assertIn("MANIFEST_LINE_MALFORMED: SHA256SUMS line 4", problems)
+
+    def test_duplicate_manifest_line_fails(self):
+        self.append_to_base_manifest(_entry(b"print(1)\n", "a.py"))
+        self.assertIn("MANIFEST_DUPLICATE: a.py", self.run_check())
+
+    def test_entry_outside_engine_fails(self):
+        outside = self.root / "outside.txt"
+        outside.write_bytes(b"outside\n")
+        self.append_to_base_manifest(_entry(b"outside\n", "../outside.txt"))
+        self.assertIn("OUTSIDE_ENGINE: ../outside.txt", self.run_check())
+
+    def test_symlinked_entry_fails(self):
+        # The link resolves inside engine/ and to a file with the listed hash; only the symlink rule rejects it.
+        self.symlink_or_skip(self.engine / "link.py", self.engine / "a.py")
+        self.append_to_base_manifest(_entry(b"print(1)\n", "link.py"))
+        self.assertIn("MISSING_OR_NOT_REGULAR: link.py", self.run_check())
+
+    def test_symlinked_directory_is_an_unlisted_file(self):
+        self.symlink_or_skip(self.engine / "linkdir", self.engine / "sub")
+        self.assertIn("UNLISTED_FILE: linkdir", self.run_check())
+
+    def test_main_exit_code_follows_the_problems(self):
+        out = io.StringIO()
+        with mock.patch.object(CM, "check", return_value=["HASH_MISMATCH: a.py"]), \
+                contextlib.redirect_stdout(out):
+            self.assertEqual(CM.main(), 1)
+        self.assertIn("manifest check FAILED (1 problem(s))", out.getvalue())
+        with mock.patch.object(CM, "check", return_value=[]), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(CM.main(), 0)
 
 
 class StageManifest(Manifest):
@@ -179,6 +234,67 @@ class StageManifest(Manifest):
         self.manifest.write_bytes(self.manifest.read_bytes() + f"{_sha(raw)}  ./A18_SHA256SUMS\n".encode())
         self.pin.write_text(_sha(self.manifest.read_bytes()) + "\n", encoding="ascii")
         self.assertIn("STAGE_MANIFEST_LISTED_ELSEWHERE: A18_SHA256SUMS", self.run_check())
+
+    def test_rejected_stage_manifest_vouches_for_nothing(self):
+        # A stage manifest that another manifest lists is not read, so its files stay unlisted.
+        raw = (self.engine / "A18_SHA256SUMS").read_bytes()
+        self.append_to_base_manifest(_entry(raw, "A18_SHA256SUMS"))
+        self.assertIn("UNLISTED_FILE: a18_new.py", self.run_check())
+
+    def test_stage_manifest_listed_by_a_later_stage_is_rejected(self):
+        # A19 sorts after A18, so A18 is already read when A19 lists it; only the final pass sees this.
+        self.add_stage("A19_SHA256SUMS", {"A18_SHA256SUMS": None})
+        self.assertIn("STAGE_MANIFEST_LISTED_ELSEWHERE: A18_SHA256SUMS", self.run_check())
+
+    def test_duplicate_stage_pin_fails(self):
+        with self.stage_pins.open("a", encoding="ascii") as f:
+            f.write(f"{_sha((self.engine / 'A18_SHA256SUMS').read_bytes())}  A18_SHA256SUMS\n")
+        self.assertIn("STAGE_PIN_DUPLICATE: A18_SHA256SUMS", self.run_check())
+
+    def test_symlinked_stage_manifest_fails(self):
+        # Same bytes, so the pin matches; only the symlink rule rejects the manifest.
+        real = self.root / "A18_real"
+        real.write_bytes((self.engine / "A18_SHA256SUMS").read_bytes())
+        (self.engine / "A18_SHA256SUMS").unlink()
+        self.symlink_or_skip(self.engine / "A18_SHA256SUMS", real)
+        self.assertIn("STAGE_MANIFEST_MISSING: A18_SHA256SUMS", self.run_check())
+
+    def test_stage_cannot_shadow_a_stdlib_module(self):
+        # The reason for the inventory rule (ADR-002, Context) applies to listed files as well.
+        self.add_stage("A19_SHA256SUMS", {"json.py": b"raise SystemExit\n"})
+        self.assertIn("STAGE_SHADOWS_STDLIB: json.py", self.run_check())
+
+    def test_stage_cannot_add_a_stdlib_named_package(self):
+        (self.engine / "email").mkdir()
+        self.add_stage("A19_SHA256SUMS", {"email/__init__.py": b"x = 1\n"})
+        self.assertIn("STAGE_SHADOWS_STDLIB: email/__init__.py", self.run_check())
+
+    def test_stage_data_file_with_a_stdlib_stem_passes(self):
+        # Positive control: token.txt is not importable, so it does not shadow the token module.
+        self.add_stage("A19_SHA256SUMS", {"token.txt": b"data\n", "a19_json_tools.py": b"y = 2\n"})
+        self.assertEqual(self.run_check(), [])
+
+    def test_stage_cannot_add_a_binary_by_suffix(self):
+        (self.engine / "native").mkdir()
+        self.add_stage("A19_SHA256SUMS", {"native/libx.so": b"not even elf\n"})
+        self.assertIn("STAGE_ADDS_BINARY: native/libx.so", self.run_check())
+
+    def test_stage_cannot_add_a_versioned_shared_object(self):
+        (self.engine / "native").mkdir()
+        self.add_stage("A19_SHA256SUMS", {"native/libx.so.1": b"not even elf\n"})
+        self.assertIn("STAGE_ADDS_BINARY: native/libx.so.1", self.run_check())
+
+    def test_stage_cannot_add_a_binary_by_content(self):
+        (self.engine / "native").mkdir()
+        self.add_stage("A19_SHA256SUMS", {"native/libx.bin": b"\x7fELF\x02\x01\x01\x00"})
+        self.assertIn("STAGE_ADDS_BINARY: native/libx.bin", self.run_check())
+
+    def test_base_delivery_binary_is_not_a_stage_problem(self):
+        # Positive control: rules 6 and 7 apply to stages only; the base ships native/*.so.
+        (self.engine / "native").mkdir()
+        (self.engine / "native" / "libcg.so").write_bytes(b"\x7fELF\x02\x01\x01\x00")
+        self.append_to_base_manifest(_entry(b"\x7fELF\x02\x01\x01\x00", "native/libcg.so"))
+        self.assertEqual(self.run_check(), [])
 
     def test_no_stage_pin_file_means_no_stages(self):
         self.stage_pins.unlink()
