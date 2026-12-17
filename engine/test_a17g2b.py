@@ -39,8 +39,12 @@ def grid_cells(n, tags, domain=DOMAIN):
 
 
 def raises(test, code, f, *a, **k):
-    with test.assertRaises(Invalid) as e: f(*a, **k)
-    test.assertEqual(str(e.exception), code)
+    """f must raise Invalid(code). Any other exception is a test failure, not a test error, so a
+    removed guard is reported as a broken assertion (discrimination runs read the kind)."""
+    try: f(*a, **k)
+    except Invalid as e: test.assertEqual(str(e), code); return
+    except Exception as e: test.fail(f'{code} expected, got {type(e).__name__}: {e}')
+    test.fail(f'{code} expected, nothing raised')
 
 
 class Oracle(unittest.TestCase):

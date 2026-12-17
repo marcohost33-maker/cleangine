@@ -14,8 +14,12 @@ CAP = 2_000_000
 
 
 def raises(test, code, f, *a, **k):
-    with test.assertRaises(Invalid) as e: f(*a, **k)
-    test.assertEqual(str(e.exception), code)
+    """f must raise Invalid(code). Any other exception is a test failure, not a test error, so a
+    removed guard is reported as a broken assertion (discrimination runs read the kind)."""
+    try: f(*a, **k)
+    except Invalid as e: test.assertEqual(str(e), code); return
+    except Exception as e: test.fail(f'{code} expected, got {type(e).__name__}: {e}')
+    test.fail(f'{code} expected, nothing raised')
 
 
 def synthetic_rows(coef=(2.0, 3.0, 1.0), noise=()):
@@ -162,7 +166,8 @@ class Cost(unittest.TestCase):
         # A finite exponent beyond the float range used to raise OverflowError out of math.exp; it
         # is a demand far over any cap and must keep the requested profile.
         for over in (model((800.0, 0.0, 0.0)), model(q=800.0)):
-            ok, p = K.feasible(over, 3, 33)
+            try: ok, p = K.feasible(over, 3, 33)
+            except OverflowError as e: self.fail(f'overflow must mean infeasible, got OverflowError: {e}')
             self.assertFalse(ok); self.assertEqual(p['generate']['upper'], float('inf'))
             self.assertEqual(K.rule(over, 3, 2, 17)['reason'], 'PREDICTED_OVER_CAP')
 
