@@ -69,8 +69,12 @@ A nested check scored each stored family against a model built without it. At ma
 pooled fit with either envelope kept every row of every left-out family within its upper
 prediction; with three families (A17g2c) it had not. Not adopted, with the numbers kept on record:
 
-- **leaf count as regressor** for verify and independent (proposed after A17g2c): admits 89 of
-  130 feasible stored cases against 110, and does not lower the leave-one-family-out residual;
+- **leaf count as regressor** (proposed after A17g2c): equivalent, no gain. The registered
+  exploration reported 89 of 130 admissions against 110; that was an artefact of a wrong leaf
+  bound in `a17g2d_study.leaves_at` (1 + 3 splits instead of 1 + splits, CG-F70), found in review.
+  Corrected (`A17g2d_EXPLORATION_CORRECTION.json`, class A of ADR-003): 112 against 110 with the
+  same coverage, and post hoc on the held-out rows identical results (60 of 60 per role, 40 of 53
+  admitted, 0 failed). Not adopting it cost nothing measurable;
 - **fit restricted to n >= 3**: 62 instead of 60 of 80 admissions at n >= 3, no gain in coverage;
 - **generate-only feasibility test**: generate has the largest call count in all 135 stored rows,
   but testing only generate admits one more stored case.
@@ -155,9 +159,10 @@ Reading:
 | `a17g2d_families.py` | held-out families and exact normalisation |
 | `a17g2d_cost.py` | pooled fit with leave-one-family-out envelope (reads and writes the A17g2c model schema) |
 | `a17g2d_study.py` | phases erratum, explore, register, held-out; analysis H1 to H8 |
-| `test_a17g2d.py` | 30 tests; every guard has a test that fails when the guard is removed |
+| `test_a17g2d.py` | 35 tests; every guard has a test that fails when the guard is removed |
 | `A17g2d_ERRATUM_A17g2b.json` | erratum for the 126 stored A17g2b area verdicts |
 | `A17g2d_EXPLORATION.json` | post hoc nested check on stored rows, rejected variants included |
+| `A17g2d_EXPLORATION_CORRECTION.json`, `a17g2d_posthoc.py` | corrected leaf bound; leaf variants re-evaluated; post hoc held-out check (descriptive) |
 | `A17g2d_PREREGISTRATION.json` | frozen model, design, hypotheses, disclosure (digest `4b721483...`) |
 | `A17g2d_HELDOUT.json` | 60 demand rows, 60 chains, 120 runs, analysis |
 | `A17g2d_AUDIT.md` | order of events, disclosures, deviations, review findings and their classes |
@@ -170,6 +175,7 @@ python a17g2d_study.py erratum  --out A17g2d_ERRATUM_A17g2b.json
 python a17g2d_study.py explore  --out A17g2d_EXPLORATION.json
 python a17g2d_study.py register --out A17g2d_PREREGISTRATION.json
 python a17g2d_study.py heldout  --prereg A17g2d_PREREGISTRATION.json --out A17g2d_HELDOUT.json
+python a17g2d_posthoc.py --out A17g2d_EXPLORATION_CORRECTION.json
 ```
 
 Run the held-out phase alone on the machine: the CPU limit per role is 4 s, and parallel load

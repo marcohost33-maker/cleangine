@@ -21,6 +21,7 @@
     "lean": "NOT_RUN",
     "flint": "NOT_RUN",
     "windows": "NOT_RUN",
-    "legal_production_qualification": "OPEN"
+    "legal_production_qualification": "OPEN",
+    "exploration_leaf_bound": "CORRECTED_CLASS_A_AFTER_REVIEW"
   }
 }

@@ -36,7 +36,7 @@ killed by the check without starting a job. The incident is part of the register
 demand or run result of a held-out model was seen before the registration.
 
 ## Deviations from the registration
-None. Model, design, hypotheses and analysis code are those registered. The documents
+None in the registered model, design, hypotheses or analysis code. One correction of the pre-registration exploration was made after review (next section). The documents
 (`A17g2d_README.md`, this file, the registers) were written after the held-out phase.
 
 Choices made before registration after looking at stored data, all disclosed in the registration
@@ -44,6 +44,16 @@ and kept on record in `A17g2d_EXPLORATION.json`: the pooled rows, the leave-one-
 envelope, and not adopting the leaf-count regressor, the n >= 3 fit and a generate-only test. The
 margin (1.25), the rule and the H1 to H6 thresholds were taken over from A17g2c unchanged; in
 particular the H3 threshold was not lowered although the exploration had shown the design at it.
+
+## Changes after the held-out run (review of PR #5, 18.12.2026)
+Made while the stage is under review (ADR-002, point 5), classified by ADR-003:
+
+| Finding | Class | Remedy | Effect |
+|---|---|---|---|
+| `a17g2d_study.leaves_at` returns 1 + 3 splits; `a9_search.generate` keeps one of the two axis splits, so a split adds one leaf and the bound is 1 + splits (automated review, P2) | A (exploration of stored rows) | `a17g2d_posthoc.py`, `A17g2d_EXPLORATION_CORRECTION.json`; the registered file is not edited (its hash is in the registration and in the held-out file) | The registered exploration and its reading were wrong about the leaf regressor ("far fewer", 89 admissions). Corrected: equivalent (112 against 110, same coverage; post hoc on the held-out rows identical). The model choice did not depend on it being worse; it was frozen before the held-out runs and is unchanged. No hypothesis reads the exploration. |
+
+The bound is checked on all 195 stored demand rows (none above 1 + splits, 142 at it) and on one
+real generator run (`test_real_generator_adds_one_leaf_per_split`).
 
 ## Review findings carried over from PR #4 (A17g2b, A17g2c), classified by ADR-003
 | Finding | Class | Remedy | Status |
@@ -71,7 +81,7 @@ New code writes study outputs with `open(path, 'x')` and sets no mode.
 
 ## Checks run
 - `test_a17g2d`: every `need` in the four new modules removed one at a time; each removal fails
-  at least one test (18 guards).
+  at least one test (20 guards, including the two of `a17g2d_posthoc.py`).
 - Erratum recomputed from the stored file by the test suite; exploration recomputed with a
   tolerance of 1e-6 for floats; registration rebuilt from the stored rows and compared field by
   field; held-out analysis recomputed from the stored rows.

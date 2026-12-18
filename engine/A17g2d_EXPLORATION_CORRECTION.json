@@ -1,0 +1,153 @@
+{
+ "bound_check": {
+  "above_corrected": 0,
+  "at_corrected": 142,
+  "at_old": 0,
+  "rows": 195
+ },
+ "corrected_leaf_variants": [
+  {
+   "admitted": 112,
+   "admitted_but_over_cap": 0,
+   "admitted_n_ge_3": 62,
+   "by_family": {
+    "companion": [
+     21,
+     25
+    ],
+    "diagonal": [
+     25,
+     25
+    ],
+    "grcar": [
+     11,
+     15
+    ],
+    "hatano_nelson": [
+     10,
+     13
+    ],
+    "householder": [
+     10,
+     14
+    ],
+    "jordan": [
+     25,
+     25
+    ],
+    "kahan": [
+     10,
+     13
+    ]
+   },
+   "domain": "all",
+   "envelope": "lofo",
+   "feasible": 130,
+   "feasible_n_ge_3": 80,
+   "margin": "1.25",
+   "regressor": "leaves",
+   "within_upper": {
+    "generate": [
+     135,
+     135
+    ],
+    "independent": [
+     135,
+     135
+    ],
+    "verify": [
+     135,
+     135
+    ]
+   },
+   "worst_measured_over_upper": {
+    "generate": 0.777246,
+    "independent": 0.750676,
+    "verify": 0.635479
+   }
+  },
+  {
+   "admitted": 116,
+   "admitted_but_over_cap": 0,
+   "admitted_n_ge_3": 66,
+   "by_family": {
+    "companion": [
+     22,
+     25
+    ],
+    "diagonal": [
+     25,
+     25
+    ],
+    "grcar": [
+     12,
+     15
+    ],
+    "hatano_nelson": [
+     11,
+     13
+    ],
+    "householder": [
+     10,
+     14
+    ],
+    "jordan": [
+     25,
+     25
+    ],
+    "kahan": [
+     11,
+     13
+    ]
+   },
+   "domain": "all",
+   "envelope": "in_sample",
+   "feasible": 130,
+   "feasible_n_ge_3": 80,
+   "margin": "1.25",
+   "regressor": "leaves",
+   "within_upper": {
+    "generate": [
+     135,
+     135
+    ],
+    "independent": [
+     135,
+     135
+    ],
+    "verify": [
+     135,
+     135
+    ]
+   },
+   "worst_measured_over_upper": {
+    "generate": 0.845789,
+    "independent": 0.759135,
+    "verify": 0.733481
+   }
+  }
+ ],
+ "defect": "a17g2d_study.leaves_at returns 1 + 3 splits; the largest leaf count of a fresh single epoch is 1 + splits",
+ "heldout_post_hoc": {
+  "admitted": 40,
+  "admitted_and_failed": 0,
+  "feasible": 53,
+  "model_digest": "e0eb19a98ae03a8b1bc16d8ed0fea07a0af522320f526bb353eb67cc6292dbd7",
+  "rows": 60,
+  "status": "POST_HOC_AFTER_HELDOUT_DESCRIPTIVE_ONLY",
+  "within_upper": {
+   "generate": 60,
+   "independent": 60,
+   "verify": 60
+  }
+ },
+ "reading": "With the corrected bound the leaf-count variant is equivalent to the registered probe-count variant: every row of every left-out family within its upper prediction in both, 112 against 110 of 130 stored feasible cases admitted, and post hoc on the held-out rows the same coverage (60 of 60 per role) and the same admissions (40 of 53, 0 failed). The registered statement that it admits far fewer cases (89) was an artefact of the wrong bound. The leaf regressor neither helps nor hurts here; not adopting it costs nothing measurable. The registered model, hypotheses and verdicts are unaffected.",
+ "release": "HOLD",
+ "schema": "cg-a17g2d-exploration-correction-v1",
+ "sources": {
+  "A17g2c_HELDOUT.json": "db78444d53605e095ec57d031241e00e9f9a2437ae921aa753d6255a92140a7a",
+  "A17g2c_TRAINING.json": "393e723cbb091d40910b54708924ac1d5e78bdf82793be1547a6f49e18a33e41",
+  "A17g2d_HELDOUT.json": "9e547d18705c3305ddc686a8037c57beca9ae6f92038cfadc68c2d7fc6497083"
+ },
+ "status": "CLASS_A_CORRECTION_STORED_ROWS_ONLY_NO_NEW_RUN"
+}

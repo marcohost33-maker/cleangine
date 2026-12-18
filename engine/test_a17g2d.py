@@ -13,6 +13,7 @@ import a17g2d_bounds as B
 import a17g2d_cost as K2
 import a17g2d_families as Fm
 import a17g2d_study as S4
+import a17g2d_posthoc as P
 import families
 from cg_contract import Invalid, canonical, parse, sha
 
@@ -285,7 +286,7 @@ class Exploration(unittest.TestCase):
         self.assertEqual(shifted['within_upper']['generate'], [48, 60])           # all 12 rows of d are above their upper
         self.assertEqual(shifted['by_family']['d'], [11, 11])                      # admitted, because the fit has not seen d
         self.assertEqual(shifted['admitted_but_over_cap'], 1)                      # d-5 at 33 probes is over the cap and admitted
-        self.assertEqual(S4.leaves_at(33), 25)
+        self.assertEqual((S4.leaves_at(33), P.leaves_bound(33)), (25, 9))           # registered bound is wrong (CG-F70)
 
     def test_shipped_exploration(self):
         e = json.loads((ROOT / 'A17g2d_EXPLORATION.json').read_text()); s = stored()
@@ -296,7 +297,7 @@ class Exploration(unittest.TestCase):
         self.assertTrue(all(v == [135, 135] for v in chosen['within_upper'].values())); self.assertEqual(chosen['admitted_but_over_cap'], 0)
         self.assertEqual((chosen['admitted_n_ge_3'], chosen['feasible_n_ge_3']), (60, 80))
         leaves = next(v for v in e['variants'] if v['regressor'] == 'leaves' and v['envelope'] == 'lofo')
-        self.assertLess(leaves['admitted'], chosen['admitted'])                    # the rejected proposal, kept on record
+        self.assertEqual(leaves['admitted'], 89)                                   # artefact of the wrong bound, corrected below
         self.assertEqual(e['binding_role'], dict(generate=135, verify=0, independent=0))
 
 
@@ -362,6 +363,51 @@ class Registration(unittest.TestCase):
         for k in ('H1', 'H2', 'H3', 'H4', 'H6', 'H7'): self.assertTrue(an[k]['supported'], k)
         self.assertEqual(an['H6']['committed_epochs'], 3); self.assertTrue(an['H5']['admitted_same_partition'])
         self.assertEqual(an['H5']['pairs'][0]['same_partition'], True)
+
+
+class Correction(unittest.TestCase):
+    """Class A correction of the exploration: the leaf bound (a17g2d_posthoc)."""
+    @classmethod
+    def setUpClass(cls):
+        s = stored(); cls.rows = S4.pooled_rows(json.loads(s[S4.SOURCES[0]]), json.loads(s[S4.SOURCES[1]]))
+        cls.held = json.loads((ROOT / 'A17g2d_HELDOUT.json').read_text())
+
+    def test_leaf_bound_matches_the_generator(self):
+        self.assertEqual([P.leaves_bound(w) for w in (1, 4, 5, 9, 33, 129)], [1, 1, 2, 3, 9, 33])
+        c = P.bound_check(self.rows + self.held['demand'])
+        self.assertEqual(c, dict(rows=195, above_corrected=0, at_corrected=142, at_old=0))
+        for w in (0, 130, 9.0, True): raises(self, 'LEAVES_WORK', P.leaves_bound, w)
+
+    def test_real_generator_adds_one_leaf_per_split(self):
+        import a9_search
+        claim = S3.case_claim('frank-3', dict(Fm.models())['frank-3'], work=33)
+        cert, tel = a9_search.generate(claim, 33)
+        splits = (tel['epoch_probes_reported'] - 1) // 4
+        self.assertEqual(len(cert['leaves']), 1 + splits); self.assertLessEqual(len(cert['leaves']), P.leaves_bound(33))
+
+    def test_bound_is_restored(self):
+        old = S4.leaves_at
+        self.assertEqual(P.with_bound(lambda: S4.leaves_at(33)), 9); self.assertIs(S4.leaves_at, old)
+        def boom(): raise RuntimeError('x')
+        with self.assertRaises(RuntimeError): P.with_bound(boom)
+        self.assertIs(S4.leaves_at, old)
+
+    def test_shipped_correction(self):
+        c = json.loads((ROOT / 'A17g2d_EXPLORATION_CORRECTION.json').read_text()); s = stored()
+        s['A17g2d_HELDOUT.json'] = (ROOT / 'A17g2d_HELDOUT.json').read_bytes()
+        self.assertEqual(c['sources'], {n: sha(s[n]) for n in S4.SOURCES + ('A17g2d_HELDOUT.json',)})
+        close(self, {k: v for k, v in c.items() if k != 'sources'}, json.loads(json.dumps(P.correction(self.rows, self.held, K.caps()))))
+        lofo = next(v for v in c['corrected_leaf_variants'] if v['envelope'] == 'lofo')
+        self.assertEqual((lofo['admitted'], lofo['feasible']), (112, 130))
+        self.assertTrue(all(v == [135, 135] for v in lofo['within_upper'].values()))
+        h = c['heldout_post_hoc']
+        self.assertEqual((h['admitted'], h['feasible'], h['admitted_and_failed']), (40, 53, 0))
+        self.assertEqual(h['within_upper'], dict(generate=60, verify=60, independent=60))
+        self.assertEqual(h['status'], 'POST_HOC_AFTER_HELDOUT_DESCRIPTIVE_ONLY')
+
+    def test_refuses_to_overwrite(self):
+        with tempfile.NamedTemporaryFile() as f, patch.object(sys, 'argv', ['x', '--out', f.name]):
+            raises(self, 'OUTPUT_EXISTS', P.main)
 
 
 class Shipped(unittest.TestCase):
