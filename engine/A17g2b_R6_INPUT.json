@@ -1,0 +1,182 @@
+{
+ "historical_midpoint": [
+  {
+   "after": [
+    "0",
+    "18"
+   ],
+   "before": [
+    "0",
+    "18"
+   ],
+   "gain": "0",
+   "profile": "1x9"
+  },
+  {
+   "after": [
+    "0",
+    "9"
+   ],
+   "before": [
+    "0",
+    "18"
+   ],
+   "gain": "9",
+   "profile": "1x17"
+  },
+  {
+   "after": [
+    "0",
+    "9/2"
+   ],
+   "before": [
+    "0",
+    "18"
+   ],
+   "gain": "27/2",
+   "profile": "1x33"
+  },
+  {
+   "after": [
+    "0",
+    "27/8"
+   ],
+   "before": [
+    "0",
+    "18"
+   ],
+   "gain": "117/8",
+   "profile": "1x65"
+  }
+ ],
+ "host": {
+  "machine": "x86_64",
+  "platform": "Linux",
+  "python": "3.13.5",
+  "sqlite": "3.46.1"
+ },
+ "ideal_midpoint": [
+  {
+   "after": [
+    "0",
+    "18"
+   ],
+   "before": [
+    "0",
+    "18"
+   ],
+   "depth": 1,
+   "gain": "0"
+  },
+  {
+   "after": [
+    "0",
+    "9"
+   ],
+   "before": [
+    "0",
+    "9"
+   ],
+   "depth": 2,
+   "gain": "0"
+  },
+  {
+   "after": [
+    "0",
+    "27/8"
+   ],
+   "before": [
+    "0",
+    "9/2"
+   ],
+   "depth": 3,
+   "gain": "9/8"
+  },
+  {
+   "after": [
+    "9/32",
+    "63/32"
+   ],
+   "before": [
+    "0",
+    "99/32"
+   ],
+   "depth": 4,
+   "gain": "45/32"
+  },
+  {
+   "after": [
+    "63/128",
+    "81/64"
+   ],
+   "before": [
+    "9/128",
+    "297/128"
+   ],
+   "depth": 5,
+   "gain": "189/128"
+  },
+  {
+   "after": [
+    "315/512",
+    "513/512"
+   ],
+   "before": [
+    "63/512",
+    "261/128"
+   ],
+   "depth": 6,
+   "gain": "783/512"
+  }
+ ],
+ "paired_100": [
+  {
+   "a": 1.90113948599992,
+   "b": 0.7292282240000532,
+   "order": "AB"
+  },
+  {
+   "a": 2.4080595670002367,
+   "b": 0.7244074390000605,
+   "order": "BA"
+  },
+  {
+   "a": 2.1898176750000857,
+   "b": 0.8722485710000001,
+   "order": "BA"
+  },
+  {
+   "a": 2.1264863579999655,
+   "b": 0.8194654009998885,
+   "order": "BA"
+  },
+  {
+   "a": 1.9870955860001231,
+   "b": 0.9759884080003758,
+   "order": "AB"
+  },
+  {
+   "a": 1.9608650710001712,
+   "b": 0.8607090020000214,
+   "order": "AB"
+  }
+ ],
+ "provenance": {
+  "bundle_sha256": "b6486745361255e74ec61e1997f64ade094def5125426a50b2ceb4eff529ee48",
+  "files": {
+   "historical_midpoint_recount.json": "49b3998a8bf8028b17eb14c0a7f3b379b36d8b985c0f0d876ef4fcf0d60ef6ba",
+   "measurement_contract.py": "3549b60ef0c9aca23948ce0f2e21537feee1ed38c4b539e881ddf5174a72a45c",
+   "measurements_r6.json": "048945700106ee40d7d873077a942ba21c60126cfd4bb1e197eacb289a43b0f2",
+   "midpoint_reference.py": "ca56ef99b329c21f23d2ad91af6e6a10ea1f7e4b436ab8d7aa064201303acd2c"
+  },
+  "note": "paired_100 times are seconds of a local SQLite study-ledger fixture (R4 = A, R5 = B) that is not part of this repository; they say nothing about engine performance",
+  "source": "Coworker Research review round R6 (cross-family reviewer), 2026-12-14, review bundle Cleangine_R6_2026-12-14.zip"
+ },
+ "reported": {
+  "max_speedup": 3.3241784075605487,
+  "median_speedup": 2.552755492798921,
+  "min_speedup": 2.0359827736799905
+ },
+ "schema": "cg-a17g2b-r6-input-v1",
+ "scope": "THIRD_PARTY_REVIEW_DATA_COPIED_VERBATIM_NOT_PRODUCED_BY_THIS_REPOSITORY"
+}

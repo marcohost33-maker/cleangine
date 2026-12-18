@@ -1,0 +1,2119 @@
+{
+ "code_sha256": {
+  "a17g2c_cost.py": "d9cefbfcb3afc735c2fc2c19301fdd20f8a55d536f03fb5f2d8212895b30ef41",
+  "a17g2c_study.py": "0e5738ec89ce5da2197490e0052dddde41fce517ba8971af737545ff9162b672"
+ },
+ "epsilon": "1/2",
+ "finished_utc": "2026-12-14T20:31:51Z",
+ "host": {
+  "cpus": 4,
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "system": "Linux"
+ },
+ "rows": [
+  {
+   "claim_sha256": "41b6c607d5f30ec9aec6f8d5d4f81a70653d0520e24cd98b55aaf39b401a62ce",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 3,
+   "model": "companion-7",
+   "n": 7,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 371925,
+     "native": 7,
+     "peak_bits": 526
+    },
+    "independent": {
+     "calls": 108036,
+     "native": 0,
+     "peak_bits": 89
+    },
+    "verify": {
+     "calls": 52960,
+     "native": 0,
+     "peak_bits": 91
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "41b6c607d5f30ec9aec6f8d5d4f81a70653d0520e24cd98b55aaf39b401a62ce",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 9,
+   "model": "companion-7",
+   "n": 7,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 846914,
+     "native": 7,
+     "peak_bits": 679
+    },
+    "independent": {
+     "calls": 464376,
+     "native": 0,
+     "peak_bits": 109
+    },
+    "verify": {
+     "calls": 121002,
+     "native": 0,
+     "peak_bits": 105
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "44213f953d9e81e670d9914d7569c9d081fd839f7502853a98a1a70af7c12371",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 16,
+   "model": "diagonal-3",
+   "n": 2,
+   "probes_reported": 61,
+   "roles": {
+    "generate": {
+     "calls": 55721,
+     "native": 0,
+     "peak_bits": 30
+    },
+    "independent": {
+     "calls": 1953,
+     "native": 0,
+     "peak_bits": 15
+    },
+    "verify": {
+     "calls": 1380,
+     "native": 0,
+     "peak_bits": 11
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 3,
+   "model": "companion-4",
+   "n": 4,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 59410,
+     "native": 4,
+     "peak_bits": 250
+    },
+    "independent": {
+     "calls": 3493,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 3373,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "9d494cdd5b06cb8b1eb475502ebcf21909f73adcc7b826796020e98cbea94fdd",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 9,
+   "model": "companion-3",
+   "n": 3,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 74654,
+     "native": 0,
+     "peak_bits": 168
+    },
+    "independent": {
+     "calls": 6749,
+     "native": 0,
+     "peak_bits": 31
+    },
+    "verify": {
+     "calls": 4702,
+     "native": 0,
+     "peak_bits": 30
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "72e88f492da6e4726346ee4320bbb15ecc9ceb22a4388336eb6a2e1752c9a78c",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 9,
+   "model": "diagonal-2",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 32337,
+     "native": 0,
+     "peak_bits": 23
+    },
+    "independent": {
+     "calls": 1050,
+     "native": 0,
+     "peak_bits": 9
+    },
+    "verify": {
+     "calls": 817,
+     "native": 0,
+     "peak_bits": 9
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "23a838a2be0183c8a8b91a24343221bc9c37ddf64ecf0b5082e5bb3427b0a666",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 33,
+   "model": "jordan-b8",
+   "n": 2,
+   "probes_reported": 129,
+   "roles": {
+    "generate": {
+     "calls": 97799,
+     "native": 0,
+     "peak_bits": 51
+    },
+    "independent": {
+     "calls": 3812,
+     "native": 0,
+     "peak_bits": 18
+    },
+    "verify": {
+     "calls": 1874,
+     "native": 0,
+     "peak_bits": 18
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "9e736b4e2ec5d1ce41e869dba6671404caa5c05691fc4dd58d718317f16b5a85",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 3,
+   "model": "jordan-b1",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 10564,
+     "native": 0,
+     "peak_bits": 17
+    },
+    "independent": {
+     "calls": 488,
+     "native": 0,
+     "peak_bits": 7
+    },
+    "verify": {
+     "calls": 475,
+     "native": 0,
+     "peak_bits": 7
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "137e1aa2f4fad2a5d3ea358b8b59565e5cc0957e477bb055798e839848dca2a8",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 17,
+   "model": "companion-6",
+   "n": 6,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 949426,
+     "native": 6,
+     "peak_bits": 740
+    },
+    "independent": {
+     "calls": 541825,
+     "native": 0,
+     "peak_bits": 94
+    },
+    "verify": {
+     "calls": 128157,
+     "native": 0,
+     "peak_bits": 93
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "017ea6182c5e0d7e600aa322942a66d9339d9dfc61a77ce6e34c2a55ce4a14dc",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 9,
+   "model": "jordan-b16",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 25589,
+     "native": 0,
+     "peak_bits": 45
+    },
+    "independent": {
+     "calls": 828,
+     "native": 0,
+     "peak_bits": 11
+    },
+    "verify": {
+     "calls": 642,
+     "native": 0,
+     "peak_bits": 11
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "b88471a95013ed24e2b5bf292490ec8f4781c9584d65c859c5fd07ae71362e18",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 30,
+   "model": "jordan-b4",
+   "n": 2,
+   "probes_reported": 117,
+   "roles": {
+    "generate": {
+     "calls": 94441,
+     "native": 0,
+     "peak_bits": 47
+    },
+    "independent": {
+     "calls": 3454,
+     "native": 0,
+     "peak_bits": 16
+    },
+    "verify": {
+     "calls": 1843,
+     "native": 0,
+     "peak_bits": 16
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 9,
+   "model": "companion-4",
+   "n": 4,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 147636,
+     "native": 4,
+     "peak_bits": 252
+    },
+    "independent": {
+     "calls": 38842,
+     "native": 0,
+     "peak_bits": 54
+    },
+    "verify": {
+     "calls": 16693,
+     "native": 0,
+     "peak_bits": 54
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "9e736b4e2ec5d1ce41e869dba6671404caa5c05691fc4dd58d718317f16b5a85",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 5,
+   "model": "jordan-b1",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 17094,
+     "native": 0,
+     "peak_bits": 19
+    },
+    "independent": {
+     "calls": 670,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 604,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "b6fc87fdc7f2f5d2dc4cd9c30f193a4708bfbbb72367849b7189acbf86b6ae2d",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 17,
+   "model": "companion-5",
+   "n": 5,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 502584,
+     "native": 5,
+     "peak_bits": 579
+    },
+    "independent": {
+     "calls": 211318,
+     "native": 0,
+     "peak_bits": 68
+    },
+    "verify": {
+     "calls": 53246,
+     "native": 0,
+     "peak_bits": 66
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "b5aa19c1c8a7efb47d1eac5fd47dcea0e4a9080e69ccb40d27465fb19532aa1d",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 23,
+   "model": "diagonal-4",
+   "n": 2,
+   "probes_reported": 89,
+   "roles": {
+    "generate": {
+     "calls": 81983,
+     "native": 0,
+     "peak_bits": 33
+    },
+    "independent": {
+     "calls": 2694,
+     "native": 0,
+     "peak_bits": 15
+    },
+    "verify": {
+     "calls": 1644,
+     "native": 0,
+     "peak_bits": 13
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 5,
+   "model": "companion-4",
+   "n": 4,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 89404,
+     "native": 4,
+     "peak_bits": 252
+    },
+    "independent": {
+     "calls": 16401,
+     "native": 0,
+     "peak_bits": 51
+    },
+    "verify": {
+     "calls": 10145,
+     "native": 0,
+     "peak_bits": 49
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "b5aa19c1c8a7efb47d1eac5fd47dcea0e4a9080e69ccb40d27465fb19532aa1d",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 3,
+   "model": "diagonal-4",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 9608,
+     "native": 0,
+     "peak_bits": 18
+    },
+    "independent": {
+     "calls": 502,
+     "native": 0,
+     "peak_bits": 7
+    },
+    "verify": {
+     "calls": 482,
+     "native": 0,
+     "peak_bits": 7
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "b5aa19c1c8a7efb47d1eac5fd47dcea0e4a9080e69ccb40d27465fb19532aa1d",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 17,
+   "model": "diagonal-4",
+   "n": 2,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 63776,
+     "native": 0,
+     "peak_bits": 33
+    },
+    "independent": {
+     "calls": 1855,
+     "native": 0,
+     "peak_bits": 13
+    },
+    "verify": {
+     "calls": 1260,
+     "native": 0,
+     "peak_bits": 12
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 33,
+   "model": "companion-4",
+   "n": 4,
+   "probes_reported": 129,
+   "roles": {
+    "generate": {
+     "calls": 571082,
+     "native": 4,
+     "peak_bits": 415
+    },
+    "independent": {
+     "calls": 147566,
+     "native": 0,
+     "peak_bits": 178
+    },
+    "verify": {
+     "calls": 114598,
+     "native": 66,
+     "peak_bits": 143
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "44213f953d9e81e670d9914d7569c9d081fd839f7502853a98a1a70af7c12371",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 16,
+   "model": "diagonal-3",
+   "n": 2,
+   "probes_reported": 61,
+   "roles": {
+    "generate": {
+     "calls": 55721,
+     "native": 0,
+     "peak_bits": 30
+    },
+    "independent": {
+     "calls": 1953,
+     "native": 0,
+     "peak_bits": 15
+    },
+    "verify": {
+     "calls": 1380,
+     "native": 0,
+     "peak_bits": 11
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "b6fc87fdc7f2f5d2dc4cd9c30f193a4708bfbbb72367849b7189acbf86b6ae2d",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 3,
+   "model": "companion-5",
+   "n": 5,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 123726,
+     "native": 5,
+     "peak_bits": 332
+    },
+    "independent": {
+     "calls": 7621,
+     "native": 0,
+     "peak_bits": 12
+    },
+    "verify": {
+     "calls": 7053,
+     "native": 0,
+     "peak_bits": 12
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "b88471a95013ed24e2b5bf292490ec8f4781c9584d65c859c5fd07ae71362e18",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 3,
+   "model": "jordan-b4",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 9634,
+     "native": 0,
+     "peak_bits": 28
+    },
+    "independent": {
+     "calls": 443,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 432,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "72e88f492da6e4726346ee4320bbb15ecc9ceb22a4388336eb6a2e1752c9a78c",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 5,
+   "model": "diagonal-2",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 18852,
+     "native": 0,
+     "peak_bits": 20
+    },
+    "independent": {
+     "calls": 588,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 524,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "9d494cdd5b06cb8b1eb475502ebcf21909f73adcc7b826796020e98cbea94fdd",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 3,
+   "model": "companion-3",
+   "n": 3,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 27100,
+     "native": 0,
+     "peak_bits": 166
+    },
+    "independent": {
+     "calls": 1359,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 1364,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "017ea6182c5e0d7e600aa322942a66d9339d9dfc61a77ce6e34c2a55ce4a14dc",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 3,
+   "model": "jordan-b16",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 8662,
+     "native": 0,
+     "peak_bits": 31
+    },
+    "independent": {
+     "calls": 443,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 432,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 9,
+   "model": "diagonal-1",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 40142,
+     "native": 0,
+     "peak_bits": 26
+    },
+    "independent": {
+     "calls": 1074,
+     "native": 0,
+     "peak_bits": 12
+    },
+    "verify": {
+     "calls": 830,
+     "native": 0,
+     "peak_bits": 10
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "9d494cdd5b06cb8b1eb475502ebcf21909f73adcc7b826796020e98cbea94fdd",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 33,
+   "model": "companion-3",
+   "n": 3,
+   "probes_reported": 129,
+   "roles": {
+    "generate": {
+     "calls": 265828,
+     "native": 0,
+     "peak_bits": 189
+    },
+    "independent": {
+     "calls": 62576,
+     "native": 0,
+     "peak_bits": 96
+    },
+    "verify": {
+     "calls": 55196,
+     "native": 61,
+     "peak_bits": 82
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "e93ba3240be878f796b44a59044690e74b5dd109941b5c3070cd38a677d016fa",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 9,
+   "model": "jordan-b2",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 30171,
+     "native": 0,
+     "peak_bits": 28
+    },
+    "independent": {
+     "calls": 920,
+     "native": 0,
+     "peak_bits": 12
+    },
+    "verify": {
+     "calls": 734,
+     "native": 0,
+     "peak_bits": 12
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "137e1aa2f4fad2a5d3ea358b8b59565e5cc0957e477bb055798e839848dca2a8",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 21,
+   "model": "companion-6",
+   "n": 6,
+   "probes_reported": 81,
+   "roles": {
+    "generate": {
+     "calls": 1119604,
+     "native": 6,
+     "peak_bits": 740
+    },
+    "independent": {
+     "calls": 542213,
+     "native": 0,
+     "peak_bits": 94
+    },
+    "verify": {
+     "calls": 128277,
+     "native": 0,
+     "peak_bits": 93
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "b88471a95013ed24e2b5bf292490ec8f4781c9584d65c859c5fd07ae71362e18",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 17,
+   "model": "jordan-b4",
+   "n": 2,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 54223,
+     "native": 0,
+     "peak_bits": 43
+    },
+    "independent": {
+     "calls": 1640,
+     "native": 0,
+     "peak_bits": 12
+    },
+    "verify": {
+     "calls": 1071,
+     "native": 0,
+     "peak_bits": 12
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 3,
+   "model": "diagonal-1",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 11278,
+     "native": 0,
+     "peak_bits": 17
+    },
+    "independent": {
+     "calls": 502,
+     "native": 0,
+     "peak_bits": 7
+    },
+    "verify": {
+     "calls": 482,
+     "native": 0,
+     "peak_bits": 7
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "e93ba3240be878f796b44a59044690e74b5dd109941b5c3070cd38a677d016fa",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 3,
+   "model": "jordan-b2",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 10900,
+     "native": 0,
+     "peak_bits": 17
+    },
+    "independent": {
+     "calls": 443,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 432,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "017ea6182c5e0d7e600aa322942a66d9339d9dfc61a77ce6e34c2a55ce4a14dc",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 17,
+   "model": "jordan-b16",
+   "n": 2,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 47167,
+     "native": 0,
+     "peak_bits": 49
+    },
+    "independent": {
+     "calls": 1549,
+     "native": 0,
+     "peak_bits": 16
+    },
+    "verify": {
+     "calls": 973,
+     "native": 0,
+     "peak_bits": 16
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "3cd38dcad43f236f68fb6289f99b1ecbc88b333ce57010aa2fcede1358e44c3c",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 17,
+   "model": "companion-4",
+   "n": 4,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 286392,
+     "native": 4,
+     "peak_bits": 412
+    },
+    "independent": {
+     "calls": 74611,
+     "native": 0,
+     "peak_bits": 58
+    },
+    "verify": {
+     "calls": 26586,
+     "native": 0,
+     "peak_bits": 54
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "ca37a24ac278d5e92f680f8ea36cfe486fc8a02f7dfe09d140c9689309f9b35b",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 5,
+   "model": "diagonal-5",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 17010,
+     "native": 0,
+     "peak_bits": 24
+    },
+    "independent": {
+     "calls": 582,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 522,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "017ea6182c5e0d7e600aa322942a66d9339d9dfc61a77ce6e34c2a55ce4a14dc",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 33,
+   "model": "jordan-b16",
+   "n": 2,
+   "probes_reported": 129,
+   "roles": {
+    "generate": {
+     "calls": 89635,
+     "native": 0,
+     "peak_bits": 57
+    },
+    "independent": {
+     "calls": 3839,
+     "native": 0,
+     "peak_bits": 20
+    },
+    "verify": {
+     "calls": 1901,
+     "native": 0,
+     "peak_bits": 20
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "137e1aa2f4fad2a5d3ea358b8b59565e5cc0957e477bb055798e839848dca2a8",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 5,
+   "model": "companion-6",
+   "n": 6,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 324940,
+     "native": 6,
+     "peak_bits": 422
+    },
+    "independent": {
+     "calls": 62075,
+     "native": 0,
+     "peak_bits": 69
+    },
+    "verify": {
+     "calls": 33093,
+     "native": 0,
+     "peak_bits": 64
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "23a838a2be0183c8a8b91a24343221bc9c37ddf64ecf0b5082e5bb3427b0a666",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 5,
+   "model": "jordan-b8",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 14509,
+     "native": 0,
+     "peak_bits": 33
+    },
+    "independent": {
+     "calls": 568,
+     "native": 0,
+     "peak_bits": 9
+    },
+    "verify": {
+     "calls": 514,
+     "native": 0,
+     "peak_bits": 9
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "b88471a95013ed24e2b5bf292490ec8f4781c9584d65c859c5fd07ae71362e18",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 9,
+   "model": "jordan-b4",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 29041,
+     "native": 0,
+     "peak_bits": 34
+    },
+    "independent": {
+     "calls": 860,
+     "native": 0,
+     "peak_bits": 12
+    },
+    "verify": {
+     "calls": 692,
+     "native": 0,
+     "peak_bits": 12
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "ca37a24ac278d5e92f680f8ea36cfe486fc8a02f7dfe09d140c9689309f9b35b",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 9,
+   "model": "diagonal-5",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 29314,
+     "native": 0,
+     "peak_bits": 27
+    },
+    "independent": {
+     "calls": 1038,
+     "native": 0,
+     "peak_bits": 9
+    },
+    "verify": {
+     "calls": 818,
+     "native": 0,
+     "peak_bits": 10
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "9e736b4e2ec5d1ce41e869dba6671404caa5c05691fc4dd58d718317f16b5a85",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 17,
+   "model": "jordan-b1",
+   "n": 2,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 57738,
+     "native": 0,
+     "peak_bits": 37
+    },
+    "independent": {
+     "calls": 1690,
+     "native": 0,
+     "peak_bits": 14
+    },
+    "verify": {
+     "calls": 1117,
+     "native": 0,
+     "peak_bits": 13
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "9d494cdd5b06cb8b1eb475502ebcf21909f73adcc7b826796020e98cbea94fdd",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 17,
+   "model": "companion-3",
+   "n": 3,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 132588,
+     "native": 0,
+     "peak_bits": 189
+    },
+    "independent": {
+     "calls": 24108,
+     "native": 0,
+     "peak_bits": 96
+    },
+    "verify": {
+     "calls": 19751,
+     "native": 16,
+     "peak_bits": 81
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "9e736b4e2ec5d1ce41e869dba6671404caa5c05691fc4dd58d718317f16b5a85",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 17,
+   "model": "jordan-b1",
+   "n": 2,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 57738,
+     "native": 0,
+     "peak_bits": 37
+    },
+    "independent": {
+     "calls": 1690,
+     "native": 0,
+     "peak_bits": 14
+    },
+    "verify": {
+     "calls": 1117,
+     "native": 0,
+     "peak_bits": 13
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "b6fc87fdc7f2f5d2dc4cd9c30f193a4708bfbbb72367849b7189acbf86b6ae2d",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 5,
+   "model": "companion-5",
+   "n": 5,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 176322,
+     "native": 5,
+     "peak_bits": 356
+    },
+    "independent": {
+     "calls": 33659,
+     "native": 0,
+     "peak_bits": 58
+    },
+    "verify": {
+     "calls": 19626,
+     "native": 0,
+     "peak_bits": 55
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "017ea6182c5e0d7e600aa322942a66d9339d9dfc61a77ce6e34c2a55ce4a14dc",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 5,
+   "model": "jordan-b16",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 14018,
+     "native": 0,
+     "peak_bits": 36
+    },
+    "independent": {
+     "calls": 573,
+     "native": 0,
+     "peak_bits": 11
+    },
+    "verify": {
+     "calls": 513,
+     "native": 0,
+     "peak_bits": 11
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 13,
+   "model": "diagonal-1",
+   "n": 2,
+   "probes_reported": 49,
+   "roles": {
+    "generate": {
+     "calls": 55770,
+     "native": 0,
+     "peak_bits": 30
+    },
+    "independent": {
+     "calls": 1484,
+     "native": 0,
+     "peak_bits": 14
+    },
+    "verify": {
+     "calls": 1054,
+     "native": 0,
+     "peak_bits": 12
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "e93ba3240be878f796b44a59044690e74b5dd109941b5c3070cd38a677d016fa",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 22,
+   "model": "jordan-b2",
+   "n": 2,
+   "probes_reported": 85,
+   "roles": {
+    "generate": {
+     "calls": 72138,
+     "native": 0,
+     "peak_bits": 52
+    },
+    "independent": {
+     "calls": 2251,
+     "native": 0,
+     "peak_bits": 18
+    },
+    "verify": {
+     "calls": 1361,
+     "native": 0,
+     "peak_bits": 18
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "44213f953d9e81e670d9914d7569c9d081fd839f7502853a98a1a70af7c12371",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 5,
+   "model": "diagonal-3",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 17879,
+     "native": 0,
+     "peak_bits": 21
+    },
+    "independent": {
+     "calls": 694,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 625,
+     "native": 0,
+     "peak_bits": 9
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "72e88f492da6e4726346ee4320bbb15ecc9ceb22a4388336eb6a2e1752c9a78c",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 3,
+   "model": "diagonal-2",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 10340,
+     "native": 0,
+     "peak_bits": 18
+    },
+    "independent": {
+     "calls": 443,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 432,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 5,
+   "model": "diagonal-1",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 19691,
+     "native": 0,
+     "peak_bits": 19
+    },
+    "independent": {
+     "calls": 712,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 626,
+     "native": 0,
+     "peak_bits": 7
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "ca37a24ac278d5e92f680f8ea36cfe486fc8a02f7dfe09d140c9689309f9b35b",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 17,
+   "model": "diagonal-5",
+   "n": 2,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 57981,
+     "native": 0,
+     "peak_bits": 31
+    },
+    "independent": {
+     "calls": 1906,
+     "native": 0,
+     "peak_bits": 13
+    },
+    "verify": {
+     "calls": 1240,
+     "native": 0,
+     "peak_bits": 11
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "9d494cdd5b06cb8b1eb475502ebcf21909f73adcc7b826796020e98cbea94fdd",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 5,
+   "model": "companion-3",
+   "n": 3,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 43337,
+     "native": 0,
+     "peak_bits": 168
+    },
+    "independent": {
+     "calls": 1442,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 1403,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "44213f953d9e81e670d9914d7569c9d081fd839f7502853a98a1a70af7c12371",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 9,
+   "model": "diagonal-3",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 33014,
+     "native": 0,
+     "peak_bits": 30
+    },
+    "independent": {
+     "calls": 1014,
+     "native": 0,
+     "peak_bits": 12
+    },
+    "verify": {
+     "calls": 823,
+     "native": 0,
+     "peak_bits": 10
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "b6fc87fdc7f2f5d2dc4cd9c30f193a4708bfbbb72367849b7189acbf86b6ae2d",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 28,
+   "model": "companion-5",
+   "n": 5,
+   "probes_reported": 109,
+   "roles": {
+    "generate": {
+     "calls": 772396,
+     "native": 5,
+     "peak_bits": 579
+    },
+    "independent": {
+     "calls": 310800,
+     "native": 0,
+     "peak_bits": 84
+    },
+    "verify": {
+     "calls": 79936,
+     "native": 0,
+     "peak_bits": 87
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "b5aa19c1c8a7efb47d1eac5fd47dcea0e4a9080e69ccb40d27465fb19532aa1d",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 5,
+   "model": "diagonal-4",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 20176,
+     "native": 0,
+     "peak_bits": 20
+    },
+    "independent": {
+     "calls": 582,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 524,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "e93ba3240be878f796b44a59044690e74b5dd109941b5c3070cd38a677d016fa",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 5,
+   "model": "jordan-b2",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 16751,
+     "native": 0,
+     "peak_bits": 23
+    },
+    "independent": {
+     "calls": 616,
+     "native": 0,
+     "peak_bits": 9
+    },
+    "verify": {
+     "calls": 558,
+     "native": 0,
+     "peak_bits": 9
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "ca37a24ac278d5e92f680f8ea36cfe486fc8a02f7dfe09d140c9689309f9b35b",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 21,
+   "model": "diagonal-5",
+   "n": 2,
+   "probes_reported": 81,
+   "roles": {
+    "generate": {
+     "calls": 72207,
+     "native": 0,
+     "peak_bits": 32
+    },
+    "independent": {
+     "calls": 2530,
+     "native": 0,
+     "peak_bits": 15
+    },
+    "verify": {
+     "calls": 1562,
+     "native": 0,
+     "peak_bits": 14
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "44213f953d9e81e670d9914d7569c9d081fd839f7502853a98a1a70af7c12371",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 3,
+   "model": "diagonal-3",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 9915,
+     "native": 0,
+     "peak_bits": 14
+    },
+    "independent": {
+     "calls": 499,
+     "native": 0,
+     "peak_bits": 7
+    },
+    "verify": {
+     "calls": 484,
+     "native": 0,
+     "peak_bits": 7
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "41b6c607d5f30ec9aec6f8d5d4f81a70653d0520e24cd98b55aaf39b401a62ce",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 21,
+   "model": "companion-7",
+   "n": 7,
+   "probes_reported": 81,
+   "roles": {
+    "generate": {
+     "calls": 1865425,
+     "native": 7,
+     "peak_bits": 902
+    },
+    "independent": {
+     "calls": 1149207,
+     "native": 0,
+     "peak_bits": 133
+    },
+    "verify": {
+     "calls": 219199,
+     "native": 0,
+     "peak_bits": 131
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "41b6c607d5f30ec9aec6f8d5d4f81a70653d0520e24cd98b55aaf39b401a62ce",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 17,
+   "model": "companion-7",
+   "n": 7,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 1602470,
+     "native": 7,
+     "peak_bits": 902
+    },
+    "independent": {
+     "calls": 957799,
+     "native": 0,
+     "peak_bits": 123
+    },
+    "verify": {
+     "calls": 199425,
+     "native": 0,
+     "peak_bits": 123
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "9e736b4e2ec5d1ce41e869dba6671404caa5c05691fc4dd58d718317f16b5a85",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 9,
+   "model": "jordan-b1",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 32986,
+     "native": 0,
+     "peak_bits": 26
+    },
+    "independent": {
+     "calls": 938,
+     "native": 0,
+     "peak_bits": 12
+    },
+    "verify": {
+     "calls": 750,
+     "native": 0,
+     "peak_bits": 12
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "23a838a2be0183c8a8b91a24343221bc9c37ddf64ecf0b5082e5bb3427b0a666",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 17,
+   "model": "jordan-b8",
+   "n": 2,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 50991,
+     "native": 0,
+     "peak_bits": 43
+    },
+    "independent": {
+     "calls": 1641,
+     "native": 0,
+     "peak_bits": 14
+    },
+    "verify": {
+     "calls": 1067,
+     "native": 0,
+     "peak_bits": 14
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "41b6c607d5f30ec9aec6f8d5d4f81a70653d0520e24cd98b55aaf39b401a62ce",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 5,
+   "model": "companion-7",
+   "n": 7,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 543021,
+     "native": 7,
+     "peak_bits": 526
+    },
+    "independent": {
+     "calls": 108119,
+     "native": 0,
+     "peak_bits": 89
+    },
+    "verify": {
+     "calls": 52999,
+     "native": 0,
+     "peak_bits": 91
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "b88471a95013ed24e2b5bf292490ec8f4781c9584d65c859c5fd07ae71362e18",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 5,
+   "model": "jordan-b4",
+   "n": 2,
+   "probes_reported": 17,
+   "roles": {
+    "generate": {
+     "calls": 16262,
+     "native": 0,
+     "peak_bits": 28
+    },
+    "independent": {
+     "calls": 568,
+     "native": 0,
+     "peak_bits": 9
+    },
+    "verify": {
+     "calls": 514,
+     "native": 0,
+     "peak_bits": 9
+    }
+   },
+   "work": 17
+  },
+  {
+   "claim_sha256": "72e88f492da6e4726346ee4320bbb15ecc9ceb22a4388336eb6a2e1752c9a78c",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 17,
+   "model": "diagonal-2",
+   "n": 2,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 63608,
+     "native": 0,
+     "peak_bits": 30
+    },
+    "independent": {
+     "calls": 1862,
+     "native": 0,
+     "peak_bits": 13
+    },
+    "verify": {
+     "calls": 1180,
+     "native": 0,
+     "peak_bits": 11
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "e93ba3240be878f796b44a59044690e74b5dd109941b5c3070cd38a677d016fa",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 17,
+   "model": "jordan-b2",
+   "n": 2,
+   "probes_reported": 65,
+   "roles": {
+    "generate": {
+     "calls": 56539,
+     "native": 0,
+     "peak_bits": 48
+    },
+    "independent": {
+     "calls": 1722,
+     "native": 0,
+     "peak_bits": 18
+    },
+    "verify": {
+     "calls": 1169,
+     "native": 0,
+     "peak_bits": 18
+    }
+   },
+   "work": 65
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 13,
+   "model": "diagonal-1",
+   "n": 2,
+   "probes_reported": 49,
+   "roles": {
+    "generate": {
+     "calls": 55770,
+     "native": 0,
+     "peak_bits": 30
+    },
+    "independent": {
+     "calls": 1484,
+     "native": 0,
+     "peak_bits": 14
+    },
+    "verify": {
+     "calls": 1054,
+     "native": 0,
+     "peak_bits": 12
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "23a838a2be0183c8a8b91a24343221bc9c37ddf64ecf0b5082e5bb3427b0a666",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 9,
+   "model": "jordan-b8",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 26985,
+     "native": 0,
+     "peak_bits": 43
+    },
+    "independent": {
+     "calls": 817,
+     "native": 0,
+     "peak_bits": 11
+    },
+    "verify": {
+     "calls": 646,
+     "native": 0,
+     "peak_bits": 11
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "b5aa19c1c8a7efb47d1eac5fd47dcea0e4a9080e69ccb40d27465fb19532aa1d",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 9,
+   "model": "diagonal-4",
+   "n": 2,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 36366,
+     "native": 0,
+     "peak_bits": 24
+    },
+    "independent": {
+     "calls": 920,
+     "native": 0,
+     "peak_bits": 10
+    },
+    "verify": {
+     "calls": 726,
+     "native": 0,
+     "peak_bits": 10
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "137e1aa2f4fad2a5d3ea358b8b59565e5cc0957e477bb055798e839848dca2a8",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 9,
+   "model": "companion-6",
+   "n": 6,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 505202,
+     "native": 6,
+     "peak_bits": 523
+    },
+    "independent": {
+     "calls": 261898,
+     "native": 0,
+     "peak_bits": 81
+    },
+    "verify": {
+     "calls": 76811,
+     "native": 0,
+     "peak_bits": 76
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "137e1aa2f4fad2a5d3ea358b8b59565e5cc0957e477bb055798e839848dca2a8",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 3,
+   "model": "companion-6",
+   "n": 6,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 219240,
+     "native": 6,
+     "peak_bits": 418
+    },
+    "independent": {
+     "calls": 61992,
+     "native": 0,
+     "peak_bits": 69
+    },
+    "verify": {
+     "calls": 33054,
+     "native": 0,
+     "peak_bits": 64
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "72e88f492da6e4726346ee4320bbb15ecc9ceb22a4388336eb6a2e1752c9a78c",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 24,
+   "model": "diagonal-2",
+   "n": 2,
+   "probes_reported": 93,
+   "roles": {
+    "generate": {
+     "calls": 84514,
+     "native": 0,
+     "peak_bits": 33
+    },
+    "independent": {
+     "calls": 2807,
+     "native": 0,
+     "peak_bits": 15
+    },
+    "verify": {
+     "calls": 1592,
+     "native": 0,
+     "peak_bits": 13
+    }
+   },
+   "work": 129
+  },
+  {
+   "claim_sha256": "b6fc87fdc7f2f5d2dc4cd9c30f193a4708bfbbb72367849b7189acbf86b6ae2d",
+   "epoch": 0,
+   "error": null,
+   "family": "companion",
+   "leaves": 9,
+   "model": "companion-5",
+   "n": 5,
+   "probes_reported": 33,
+   "roles": {
+    "generate": {
+     "calls": 269273,
+     "native": 5,
+     "peak_bits": 404
+    },
+    "independent": {
+     "calls": 135138,
+     "native": 0,
+     "peak_bits": 61
+    },
+    "verify": {
+     "calls": 39208,
+     "native": 0,
+     "peak_bits": 66
+    }
+   },
+   "work": 33
+  },
+  {
+   "claim_sha256": "23a838a2be0183c8a8b91a24343221bc9c37ddf64ecf0b5082e5bb3427b0a666",
+   "epoch": 0,
+   "error": null,
+   "family": "jordan",
+   "leaves": 3,
+   "model": "jordan-b8",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 8828,
+     "native": 0,
+     "peak_bits": 29
+    },
+    "independent": {
+     "calls": 443,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 432,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 9
+  },
+  {
+   "claim_sha256": "ca37a24ac278d5e92f680f8ea36cfe486fc8a02f7dfe09d140c9689309f9b35b",
+   "epoch": 0,
+   "error": null,
+   "family": "diagonal",
+   "leaves": 3,
+   "model": "diagonal-5",
+   "n": 2,
+   "probes_reported": 9,
+   "roles": {
+    "generate": {
+     "calls": 9184,
+     "native": 0,
+     "peak_bits": 20
+    },
+    "independent": {
+     "calls": 499,
+     "native": 0,
+     "peak_bits": 8
+    },
+    "verify": {
+     "calls": 483,
+     "native": 0,
+     "peak_bits": 8
+    }
+   },
+   "work": 9
+  }
+ ],
+ "schema": "cg-a17g2c-v1-training",
+ "started_utc": "2026-12-14T20:31:11Z",
+ "status": "EXPLORATORY_TRAINING_DATA"
+}

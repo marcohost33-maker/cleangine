@@ -1,0 +1,152 @@
+{
+ "caps": {
+  "bits": 8192,
+  "calls": 2000000,
+  "cpu_s": 4,
+  "wall_s": 15
+ },
+ "code_sha256": {
+  "a17g2c_cost.py": "e6e6001151425ace6f87b2ac2d1cd6720f3a19ec90d5e88c49a233295bea87c8",
+  "a17g2c_study.py": "6f9444f8cbfa5b49903c825f6327c098c94491f6fec9002b9a8ca6a6567b2278"
+ },
+ "digest": "acbe2d3685e797a95316c3a36859535f5b9fbe6b841fe6c4672e2b37cf44683e",
+ "failed_runs": "A run that does not complete stays in the tables with its status and stored reason; no run is repeated or replaced.",
+ "heldout": {
+  "chains": [
+   [
+    2,
+    17
+   ],
+   [
+    2,
+    33
+   ],
+   [
+    2,
+    65
+   ]
+  ],
+  "demand_work": [
+   33,
+   65,
+   129
+  ],
+  "disclosure": "hatano_nelson is the A17g2 held-out family; its A17g2 outcomes up to 2x33 and 1x66 were known (hatano_nelson-8 HOLD_FAILED at 1x65 and 1x66, every other run COMPLETE, hatano_nelson-8 at 1x33 included; 2x65 and 1x129 never run) and the generate demand of hatano_nelson-8 at work 33 (1 440 574) and 65 (2 645 496) were known before this plan. grcar, kahan and householder were never run before. companion-7 at 2x65 (training family) was observed to fail in its second epoch with independent demand 2 082 033 during code testing.",
+  "epsilon": "1/2",
+  "families": [
+   "hatano_nelson",
+   "grcar",
+   "kahan",
+   "householder"
+  ],
+  "n_range": "training n = 2..7; held-out n = 8 is an extrapolation and stays in every table",
+  "pairs": [
+   [
+    [
+     2,
+     17
+    ],
+    [
+     1,
+     33
+    ]
+   ],
+   [
+    [
+     2,
+     33
+    ],
+    [
+     1,
+     65
+    ]
+   ],
+   [
+    [
+     2,
+     65
+    ],
+    [
+     1,
+     129
+    ]
+   ]
+  ],
+  "seed": 20261215,
+  "sizes": [
+   3,
+   4,
+   5,
+   6,
+   8
+  ]
+ },
+ "hypotheses": {
+  "H1": "Safety: every held-out single-epoch engine run that the rule predicts feasible completes (0 failures allowed).",
+  "H2": "Mechanism: an engine run (single or two epochs) completes iff, in every epoch and role, the measured calls are <= caps.calls and the peak bit bound is <= caps.bits (exact agreement expected; a time, CPU or memory failure counts against it).",
+  "H3": "Usefulness: of the held-out single-epoch cases whose measured demand is within the caps in every role, the feasibility test admits at least 75 %.",
+  "H4": "Calibration: for every role, measured demand <= upper prediction in at least 95 % of the held-out demand rows.",
+  "H5": "Descriptive: median ratio measured/central per role, and the partition of every admitted single epoch equals that of its multi-epoch pair (A17g2 H1).",
+  "H6": "Measurement identity: for every committed engine epoch the metered calls per role equal the demand measured with lifted limits (0 differences allowed)."
+ },
+ "margin": "1.25",
+ "model": {
+  "form": "log calls = a + b*log(n) + c*log(probes), predicted at probes = work",
+  "margin": "1.25",
+  "roles": {
+   "generate": {
+    "coefficients": [
+     "5.546160892468875",
+     "2.5994407477415264",
+     "0.8546068603223009"
+    ],
+    "max_residual": "0.34424527719809994",
+    "rms_residual": "0.1269370516131682"
+   },
+   "independent": {
+    "coefficients": [
+     "0.3594981489899124",
+     "4.697835480854923",
+     "0.9705627395433075"
+    ],
+    "max_residual": "0.806786317753291",
+    "rms_residual": "0.33672153885887335"
+   },
+   "verify": {
+    "coefficients": [
+     "1.4642234445661308",
+     "4.012673096099524",
+     "0.7201296212199491"
+    ],
+    "max_residual": "1.5463554815694849",
+    "rms_residual": "0.33208480823680325"
+   }
+  },
+  "rows": 75
+ },
+ "model_choice": "The regressor is the reported probe count, chosen after looking at the training rows and before any held-out run: several training epochs stop before their work limit (diagonal, jordan, companion-5..7 at work 129), so a fit on work would mix cost per probe with early stopping. Prediction at probes = work is an upper bound on the probe count. Margin 1.25 and the max-residual envelope were fixed in code before training.",
+ "model_digest": "2a96f331f79b98a47da4c04b8acbd8d35a9253d413a21db77dce965a96a41e25",
+ "question": "Can a single epoch be admitted before the run by predicting the metered arithmetic per worker role?",
+ "release": "HOLD",
+ "rule": "replace k x w by 1 x (1 + 4 splits(k, w)) iff every role upper prediction at probes = 1 + 4 splits is <= caps.calls and 1 + 4 splits <= 129; else keep k x w",
+ "schema": "cg-a17g2c-v1-preregistration",
+ "status": "FROZEN_BEFORE_HELDOUT_RUNS",
+ "training": {
+  "epsilon": "1/2",
+  "families": [
+   "jordan",
+   "diagonal",
+   "companion"
+  ],
+  "file": "A17g2c_TRAINING.json",
+  "rows": 75,
+  "sha256": "393e723cbb091d40910b54708924ac1d5e78bdf82793be1547a6f49e18a33e41",
+  "work": [
+   9,
+   17,
+   33,
+   65,
+   129
+  ]
+ }
+}

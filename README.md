@@ -52,6 +52,33 @@ registered single-epoch rule was rejected by one held-out counterexample (arithm
 the coverage objective beat the width rule with an ideal classifier but not with the engine. Priorities and
 their state: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
+**Stage A17g2b** (analysis only, additive, [`engine/A17g2b_README.md`](engine/A17g2b_README.md)) checks
+certified engine cells against an exact union-of-disks reference with a rigorous area enclosure and reads
+back the per-role measurements the engine records. In 120 runs on the diagonal and 2x2 Jordan models no
+certified cell contradicted the reference, and the engine interval equalled the best interval on its own
+leaves in every run. It also reaudits review round R6 ([`engine/A17g2b_AUDIT.md`](engine/A17g2b_AUDIT.md)).
+It closes no gate above.
+
+**Stage A17g2c** (analysis only, additive, [`engine/A17g2c_README.md`](engine/A17g2c_README.md)) explains
+the rejected A17g2 rule and tests a restricted one. Each worker role of a compute operation may spend at
+most 2 000 000 metered arithmetic calls per epoch; the exact demand, measured through the delivered worker,
+decides which runs fail (120 of 120 runs). A cost model per probe, fitted on the training families and
+frozen in a pre-registration pushed before the held-out runs, admitted 44 single epochs on four new
+families: 0 failed, 44 of 44 gave the partition of the two-epoch request, with 0.68 of the metered calls.
+Its calibration hypothesis was rejected for the verify role (56 of 60). The rule is not wired into
+planning; it closes no gate above.
+
+**Stage A17g2d** (analysis only, additive, [`engine/A17g2d_README.md`](engine/A17g2d_README.md)) calibrates
+the cost model and tests it again. Pooled over the seven measured families, with an upper envelope taken
+from the largest residual of a family the fit has not seen, the model was frozen in a pre-registration
+pushed before the held-out runs and tested on four families never run in this frame: 40 single epochs
+admitted, 0 failed, every role within its upper prediction in 60 of 60 rows (the A17g2c model: verify 54
+of 60), usefulness 40 of 53 (threshold 75 %, met by one case). The stage also corrects the area bounds
+printed by A17g2b, which were truncated and did not enclose the area; all verdicts stand
+([`engine/A17g2d_ERRATUM_A17g2b.json`](engine/A17g2d_ERRATUM_A17g2b.json), method in
+[`docs/ADR-003`](docs/ADR-003_corrections-to-frozen-stages.md)). Wiring the rule into planning is a
+proposal ([`docs/ADR-004`](docs/ADR-004_capped-single-epoch-in-planning.md)); it closes no gate above.
+
 ## Quickstart
 
 Linux x86-64 (the native libraries are ELF x86-64 and the audit worker reads `/proc`), Python 3.12+, no third-party packages:
@@ -81,6 +108,9 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | GitHub CI at `6352eb1` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 497 tests, 488 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 | `test_a17f` alone, 3 repeats on the loaded laptop | 17/18, 18/18, 18/18 -- the one red test differed from the earlier one (load) |
 | `run_suite.py` with stage A17g2, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 27 modules, 522 tests, 514 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2b, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 28 modules, 550 tests, 542 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2c, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 29 modules, 569 tests, 561 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2d, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 30 modules, 610 tests, 602 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -111,12 +141,17 @@ READMEs: [`A17d`](engine/A17d_README.md), [`A17e`](engine/A17e_README.md), [`A17
 engine/              A3 ... A17g, byte-identical delivery (code, tests, examples, proofs, logs, audits)
   SHA256SUMS         manifest over all 693 delivered files
   A17g2_SHA256SUMS   manifest of the additive stage A17g2 (docs/ADR-002)
+  A17g2b_SHA256SUMS  manifest of the additive stage A17g2b
+  A17g2c_SHA256SUMS  manifest of the additive stage A17g2c
+  A17g2d_SHA256SUMS  manifest of the additive stage A17g2d
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
   CG_*.tsv           formula, method and compliance registers
 docs/ADR-001_...     why the delivery is kept byte-identical
 docs/ADR-002_...     how a later stage adds files: its own pinned manifest
+docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
+docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
 docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
 ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifests.sha256,
@@ -138,6 +173,9 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17f | resume at durable operation boundaries |
 | A17g | strict execution-profile binding, adaptive Pareto planner, round comparison |
 | A17g2 | pre-registered profile study, midpoint repeat, transfer-aware objective (prototype, analysis only) |
+| A17g2b | analytic oracle for certified cells, measurement read-back, reaudit of review round R6 (analysis only) |
+| A17g2c | exact arithmetic demand per role, cost model per probe, pre-registered test of the capped single-epoch rule (analysis only) |
+| A17g2d | calibrated cost model (leave-one-family-out envelope), second pre-registered test on unseen families, erratum for the A17g2b area bounds (analysis only) |
 
 ## Limits worth knowing
 

@@ -1,0 +1,27 @@
+{
+  "schema": "cg-a17g2d-release-gates-v1",
+  "release": "HOLD",
+  "scoped": "PASS",
+  "inherits": "A17g_RELEASE_GATES.json, A17g2_RELEASE_GATES.json, A17g2b_RELEASE_GATES.json and A17g2c_RELEASE_GATES.json (unchanged; every gate listed there keeps its state unless named below)",
+  "gates": {
+    "additive_stage_manifest": "PASS_SCOPED",
+    "preregistration_before_heldout": "PASS_COMMIT_8B6035D_PUSHED_BEFORE_RUN",
+    "a17g2b_area_bounds_erratum": "PASS_SCOPED_126_OF_126_VERDICTS_UNCHANGED_122_BOUNDS_CORRECTED",
+    "exact_demand_measurement": "PASS_SCOPED_167_OF_167_EPOCHS",
+    "cap_mechanism": "PASS_SCOPED_120_OF_120_RUNS",
+    "capped_single_epoch_rule_safety": "PASS_SCOPED_40_ADMITTED_0_FAILED",
+    "capped_single_epoch_rule_usefulness": "PASS_SCOPED_40_OF_53_NARROW",
+    "arithmetic_cost_model_calibration": "PASS_SCOPED_60_OF_60_EACH_ROLE",
+    "rule_in_planning_path": "NOT_WIRED",
+    "cpu_and_wall_time_model": "OPEN",
+    "failure_reason_retained": "OPEN",
+    "codeql_file_mode_alerts": "DISMISS_WITH_REASON_OWNER_ACTION",
+    "oracle_for_non_normal_higher_dimension": "OPEN",
+    "resolution_model_inside_outside": "OPEN",
+    "lean": "NOT_RUN",
+    "flint": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "legal_production_qualification": "OPEN",
+    "exploration_leaf_bound": "CORRECTED_CLASS_A_AFTER_REVIEW"
+  }
+}
