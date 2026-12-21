@@ -1,0 +1,3464 @@
+{
+ "code_sha256": {
+  "a17g2b_oracle.py": "add6330944361ed10882e15305b397dd421741c8f4dda91d5043f575fb4eff2d",
+  "a17g2d_bounds.py": "53c97c4c13471cd9621d57839a2277472ab8d16e3c3aca4ac1153b0bd2c68e2d",
+  "a17g2f_independent.py": "b9e32785f419c992ce198bd533d9c49d07865bd6ba3a79f5815612c37aec7aa8",
+  "a17g2f_study.py": "0f9d013f71ab3cfad324b87d8a954cdf9024b2e5410c30eed7dde1560512c4fb"
+ },
+ "components": {
+  "cap_max_log2_width": {
+   "independent": -235,
+   "oracle": -183
+  },
+  "caps": 40,
+  "caps_meet": 40,
+  "pi_identity_integer": "150837781250",
+  "pi_log2_width": {
+   "independent": -237,
+   "oracle": -186
+  },
+  "pi_meets": true
+ },
+ "parameters": {
+  "bits": 200,
+  "guard": 48,
+  "halvings": 3,
+  "max_strips": 4096,
+  "slice_bits": 64,
+  "slice_digits": 12
+ },
+ "release": "HOLD",
+ "rows": [
+  {
+   "claim_sha256": "72e88f492da6e4726346ee4320bbb15ecc9ceb22a4388336eb6a2e1752c9a78c",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "63/4"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/0",
+   "slices": [
+    "1.570061756024",
+    "1.571528135153"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "3ab104f977b41c47a783a2c849d89d205cd95a9260464eba3423a395302cc97b",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.196349540849362077403915211454",
+    "0.196349540849362077403915211455"
+   ],
+   "fine_log2_width": -241,
+   "interval": [
+    "0",
+    "27/4"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/1",
+   "slices": [
+    "0.196303810411",
+    "0.196395154131"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "6c62c56c91fccf056f1e992387df30a148d22e487d2c832462106ca9977dd0da",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "6.479534848028948554329201978013",
+    "6.479534848028948554329201978014"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "9/4",
+    "171/16"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/2",
+   "slices": [
+    "6.478024148546",
+    "6.481042791918"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "02704af61b8810f7bf5cde063484b33bf1cf6b945a35b1a08f4c8062efe0271c",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.337942194439155315866558594734",
+    "3.337942194439155315866558594735"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/3",
+   "slices": [
+    "3.337163005100",
+    "3.338720642464"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e4ac6c16703f1c85e8754c99cf92a214e23fa36de666501de736df5f1ffeeeb7",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "6.479534848028948554329201978013",
+    "6.479534848028948554329201978014"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "0",
+    "45/2"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/4",
+   "slices": [
+    "6.478024148546",
+    "6.481042791918"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f4d4ba05c1f8473ef4ad6faf5b90e45a609cf14e8f78c10e5c0953975879f4c0",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/5",
+   "slices": [
+    "0.392607620823",
+    "0.392790308261"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "199100f6c6a66ee362f6549da0af4681c5b14e41c29169039eb1eaaed5c44479",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "12.757527989862316701439609669844",
+    "12.757527989862316701439609669845"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "9/4",
+    "27"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": true,
+   "path": "/audit/6",
+   "slices": [
+    "12.754656308318",
+    "12.760393778975"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "017ea6182c5e0d7e600aa322942a66d9339d9dfc61a77ce6e34c2a55ce4a14dc",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "23.436691031093985360727396676127",
+    "23.436691031093985360727396676128"
+   ],
+   "fine_log2_width": -234,
+   "interval": [
+    "9/2",
+    "36"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": true,
+   "path": "/audit/7",
+   "slices": [
+    "23.433360938511",
+    "23.440016285611"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "70a8c41f2f8f380baa782e332269481bb6ffd7409452673566efd666975af927",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.981747704246810387019576057274",
+    "0.981747704246810387019576057275"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/8",
+   "slices": [
+    "0.981518570808",
+    "0.981976382113"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "3ab104f977b41c47a783a2c849d89d205cd95a9260464eba3423a395302cc97b",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.196349540849362077403915211454",
+    "0.196349540849362077403915211455"
+   ],
+   "fine_log2_width": -241,
+   "interval": [
+    "0",
+    "27/16"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/9",
+   "slices": [
+    "0.196303810411",
+    "0.196395154131"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "fdd899ad523a0c004cf472b57af45415eaab8a85e6ad16390e8960e54d97a365",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "63/8"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/10",
+   "slices": [
+    "1.766734420917",
+    "1.767556418365"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "590d87e9f035fd5973ebe5f1db4d5b59a0f4912d830ae0e4b1ec280e28a33dbc",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.340699105281530336447325184378",
+    "3.340699105281530336447325184379"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/11",
+   "slices": [
+    "3.339469588300",
+    "3.341923490827"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "6c62c56c91fccf056f1e992387df30a148d22e487d2c832462106ca9977dd0da",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "6.479534848028948554329201978013",
+    "6.479534848028948554329201978014"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/12",
+   "slices": [
+    "6.478024148546",
+    "6.481042791918"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b5aa19c1c8a7efb47d1eac5fd47dcea0e4a9080e69ccb40d27465fb19532aa1d",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/13",
+   "slices": [
+    "1.570430661491",
+    "1.571161055072"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "72e88f492da6e4726346ee4320bbb15ecc9ceb22a4388336eb6a2e1752c9a78c",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "63/2"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/14",
+   "slices": [
+    "1.570061756024",
+    "1.571528135153"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "44213f953d9e81e670d9914d7569c9d081fd839f7502853a98a1a70af7c12371",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/15",
+   "slices": [
+    "0.785214770735",
+    "0.785581315158"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b59602820fdc93b15c6ac8a3babd821c744dbfc79ad1591957cbe076f42060eb",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/16",
+   "slices": [
+    "0.392515574172",
+    "0.392881878680"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "ca37a24ac278d5e92f680f8ea36cfe486fc8a02f7dfe09d140c9689309f9b35b",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/17",
+   "slices": [
+    "1.570063016456",
+    "1.571526797003"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f741f039078e2505ad6c0d76d342aebf051909737c2f47b56578b15d186fd7ac",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.534291735288517393270473806189",
+    "3.534291735288517393270473806190"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/18",
+   "slices": [
+    "3.533468841834",
+    "3.535112836730"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "44213f953d9e81e670d9914d7569c9d081fd839f7502853a98a1a70af7c12371",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "9/4"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/19",
+   "slices": [
+    "0.785214770735",
+    "0.785581315158"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e954a458588e5e6c47524b5cfb63eef9f3a8a979eeb18733d93c64e2a4667c1b",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "11.191923828413638412023167052933",
+    "11.191923828413638412023167052934"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "9/4",
+    "27"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/20",
+   "slices": [
+    "11.189312601544",
+    "11.194531230147"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "a5f56be85e3e29eee793362b39d5986fef8b7c291444ecbb77d0c1321d396e70",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.196349540849362077403915211454",
+    "0.196349540849362077403915211455"
+   ],
+   "fine_log2_width": -241,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/21",
+   "slices": [
+    "0.196303670143",
+    "0.196395351308"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "1e5e2dc41fd7e981fd2638ec550fec60354e6ad642006569f9cc4d3ab8d0dce3",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/22",
+   "slices": [
+    "0.392515258543",
+    "0.392882213467"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "ade0b9385ef287183ad1e5b5b07c5e3d41691ba0a72acb4c65abfc8e48f82fc8",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "63/8"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/23",
+   "slices": [
+    "1.766734594323",
+    "1.767556086905"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e93ba3240be878f796b44a59044690e74b5dd109941b5c3070cd38a677d016fa",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.926990816987241548078304229099",
+    "3.926990816987241548078304229100"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "45/2"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/24",
+   "slices": [
+    "3.926074732590",
+    "3.927905080796"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "dc39c8b28b86f59c0ccd43b0c22301f258f9f5d7b065f69a3926446f7639f111",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "4.123340357836603625482219440554",
+    "4.123340357836603625482219440555"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "9/16",
+    "63/8"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/25",
+   "slices": [
+    "4.122377427546",
+    "4.124302179845"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "6c62c56c91fccf056f1e992387df30a148d22e487d2c832462106ca9977dd0da",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "6.479534848028948554329201978013",
+    "6.479534848028948554329201978014"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/26",
+   "slices": [
+    "6.478024148546",
+    "6.481042791918"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "70a8c41f2f8f380baa782e332269481bb6ffd7409452673566efd666975af927",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.981747704246810387019576057274",
+    "0.981747704246810387019576057275"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "27/8"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/27",
+   "slices": [
+    "0.981518570808",
+    "0.981976382113"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "ca37a24ac278d5e92f680f8ea36cfe486fc8a02f7dfe09d140c9689309f9b35b",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/28",
+   "slices": [
+    "1.570063016456",
+    "1.571526797003"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "44213f953d9e81e670d9914d7569c9d081fd839f7502853a98a1a70af7c12371",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/29",
+   "slices": [
+    "0.785214770735",
+    "0.785581315158"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "199100f6c6a66ee362f6549da0af4681c5b14e41c29169039eb1eaaed5c44479",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "12.757527989862316701439609669844",
+    "12.757527989862316701439609669845"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": true,
+   "path": "/audit/30",
+   "slices": [
+    "12.754656308318",
+    "12.760393778975"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b59602820fdc93b15c6ac8a3babd821c744dbfc79ad1591957cbe076f42060eb",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/31",
+   "slices": [
+    "0.392515574172",
+    "0.392881878680"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "9e736b4e2ec5d1ce41e869dba6671404caa5c05691fc4dd58d718317f16b5a85",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "2.356194490192344928846982537459",
+    "2.356194490192344928846982537460"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/32",
+   "slices": [
+    "2.355644755718",
+    "2.356742986326"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "72e88f492da6e4726346ee4320bbb15ecc9ceb22a4388336eb6a2e1752c9a78c",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/33",
+   "slices": [
+    "1.570061756024",
+    "1.571528135153"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "02704af61b8810f7bf5cde063484b33bf1cf6b945a35b1a08f4c8062efe0271c",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.337942194439155315866558594734",
+    "3.337942194439155315866558594735"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "45/2"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/34",
+   "slices": [
+    "3.337163005100",
+    "3.338720642464"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "9e736b4e2ec5d1ce41e869dba6671404caa5c05691fc4dd58d718317f16b5a85",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "2.356194490192344928846982537459",
+    "2.356194490192344928846982537460"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "45/8"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/35",
+   "slices": [
+    "2.355644755718",
+    "2.356742986326"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "6c62c56c91fccf056f1e992387df30a148d22e487d2c832462106ca9977dd0da",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "6.479534848028948554329201978013",
+    "6.479534848028948554329201978014"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "0",
+    "45/2"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/36",
+   "slices": [
+    "6.478024148546",
+    "6.481042791918"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "fdd899ad523a0c004cf472b57af45415eaab8a85e6ad16390e8960e54d97a365",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "9/2"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/37",
+   "slices": [
+    "1.766734420917",
+    "1.767556418365"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "72e88f492da6e4726346ee4320bbb15ecc9ceb22a4388336eb6a2e1752c9a78c",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/38",
+   "slices": [
+    "1.570061756024",
+    "1.571528135153"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "199100f6c6a66ee362f6549da0af4681c5b14e41c29169039eb1eaaed5c44479",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "12.757527989862316701439609669844",
+    "12.757527989862316701439609669845"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "27/4",
+    "99/4"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": true,
+   "path": "/audit/39",
+   "slices": [
+    "12.754656308318",
+    "12.760393778975"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f6eb71e43e658f72d127ef6ec1c11ef1a9d64ad4f1e3208cd44269fa8414ec16",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.534291735288517393270473806189",
+    "3.534291735288517393270473806190"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/40",
+   "slices": [
+    "3.532644296925",
+    "3.535932174935"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "ade0b9385ef287183ad1e5b5b07c5e3d41691ba0a72acb4c65abfc8e48f82fc8",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/41",
+   "slices": [
+    "1.766734594323",
+    "1.767556086905"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "3ab104f977b41c47a783a2c849d89d205cd95a9260464eba3423a395302cc97b",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.196349540849362077403915211454",
+    "0.196349540849362077403915211455"
+   ],
+   "fine_log2_width": -241,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/42",
+   "slices": [
+    "0.196303810411",
+    "0.196395154131"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "590d87e9f035fd5973ebe5f1db4d5b59a0f4912d830ae0e4b1ec280e28a33dbc",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.340699105281530336447325184378",
+    "3.340699105281530336447325184379"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/43",
+   "slices": [
+    "3.339469588300",
+    "3.341923490827"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/44",
+   "slices": [
+    "0.785215330745",
+    "0.785580527536"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b5aa19c1c8a7efb47d1eac5fd47dcea0e4a9080e69ccb40d27465fb19532aa1d",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/45",
+   "slices": [
+    "1.570430661491",
+    "1.571161055072"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "590d87e9f035fd5973ebe5f1db4d5b59a0f4912d830ae0e4b1ec280e28a33dbc",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.340699105281530336447325184378",
+    "3.340699105281530336447325184379"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/46",
+   "slices": [
+    "3.339469588300",
+    "3.341923490827"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "57c4ad2c71d76949c46a425a57ccf3ff731d3449e579d58420c1d9977bab15d7",
+   "epsilon": "3/4",
+   "erratum_verdict": "NOT_SUPPORTED",
+   "erratum_vs_fine": null,
+   "fine": null,
+   "fine_log2_width": null,
+   "interval": [
+    "189/8",
+    "279/8"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": null,
+   "path": "/audit/47",
+   "slices": [
+    "30.331284525739",
+    "30.333636981490"
+   ],
+   "stored_upper_below": null,
+   "stored_verdict": "NOT_SUPPORTED",
+   "strips": 4096,
+   "verdict_fine": "NOT_SUPPORTED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b88471a95013ed24e2b5bf292490ec8f4781c9584d65c859c5fd07ae71362e18",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "7.068583470577034786540947612378",
+    "7.068583470577034786540947612379"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "9/4",
+    "135/8"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/48",
+   "slices": [
+    "7.066938489036",
+    "7.070224869286"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "ade0b9385ef287183ad1e5b5b07c5e3d41691ba0a72acb4c65abfc8e48f82fc8",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "45/4"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/49",
+   "slices": [
+    "1.766734594323",
+    "1.767556086905"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f741f039078e2505ad6c0d76d342aebf051909737c2f47b56578b15d186fd7ac",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.534291735288517393270473806189",
+    "3.534291735288517393270473806190"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/50",
+   "slices": [
+    "3.533468841834",
+    "3.535112836730"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f741f039078e2505ad6c0d76d342aebf051909737c2f47b56578b15d186fd7ac",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.534291735288517393270473806189",
+    "3.534291735288517393270473806190"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/51",
+   "slices": [
+    "3.533468841834",
+    "3.535112836730"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b88471a95013ed24e2b5bf292490ec8f4781c9584d65c859c5fd07ae71362e18",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "7.068583470577034786540947612378",
+    "7.068583470577034786540947612379"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "0",
+    "81/4"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/52",
+   "slices": [
+    "7.066938489036",
+    "7.070224869286"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "ca37a24ac278d5e92f680f8ea36cfe486fc8a02f7dfe09d140c9689309f9b35b",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "27/4"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/53",
+   "slices": [
+    "1.570063016456",
+    "1.571526797003"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b88471a95013ed24e2b5bf292490ec8f4781c9584d65c859c5fd07ae71362e18",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "7.068583470577034786540947612378",
+    "7.068583470577034786540947612379"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/54",
+   "slices": [
+    "7.066938489036",
+    "7.070224869286"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e93ba3240be878f796b44a59044690e74b5dd109941b5c3070cd38a677d016fa",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.926990816987241548078304229099",
+    "3.926990816987241548078304229100"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "9/16",
+    "63/8"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/55",
+   "slices": [
+    "3.926074732590",
+    "3.927905080796"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "70a8c41f2f8f380baa782e332269481bb6ffd7409452673566efd666975af927",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.981747704246810387019576057274",
+    "0.981747704246810387019576057275"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "9/2"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/56",
+   "slices": [
+    "0.981518570808",
+    "0.981976382113"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "57c4ad2c71d76949c46a425a57ccf3ff731d3449e579d58420c1d9977bab15d7",
+   "epsilon": "3/4",
+   "erratum_verdict": "NOT_SUPPORTED",
+   "erratum_vs_fine": null,
+   "fine": null,
+   "fine_log2_width": null,
+   "interval": [
+    "18",
+    "36"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": null,
+   "path": "/audit/57",
+   "slices": [
+    "30.331284525739",
+    "30.333636981490"
+   ],
+   "stored_upper_below": null,
+   "stored_verdict": "NOT_SUPPORTED",
+   "strips": 4096,
+   "verdict_fine": "NOT_SUPPORTED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "dc39c8b28b86f59c0ccd43b0c22301f258f9f5d7b065f69a3926446f7639f111",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "4.123340357836603625482219440554",
+    "4.123340357836603625482219440555"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/58",
+   "slices": [
+    "4.122377427546",
+    "4.124302179845"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e93ba3240be878f796b44a59044690e74b5dd109941b5c3070cd38a677d016fa",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.926990816987241548078304229099",
+    "3.926990816987241548078304229100"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/59",
+   "slices": [
+    "3.926074732590",
+    "3.927905080796"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "70a8c41f2f8f380baa782e332269481bb6ffd7409452673566efd666975af927",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.981747704246810387019576057274",
+    "0.981747704246810387019576057275"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/60",
+   "slices": [
+    "0.981518570808",
+    "0.981976382113"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "57c4ad2c71d76949c46a425a57ccf3ff731d3449e579d58420c1d9977bab15d7",
+   "epsilon": "3/4",
+   "erratum_verdict": "NOT_SUPPORTED",
+   "erratum_vs_fine": null,
+   "fine": null,
+   "fine_log2_width": null,
+   "interval": [
+    "9",
+    "36"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": null,
+   "path": "/audit/61",
+   "slices": [
+    "30.331284525739",
+    "30.333636981490"
+   ],
+   "stored_upper_below": null,
+   "stored_verdict": "NOT_SUPPORTED",
+   "strips": 4096,
+   "verdict_fine": "NOT_SUPPORTED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f741f039078e2505ad6c0d76d342aebf051909737c2f47b56578b15d186fd7ac",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.534291735288517393270473806189",
+    "3.534291735288517393270473806190"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "135/16"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/62",
+   "slices": [
+    "3.533468841834",
+    "3.535112836730"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "ade0b9385ef287183ad1e5b5b07c5e3d41691ba0a72acb4c65abfc8e48f82fc8",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/63",
+   "slices": [
+    "1.766734594323",
+    "1.767556086905"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "23a838a2be0183c8a8b91a24343221bc9c37ddf64ecf0b5082e5bb3427b0a666",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "13.310609459467448608234883833789",
+    "13.310609459467448608234883833790"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "9/4",
+    "27"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/64",
+   "slices": [
+    "13.307788904697",
+    "13.313426612578"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b59602820fdc93b15c6ac8a3babd821c744dbfc79ad1591957cbe076f42060eb",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "27/8"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/65",
+   "slices": [
+    "0.392515574172",
+    "0.392881878680"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "9e736b4e2ec5d1ce41e869dba6671404caa5c05691fc4dd58d718317f16b5a85",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "2.356194490192344928846982537459",
+    "2.356194490192344928846982537460"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/66",
+   "slices": [
+    "2.355644755718",
+    "2.356742986326"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e4ac6c16703f1c85e8754c99cf92a214e23fa36de666501de736df5f1ffeeeb7",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "6.479534848028948554329201978013",
+    "6.479534848028948554329201978014"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/67",
+   "slices": [
+    "6.478024148546",
+    "6.481042791918"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "dc39c8b28b86f59c0ccd43b0c22301f258f9f5d7b065f69a3926446f7639f111",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "4.123340357836603625482219440554",
+    "4.123340357836603625482219440555"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "45/2"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/68",
+   "slices": [
+    "4.122377427546",
+    "4.124302179845"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f6eb71e43e658f72d127ef6ec1c11ef1a9d64ad4f1e3208cd44269fa8414ec16",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.534291735288517393270473806189",
+    "3.534291735288517393270473806190"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/69",
+   "slices": [
+    "3.532644296925",
+    "3.535932174935"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "57c4ad2c71d76949c46a425a57ccf3ff731d3449e579d58420c1d9977bab15d7",
+   "epsilon": "3/4",
+   "erratum_verdict": "NOT_SUPPORTED",
+   "erratum_vs_fine": null,
+   "fine": null,
+   "fine_log2_width": null,
+   "interval": [
+    "27/2",
+    "36"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": null,
+   "path": "/audit/70",
+   "slices": [
+    "30.331284525739",
+    "30.333636981490"
+   ],
+   "stored_upper_below": null,
+   "stored_verdict": "NOT_SUPPORTED",
+   "strips": 4096,
+   "verdict_fine": "NOT_SUPPORTED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "a5f56be85e3e29eee793362b39d5986fef8b7c291444ecbb77d0c1321d396e70",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.196349540849362077403915211454",
+    "0.196349540849362077403915211455"
+   ],
+   "fine_log2_width": -241,
+   "interval": [
+    "0",
+    "9/2"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/71",
+   "slices": [
+    "0.196303670143",
+    "0.196395351308"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b59602820fdc93b15c6ac8a3babd821c744dbfc79ad1591957cbe076f42060eb",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/72",
+   "slices": [
+    "0.392515574172",
+    "0.392881878680"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "199100f6c6a66ee362f6549da0af4681c5b14e41c29169039eb1eaaed5c44479",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "12.757527989862316701439609669844",
+    "12.757527989862316701439609669845"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": true,
+   "path": "/audit/73",
+   "slices": [
+    "12.754656308318",
+    "12.760393778975"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "9/2"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/74",
+   "slices": [
+    "0.785215330745",
+    "0.785580527536"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f4d4ba05c1f8473ef4ad6faf5b90e45a609cf14e8f78c10e5c0953975879f4c0",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "27/4"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/75",
+   "slices": [
+    "0.392607620823",
+    "0.392790308261"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b88471a95013ed24e2b5bf292490ec8f4781c9584d65c859c5fd07ae71362e18",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "7.068583470577034786540947612378",
+    "7.068583470577034786540947612379"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/76",
+   "slices": [
+    "7.066938489036",
+    "7.070224869286"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "9580d7ce9286307943b5ad4ff99baca65f82c5c2bd4cad4c8f56ca6ec135119e",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "19.388714058194730860225536499864",
+    "19.388714058194730860225536499865"
+   ],
+   "fine_log2_width": -234,
+   "interval": [
+    "9/2",
+    "36"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/77",
+   "slices": [
+    "19.385683247688",
+    "19.391740239287"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "590d87e9f035fd5973ebe5f1db4d5b59a0f4912d830ae0e4b1ec280e28a33dbc",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.340699105281530336447325184378",
+    "3.340699105281530336447325184379"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/78",
+   "slices": [
+    "3.339469588300",
+    "3.341923490827"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b5aa19c1c8a7efb47d1eac5fd47dcea0e4a9080e69ccb40d27465fb19532aa1d",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/79",
+   "slices": [
+    "1.570430661491",
+    "1.571161055072"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "23a838a2be0183c8a8b91a24343221bc9c37ddf64ecf0b5082e5bb3427b0a666",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "13.310609459467448608234883833789",
+    "13.310609459467448608234883833790"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/80",
+   "slices": [
+    "13.307788904697",
+    "13.313426612578"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "fdd899ad523a0c004cf472b57af45415eaab8a85e6ad16390e8960e54d97a365",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/81",
+   "slices": [
+    "1.766734420917",
+    "1.767556418365"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "a5f56be85e3e29eee793362b39d5986fef8b7c291444ecbb77d0c1321d396e70",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.196349540849362077403915211454",
+    "0.196349540849362077403915211455"
+   ],
+   "fine_log2_width": -241,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/82",
+   "slices": [
+    "0.196303670143",
+    "0.196395351308"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "a5f56be85e3e29eee793362b39d5986fef8b7c291444ecbb77d0c1321d396e70",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.196349540849362077403915211454",
+    "0.196349540849362077403915211455"
+   ],
+   "fine_log2_width": -241,
+   "interval": [
+    "0",
+    "9/4"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/83",
+   "slices": [
+    "0.196303670143",
+    "0.196395351308"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "9580d7ce9286307943b5ad4ff99baca65f82c5c2bd4cad4c8f56ca6ec135119e",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "19.388714058194730860225536499864",
+    "19.388714058194730860225536499865"
+   ],
+   "fine_log2_width": -234,
+   "interval": [
+    "9",
+    "36"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/84",
+   "slices": [
+    "19.385683247688",
+    "19.391740239287"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e4ac6c16703f1c85e8754c99cf92a214e23fa36de666501de736df5f1ffeeeb7",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "6.479534848028948554329201978013",
+    "6.479534848028948554329201978014"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/85",
+   "slices": [
+    "6.478024148546",
+    "6.481042791918"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e954a458588e5e6c47524b5cfb63eef9f3a8a979eeb18733d93c64e2a4667c1b",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "11.191923828413638412023167052933",
+    "11.191923828413638412023167052934"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "9/2",
+    "99/4"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/86",
+   "slices": [
+    "11.189312601544",
+    "11.194531230147"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "02704af61b8810f7bf5cde063484b33bf1cf6b945a35b1a08f4c8062efe0271c",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.337942194439155315866558594734",
+    "3.337942194439155315866558594735"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/87",
+   "slices": [
+    "3.337163005100",
+    "3.338720642464"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "23a838a2be0183c8a8b91a24343221bc9c37ddf64ecf0b5082e5bb3427b0a666",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "13.310609459467448608234883833789",
+    "13.310609459467448608234883833790"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "27/4",
+    "99/4"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/88",
+   "slices": [
+    "13.307788904697",
+    "13.313426612578"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e954a458588e5e6c47524b5cfb63eef9f3a8a979eeb18733d93c64e2a4667c1b",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "11.191923828413638412023167052933",
+    "11.191923828413638412023167052934"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/89",
+   "slices": [
+    "11.189312601544",
+    "11.194531230147"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "1e5e2dc41fd7e981fd2638ec550fec60354e6ad642006569f9cc4d3ab8d0dce3",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/90",
+   "slices": [
+    "0.392515258543",
+    "0.392882213467"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "017ea6182c5e0d7e600aa322942a66d9339d9dfc61a77ce6e34c2a55ce4a14dc",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "23.436691031093985360727396676127",
+    "23.436691031093985360727396676128"
+   ],
+   "fine_log2_width": -234,
+   "interval": [
+    "81/8",
+    "63/2"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": true,
+   "path": "/audit/91",
+   "slices": [
+    "23.433360938511",
+    "23.440016285611"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "baed93060c9a2387fc26c820e0e50f10db1247952f1a2625d5590e1f7c56457b",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/92",
+   "slices": [
+    "1.766734420917",
+    "1.767556418365"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f6eb71e43e658f72d127ef6ec1c11ef1a9d64ad4f1e3208cd44269fa8414ec16",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.534291735288517393270473806189",
+    "3.534291735288517393270473806190"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "63/4"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/93",
+   "slices": [
+    "3.532644296925",
+    "3.535932174935"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "ca37a24ac278d5e92f680f8ea36cfe486fc8a02f7dfe09d140c9689309f9b35b",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "27"
+   ],
+   "model": "diagonal-5",
+   "oracle_vs_fine": true,
+   "path": "/audit/94",
+   "slices": [
+    "1.570063016456",
+    "1.571526797003"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "9e736b4e2ec5d1ce41e869dba6671404caa5c05691fc4dd58d718317f16b5a85",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "2.356194490192344928846982537459",
+    "2.356194490192344928846982537460"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "63/8"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/95",
+   "slices": [
+    "2.355644755718",
+    "2.356742986326"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "017ea6182c5e0d7e600aa322942a66d9339d9dfc61a77ce6e34c2a55ce4a14dc",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "23.436691031093985360727396676127",
+    "23.436691031093985360727396676128"
+   ],
+   "fine_log2_width": -234,
+   "interval": [
+    "9",
+    "36"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": true,
+   "path": "/audit/96",
+   "slices": [
+    "23.433360938511",
+    "23.440016285611"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "fdd899ad523a0c004cf472b57af45415eaab8a85e6ad16390e8960e54d97a365",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/97",
+   "slices": [
+    "1.766734420917",
+    "1.767556418365"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e954a458588e5e6c47524b5cfb63eef9f3a8a979eeb18733d93c64e2a4667c1b",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "11.191923828413638412023167052933",
+    "11.191923828413638412023167052934"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/98",
+   "slices": [
+    "11.189312601544",
+    "11.194531230147"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "23a838a2be0183c8a8b91a24343221bc9c37ddf64ecf0b5082e5bb3427b0a666",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "13.310609459467448608234883833789",
+    "13.310609459467448608234883833790"
+   ],
+   "fine_log2_width": -235,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/99",
+   "slices": [
+    "13.307788904697",
+    "13.313426612578"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e93ba3240be878f796b44a59044690e74b5dd109941b5c3070cd38a677d016fa",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.926990816987241548078304229099",
+    "3.926990816987241548078304229100"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/100",
+   "slices": [
+    "3.926074732590",
+    "3.927905080796"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "1e5e2dc41fd7e981fd2638ec550fec60354e6ad642006569f9cc4d3ab8d0dce3",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "45/4"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/101",
+   "slices": [
+    "0.392515258543",
+    "0.392882213467"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "1e5e2dc41fd7e981fd2638ec550fec60354e6ad642006569f9cc4d3ab8d0dce3",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "45/16"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/102",
+   "slices": [
+    "0.392515258543",
+    "0.392882213467"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "3ab104f977b41c47a783a2c849d89d205cd95a9260464eba3423a395302cc97b",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.196349540849362077403915211454",
+    "0.196349540849362077403915211455"
+   ],
+   "fine_log2_width": -241,
+   "interval": [
+    "0",
+    "9/8"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/103",
+   "slices": [
+    "0.196303810411",
+    "0.196395154131"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "9580d7ce9286307943b5ad4ff99baca65f82c5c2bd4cad4c8f56ca6ec135119e",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "19.388714058194730860225536499864",
+    "19.388714058194730860225536499865"
+   ],
+   "fine_log2_width": -234,
+   "interval": [
+    "81/8",
+    "63/2"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/104",
+   "slices": [
+    "19.385683247688",
+    "19.391740239287"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "e4ac6c16703f1c85e8754c99cf92a214e23fa36de666501de736df5f1ffeeeb7",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "6.479534848028948554329201978013",
+    "6.479534848028948554329201978014"
+   ],
+   "fine_log2_width": -236,
+   "interval": [
+    "9/4",
+    "171/16"
+   ],
+   "model": "jordan-b2",
+   "oracle_vs_fine": true,
+   "path": "/audit/105",
+   "slices": [
+    "6.478024148546",
+    "6.481042791918"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "27/8"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/106",
+   "slices": [
+    "0.785215330745",
+    "0.785580527536"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "dc39c8b28b86f59c0ccd43b0c22301f258f9f5d7b065f69a3926446f7639f111",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "4.123340357836603625482219440554",
+    "4.123340357836603625482219440555"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "27/2"
+   ],
+   "model": "jordan-b1",
+   "oracle_vs_fine": true,
+   "path": "/audit/107",
+   "slices": [
+    "4.122377427546",
+    "4.124302179845"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "9580d7ce9286307943b5ad4ff99baca65f82c5c2bd4cad4c8f56ca6ec135119e",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "19.388714058194730860225536499864",
+    "19.388714058194730860225536499865"
+   ],
+   "fine_log2_width": -234,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b8",
+   "oracle_vs_fine": true,
+   "path": "/audit/108",
+   "slices": [
+    "19.385683247688",
+    "19.391740239287"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f4d4ba05c1f8473ef4ad6faf5b90e45a609cf14e8f78c10e5c0953975879f4c0",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "9/2"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/109",
+   "slices": [
+    "0.392607620823",
+    "0.392790308261"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "baed93060c9a2387fc26c820e0e50f10db1247952f1a2625d5590e1f7c56457b",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "63/8"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/110",
+   "slices": [
+    "1.766734420917",
+    "1.767556418365"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "02704af61b8810f7bf5cde063484b33bf1cf6b945a35b1a08f4c8062efe0271c",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.337942194439155315866558594734",
+    "3.337942194439155315866558594735"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "9/16",
+    "63/8"
+   ],
+   "model": "jordan-b4",
+   "oracle_vs_fine": true,
+   "path": "/audit/111",
+   "slices": [
+    "3.337163005100",
+    "3.338720642464"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f6eb71e43e658f72d127ef6ec1c11ef1a9d64ad4f1e3208cd44269fa8414ec16",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "3.534291735288517393270473806189",
+    "3.534291735288517393270473806190"
+   ],
+   "fine_log2_width": -237,
+   "interval": [
+    "0",
+    "63/2"
+   ],
+   "model": "diagonal-2",
+   "oracle_vs_fine": true,
+   "path": "/audit/112",
+   "slices": [
+    "3.532644296925",
+    "3.535932174935"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "44213f953d9e81e670d9914d7569c9d081fd839f7502853a98a1a70af7c12371",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "63/8"
+   ],
+   "model": "diagonal-3",
+   "oracle_vs_fine": true,
+   "path": "/audit/113",
+   "slices": [
+    "0.785214770735",
+    "0.785581315158"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/114",
+   "slices": [
+    "0.785215330745",
+    "0.785580527536"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "017ea6182c5e0d7e600aa322942a66d9339d9dfc61a77ce6e34c2a55ce4a14dc",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "23.436691031093985360727396676127",
+    "23.436691031093985360727396676128"
+   ],
+   "fine_log2_width": -234,
+   "interval": [
+    "0",
+    "36"
+   ],
+   "model": "jordan-b16",
+   "oracle_vs_fine": true,
+   "path": "/audit/115",
+   "slices": [
+    "23.433360938511",
+    "23.440016285611"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "baed93060c9a2387fc26c820e0e50f10db1247952f1a2625d5590e1f7c56457b",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/116",
+   "slices": [
+    "1.766734420917",
+    "1.767556418365"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "b5aa19c1c8a7efb47d1eac5fd47dcea0e4a9080e69ccb40d27465fb19532aa1d",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.570796326794896619231321691639",
+    "1.570796326794896619231321691640"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "63/8"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/117",
+   "slices": [
+    "1.570430661491",
+    "1.571161055072"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "f4d4ba05c1f8473ef4ad6faf5b90e45a609cf14e8f78c10e5c0953975879f4c0",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.392699081698724154807830422909",
+    "0.392699081698724154807830422910"
+   ],
+   "fine_log2_width": -240,
+   "interval": [
+    "0",
+    "27/8"
+   ],
+   "model": "diagonal-4",
+   "oracle_vs_fine": true,
+   "path": "/audit/118",
+   "slices": [
+    "0.392607620823",
+    "0.392790308261"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "baed93060c9a2387fc26c820e0e50f10db1247952f1a2625d5590e1f7c56457b",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "9/2"
+   ],
+   "model": "diagonal-1",
+   "oracle_vs_fine": true,
+   "path": "/audit/119",
+   "slices": [
+    "1.766734420917",
+    "1.767556418365"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": null,
+   "oracle_vs_fine": true,
+   "path": "/midpoint/candidates/0",
+   "slices": [
+    "0.785215330745",
+    "0.785580527536"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": null,
+   "oracle_vs_fine": true,
+   "path": "/midpoint/candidates/1",
+   "slices": [
+    "0.785215330745",
+    "0.785580527536"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "9/2"
+   ],
+   "model": null,
+   "oracle_vs_fine": true,
+   "path": "/midpoint/candidates/2",
+   "slices": [
+    "0.785215330745",
+    "0.785580527536"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "0fade3ac9128ebfd7f8ab02536fa6c6a9a4b293319672334261bc56e053e4625",
+   "epsilon": "1/2",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.785398163397448309615660845819",
+    "0.785398163397448309615660845820"
+   ],
+   "fine_log2_width": -239,
+   "interval": [
+    "0",
+    "27/8"
+   ],
+   "model": null,
+   "oracle_vs_fine": true,
+   "path": "/midpoint/candidates/3",
+   "slices": [
+    "0.785215330745",
+    "0.785580527536"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "3ab104f977b41c47a783a2c849d89d205cd95a9260464eba3423a395302cc97b",
+   "epsilon": "1/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "0.196349540849362077403915211454",
+    "0.196349540849362077403915211455"
+   ],
+   "fine_log2_width": -241,
+   "interval": [
+    "0",
+    "9"
+   ],
+   "model": null,
+   "oracle_vs_fine": true,
+   "path": "/midpoint/sources/0",
+   "slices": [
+    "0.196303810411",
+    "0.196395154131"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  },
+  {
+   "claim_sha256": "baed93060c9a2387fc26c820e0e50f10db1247952f1a2625d5590e1f7c56457b",
+   "epsilon": "3/4",
+   "erratum_verdict": "CONTAINED",
+   "erratum_vs_fine": true,
+   "fine": [
+    "1.767145867644258696635236903094",
+    "1.767145867644258696635236903095"
+   ],
+   "fine_log2_width": -238,
+   "interval": [
+    "0",
+    "18"
+   ],
+   "model": null,
+   "oracle_vs_fine": true,
+   "path": "/midpoint/sources/1",
+   "slices": [
+    "1.766734420917",
+    "1.767556418365"
+   ],
+   "stored_upper_below": true,
+   "stored_verdict": "CONTAINED",
+   "strips": 4096,
+   "verdict_fine": "CONTAINED",
+   "verdict_slices": "CONTAINED"
+  }
+ ],
+ "schema": "cg-a17g2f-independent-v1",
+ "scope": "INDEPENDENT_IMPLEMENTATION_AGREEMENT_NOT_A_PROOF",
+ "sources": {
+  "A17g2b_MEASUREMENTS.json": "99ffb4ac0b9018dbd752f8150230d55d80315aa0d8cd22760b9efc10ebb91942",
+  "A17g2d_ERRATUM_A17g2b.json": "92c14103e07a20566dc62a1944eb208d5b3e434605c7c363ed6d857afc9e4eb7"
+ },
+ "status": "ADDITIVE_ANALYSIS_NO_MEASUREMENT_REPEATED",
+ "summary": {
+  "erratum_vs_fine_meet": 122,
+  "fine_max_log2_width": -234,
+  "fine_not_supported": 4,
+  "fine_supported": 122,
+  "geometries": 30,
+  "newly_decided": [
+   {
+    "path": "/audit/47",
+    "verdict_slices": "CONTAINED"
+   },
+   {
+    "path": "/audit/57",
+    "verdict_slices": "CONTAINED"
+   },
+   {
+    "path": "/audit/61",
+    "verdict_slices": "CONTAINED"
+   },
+   {
+    "path": "/audit/70",
+    "verdict_slices": "CONTAINED"
+   }
+  ],
+  "oracle_vs_fine_meet": 122,
+  "rows": 126,
+  "stored_upper_below_fine": 122,
+  "undecided_by_slices": [],
+  "verdict_fine_equals_stored": 122,
+  "verdict_fine_violated": 0,
+  "verdict_slices_decided": 126,
+  "verdict_slices_equals_stored": 122,
+  "verdict_slices_violated": 0
+ }
+}

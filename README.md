@@ -79,6 +79,17 @@ printed by A17g2b, which were truncated and did not enclose the area; all verdic
 [`docs/ADR-003`](docs/ADR-003_corrections-to-frozen-stages.md)). Wiring the rule into planning is a
 proposal ([`docs/ADR-004`](docs/ADR-004_capped-single-epoch-in-planning.md)); it closes no gate above.
 
+**Stage A17g2f** (analysis only, additive, [`engine/A17g2f_README.md`](engine/A17g2f_README.md)) checks the
+area bounds of A17g2b and A17g2d against a reference that shares no transcendental code with the oracle.
+A review had shown that the earlier second computation called the oracle's own pi and cap functions and
+therefore tested only the decomposition. The new reference uses another arctangent identity for pi (proved
+in Gaussian integers), an alternating series, a half-angle reduction, and separately a strip quadrature
+that uses no pi at all. Both enclosures meet in 122 of 122 rows; the erratum is confirmed without the
+oracle; the strip method decides all 126 stored rows (0 violated), among them the four that had no area
+verdict. This is agreement of two implementations by one author, not a proof
+([`engine/A17g2f_AUDIT.md`](engine/A17g2f_AUDIT.md)); it closes no gate above. The name skips A17g2e,
+which exists as an unpublished local stage.
+
 ## Quickstart
 
 Linux x86-64 (the native libraries are ELF x86-64 and the audit worker reads `/proc`), Python 3.12+, no third-party packages:
@@ -111,6 +122,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g2b, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 28 modules, 550 tests, 542 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2c, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 29 modules, 569 tests, 561 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2d, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 30 modules, 610 tests, 602 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2f, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 31 modules, 649 tests, 641 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -144,6 +156,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A17g2b_SHA256SUMS  manifest of the additive stage A17g2b
   A17g2c_SHA256SUMS  manifest of the additive stage A17g2c
   A17g2d_SHA256SUMS  manifest of the additive stage A17g2d
+  A17g2f_SHA256SUMS  manifest of the additive stage A17g2f
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
@@ -176,6 +189,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2b | analytic oracle for certified cells, measurement read-back, reaudit of review round R6 (analysis only) |
 | A17g2c | exact arithmetic demand per role, cost model per probe, pre-registered test of the capped single-epoch rule (analysis only) |
 | A17g2d | calibrated cost model (leave-one-family-out envelope), second pre-registered test on unseen families, erratum for the A17g2b area bounds (analysis only) |
+| A17g2f | area reference without shared transcendental code (second pi identity, alternating series, pi-free strip quadrature); four rows without a verdict decided (analysis only) |
 
 ## Limits worth knowing
 

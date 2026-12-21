@@ -1,0 +1,21 @@
+{
+  "schema": "cg-a17g2f-release-gates-v1",
+  "release": "HOLD",
+  "scoped": "PASS",
+  "inherits": "A17g_RELEASE_GATES.json and the A17g2, A17g2b, A17g2c, A17g2d gate files (unchanged; every gate listed there keeps its state unless named below)",
+  "gates": {
+    "additive_stage_manifest": "PASS_SCOPED",
+    "area_reference_without_shared_transcendental_code": "PASS_SCOPED_122_OF_122_ROWS_MEET_NOT_A_PROOF",
+    "a17g2d_erratum_confirmed_without_oracle": "PASS_SCOPED_122_OF_122",
+    "stored_a17g2b_area_verdicts_pi_free": "PASS_SCOPED_126_OF_126_DECIDED_0_VIOLATED",
+    "rows_without_area_verdict": "PASS_SCOPED_4_OF_4_CONTAINED_BY_STRIPS_ONLY",
+    "mutation_sweep": "46_OF_50_CAUGHT_3_EQUIVALENT_1_OPEN",
+    "formal_proof_of_oracle_functions": "NOT_RUN",
+    "closed_form_for_several_edges_and_overlap": "OPEN_SEE_UNPUSHED_A17G2E",
+    "oracle_for_non_normal_higher_dimension": "OPEN",
+    "lean": "NOT_RUN",
+    "flint": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "legal_production_qualification": "OPEN"
+  }
+}
