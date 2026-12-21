@@ -1,0 +1,43 @@
+# Cleangine A17g2e — checks, changes and limits
+21.12.2026 · RELEASE HOLD
+
+## Scope
+Two area enclosures, one evaluation of stored rows, tests and documents. No delivered file, stored
+measurement, pre-registration or erratum is edited; no engine run is made or repeated. The four added
+verdicts extend the scope of A17g2b (`NOT_SUPPORTED` was correct for its oracle); they are not a
+correction in the sense of ADR-003.
+
+## Changes to the first version of the code
+The two enclosures were proposed as a contribution and reviewed before they entered this stage. On valid
+inputs the results are unchanged (2223 random comparisons, both options, all equal). Changed:
+
+| Finding | Remedy |
+|---|---|
+| `disk_rectangle` accepted a `Fraction` with fixed-width integer parts. With NumPy 64-bit parts, the disk (0, 0, r^2 = 4) and the rectangle [2^32, 2^33] x [0, 1], which are far apart, it returned the area 2^32 instead of 0, because 2^32 squared wraps to 0 | numerator and denominator must be built-in `int`; test `Refusal.test_numbers` |
+| `enclose` failed on the same input with an `AttributeError` instead of a refusal | same check, one function for both modules |
+| `disk_rectangle` had no size limit and no shape check for its arguments | 1024-bit limit and reasons `DISK_SHAPE`, `RECTANGLE_DOMAIN` |
+| a branch for an empty support window could not be reached once separated disks are dropped | removed |
+
+## Checks run
+- **Independent reference** in the test module: closed-form integration of the boundary arcs in 90-digit
+  decimals, no code shared with the stage or the A17g2b oracle, itself checked against textbook areas.
+  It is accurate, not rigorous, and compared with a tolerance of 10^-45 times the domain area (at least 10^-45). Covered: contact at an
+  edge, at a corner and between disks, coincident, nested and concentric disks, rectangle inside a disk
+  or covered only jointly, centres outside, radii from 10^-30 to 10^20, coordinates of 10^80, 64 disks.
+- **Rounding direction:** strips of width 2^-40 with 32-bit roots, where a root rounded to the wrong side
+  leaves the enclosure.
+- **Wider run outside the repository** with a second program of the same method: 1504 strip enclosures and
+  241 disk-rectangle enclosures, 0 violations.
+- **Guard removal:** 83 single mutations (guards removed; comparisons tightened or loosened, reversed or
+  swapped; roots and caps rounded to the wrong side), each caught by an assertion of a named test.
+- **Equivalent mutations, not counted:** `near * near >= r2` against `>`, `far * far < r2` against `<=`,
+  and `h > l`, `h > end` against `>=`. In each case equality contributes a section of length zero.
+- `test_a17g2e` in normal mode and with `-O`: 23 of 23 pass (Python 3.12, Windows; the module needs
+  neither `fcntl` nor the native libraries). **The full suite was not run for this stage on the author's
+  machine, because the engine needs Linux.** CI on the pull request is the first full run.
+
+## Limits
+- Trust base: `a17g2b_oracle` for square roots, pi and caps (frozen, used unchanged) and Python integers.
+- The invariant checks inside `enclose` detect inconsistent strip bounds; they do not prove them.
+- The strip method converges slowly at vertical tangents. Use `a17g2e_rectangle` for disks without
+  positive overlap.

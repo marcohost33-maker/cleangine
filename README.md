@@ -79,6 +79,13 @@ printed by A17g2b, which were truncated and did not enclose the area; all verdic
 [`docs/ADR-003`](docs/ADR-003_corrections-to-frozen-stages.md)). Wiring the rule into planning is a
 proposal ([`docs/ADR-004`](docs/ADR-004_capped-single-epoch-in-planning.md)); it closes no gate above.
 
+**Stage A17g2e** (analysis only, additive, [`engine/A17g2e_README.md`](engine/A17g2e_README.md)) extends the
+area reference of A17g2b to two geometries it had to refuse: a disk that crosses several edges of the domain,
+and disks that overlap. Both give rational lower and upper bounds. On the 126 stored A17g2b area rows (30
+distinct geometries) the second route agrees with all 122 existing bounds, and the 4 rows without bounds are
+now `CONTAINED`. The matrices covered are the same (diagonal, 2x2 Jordan), and the engine has not been run on
+overlapping models yet. It closes no gate above.
+
 ## Quickstart
 
 Linux x86-64 (the native libraries are ELF x86-64 and the audit worker reads `/proc`), Python 3.12+, no third-party packages:
@@ -144,6 +151,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A17g2b_SHA256SUMS  manifest of the additive stage A17g2b
   A17g2c_SHA256SUMS  manifest of the additive stage A17g2c
   A17g2d_SHA256SUMS  manifest of the additive stage A17g2d
+  A17g2e_SHA256SUMS  manifest of the additive stage A17g2e
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
@@ -176,6 +184,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2b | analytic oracle for certified cells, measurement read-back, reaudit of review round R6 (analysis only) |
 | A17g2c | exact arithmetic demand per role, cost model per probe, pre-registered test of the capped single-epoch rule (analysis only) |
 | A17g2d | calibrated cost model (leave-one-family-out envelope), second pre-registered test on unseen families, erratum for the A17g2b area bounds (analysis only) |
+| A17g2e | rational area bounds for clipped and overlapping disks, remaining A17g2b area rows (analysis only) |
 
 ## Limits worth knowing
 
