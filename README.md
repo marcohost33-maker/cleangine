@@ -84,8 +84,21 @@ area reference of A17g2b to two geometries it had to refuse: a disk that crosses
 and disks that overlap. Both give rational lower and upper bounds. On the 126 stored A17g2b area rows (30
 distinct geometries) the 4 rows without bounds are now `CONTAINED`, and the 122 existing bounds come out
 again. Both routes use the same frozen pi and cap enclosures and return identical rationals on these rows;
-this checks the decomposition, not the primitives. The matrices covered are the same (diagonal, 2x2 Jordan), and the engine has not been run on
-overlapping models yet. It closes no gate above.
+this checks the decomposition, not the primitives (stage A17g2f checks them without shared code). The
+matrices covered are the same (diagonal, 2x2 Jordan), and the engine has not been run on overlapping models
+yet. It closes no gate above.
+
+**Stage A17g2f** (analysis only, additive, [`engine/A17g2f_README.md`](engine/A17g2f_README.md)) checks the
+area bounds of A17g2b and A17g2d against a reference that shares no transcendental code with the oracle.
+A review had shown that the earlier second computation called the oracle's own pi and cap functions and
+therefore tested only the decomposition. The new reference uses another arctangent identity for pi (proved
+in Gaussian integers), an alternating series with exact partial sums, a half-angle reduction and a closed
+form for a disk in any position against the domain; separately, a strip quadrature that uses no pi at all.
+Oracle and reference meet in 122 of 122 rows; the erratum is confirmed without the oracle; both new
+methods decide all 126 stored rows (0 violated), among them the four that had no area verdict, whose area
+also lies inside bounds computed by another reviewer with a third method. This is agreement of
+implementations, not a proof ([`engine/A17g2f_AUDIT.md`](engine/A17g2f_AUDIT.md)); it closes no gate
+above.
 
 ## Quickstart
 
@@ -119,6 +132,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g2b, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 28 modules, 550 tests, 542 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2c, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 29 modules, 569 tests, 561 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2d, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 30 modules, 610 tests, 602 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2f, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 31 modules, 661 tests, 653 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -153,6 +167,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A17g2c_SHA256SUMS  manifest of the additive stage A17g2c
   A17g2d_SHA256SUMS  manifest of the additive stage A17g2d
   A17g2e_SHA256SUMS  manifest of the additive stage A17g2e
+  A17g2f_SHA256SUMS  manifest of the additive stage A17g2f
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
@@ -186,6 +201,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2c | exact arithmetic demand per role, cost model per probe, pre-registered test of the capped single-epoch rule (analysis only) |
 | A17g2d | calibrated cost model (leave-one-family-out envelope), second pre-registered test on unseen families, erratum for the A17g2b area bounds (analysis only) |
 | A17g2e | rational area bounds for clipped and overlapping disks, remaining A17g2b area rows (analysis only) |
+| A17g2f | area reference without shared transcendental code (second pi identity, exact alternating series, disk-in-rectangle closed form, pi-free strip quadrature); four rows without a verdict decided (analysis only) |
 
 ## Limits worth knowing
 
