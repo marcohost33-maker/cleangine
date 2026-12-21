@@ -14,6 +14,7 @@ is not in the interior of the disk. Caps and pi come from the frozen a17g2b orac
 A reference for checking engine cells, not a proof kernel of the engine. Exact rationals only.
 """
 from fractions import Fraction as F
+from math import gcd
 import a17g2b_oracle as O
 from cg_contract import need, parse
 
@@ -21,12 +22,16 @@ MAX_BITS = 1024          # numerator and denominator of every input number
 
 
 def rational(v, reason='RATIONAL_ARGUMENT'):
-    """int or Fraction with built-in int parts, as Fraction; everything else is refused.
+    """int, or Fraction in lowest terms with built-in int parts and positive denominator, as
+    Fraction; everything else is refused.
 
-    The exact type test on the parts matters: a Fraction may carry fixed-width integers of a
-    third-party library, and those wrap silently instead of growing."""
+    The type Fraction alone guarantees none of this, because Fraction(x) copies the parts of a foreign
+    numbers.Rational x unchecked. Fixed-width integers wrap silently instead of growing, a negative
+    denominator reverses comparisons, and Fraction compares for equality part by part, so 2/4 differs
+    from 1/2 and 0/5 from 0."""
     need(type(v) is int or type(v) is F and type(v.numerator) is int and type(v.denominator) is int, reason)
     need(max(v.numerator.bit_length(), v.denominator.bit_length()) <= MAX_BITS, 'RATIONAL_RANGE')
+    need(v.denominator > 0 and gcd(v.numerator, v.denominator) == 1, 'RATIONAL_NONCANONICAL')
     return F(v)
 
 
@@ -51,8 +56,9 @@ def precision(bits):
     return bits
 
 
-def separated(d, box):
-    """True iff disk and rectangle share no positive area (contact included). Exact."""
+def _separated(d, box):
+    """True iff disk and rectangle share no positive area (contact included). Exact, for arguments
+    that disk() and rectangle() returned."""
     return O._clamp_dist2(box, d) >= d[2]
 
 
@@ -73,7 +79,7 @@ def _corner(x, y, r2, bits):
 def disk_rectangle(d, domain, bits=O.PRECISION):
     """Rationals lo <= |disk cap rectangle| <= hi for d = (cx, cy, r^2), domain = (x0, x1, y0, y1)."""
     cx, cy, r2 = d = disk(d); box = rectangle(domain); precision(bits)
-    if separated(d, box): return F(0), F(0)
+    if _separated(d, box): return F(0), F(0)
     x0, x1, y0, y1 = box[0] - cx, box[1] - cx, box[2] - cy, box[3] - cy; lo = hi = F(0)
     for x, y in ((x1, y1), (x0, y0)):
         a, b = _corner(x, y, r2, bits); lo += a; hi += b

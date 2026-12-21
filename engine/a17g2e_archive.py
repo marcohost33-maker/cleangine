@@ -4,7 +4,8 @@ A17g2b stored 126 rows with an area verdict; 4 of them carry NOT_SUPPORTED becau
 more than one edge of the domain. The result here is a pure function of the two frozen files:
 
   * for the 122 rows with bounds, the new enclosure lies inside the outward-rounded bounds of the
-    A17g2d erratum (two routes to the same area),
+    A17g2d erratum. Both routes use the same frozen pi and cap enclosures and return identical
+    rationals on these rows; this checks the decomposition, not the primitives,
   * for the 4 rows without bounds, it gives bounds and the verdict on the stored engine interval.
 
 The frozen files are not edited and no engine run is repeated (docs/ADR-003).
@@ -13,11 +14,12 @@ Usage (inside engine/):  python a17g2e_archive.py --out A17g2e_RECTANGLES_A17g2b
 """
 import argparse
 import json
+import re
 from fractions import Fraction as F
 from pathlib import Path
 from a17g2d_bounds import report, stored_rows
 from a17g2e_rectangle import area_bounds
-from cg_contract import need, sha
+from cg_contract import need, rat, sha
 
 ROOT = Path(__file__).resolve().parent
 SCHEMA = 'cg-a17g2e-rectangles-v1'
@@ -32,6 +34,17 @@ def load(root=ROOT):
     return out
 
 
+def _bound(s):
+    """A printed area bound: decimal string with 30 fractional digits, as a17g2d_bounds.report writes it."""
+    need(type(s) is str and re.fullmatch(r'(0|[1-9][0-9]{0,99})\.[0-9]{30}', s) is not None, 'ARCHIVE_BOUND_SYNTAX')
+    return F(s)
+
+
+def _pair(v, number):
+    need(type(v) is list and len(v) == 2, 'ARCHIVE_PAIR')
+    return number(v[0]), number(v[1])
+
+
 def evaluate(measurements, erratum):
     rows = dict(stored_rows(measurements)); prior = {r['path']: r for r in erratum['rows']}
     need(rows and len(prior) == len(erratum['rows']) and prior.keys() == rows.keys(), 'ARCHIVE_ROWS')
@@ -40,13 +53,13 @@ def evaluate(measurements, erratum):
         c = row['claim']; key = json.dumps([c[k] for k in ('matrix', 'domain', 'epsilon')])
         if key not in cache: cache[key] = area_bounds(c)
         need(cache[key] is not None, 'ARCHIVE_NOT_COVERED'); lo, hi = cache[key]
-        a, b = (F(v) for v in row['oracle']['interval']); need(a <= lo and hi <= b, 'ARCHIVE_INTERVAL')
+        a, b = _pair(row['oracle']['interval'], rat); need(a <= lo and hi <= b, 'ARCHIVE_INTERVAL')
         if prior[path]['bounds'] is None:
             added.append(dict(path=path, model=row.get('model'), epsilon=c['epsilon'], domain=c['domain'],
                               interval=row['oracle']['interval'], stored_verdict=prior[path]['verdict'],
                               verdict='CONTAINED', bounds=report(lo, hi)))
         else:
-            a, b = (F(v) for v in prior[path]['bounds']); need(a <= lo and hi <= b, 'ARCHIVE_BOUNDS')
+            a, b = _pair(prior[path]['bounds'], _bound); need(a <= lo and hi <= b, 'ARCHIVE_BOUNDS')
             confirmed += 1
     return dict(schema=SCHEMA, release='HOLD', status='ADDITIVE_REFERENCE_NO_MEASUREMENT_REPEATED',
                 sources=SOURCES, rows=len(rows), distinct_geometries=len(cache), bounds_confirmed=confirmed,

@@ -1,6 +1,6 @@
 """A17g2e tests: disk-rectangle and disk-union area enclosures against a separate closed form,
 refusal of inputs outside the contract, and the stored A17g2b verdicts."""
-import copy, json, random, tempfile, unittest
+import copy, json, numbers, random, tempfile, unittest
 from decimal import Decimal as D, localcontext
 from fractions import Fraction as F
 from pathlib import Path
@@ -250,7 +250,30 @@ class Int64(int):
     __rmul__ = __mul__
 
 
+class Ratio:
+    """A foreign rational type; Fraction(Ratio(n, d)) copies n and d as they are."""
+    def __init__(s, n, d): s.numerator, s.denominator = n, d
+
+
+numbers.Rational.register(Ratio)
+
+
 class Refusal(Base):
+    def test_noncanonical_fractions(self):
+        # Sign and common factor of every number a caller can pass, with built-in int parts throughout.
+        entries = [(R.rational, lambda v: (v,), {})]
+        for i in range(3):
+            d = lambda v, i=i: UNIT[:i] + (v,) + UNIT[i + 1:]
+            entries += [(R.disk_rectangle, lambda v, d=d: (d(v), BOX), {}), (U.enclose, lambda v, d=d: ([d(v)], BOX), {})]
+        for i in range(4):
+            b = lambda v, i=i: BOX[:i] + (v,) + BOX[i + 1:]
+            entries += [(R.disk_rectangle, lambda v, b=b: (UNIT, b(v)), {}), (U.enclose, lambda v, b=b: ([UNIT], b(v)), {})]
+        for n, d in ((1, -1), (-1, -1), (1, 0), (2, 4), (-2, 4), (0, 5), (0, -1), (2 ** 1023, 2 ** 1023)):
+            v = F(Ratio(n, d)); self.assertEqual((type(v), type(v.numerator), v.denominator), (F, int, d))
+            for f, args, kw in entries: self.refused('RATIONAL_NONCANONICAL', f, *args(v), **kw)
+            self.refused('RATIONAL_NONCANONICAL', U.enclose, [UNIT], BOX, target_width=v)
+        for n, d in ((0, 1), (-1, 1), (-3, 4), (1, 2 ** 1024 - 1)): self.assertEqual(self.ok(R.rational, F(Ratio(n, d))), F(n, d))
+
     def test_numbers(self):
         fixed = F(Int64(4), Int64(1)); self.assertIs(type(fixed), F); self.assertIsNot(type(fixed.numerator), int)
         for v in (True, 1.0, float('nan'), float('inf'), '1', None, 1j, D(1), Int64(4), fixed, F(Int64(1), Int64(2))):
@@ -320,6 +343,19 @@ class Archive(Base):
                     row['oracle']['interval'] = iv
                     try: self.refused('ARCHIVE_INTERVAL', V.evaluate, self.m, self.e)
                     finally: row['oracle']['interval'] = keep
+        # Numbers in the two inputs are canonical strings; evaluate() is callable without load().
+        row = dict(V.stored_rows(self.m))[self.e['rows'][i]['path']]; keep = row['oracle']['interval']
+        noncanonical = F(Ratio(-99, -1))
+        try:
+            for v, why in (([0.0, 99.0], 'RATIONAL_SYNTAX'), ([False, 99], 'RATIONAL_SYNTAX'), ([F(0), noncanonical], 'RATIONAL_SYNTAX'), (['0', '9e1'], 'RATIONAL_SYNTAX'),
+                           (['0', '198/2'], 'RATIONAL_NONCANONICAL'), (['0'], 'ARCHIVE_PAIR'), (('0', '99'), 'ARCHIVE_PAIR')):
+                row['oracle']['interval'] = v; self.refused(why, V.evaluate, self.m, self.e)
+        finally: row['oracle']['interval'] = keep
+        nought, much = '0.' + '0' * 30, '99.' + '0' * 30
+        e = copy.deepcopy(self.e); e['rows'][i]['bounds'] = [nought, much]; self.ok(V.evaluate, self.m, e)
+        for v in ([0.0, much], [nought, 99], [nought, noncanonical], [nought, '99'], [nought, '9e1'], [nought, 'nan'], [nought, '0' + much], [nought, much + '0'], ['-' + nought, much]):
+            e['rows'][i]['bounds'] = v; self.refused('ARCHIVE_BOUND_SYNTAX', V.evaluate, self.m, e)
+        e['rows'][i]['bounds'] = [nought]; self.refused('ARCHIVE_PAIR', V.evaluate, self.m, e)
         with mock.patch.object(V, 'area_bounds', return_value=None): self.refused('ARCHIVE_NOT_COVERED', V.evaluate, self.m, self.e)
 
 

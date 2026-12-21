@@ -33,19 +33,27 @@ from its centre and widest at the nearest x. The narrow section, root rounded do
 section over the strip; the wide one, root rounded up, contains every section. Union and clipping
 keep both inclusions, so the overlap pattern does not matter.
 
-**Inputs.** `int`, or `Fraction` whose numerator and denominator are built-in `int`, at most 1024 bits
-each. Everything else is refused with a reason: `bool`, `float` (NaN and infinity included), strings,
-fixed-width integers of other libraries, and a `Fraction` that carries such integers. The last case
-matters: a `Fraction` built from 64-bit integers has the right type, but its products wrap silently.
+**Inputs.** Coordinates, squared radii and `target_width` are `int`, or `Fraction` in lowest terms with
+positive denominator whose parts are built-in `int`, at most 1024 bits each. Everything else is refused with a
+reason: `bool`, `float` (NaN and infinity included), strings, fixed-width integers of other libraries, and a
+`Fraction` that carries such integers, a negative or zero denominator, or a common factor. The type `Fraction`
+alone does not exclude these: `Fraction(x)` copies the parts of a foreign `numbers.Rational` unchecked. Products
+of 64-bit parts wrap silently, and 1/-1 compares greater than 0. `a17g2e_archive.evaluate` accepts the stored
+interval ends and bounds only as canonical strings.
 
 ## Result on the stored A17g2b rows
 
 `A17g2e_RECTANGLES_A17g2b.json` is a pure function of `A17g2b_MEASUREMENTS.json` and
 `A17g2d_ERRATUM_A17g2b.json` and is recomputed by a test. No engine run was repeated.
 
-| Rows with an area verdict | distinct (matrix, domain, epsilon) | bounds confirmed by the second route | verdicts added |
+| Rows with an area verdict | distinct (matrix, domain, epsilon) | existing bounds reproduced | verdicts added |
 |---|---|---|---|
 | 126 | 30 | 122 of 122 | 4 of 4 `CONTAINED` |
+
+Both routes use the same frozen pi and cap enclosures and return identical rationals on these 122 rows; this
+checks the decomposition, not the primitives. In 102 of the 122 rows every disk lies inside the domain, and
+both routes reduce to pi r^2. The file counts these rows as `bounds_confirmed`; read it in this sense. The
+primitives are compared with a separate closed form in `test_a17g2e.py`.
 
 The 126 rows are 30 geometries, not 126 independent confirmations. The four added rows are one
 geometry (`jordan-b16`, epsilon 3/4) with four engine intervals: area in
@@ -82,7 +90,7 @@ result can be wider. `test_support_window` holds one such case (one disk, 7 % wi
 |---|---|
 | `a17g2e_rectangle.py`, `a17g2e_overlap.py` | the two enclosures |
 | `a17g2e_archive.py`, `A17g2e_RECTANGLES_A17g2b.json` | stored rows re-evaluated |
-| `test_a17g2e.py` | 23 tests, with an independent closed-form reference |
+| `test_a17g2e.py` | 24 tests, with an independent closed-form reference |
 | `A17g2e_AUDIT.md` | checks run, changes made to the first version, limits |
 | `A17g2e_PR_NR.tsv`, `A17g2e_FORMULAS_METHODS.tsv`, `A17g2e_RELEASE_GATES.json` | registers |
 

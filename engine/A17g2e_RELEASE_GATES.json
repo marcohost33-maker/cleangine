@@ -7,7 +7,7 @@
     "additive_stage_manifest": "PASS_SCOPED",
     "area_bounds_clipped_disk": "PASS_SCOPED_DIAGONAL_AND_2X2_JORDAN",
     "area_bounds_overlapping_disks": "PASS_SCOPED_DIAGONAL",
-    "stored_a17g2b_area_verdicts": "PASS_SCOPED_122_CONFIRMED_4_ADDED_30_GEOMETRIES",
+    "stored_a17g2b_area_verdicts": "PASS_SCOPED_122_IDENTICAL_4_ADDED_30_GEOMETRIES",
     "engine_study_on_overlapping_models": "NOT_RUN",
     "reference_in_engine_or_planning_path": "NOT_WIRED",
     "oracle_for_non_normal_higher_dimension": "OPEN",

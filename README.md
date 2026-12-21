@@ -82,8 +82,9 @@ proposal ([`docs/ADR-004`](docs/ADR-004_capped-single-epoch-in-planning.md)); it
 **Stage A17g2e** (analysis only, additive, [`engine/A17g2e_README.md`](engine/A17g2e_README.md)) extends the
 area reference of A17g2b to two geometries it had to refuse: a disk that crosses several edges of the domain,
 and disks that overlap. Both give rational lower and upper bounds. On the 126 stored A17g2b area rows (30
-distinct geometries) the second route agrees with all 122 existing bounds, and the 4 rows without bounds are
-now `CONTAINED`. The matrices covered are the same (diagonal, 2x2 Jordan), and the engine has not been run on
+distinct geometries) the 4 rows without bounds are now `CONTAINED`, and the 122 existing bounds come out
+again. Both routes use the same frozen pi and cap enclosures and return identical rationals on these rows;
+this checks the decomposition, not the primitives. The matrices covered are the same (diagonal, 2x2 Jordan), and the engine has not been run on
 overlapping models yet. It closes no gate above.
 
 ## Quickstart

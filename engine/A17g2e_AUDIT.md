@@ -16,6 +16,8 @@ inputs the results are unchanged (2223 random comparisons, both options, all equ
 | `disk_rectangle` accepted a `Fraction` with fixed-width integer parts. With NumPy 64-bit parts, the disk (0, 0, r^2 = 4) and the rectangle [2^32, 2^33] x [0, 1], which are far apart, it returned the area 2^32 instead of 0, because 2^32 squared wraps to 0 | numerator and denominator must be built-in `int`; test `Refusal.test_numbers` |
 | `enclose` failed on the same input with an `AttributeError` instead of a refusal | same check, one function for both modules |
 | `disk_rectangle` had no size limit and no shape check for its arguments | 1024-bit limit and reasons `DISK_SHAPE`, `RECTANGLE_DOMAIN` |
+| a `Fraction` built from a foreign `numbers.Rational` with built-in `int` parts keeps a negative denominator or a common factor. `disk_rectangle((0, 0, r^2 = 1/-1), [-2, 2] x [-2, 2])` returned the area 16, and `enclose` for the unit disk centred at 1/-1 returned 0 with `TARGET_REACHED` instead of an interval around pi | `RATIONAL_NONCANONICAL` unless the denominator is positive and the parts are coprime; test `Refusal.test_noncanonical_fractions` |
+| `a17g2e_archive.evaluate`, called directly, converted interval ends and bounds of any type, `float` and `bool` included | canonical strings only; test `Archive.test_guards` |
 | a branch for an empty support window could not be reached once separated disks are dropped | removed |
 
 ## Checks run
@@ -32,7 +34,7 @@ inputs the results are unchanged (2223 random comparisons, both options, all equ
   swapped; roots and caps rounded to the wrong side), each caught by an assertion of a named test.
 - **Equivalent mutations, not counted:** `near * near >= r2` against `>`, `far * far < r2` against `<=`,
   and `h > l`, `h > end` against `>=`. In each case equality contributes a section of length zero.
-- `test_a17g2e` in normal mode and with `-O`: 23 of 23 pass (Python 3.12 and 3.13, Windows; the module needs
+- `test_a17g2e` in normal mode and with `-O`: 24 of 24 pass (Python 3.12 and 3.13, Windows; the module needs
   neither `fcntl` nor the native libraries). **The full suite was not run for this stage on the author's
   machine, because the engine needs Linux.** CI on the pull request is the first full run.
 

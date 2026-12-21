@@ -67,7 +67,7 @@ def enclose(disks, domain, *, target_width=F(1, 100), max_leaves=4096, bits=64, 
     need(type(max_leaves) is int and 1 <= max_leaves <= MAX_LEAVES, 'OVERLAP_BUDGET')
     need(type(clip_support) is bool, 'OVERLAP_CLIP_OPTION'); R.precision(bits)
     if clip_support:
-        ds = [d for d in ds if not R.separated(d, box)]
+        ds = [d for d in ds if not R._separated(d, box)]
         if ds: box = _support(ds, box, bits)
     x0, x1, y0, y1 = box
 
