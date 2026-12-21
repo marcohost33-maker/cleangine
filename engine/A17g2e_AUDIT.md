@@ -32,7 +32,7 @@ inputs the results are unchanged (2223 random comparisons, both options, all equ
   swapped; roots and caps rounded to the wrong side), each caught by an assertion of a named test.
 - **Equivalent mutations, not counted:** `near * near >= r2` against `>`, `far * far < r2` against `<=`,
   and `h > l`, `h > end` against `>=`. In each case equality contributes a section of length zero.
-- `test_a17g2e` in normal mode and with `-O`: 23 of 23 pass (Python 3.12, Windows; the module needs
+- `test_a17g2e` in normal mode and with `-O`: 23 of 23 pass (Python 3.12 and 3.13, Windows; the module needs
   neither `fcntl` nor the native libraries). **The full suite was not run for this stage on the author's
   machine, because the engine needs Linux.** CI on the pull request is the first full run.
 
