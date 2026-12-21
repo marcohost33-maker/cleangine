@@ -1,7 +1,7 @@
 """A17g2f tests: the independent area reference, its independence, and the shipped study file."""
 import ast, json, unittest
 from fractions import Fraction as F
-from math import acos, atan, pi, sqrt
+from math import acos, atan, ceil, floor, pi, sqrt
 from pathlib import Path
 from unittest.mock import patch
 import a17g2b_oracle as O
@@ -100,7 +100,26 @@ class Arctangent(unittest.TestCase):
         for x in (F(-1, 2), F(3, 2), F(3, 4), F(1), 0.5, 1): raises(self, 'INDEPENDENT_ATAN_ARGUMENT', I._gregory, x, True, 64)
 
     def test_no_convergence_is_an_error_not_a_loop(self):
-        with patch.object(I, '_up', lambda x, q: F(1)): raises(self, 'INDEPENDENT_ATAN_NO_CONVERGENCE', I._gregory, F(1, 2), True, 4)
+        with patch.object(I, '_steps', lambda q: 1): raises(self, 'INDEPENDENT_ATAN_NO_CONVERGENCE', I._gregory, F(1, 2), True, 4)
+
+    def test_the_step_bound_holds_at_the_edge_of_the_domain(self):
+        x = F(70, 99); self.assertTrue(2 * x * x <= 1)                 # 2 x^2 = 9800/9801
+        for q in (1, 2, 7, 30, 120):
+            lo, hi = I._gregory(x, True, q), I._gregory(x, False, q)
+            self.assertTrue(lo <= atan(x) + 1e-12 and atan(x) - 1e-12 <= hi and hi - lo <= F(4, 1 << q), q)
+
+    def test_only_the_returned_sum_is_rounded(self):
+        """The specification, written out: exact partial sums, stop at the first sum of the requested
+        kind whose last term is <= 2^-q, round that sum outward once."""
+        def spec(x, lower, q):
+            s = F(0); k = 0
+            while True:
+                t = x ** (2 * k + 1) / (2 * k + 1); s += t if k % 2 == 0 else -t
+                if (k % 2 == 1) == lower and t <= F(1, 1 << q): return F(floor(s * 2 ** q) if lower else ceil(s * 2 ** q), 1 << q)
+                k += 1
+        x = F(1, 3); self.assertEqual((I._gregory(x, True, 6), I._gregory(x, False, 6)), (F(20, 64), F(21, 64)))   # x - x^3/3, x - x^3/3 + x^5/5
+        for x in (F(1, 3), F(1, 8), F(2, 3), F(7, 10), F(1, 2), F(1, 4)):
+            for q in (3, 6, 20, 50): self.assertEqual((I._gregory(x, True, q), I._gregory(x, False, q)), (spec(x, True, q), spec(x, False, q)), (x, q))
 
     def test_identity_in_gaussian_integers(self):
         self.assertEqual(I.gaussian_identity(), 150837781250)
@@ -173,9 +192,10 @@ class Model(unittest.TestCase):
 
     def test_disk_model_against_the_gram_matrix(self):
         """The radius formulas are checked point by point against sigma_min itself."""
-        pts = [(F(i, 7), F(j, 5)) for i in range(-14, 15, 3) for j in range(-10, 11, 3)] + [(F(5), F(5)), (F(-9), F(1, 3))]
+        pts = [(F(i, 7), F(j, 5)) for i in range(-14, 15, 3) for j in range(-10, 11, 3)] + [(F(5), F(5)), (F(-9), F(1, 3)), (F(0), F(0)), (F(1, 100), F(0))]
+        self.assertEqual(len(pts), 74)
         for c in (claim(jordan(0, 1)), claim(jordan('1/3', -3), '3/4'), claim(jordan(0, 16), '3/4', ('-3', '3', '-3', '3')),
-                  claim(diag(1, -1)), claim(diag('1/2', '1/2')), claim(jordan(0, 0))):
+                  claim(jordan(0, '1/4'), '3/4'), claim(diag(1, -1)), claim(diag('1/2', '1/2')), claim(jordan(0, 0))):
             ds = I.disks(c); inside = outside = 0
             for x, y in pts:
                 member = any((x - cx) ** 2 + (y - cy) ** 2 <= r2 for cx, cy, r2 in ds)
@@ -188,10 +208,34 @@ class Model(unittest.TestCase):
         raises(self, 'INDEPENDENT_GRAM', I.sigma_min_le, claim(diag(1, 2, 3)), F(0), F(0))
         raises(self, 'INDEPENDENT_GRAM', I.sigma_min_le, b, 0, F(0))
 
+    def test_gram_matrix_on_complex_matrices(self):
+        """sigma_min_le on complex 2x2 matrices against the eigenvalues of M* M in complex floats,
+        at points that are not within 1e-9 of the boundary."""
+        def cplx(re, im): return [str(re), str(im)]
+        mats = ([[cplx(0, 1), cplx('1/2', '-1/3')], [cplx('1/5', '2/7'), cplx(-1, 0)]],
+                [[cplx(0, 0), cplx(0, 2)], [cplx(0, 0), cplx(0, 0)]],
+                [[cplx('1/2', '1/2'), cplx(1, 1)], [cplx(0, 0), cplx('1/2', '1/2')]])
+        checked = 0
+        for a in mats:
+            c = claim(a, '3/5'); e2 = 0.36; A = [[complex(float(F(v[0])), float(F(v[1]))) for v in row] for row in a]
+            for i in range(-12, 13, 2):
+                for j in range(-12, 13, 3):
+                    z = complex(i / 6, j / 6); M = [[(z if r == k else 0) - A[r][k] for k in range(2)] for r in range(2)]
+                    g = [[sum(M[t][r].conjugate() * M[t][k] for t in range(2)) for k in range(2)] for r in range(2)]
+                    tr = (g[0][0] + g[1][1]).real; lam = (tr - sqrt(((g[0][0] - g[1][1]).real) ** 2 + 4 * abs(g[0][1]) ** 2)) / 2
+                    if abs(lam - e2) < 1e-9: continue
+                    self.assertEqual(I.sigma_min_le(c, F(i, 6), F(j, 6)), lam <= e2, (a, i, j)); checked += 1
+        self.assertGreater(checked, 340)                            # of 351 grid points
+        dz = claim([[cplx(0, 1), cplx(0, 0)], [cplx(0, 0), cplx('-1/2', 0)]])         # diag(i, -1/2): z = i is an eigenvalue, z = -i is not
+        self.assertTrue(I.sigma_min_le(dz, F(0), F(1))); self.assertFalse(I.sigma_min_le(dz, F(0), F(-1)))
+
     def test_separated(self):
         a, b, c = (F(0), F(0), F(1)), (F(2), F(0), F(1)), (F(3, 2), F(0), F(1))
         self.assertTrue(I.separated((a, b))); self.assertFalse(I.separated((a, c))); self.assertFalse(I.separated((a, (F(0), F(1, 9), F(1, 100)))))
         for ds in ((a, b), (a, c), (a, b, c), (a, (F(5), F(5), F(0)))): self.assertEqual(I.separated(ds), O.disjoint_union(ds))
+        self.assertTrue(I.separated(((F(0), F(1), F(1)), (F(0), F(-1), F(1)))))                     # touching, centres off the axis
+        self.assertTrue(I.separated(((F(0), F(0), F(0)), (F(1), F(0), F(1)))))                       # a point on a circle
+        self.assertFalse(I.separated(((F(1), F(1), F(1)), (F(2), F(2), F(1)))))
 
     def test_input_guards(self):
         d = (F(0), F(0), F(1))
@@ -209,7 +253,8 @@ class Fine(unittest.TestCase):
         half = I.fine(((F(2), F(0), F(1)),), DOM); self.assertTrue(meets(half, (p[0] / 2, p[1] / 2)))
         inner = I.fine(((F(3, 2), F(0), F(1)),), DOM); outer = I.fine(((F(5, 2), F(0), F(1)),), DOM)
         whole = (inner[0] + outer[0], inner[1] + outer[1]); self.assertTrue(meets(whole, p) and inner[0] > outer[1])
-        self.assertIsNone(I.fine(((F(2), F(2), F(1)),), DOM)); self.assertIsNone(I.fine((d, (F(1), F(0), F(1))), DOM))
+        self.assertTrue(meets(I.fine(((F(2), F(2), F(1)),), DOM), (p[0] / 4, p[1] / 4)))      # a corner: a quarter disk
+        self.assertIsNone(I.fine((d, (F(1), F(0), F(1))), DOM))                                 # overlapping disks
         two = I.fine((d, (F(5, 2), F(0), F(1))), DOM); self.assertEqual(two, (p[0] + outer[0], p[1] + outer[1]))
 
     def test_fine_against_the_oracle_on_separate_cases(self):
@@ -218,9 +263,90 @@ class Fine(unittest.TestCase):
             self.assertTrue(meets(a, (sum(x[0] for x in b), sum(x[1] for x in b))))
 
 
+class Box(unittest.TestCase):
+    """The general closed form: a disk in any position against the domain."""
+    def test_valid_for_any_valid_pi_enclosure(self):
+        """Interval arithmetic must stay valid for every valid input: with 3 <= pi <= 4 the terms
+        are wide, so a bound taken from the wrong end of any of them leaves the true area."""
+        dom = (F(-3), F(3), F(-3), F(3)); real = I.pi_enclosure(); assert real[0] > 3 and real[1] < 4
+        geos = ((F(-1), F(0), F(201, 16)), (F(0), F(0), F(19)), (F(5, 2), F(-5, 2), F(2)), (F(-3), F(1), F(9, 4)),
+                (F(0), F(0), F(1)), (F(14, 5), F(0), F(1, 4)), (F(-4), F(-4), F(4)), (F(1, 2), F(-1, 3), F(10)))
+        with patch.object(I, 'pi_enclosure', lambda bits=I.BITS: (F(3), F(4))):
+            for d in geos:
+                lo, hi = I.fine((d,), dom); t = I.slices((d,), dom, 64)
+                self.assertTrue(lo <= hi and meets((lo, hi), t[:2]) and hi - lo <= 10 * d[2], d)      # width <= (1 + 4 + 4 * 5/4) r^2: wide, but valid
+        for d in geos:
+            lo, hi = I.fine((d,), dom); t = I.slices((d,), dom, 512); self.assertTrue(meets((lo, hi), t[:2]), d)
+
+    def test_half_plane_and_quadrant_at_their_branch_ends(self):
+        p = I.pi_enclosure(); one = F(1); hp = lambda d: I.half_plane(d, one, p)
+        self.assertEqual(hp(F(-2)), (p[0], p[1])); self.assertEqual(hp(F(-1)), (p[0], p[1])); self.assertEqual(hp(F(1)), (0, 0)); self.assertEqual(hp(F(2)), (0, 0))
+        self.assertTrue(meets(hp(F(0)), (p[0] / 2, p[1] / 2)) and meets(hp(F(-1, 2)), (p[0] - hp(F(1, 2))[1], p[1] - hp(F(1, 2))[0])))
+        q = lambda d1, d2: I.quadrant(d1, d2, one, hp(d1), hp(d2), p)
+        self.assertEqual(q(F(3, 5), F(4, 5)), (0, 0))                     # corner on the circle: the outside branch, exactly
+        self.assertEqual(q(F(0), F(-2)), hp(F(0))); self.assertEqual(q(F(-2), F(0)), hp(F(0)))
+        self.assertEqual(q(F(2), F(-2)), (0, 0)); self.assertEqual(q(F(-2), F(-2)), (p[0] + p[0] - p[1], p[1] + p[1] - p[0]))
+
+    def test_widths_add_up(self):
+        """With a wide pi no clamp binds: the width of the result is the sum of the widths of its
+        terms, so no term may be taken from the wrong end."""
+        dom = (F(-3), F(3), F(-3), F(3)); p = (F(3), F(4)); corners = 0
+        for cx, cy, r2 in ((F(5, 2), F(-5, 2), F(2)), (F(1), F(1), F(10)), (F(1), F(1), F(6)), (F(-2), F(2), F(3))):
+            d = dict(L=cx - dom[0], R=dom[1] - cx, B=cy - dom[2], T=dom[3] - cy); h = {k: I.half_plane(v, r2, p) for k, v in d.items()}
+            ks = [I.quadrant(d[a], d[b], r2, h[a], h[b], p) for a, b in (('L', 'B'), ('L', 'T'), ('R', 'B'), ('R', 'T'))]
+            w = r2 * (p[1] - p[0]) + sum(v[1] - v[0] for v in h.values()) + sum(k[1] - k[0] for k in ks)
+            lo, hi = I.disk_in_box(cx, cy, r2, dom, p); self.assertTrue(0 < lo and hi < 36 and hi < r2 * 4)
+            self.assertEqual(hi - lo, w); corners += sum(k[1] > k[0] for k in ks)
+        self.assertGreaterEqual(corners, 3)                                       # corner terms of positive width took part
+
+    def test_disks_outside_on_every_side(self):
+        for d in ((F(-9), F(0), F(1)), (F(9), F(0), F(1)), (F(0), F(-9), F(1)), (F(0), F(9), F(1)), (F(-3), F(0), F(1)), (F(5), F(5), F(18))):
+            self.assertEqual(I.fine((d,), DOM), (0, 0), d)
+
+    def test_exact_cases(self):
+        p = I.pi_enclosure()
+        for dom in (DOM, (F(-1, 3), F(1, 2), F(0), F(1, 7)), (F(-3), F(3), F(-3), F(3))):           # domain inside the disk
+            a = (dom[1] - dom[0]) * (dom[3] - dom[2]); f = I.fine(((F(0), F(0), F(19)),), dom)
+            self.assertTrue(f[0] <= a <= f[1] and f[1] - f[0] < F(1, 1 << 200), dom)
+        q = I.fine(((F(0), F(0), F(1)),), (F(0), F(5), F(0), F(5))); self.assertTrue(meets(q, (p[0] / 4, p[1] / 4)))
+        h = I.fine(((F(0), F(0), F(1)),), (F(-5), F(5), F(0), F(5))); self.assertTrue(meets(h, (p[0] / 2, p[1] / 2)))
+        s = I.fine(((F(0), F(0), F(4)),), (F(-5), F(5), F(-1), F(1)))                     # a band through the centre
+        self.assertAlmostEqual(float(s[0]), 2 * (sqrt(3) + 4 * pi / 6), delta=1e-12)
+
+    def test_quadrant_against_numerical_integration(self):
+        """The corner term for every sign pattern, against a midpoint rule in floats."""
+        r2 = F(9, 4); r = 1.5; p = I.pi_enclosure()
+        for d1, d2 in ((F(1, 2), F(1, 3)), (F(-1, 2), F(1, 3)), (F(1, 2), F(-1, 3)), (F(-1, 2), F(-1, 3)), (F(0), F(0)),
+                       (F(6, 5), F(6, 5)), (F(-6, 5), F(6, 5)), (F(6, 5), F(-6, 5)), (F(-6, 5), F(-6, 5)), (F(-2), F(1)), (F(2), F(-2))):
+            k = I.quadrant(d1, d2, r2, I.half_plane(d1, r2, p), I.half_plane(d2, r2, p), p); n = 20000; num = 0.0
+            a = max(float(d1), -r); w = (r - a) / n                                      # cells aligned with the line u = d1
+            for i in range(n if a < r else 0):
+                u = a + (i + 0.5) * w; c = sqrt(r * r - u * u); num += max(0.0, c - max(float(d2), -c)) * w
+            self.assertTrue(k[0] <= k[1] and k[1] - k[0] < F(1, 1 << 190)); self.assertAlmostEqual(float(k[0]), num, delta=2e-6, msg=(d1, d2))
+
+    def test_any_position_against_slices(self):
+        dom = (F(-3), F(3), F(-3), F(3))
+        for cx in (F(-4), F(-5, 2), F(-1, 3), F(7, 5), F(3)):
+            for cy in (F(-3), F(-1, 2), F(5, 2)):
+                for r2 in (F(1, 4), F(2), F(9), F(30)):
+                    ds = ((cx, cy, r2),); f = I.fine(ds, dom); s = I.slices(ds, dom, 128)
+                    self.assertTrue(meets(f, s[:2]) and f[1] - f[0] < F(1, 1 << 200), ds)
+
+    def test_against_the_oracle_where_it_has_a_closed_form(self):
+        dom = (F(-3), F(3), F(-3), F(3))
+        for d in ((F(-1), F(0), F(9)), (F(4), F(1, 2), F(2)), (F(0), F(-14, 5), F(1, 3))):
+            o = O.disk_area_bounds(d, dom); self.assertIsNotNone(o); self.assertTrue(meets(I.fine((d,), dom), o), d)
+
+    def test_another_authors_bounds(self):
+        e = S.EXTERNAL; f = I.fine((e['disk'],), e['domain'])
+        self.assertTrue(e['bounds'][0] <= f[0] and f[1] <= e['bounds'][1])
+        self.assertTrue(e['bounds'][0] > e['bounds'][1] - F(1, 50))                   # their width: about 0.0142
+
+
 class Slices(unittest.TestCase):
     def test_exact_cases(self):
         self.assertEqual(I.slices(((F(0), F(0), F(100)),), DOM)[:2], (16, 16))                # domain inside the disk
+        self.assertEqual(I.slices(((F(0), F(0), F(100)),), DOM)[2], 2)                       # exact strips are not refined
         self.assertEqual(I.slices(((F(9), F(0), F(1)),), DOM)[:2], (0, 0)); self.assertEqual(I.slices(((F(0), F(0), F(0)),), DOM)[:2], (0, 0))
 
     def test_encloses_fine_and_tightens(self):
@@ -256,11 +382,13 @@ class Slices(unittest.TestCase):
 class Reference(unittest.TestCase):
     def test_reference_and_verdict(self):
         r = I.reference(claim(diag(1, -1)), max_strips=64); self.assertTrue(r['fine'][0] <= r['slices'][1] and r['strips'] == 64)
-        self.assertIsNone(I.reference(claim(jordan(0, 16), '3/4', ('-3', '3', '-3', '3')), max_strips=64)['fine'])
+        self.assertIsNotNone(I.reference(claim(jordan(0, 16), '3/4', ('-3', '3', '-3', '3')), max_strips=64)['fine'])
+        self.assertIsNone(I.reference(claim(diag(0, '1/2')), max_strips=64)['fine'])                   # overlapping disks
         raises(self, 'INDEPENDENT_MODEL_NOT_COVERED', I.reference, claim([[['0', '0'], ['1', '0']], [['1', '0'], ['0', '0']]]))
         with patch.object(I, 'slices', lambda *a: (F(90), F(91), 1)): raises(self, 'INDEPENDENT_SELF_CONTRADICTION', I.reference, claim(diag(0)))
         with patch.object(I, 'slices', lambda *a: (F(0), F(1, 100), 1)): raises(self, 'INDEPENDENT_SELF_CONTRADICTION', I.reference, claim(diag(0)))
         e = (F(1), F(2)); v = I.verdict
+        self.assertEqual([v(e, F(2), F(3)), v(e, F(0), F(1))], ['UNDECIDED', 'UNDECIDED'])          # touching at an end
         self.assertEqual([v(e, F(0), F(3)), v(e, F(1), F(2)), v(e, F(3), F(4)), v(e, F(0), F(1, 2)), v(e, F(0), F(3, 2)), v(e, F(3, 2), F(5)), v(None, F(0), F(1))],
                          ['CONTAINED', 'CONTAINED', 'VIOLATED', 'VIOLATED', 'UNDECIDED', 'UNDECIDED', 'NOT_SUPPORTED'])
         for a in ((0, F(1)), (F(0), 1), (F(2), F(1))): raises(self, 'INDEPENDENT_INTERVAL', I.verdict, e, *a)
@@ -279,19 +407,24 @@ class Shipped(unittest.TestCase):
 
     def test_summary(self):
         s = self.obj['summary']; c = self.obj['components']
-        self.assertEqual((s['rows'], s['geometries'], s['fine_supported'], s['fine_not_supported']), (126, 30, 122, 4))
+        self.assertEqual((s['rows'], s['geometries'], s['oracle_supported'], s['fine_supported'], s['fine_not_supported']), (126, 30, 122, 126, 0))
         self.assertEqual((s['oracle_vs_fine_meet'], s['erratum_vs_fine_meet'], s['stored_upper_below_fine'], s['verdict_fine_equals_stored']), (122,) * 4)
-        self.assertEqual((s['verdict_slices_decided'], s['verdict_slices_equals_stored'], s['verdict_slices_violated'], s['verdict_fine_violated']), (126, 122, 0, 0))
+        self.assertEqual((s['verdict_fine_decided'], s['verdict_fine_violated'], s['undecided_by_fine']), (126, 0, []))
+        self.assertEqual((s['verdict_slices_decided'], s['verdict_slices_equals_stored'], s['verdict_slices_violated']), (126, 122, 0))
         self.assertEqual([d['path'] for d in s['newly_decided']], ['/audit/47', '/audit/57', '/audit/61', '/audit/70'])
-        self.assertTrue(all(d['verdict_slices'] == 'CONTAINED' for d in s['newly_decided']) and s['undecided_by_slices'] == [])
+        self.assertTrue(all(d['verdict_slices'] == d['verdict_fine'] == 'CONTAINED' for d in s['newly_decided']) and s['undecided_by_slices'] == [])
         self.assertTrue(c['pi_meets'] and c['caps'] == c['caps_meet'] == 40 and s['fine_max_log2_width'] <= -200)
+        self.assertTrue(c['external']['fine_inside_bounds'])
+        m = F(s['fine_min_margin']['margin']); self.assertTrue(m > F(1, 10))       # every CONTAINED row: far above the strip resolution
+        self.assertEqual(m, min(F(r['fine_margin']) for r in self.obj['rows'] if r['fine_margin'] is not None))
         self.assertEqual(self.obj['scope'], 'INDEPENDENT_IMPLEMENTATION_AGREEMENT_NOT_A_PROOF')
 
     def test_rows_are_consistent(self):
         for r in self.obj['rows']:
             s = tuple(F(v) for v in r['slices']); lo, hi = (F(v) for v in r['interval']); self.assertEqual(r['verdict_slices'], I.verdict(s, lo, hi))
-            if r['fine'] is not None:
-                f = tuple(F(v) for v in r['fine']); self.assertTrue(s[0] <= f[0] <= f[1] <= s[1] and f[1] - f[0] <= F(2, 10 ** 30))
+            f = tuple(F(v) for v in r['fine']); self.assertTrue(meets(f, s) and f[1] - f[0] <= F(2, 10 ** 30))
+            self.assertEqual(r['verdict_fine'], I.verdict(f, lo, hi)); self.assertEqual(r['oracle_vs_fine'] is None, r['stored_verdict'] == 'NOT_SUPPORTED')
+            if r['fine_margin'] is not None: self.assertTrue(lo + F(r['fine_margin']) <= f[0] and f[1] <= hi - F(r['fine_margin']))
 
     def test_bindings(self):
         for n, h in self.obj['sources'].items(): self.assertEqual(h, sha((ROOT / n).read_bytes()))
@@ -303,7 +436,9 @@ class Shipped(unittest.TestCase):
         p, r = next(B.stored_rows(m)); er = dict(e['rows'][0])
         raises(self, 'STUDY_ROW_MISMATCH', S.row, p + 'x', r, er, {}); raises(self, 'STUDY_ROW_MISMATCH', S.row, p, r, dict(er, interval=['0', '1']), {})
         with patch.object(O, 'disks', lambda c: ((F(0), F(0), F(1)),)): raises(self, 'STUDY_DISK_MODEL_DIFFERS', S.row, p, r, er, {})
-        with patch.object(O, 'area_bounds', lambda c: None): raises(self, 'STUDY_SUPPORT_DIFFERS', S.row, p, r, er, {})
+        with patch.object(I, 'fine', lambda *a, **k: None): raises(self, 'STUDY_SUPPORT_DIFFERS', S.row, p, r, er, {})
+        far = dict(disks=O.disks(r['claim']), domain=None, fine=(F(900), F(901)), slices=(F(0), F(1)), strips=1)
+        with patch.object(I, 'reference', lambda c: far): raises(self, 'STUDY_FINE_SLICES_DISJOINT', S.row, p, r, er, {})
         raises(self, 'STUDY_ARGUMENTS', S.main, ['--force'])
         self.assertEqual(S._log2_width((F(0), F(1))), 0); self.assertEqual(S._log2_width((F(0), F(3))), 2); self.assertIsNone(S._log2_width((F(1), F(1))))
         self.assertEqual(S._log2_width((F(0), F(1, 8))), -3); self.assertEqual(S._log2_width((F(0), F(3, 16))), -2)

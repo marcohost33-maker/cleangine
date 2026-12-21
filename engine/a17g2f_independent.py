@@ -9,7 +9,7 @@ exact rational arithmetic, cg_contract.parse and math.isqrt:
   fine    closed form, but every ingredient chosen differently from the oracle
             pi      6 atan(1/8) + 2 atan(1/57) + atan(1/239), the identity itself proved in
                     Gaussian integers by gaussian_identity()             (oracle: Machin 16/4)
-            atan    Gregory's alternating series, bracketed by consecutive partial sums
+            atan    Gregory's alternating series, exact partial sums, one outward rounding
                                                     (oracle: Euler's positive series + tail bound)
             acos    acos(t/r) = 2 atan(h/(r + t)), then three half-angle steps
                                                     (oracle: atan(h/t) and pi/2 - atan(t/h))
@@ -19,8 +19,12 @@ exact rational arithmetic, cg_contract.parse and math.isqrt:
           abscissa, and the length of a union of intervals grows with every half-chord. Covers
           any finite union of disks, overlapping or not, crossing any number of domain edges.
 
-`fine` is narrow (about 2^-190) and covers the geometry of the oracle (disjoint disks, each
-crossing at most one edge). `slices` is coarse (about 10^-3) and covers everything.
+`fine` is narrow (about 2^-230) and covers disks that do not overlap, wherever they lie against
+the domain: the area of one disk inside the rectangle is the disk minus the four half-planes
+beyond the edges plus the four quadrants beyond the corners (inclusion-exclusion; opposite
+half-planes are disjoint). The oracle covers the subset in which a disk crosses at most one
+edge; there both decompositions coincide. `slices` is coarse (about 10^-3) and covers every
+finite union.
 
 Two rigorous enclosures of one number must intersect. An empty intersection proves that one of
 the two implementations is wrong. A non-empty one proves nothing: it is evidence whose strength
@@ -64,24 +68,24 @@ def root(x, q):
 
 # ---- arctangent and pi ----------------------------------------------------------------------
 
+def _steps(q): return q + 2
+
+
 def _gregory(x, lower, q):
     """One-sided bound of atan(x), 0 <= x and 2 x^2 <= 1, on the grid 2^-q.
-    atan(x) = sum_k (-1)^k x^(2k+1)/(2k+1); for 0 <= x <= 1 the terms decrease in size, so a
-    partial sum that ends with a subtracted term is a lower bound and one that ends with an added
-    term is an upper bound. Each term is rounded in the direction that keeps the bound.
-    2 x^2 <= 1 makes the power that is rounded up at least halve per step until it reaches one
-    grid unit, so the loop ends on every grid (for x near 1 it would stall above the grid)."""
+    atan(x) = sum_k (-1)^k t_k, t_k = x^(2k+1)/(2k+1); for 0 <= x <= 1 the t_k decrease, so an
+    exact partial sum that ends with a subtracted term is a lower bound and one that ends with an
+    added term is an upper bound. The sums are exact; only the returned one is rounded, outward.
+    The loop stops at the first sum of the requested kind whose last term is <= 2^-q. With
+    2 x^2 <= 1, t_k <= x 2^-k <= 2^-k, so that happens at k <= q + 1 (_steps)."""
     need(type(x) is F and 0 <= x and 2 * x * x <= 1, 'INDEPENDENT_ATAN_ARGUMENT')
     if x == 0: return F(0)
-    x2 = x * x; plo = phi = x; s = F(0); k = 0        # plo <= x^(2k+1) <= phi
-    while True:
-        if k % 2 == 0: s += _dn(plo / (2 * k + 1), q) if lower else _up(phi / (2 * k + 1), q)
-        else: s -= _up(phi / (2 * k + 1), q) if lower else _dn(plo / (2 * k + 1), q)
-        done = phi <= F(1, 1 << q) and (k % 2 == 1) == lower      # phi is rounded up: it never drops below one grid unit
-        k += 1
-        if done: return s
-        need(k <= 2 * q + 4, 'INDEPENDENT_ATAN_NO_CONVERGENCE')  # the power halves: at most q + 1 steps, parity one more
-        plo, phi = _dn(plo * x2, q), _up(phi * x2, q)
+    x2 = x * x; p = x; s = F(0); grid = F(1, 1 << q)
+    for k in range(_steps(q)):
+        t = p / (2 * k + 1); s = s + t if k % 2 == 0 else s - t
+        if (k % 2 == 1) == lower and t <= grid: return _dn(s, q) if lower else _up(s, q)
+        p *= x2
+    need(False, 'INDEPENDENT_ATAN_NO_CONVERGENCE')
 
 
 def gaussian_identity(terms=TERMS):
@@ -200,23 +204,51 @@ def separated(ds):
 
 # ---- fine: closed form ----------------------------------------------------------------------
 
+def half_plane(d, r2, p, bits=BITS):
+    """Enclosure of |disk(0, r) intersect {u > d}| for a signed distance d (a line at u = d)."""
+    if d >= 0: return (F(0), F(0)) if d * d >= r2 else cap(d, r2, bits)
+    if d * d >= r2: return r2 * p[0], r2 * p[1]
+    c = cap(-d, r2, bits); return r2 * p[0] - c[1], r2 * p[1] - c[0]
+
+
+def quadrant(d1, d2, r2, h1, h2, p):
+    """Enclosure of |disk(0, r) intersect {u > d1, v > d2}| for perpendicular axes u, v, from the
+    enclosures h1, h2 of the two half-planes. Corner inside the disk (d1^2 + d2^2 < r2):
+    (h1 + h2)/2 - pi r2/4 + d1 d2, by integrating the circle over the quadrant for d1, d2 >= 0
+    and by reflection, {u > d} = disk minus {u > -d} mirrored, for either sign. Corner outside:
+    the quadrant holds no disk point beyond both lines (0), one whole cap, or both caps minus the
+    disk, as the signs say."""
+    if d1 * d1 + d2 * d2 < r2:
+        return (h1[0] + h2[0]) / 2 - r2 * p[1] / 4 + d1 * d2, (h1[1] + h2[1]) / 2 - r2 * p[0] / 4 + d1 * d2
+    if d1 >= 0 and d2 >= 0: return F(0), F(0)
+    if d1 >= 0: return h1
+    if d2 >= 0: return h2
+    return h1[0] + h2[0] - r2 * p[1], h1[1] + h2[1] - r2 * p[0]
+
+
+def disk_in_box(cx, cy, r2, domain, p, bits=BITS):
+    """Enclosure of |disk((cx, cy), r) intersect domain| for any position of the disk:
+    disk - sum of the four half-planes beyond the edges + sum of the four quadrants beyond the
+    corners. Two opposite half-planes are disjoint, so no term of higher order remains."""
+    x0, x1, y0, y1 = domain
+    d = dict(L=cx - x0, R=x1 - cx, B=cy - y0, T=y1 - cy)
+    h = {k: half_plane(v, r2, p, bits) for k, v in d.items()}
+    lo, hi = r2 * p[0] - sum(v[1] for v in h.values()), r2 * p[1] - sum(v[0] for v in h.values())
+    for a, b in (('L', 'B'), ('L', 'T'), ('R', 'B'), ('R', 'T')):
+        k = quadrant(d[a], d[b], r2, h[a], h[b], p); lo += k[0]; hi += k[1]
+    return max(lo, F(0)), min(hi, (x1 - x0) * (y1 - y0), r2 * p[1])     # the area lies in both ranges
+
+
 def fine(ds, domain, bits=BITS):
-    """Enclosure (lo, hi) of |union of disks intersect domain| for separated disks that each
-    cross at most one edge line of the domain; None for any other geometry."""
+    """Enclosure (lo, hi) of |union of disks intersect domain| for disks that pairwise overlap in
+    measure zero; None for overlapping disks (`slices` covers those)."""
     _check(ds, domain)
     if not separated(ds): return None
     x0, x1, y0, y1 = domain; p = pi_enclosure(bits); lo = hi = F(0)
     for cx, cy, r2 in ds:
-        if r2 == 0: continue
         gx = max(x0 - cx, cx - x1, F(0)); gy = max(y0 - cy, cy - y1, F(0))
-        if gx * gx + gy * gy >= r2: continue                       # meets the domain in measure zero
-        cut = [s for s in (cx - x0, x1 - cx, cy - y0, y1 - cy) if s < 0 or s * s < r2]
-        if len(cut) > 1: return None
-        if not cut: part = (r2 * p[0], r2 * p[1])
-        elif cut[0] >= 0:                                           # centre inside: disk minus cap
-            c = cap(cut[0], r2, bits); part = (r2 * p[0] - c[1], r2 * p[1] - c[0])
-        else: part = cap(-cut[0], r2, bits)                         # centre outside: the cap
-        lo += part[0]; hi += part[1]
+        if gx * gx + gy * gy >= r2: continue                       # meets the domain in measure zero (also r2 = 0)
+        part = disk_in_box(cx, cy, r2, domain, p, bits); lo += part[0]; hi += part[1]
     need(0 <= lo <= hi, 'INDEPENDENT_FINE_ORDER')
     return lo, hi
 
