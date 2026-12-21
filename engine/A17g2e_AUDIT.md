@@ -52,9 +52,16 @@ inputs the results are unchanged (2223 random comparisons, both options, all equ
   tolerance of 10^-45.
 - **Equivalent mutations, not counted:** `near * near >= r2` against `>`, `far * far < r2` against `<=`,
   and `h > l`, `h > end` against `>=`. In each case equality contributes a section of length zero.
+- **Comparison with A17g2f, mutated:** 10 further mutations of caps, signs, shifts, section bounds and
+  sums; the comparison alone catches 8. The other 2 (an outer root rounded down by at most 2^-64, a lower
+  sum left at its first value, which stays valid) are caught by other tests of the module.
 - `test_a17g2e` in normal mode and with `-O`: 27 of 27 pass (Python 3.12 and 3.13, Windows; the module needs
-  neither `fcntl` nor the native libraries). **The full suite was not run for this stage on the author's
-  machine, because the engine needs Linux.** CI on the pull request is the first full run.
+  neither `fcntl` nor the native libraries).
+- **Full suite on Windows** (Python 3.12, 3.13, 3.13 with `-O`; one interpreter per module as in CI): 8 of
+  32 modules run. 24 stop at import (`fcntl`, `resource`) and one `test_a5` test expects LF line ends; the
+  engine needs Linux. Each run gives 216 records, 191 pass, 25 failures of the host; the same run on main
+  before this stage (Python 3.12) gives 189, 164 and the same 25. **The full suite on Linux was not run by the author.**
+  CI on the pull request is the first full run.
 
 ## Limits
 - Trust base: `a17g2b_oracle` for square roots, pi and caps (frozen, used unchanged) and Python integers.
