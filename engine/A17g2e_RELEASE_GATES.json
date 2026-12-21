@@ -11,7 +11,7 @@
     "engine_study_on_overlapping_models": "NOT_RUN",
     "reference_in_engine_or_planning_path": "NOT_WIRED",
     "oracle_for_non_normal_higher_dimension": "OPEN",
-    "full_suite_linux": "PENDING_CI",
+    "full_suite_linux": "SEE_PR_CI",
     "lean": "NOT_RUN",
     "flint": "NOT_RUN",
     "legal_production_qualification": "OPEN"

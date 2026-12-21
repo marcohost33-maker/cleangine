@@ -39,7 +39,8 @@ reason: `bool`, `float` (NaN and infinity included), strings, fixed-width intege
 `Fraction` that carries such integers, a negative or zero denominator, or a common factor. The type `Fraction`
 alone does not exclude these: `Fraction(x)` copies the parts of a foreign `numbers.Rational` unchecked. Products
 of 64-bit parts wrap silently, and 1/-1 compares greater than 0. `a17g2e_archive.evaluate` accepts the stored
-interval ends and bounds only as canonical strings.
+interval ends and bounds only as canonical strings. A disk is a `list` or `tuple` of three such numbers, the
+domain one of four, and `enclose` takes a `list` or `tuple` of at most 64 disks; subclasses are refused too.
 
 ## Result on the stored A17g2b rows
 
@@ -103,10 +104,12 @@ r = enclose([(0, 0, 1), (1, 0, 1)], (-2, 3, -2, 2), target_width=F(1, 100))   # 
 # r['status'] == 'TARGET_REACHED'; r['lower'] <= 4*pi/3 + sqrt(3)/2 <= r['upper']
 ```
 
-Reproduce the stored file (written once, refuses to overwrite):
+Reproduce the stored file. The script refuses to overwrite an existing file, so write to a new path and
+compare:
 
-```
-python a17g2e_archive.py --out A17g2e_RECTANGLES_A17g2b.json
+```sh
+out="$(mktemp -d)/rectangles.json"
+python a17g2e_archive.py --out "$out" && cmp "$out" A17g2e_RECTANGLES_A17g2b.json && echo identical
 ```
 
 Attribution: Coworker Research / Coworkerz. Apache-2.0.

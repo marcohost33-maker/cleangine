@@ -30,6 +30,12 @@ TOL = D(10) ** -45
 def _d(q): q = F(q); return D(q.numerator) / D(q.denominator)
 
 
+def _slack(area, scale=1):
+    """Allowed error of the reference: 10^-45 times scale, but at most 10^-20 of the area itself (and at
+    least 10^-75), so that the area of a tiny disk cannot hide in the tolerance."""
+    return min(TOL * scale, max(abs(area) * D(10) ** -20, D(10) ** -75))
+
+
 def _atan(x):
     if x < 0: return -_atan(-x)
     n = 0
@@ -48,7 +54,7 @@ def reference(disks, box):
             c = root(r2 - t * t); a = _atan(t / c) if c else half_pi.copy_sign(t)
             return (t * c + r2 * a) / 2
         ox, oy = F(box[0]), F(box[2]); w, h = _d(F(box[1]) - ox), _d(F(box[3]) - oy)
-        ds = [(_d(F(x) - ox), _d(F(y) - oy), _d(r2)) for x, y, r2 in set(map(tuple, disks)) if r2 > 0]
+        ds = [(_d(F(x) - ox), _d(F(y) - oy), _d(r2)) for x, y, r2 in disks if r2 > 0]    # repeated disks stay in
         cuts = {zero, w}
         for i, (x, y, a) in enumerate(ds):
             cuts |= {x - a.sqrt(), x + a.sqrt()}
@@ -93,7 +99,8 @@ class Base(unittest.TestCase):
 
     def encloses(self, lo, hi, ref, scale=1):
         with localcontext() as ctx:
-            ctx.prec = 90; self.assertLessEqual(_d(lo), ref + TOL * scale); self.assertGreaterEqual(_d(hi), ref - TOL * scale)
+            ctx.prec = 90; slack = _slack(ref, scale)
+            self.assertLessEqual(_d(lo), ref + slack); self.assertGreaterEqual(_d(hi), ref - slack)
 
     def refused(self, reason, f, *args, **kw):
         """The contract is a refusal with this reason; any other exception is a failure too."""
@@ -110,8 +117,9 @@ class Reference(Base):
             ctx.prec = 80; pi = D('3.14159265358979323846264338327950288419716939937510582097494459230781640628620899')
             for ds, box, area in [([UNIT], BOX, pi), ([UNIT], (0, 2, 0, 2), pi / 4), ([UNIT, (2, 0, 1)], (-2, 4, -2, 2), 2 * pi),
                                   ([UNIT, (1, 0, 1)], (-2, 3, -2, 2), 4 * pi / 3 + D(3).sqrt() / 2),
-                                  ([(0, 0, 4), (1, 0, 1)], (-3, 3, -3, 3), 4 * pi), ([(0, 0, 100)], BOX, D(16)), ([], BOX, D(0))]:
-                self.assertLess(abs(reference(ds, box) - area), TOL)
+                                  ([(0, 0, 4), (1, 0, 1)], (-3, 3, -3, 3), 4 * pi), ([(0, 0, 100)], BOX, D(16)), ([], BOX, D(0)),
+                                  ([UNIT, UNIT, UNIT], BOX, pi), ([(0, 0, F(1, 10 ** 60))], BOX, pi / D(10) ** 60)]:
+                self.assertLess(abs(reference(ds, box) - area), _slack(area))
 
 
 class Rectangle(Base):
@@ -138,6 +146,14 @@ class Rectangle(Base):
             self.encloses(lo, hi, reference([d], box)); self.assertLess(hi - lo, F(1, 10 ** 45))
             many += O.disk_area_bounds(tuple(map(F, d)), tuple(map(F, box))) is None
         self.assertGreater(many, 50)                                    # positions the a17g2b oracle refuses
+
+    def test_tiny_disk(self):
+        # r = 10^-30: whole, cut in half by an edge, in a corner. The area is far below 10^-45, so only
+        # the relative slack of the comparison can see a disk that went missing.
+        tiny = F(1, 10 ** 60)
+        for d in ((0, 0, tiny), (2, 0, tiny), (-2, 2, tiny), (F(1, 3), -2, tiny / 7)):
+            lo, hi = self.rect(d, BOX); ref = reference([d], BOX)
+            self.encloses(lo, hi, ref); self.assertGreater(lo, 0); self.assertLess(_d(hi - lo), ref * D(10) ** -50)
 
     def test_translation_scale_symmetry_partition(self):
         box = (-F(7, 5), F(2, 3), -F(3, 4), F(5, 4)); a, b = self.rect(UNIT, box); t, s = 10 ** 15, -10 ** 16
@@ -174,11 +190,13 @@ class Overlap(Base):
                  'above and below': ([UNIT, (0, 9, 4), (1, -9, 4)], BOX),
                  'tiny': ([(0, 0, F(1, 10 ** 60)), (0, 0, F(1, 10 ** 61))], BOX), 'far': ([(t, -t, 2), (t + 1, -t, 2)], (t - 1, t + 2, -t - 1, -t + 1)),
                  'huge': ([(0, 0, 10 ** 40), (10 ** 20, 0, 10 ** 40)], (-10 ** 20, 2 * 10 ** 20, -10 ** 20, 10 ** 20)),
-                 'many': ([(F(i % 8, 2) - 2, F(i // 8, 2) - 2, F(1, 5)) for i in range(64)], BOX)}
+                 'many': ([(F(i % 8, 2) - 2, F(i // 8, 2) - 2, F(1, 5)) for i in range(64)], BOX),
+                 'coincident': ([UNIT, (1, 0, 1), UNIT, (1, 0, 1)], (-2, 3, -2, 2)), 'concentric': ([(0, 0, F(9, 4)), UNIT], BOX)}
         for name, (ds, box) in cases.items():
             with self.subTest(name): self.check(ds, box, max_leaves=48)
         for ds, box, area in [([(F(-1, 2), 0, 1), (F(1, 2), 0, 1)], full, F(9, 5)),    # covered only jointly
-                              ([(0, 0, 8)], BOX, 16), ([], BOX, 0), ([(0, 0, 0)], BOX, 0), ([(3, 0, 1), (9, 9, 4)], BOX, 0)]:
+                              ([(0, 0, 8)], BOX, 16), ([], BOX, 0), ([(0, 0, 0)], BOX, 0), ([(3, 0, 1), (9, 9, 4)], BOX, 0),
+                              ([(3, 3, 2), (0, -3, 1)], BOX, 0)]:                   # contact at a corner and at an edge
             for r in self.check(ds, box).values(): self.assertEqual((r['lower'], r['upper']), (area, area))
 
     def test_against_reference(self):
@@ -196,6 +214,15 @@ class Overlap(Base):
             ds = [(F(rng.randint(-8, 8), 8), F(rng.randint(-8, 8), 8), F(rng.randint(3, 60), 13)) for _ in range(rng.randint(1, 4))]
             x = F(rng.randint(-100, 100), 101); r = self.check(ds, (x, x + w, -9, 9), max_leaves=1, bits=32)[False]
             self.assertLess(r['width'], w * len(ds) * F(1, 2 ** 28))
+
+    def test_precision_bits(self):
+        # Over a strip of width 2^-200 the curvature is invisible; the gap is the rounding of the two
+        # roots alone, 2 * 2^-bits of the strip width. So the requested precision is the one used.
+        w = F(1, 2 ** 200); x = F(1, 3)
+        for bits in (32, 64, 128):
+            r = self.check([(0, 0, 2)], (x, x + w, -9, 9), max_leaves=1, bits=bits)[False]
+            self.assertEqual(r['precision_bits'], bits)
+            self.assertLessEqual(r['width'], w * F(2, 2 ** bits)); self.assertGreater(r['width'], w / 2 ** bits)
 
     def test_order_duplicates_translation(self):
         ds = [UNIT, (1, F(1, 2), 1), (F(-1, 2), -1, 1)]; box = (-2, 3, -3, 2); a = self.union(ds, box, max_leaves=64); t = 10 ** 80
@@ -232,12 +259,17 @@ class Overlap(Base):
 
     def test_invariant_guards(self):
         with mock.patch.object(U, '_strip', return_value=(F(2), F(1))): self.refused('OVERLAP_STRIP_INVARIANT', U.enclose, [UNIT], BOX)
+        # the strip bound may not exceed the strip itself (area 16 here); 16 is still accepted
+        with mock.patch.object(U, '_strip', return_value=(F(0), F(17))): self.refused('OVERLAP_STRIP_INVARIANT', U.enclose, [UNIT], BOX, max_leaves=1)
+        with mock.patch.object(U, '_strip', return_value=(F(0), F(16))): self.assertEqual(self.union([UNIT], BOX, max_leaves=1)['upper'], 16)
         real = U._strip
         def worse(ds, a, b, *rest): return real(ds, a, b, *rest) if b - a == 4 else (F(0), (b - a) * 4)
         with mock.patch.object(U, '_strip', worse): self.refused('OVERLAP_REFINEMENT_INVARIANT', U.enclose, [UNIT], (-2, 2, -2, 2))
 
     def test_claims(self):
         r = self.ok(U.claim_enclosure, CLAIM, max_leaves=64); self.encloses(r['lower'], r['upper'], reference([UNIT, (1, 0, 1)], BOX))
+        r = self.ok(U.claim_enclosure, CLAIM, max_leaves=2, target_width=F(1, 10 ** 9), bits=32)   # options reach enclose()
+        self.assertEqual((r['status'], r['leaves'], r['precision_bits']), ('BUDGET_EXHAUSTED', 2, 32))
         c = copy.deepcopy(CLAIM); c['matrix'][0][1] = ['1', '0']; self.assertEqual(U.claim_enclosure(c), {'status': 'NOT_SUPPORTED'})
 
 
@@ -291,13 +323,18 @@ class Refusal(Base):
             self.refused('RATIONAL_RANGE', R.rational, v); self.refused('RATIONAL_RANGE', U.enclose, [(0, 0, 1), (v, 0, 1)], BOX)
 
     def test_shapes(self):
-        for box in ((0, 0, 0, 1), (0, 1, 1, 1), (1, 0, 0, 1), (0, 1, 1, 0), (0, 1, 0), None, '0101'):
+        # exactly list or tuple of the exact length; a subclass can change what len() and iteration report
+        class Tup(tuple): pass
+        class Lst(list): pass
+        for box in ((0, 0, 0, 1), (0, 1, 1, 1), (1, 0, 0, 1), (0, 1, 1, 0), (0, 1, 0), (0, 1, 0, 1, 0), Tup((0, 1, 0, 1)), Lst((0, 1, 0, 1)), None, '0101'):
             self.refused('RECTANGLE_DOMAIN', R.disk_rectangle, UNIT, box); self.refused('RECTANGLE_DOMAIN', U.enclose, [UNIT], box)
-        for d in ((0, 0), None, '001', {0, 1, 2}):
+        for d in ((0, 0), (0, 0, 1, 0), Tup(UNIT), Lst(UNIT), None, '001', {0, 1, 2}):
             self.refused('DISK_SHAPE', R.disk_rectangle, d, BOX); self.refused('DISK_SHAPE', U.enclose, [d], BOX)
         for d in ((0, 0, -1), (0, 0, F(-1, 10 ** 9))): self.refused('DISK_RADIUS', R.disk_rectangle, d, BOX); self.refused('DISK_RADIUS', U.enclose, [d], BOX)
-        for ds in (None, {UNIT}, iter([UNIT]), [(i, 0, 1) for i in range(65)]): self.refused('OVERLAP_DISKS', U.enclose, ds, BOX)
+        for ds in (None, {UNIT}, iter([UNIT]), Tup([UNIT]), Lst([UNIT]), [(i, 0, 1) for i in range(65)]): self.refused('OVERLAP_DISKS', U.enclose, ds, BOX)
         self.ok(U.enclose, [(i, 0, 1) for i in range(64)], BOX, max_leaves=1)
+        for box, d, ds in ((list(BOX), list(UNIT), (UNIT,)), (BOX, UNIT, [list(UNIT)])):         # both plain types pass
+            self.ok(R.disk_rectangle, d, box); self.ok(U.enclose, ds, box, max_leaves=1)
 
     def test_options(self):
         for v in (0, -1, F(-1, 9)): self.refused('OVERLAP_TARGET', U.enclose, [UNIT], BOX, target_width=v)
@@ -327,9 +364,11 @@ class Archive(Base):
             self.encloses(lo, hi, reference([(-1, 0, F(9, 16) + 12)], (-3, 3, -3, 3))); self.assertEqual(hi - lo, F(1, 10 ** 30))
 
     def test_guards(self):
-        with tempfile.TemporaryDirectory() as t:
-            for n in V.SOURCES: (Path(t) / n).write_bytes((ROOT / n).read_bytes() + (b' ' if 'ERRATUM' in n else b''))
-            self.refused('ARCHIVE_DIGEST', V.load, t)
+        for bad in (None, *V.SOURCES):                                  # an exact copy loads; one changed byte in either file does not
+            with tempfile.TemporaryDirectory() as t:
+                for n in V.SOURCES: (Path(t) / n).write_bytes((ROOT / n).read_bytes() + (b' ' if n == bad else b''))
+                if bad is None: self.assertEqual(self.ok(V.load, t), [self.m, self.e])
+                else: self.refused('ARCHIVE_DIGEST', V.load, t)
         e = copy.deepcopy(self.e); e['rows'].pop(); self.refused('ARCHIVE_ROWS', V.evaluate, self.m, e)
         e = copy.deepcopy(self.e); e['rows'].append(e['rows'][0]); self.refused('ARCHIVE_ROWS', V.evaluate, self.m, e)
         self.refused('ARCHIVE_ROWS', V.evaluate, {}, dict(rows=[]))

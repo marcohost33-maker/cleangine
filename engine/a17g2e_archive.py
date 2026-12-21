@@ -10,7 +10,8 @@ more than one edge of the domain. The result here is a pure function of the two 
 
 The frozen files are not edited and no engine run is repeated (docs/ADR-003).
 
-Usage (inside engine/):  python a17g2e_archive.py --out A17g2e_RECTANGLES_A17g2b.json
+Usage (inside engine/):  python a17g2e_archive.py --out NEW_FILE
+The output file must not exist yet; compare it byte for byte with A17g2e_RECTANGLES_A17g2b.json.
 """
 import argparse
 import json
