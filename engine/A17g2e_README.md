@@ -54,7 +54,8 @@ domain one of four, and `enclose` takes a `list` or `tuple` of at most 64 disks;
 Both routes use the same frozen pi and cap enclosures and return identical rationals on these 122 rows; this
 checks the decomposition, not the primitives. In 102 of the 122 rows every disk lies inside the domain, and
 both routes reduce to pi r^2. The file counts these rows as `bounds_confirmed`; read it in this sense. The
-primitives are compared with a separate closed form in `test_a17g2e.py`.
+primitives are compared with a separate closed form in `test_a17g2e.py`, and with the closed form of stage
+A17g2f, which shares no transcendental code with the oracle (69 random geometries, see the audit).
 
 The 126 rows are 30 geometries, not 126 independent confirmations. The four added rows are one
 geometry (`jordan-b16`, epsilon 3/4) with four engine intervals: area in
@@ -91,7 +92,7 @@ result can be wider. `test_support_window` holds one such case (one disk, 7 % wi
 |---|---|
 | `a17g2e_rectangle.py`, `a17g2e_overlap.py` | the two enclosures |
 | `a17g2e_archive.py`, `A17g2e_RECTANGLES_A17g2b.json` | stored rows re-evaluated |
-| `test_a17g2e.py` | 26 tests, with an independent closed-form reference |
+| `test_a17g2e.py` | 27 tests, with an independent closed-form reference and a comparison with stage A17g2f |
 | `A17g2e_AUDIT.md` | checks run, changes made to the first version, limits |
 | `A17g2e_PR_NR.tsv`, `A17g2e_FORMULAS_METHODS.tsv`, `A17g2e_RELEASE_GATES.json` | registers |
 

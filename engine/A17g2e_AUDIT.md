@@ -30,6 +30,12 @@ inputs the results are unchanged (2223 random comparisons, both options, all equ
   concentric (11) disks; the rectangle inside one disk (11) and covered only jointly (8); centres outside
   the domain (162); squared radii from 10^-61 to 10^40 (radii from about 3·10^-31 to 10^20); coordinates
   of 10^80; up to 64 disks.
+- **Stage A17g2f** (another author; on main before this stage): its closed form `fine` shares no pi,
+  arctangent or cap code with the oracle. Against it, 69 random geometries without positive overlap (60
+  single disks in any position, 9 unions): every pair of enclosures intersects, and both together span less
+  than 1.5·10^-55. This checks the frozen primitives in positions beyond the stored rows. Its `slices` is
+  the strip method of CG-F72 in separate code: 40 random unions with overlap, all intersect, 33 of them with
+  identical rationals. That is agreement of two implementations of one method, not a second method.
 - **Rounding direction:** strips of width 2^-40 with 32-bit roots, where a root rounded to the wrong side
   leaves the enclosure.
 - **Wider run outside the repository** with a second program of the same method: 1504 strip enclosures and
@@ -46,7 +52,7 @@ inputs the results are unchanged (2223 random comparisons, both options, all equ
   tolerance of 10^-45.
 - **Equivalent mutations, not counted:** `near * near >= r2` against `>`, `far * far < r2` against `<=`,
   and `h > l`, `h > end` against `>=`. In each case equality contributes a section of length zero.
-- `test_a17g2e` in normal mode and with `-O`: 26 of 26 pass (Python 3.12 and 3.13, Windows; the module needs
+- `test_a17g2e` in normal mode and with `-O`: 27 of 27 pass (Python 3.12 and 3.13, Windows; the module needs
   neither `fcntl` nor the native libraries). **The full suite was not run for this stage on the author's
   machine, because the engine needs Linux.** CI on the pull request is the first full run.
 

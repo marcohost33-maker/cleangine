@@ -273,6 +273,25 @@ class Overlap(Base):
         c = copy.deepcopy(CLAIM); c['matrix'][0][1] = ['1', '0']; self.assertEqual(U.claim_enclosure(c), {'status': 'NOT_SUPPORTED'})
 
 
+class OtherStage(Base):
+    """Stage A17g2f, written by another author: `fine` shares no pi, arctangent or cap code with the oracle,
+    `slices` is the strip method (CG-F72) in separate code. Two valid enclosures of one area intersect."""
+    def test_against_a17g2f(self):
+        import a17g2f_independent as G
+        rng = random.Random(5); separated = 0
+        for k in range(100):
+            q = rng.choice((1, 3, 4, 7)); n = lambda a, b: F(rng.randint(a * q, b * q), q)
+            ds = tuple(sorted({(n(-3, 3), n(-3, 3), F(rng.randint(1, 60), rng.choice((4, 7, 9)))) for _ in range(1 if k < 60 else rng.randint(2, 5))}))
+            x, y = n(-3, 2), n(-3, 2); box = (x, x + n(0, 4) + F(1, q), y, y + n(0, 4) + F(1, q)); f = G.fine(ds, box)
+            if f is not None:                                           # one disk in any position, or disks without overlap
+                b = [self.rect(d, box) for d in ds]; lo, hi = sum(v[0] for v in b), sum(v[1] for v in b); separated += 1
+                self.assertTrue(f[0] <= hi and lo <= f[1]); self.assertLess(max(hi, f[1]) - min(lo, f[0]), F(1, 10 ** 45))
+            if k >= 60:
+                r = self.union(list(ds), box, max_leaves=64, target_width=F(1, 10 ** 6)); s = G.slices(ds, box, 64)
+                self.assertTrue(r['lower'] <= s[1] and s[0] <= r['upper'])
+        self.assertGreater(separated, 60)
+
+
 class Int64(int):
     """An integer that wraps like a fixed-width one and keeps its type inside a Fraction."""
     def _w(v): return Int64((v + 2 ** 63) % 2 ** 64 - 2 ** 63)
