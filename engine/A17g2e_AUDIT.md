@@ -23,18 +23,30 @@ inputs the results are unchanged (2223 random comparisons, both options, all equ
 ## Checks run
 - **Independent reference** in the test module: closed-form integration of the boundary arcs in 90-digit
   decimals, no code shared with the stage or the A17g2b oracle, itself checked against textbook areas.
-  It is accurate, not rigorous, and compared with a tolerance of 10^-45 times the domain area (at least 10^-45). Covered: contact at an
-  edge, at a corner and between disks, coincident, nested and concentric disks, rectangle inside a disk
-  or covered only jointly, centres outside, radii from 10^-30 to 10^20, coordinates of 10^80, 64 disks.
+  It is accurate, not rigorous. A bound may pass it by 10^-45 times the domain area (taken as at least 1),
+  but by no more than 10^-20 of the reference value or 10^-75, whichever is larger, so that a lost tiny
+  disk is seen. The module calls it 312 times; counted per call: contact of a disk with an edge (3), with
+  a corner (4), with another disk from outside (3) and from inside (2); repeated (2), nested (36) and
+  concentric (11) disks; the rectangle inside one disk (11) and covered only jointly (8); centres outside
+  the domain (162); squared radii from 10^-61 to 10^40 (radii from about 3·10^-31 to 10^20); coordinates
+  of 10^80; up to 64 disks.
 - **Rounding direction:** strips of width 2^-40 with 32-bit roots, where a root rounded to the wrong side
   leaves the enclosure.
 - **Wider run outside the repository** with a second program of the same method: 1504 strip enclosures and
   241 disk-rectangle enclosures, 0 violations.
-- **Guard removal:** 83 single mutations (guards removed; comparisons tightened or loosened, reversed or
-  swapped; roots and caps rounded to the wrong side), each caught by an assertion of a named test.
+- **Guard removal:** 122 single mutations, each caught by an assertion of the named test written against
+  it: 83 for guards removed, comparisons tightened or loosened, reversed or swapped, roots and caps rounded
+  to the wrong side; 23 for the canonical-number checks; 16 for tiny disks, the precision used and
+  reported, options passed on, the upper bound of the strip guard, the shape of disks and domain, and
+  each archive digest.
+- **Review mutations:** a list of 32 written by the reviewer, run against the whole module: 28 caught by
+  an assertion, 1 by an error, 3 survive. The three (lower clamp removed, upper clamp removed, axis case
+  narrowed) leave every bound valid and only wider. Before this round 13 of the 32 survived, two of them
+  with wrong bounds: a disk of radius below 10^-15 or 10^-25 dropped to area 0 passed the absolute
+  tolerance of 10^-45.
 - **Equivalent mutations, not counted:** `near * near >= r2` against `>`, `far * far < r2` against `<=`,
   and `h > l`, `h > end` against `>=`. In each case equality contributes a section of length zero.
-- `test_a17g2e` in normal mode and with `-O`: 24 of 24 pass (Python 3.12 and 3.13, Windows; the module needs
+- `test_a17g2e` in normal mode and with `-O`: 26 of 26 pass (Python 3.12 and 3.13, Windows; the module needs
   neither `fcntl` nor the native libraries). **The full suite was not run for this stage on the author's
   machine, because the engine needs Linux.** CI on the pull request is the first full run.
 

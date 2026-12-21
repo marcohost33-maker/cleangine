@@ -91,7 +91,7 @@ result can be wider. `test_support_window` holds one such case (one disk, 7 % wi
 |---|---|
 | `a17g2e_rectangle.py`, `a17g2e_overlap.py` | the two enclosures |
 | `a17g2e_archive.py`, `A17g2e_RECTANGLES_A17g2b.json` | stored rows re-evaluated |
-| `test_a17g2e.py` | 24 tests, with an independent closed-form reference |
+| `test_a17g2e.py` | 26 tests, with an independent closed-form reference |
 | `A17g2e_AUDIT.md` | checks run, changes made to the first version, limits |
 | `A17g2e_PR_NR.tsv`, `A17g2e_FORMULAS_METHODS.tsv`, `A17g2e_RELEASE_GATES.json` | registers |
 
