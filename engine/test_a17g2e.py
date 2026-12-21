@@ -96,8 +96,10 @@ class Base(unittest.TestCase):
             ctx.prec = 90; self.assertLessEqual(_d(lo), ref + TOL * scale); self.assertGreaterEqual(_d(hi), ref - TOL * scale)
 
     def refused(self, reason, f, *args, **kw):
+        """The contract is a refusal with this reason; any other exception is a failure too."""
         try: r = f(*args, **kw)
         except Invalid as e: self.assertEqual(str(e), reason)
+        except Exception as e: self.fail(f'{reason} expected, got {type(e).__name__}: {e}')
         else: self.fail(f'{reason} expected, got {r}')
 
 
@@ -169,6 +171,7 @@ class Overlap(Base):
         cases = {'lens': ([UNIT, (1, 0, 1)], (-2, 3, -2, 2)), 'nested': ([UNIT, (0, 0, F(1, 4)), (F(1, 4), 0, F(1, 4))], BOX),
                  'touching': ([(-1, 0, 1), (1, 0, 1)], BOX), 'inner contact': ([(0, 0, 4), (1, 0, 1)], BOX),
                  'corners': ([(2, 2, 1), (-2, -2, 1), (2, 1, 1)], BOX), 'centres outside': ([(-3, 0, 4), (3, 0, 4)], BOX),
+                 'above and below': ([UNIT, (0, 9, 4), (1, -9, 4)], BOX),
                  'tiny': ([(0, 0, F(1, 10 ** 60)), (0, 0, F(1, 10 ** 61))], BOX), 'far': ([(t, -t, 2), (t + 1, -t, 2)], (t - 1, t + 2, -t - 1, -t + 1)),
                  'huge': ([(0, 0, 10 ** 40), (10 ** 20, 0, 10 ** 40)], (-10 ** 20, 2 * 10 ** 20, -10 ** 20, 10 ** 20)),
                  'many': ([(F(i % 8, 2) - 2, F(i // 8, 2) - 2, F(1, 5)) for i in range(64)], BOX)}
