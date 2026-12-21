@@ -1,0 +1,23 @@
+{
+  "schema": "cg-a17g2f-release-gates-v1",
+  "release": "HOLD",
+  "scoped": "PASS",
+  "inherits": "A17g_RELEASE_GATES.json and the A17g2, A17g2b, A17g2c, A17g2d gate files (unchanged; every gate listed there keeps its state unless named below)",
+  "gates": {
+    "additive_stage_manifest": "PASS_SCOPED",
+    "area_reference_without_shared_transcendental_code": "PASS_SCOPED_122_OF_122_ROWS_MEET_NOT_A_PROOF",
+    "a17g2d_erratum_confirmed_without_oracle": "PASS_SCOPED_122_OF_122",
+    "stored_a17g2b_area_verdicts_pi_free": "PASS_SCOPED_126_OF_126_DECIDED_0_VIOLATED",
+    "rows_without_area_verdict": "PASS_SCOPED_4_OF_4_CONTAINED_CLOSED_FORM_AND_STRIPS",
+    "mutation_sweep": "162_MUTANTS_141_CAUGHT_6_COMMENT_14_EQUIVALENT_1_VALID_VARIANT",
+    "formal_proof_of_oracle_functions": "NOT_RUN",
+    "oracle_for_non_normal_higher_dimension": "OPEN",
+    "lean": "NOT_RUN",
+    "flint": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "legal_production_qualification": "OPEN",
+    "stored_a17g2b_area_verdicts_closed_form": "PASS_SCOPED_126_OF_126_DECIDED_0_VIOLATED",
+    "cross_author_bounds": "PASS_SCOPED_1_GEOMETRY",
+    "closed_form_for_overlapping_disks": "OPEN_SEE_UNPUSHED_A17G2E"
+  }
+}
