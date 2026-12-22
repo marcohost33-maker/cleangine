@@ -1,6 +1,6 @@
 """A17g2g tests: unions of overlapping disks, the cover decision, the lens closed form, the
 pair-witness candidate, and the shipped study files."""
-import json, random, unittest
+import contextlib, io, json, random, sys, tempfile, unittest
 from fractions import Fraction as F
 from math import acos, pi, sqrt
 from pathlib import Path
@@ -289,6 +289,16 @@ class Witness(unittest.TestCase):
         self.assertEqual(U.classify(only, (a, b)), 'INSIDE_JOINT')                           # the subdivision agrees
         self.assertIsNone(U.pair_weights(box('-12/25', '12/25', '-16/25', '17/25'), a, b))
 
+    def test_post_conditions_fail_closed(self):
+        b = box('-1/8', '1/8', 0, '1/4')
+        with patch.object(V, 'check_leaf', lambda *a: 'UNKNOWN'):
+            raises(self, 'UNION_WITNESS_REJECTED', U.pair_witness, self.C, b)
+            w = S.witnesses(self.C, [dict(box=[str(v) for v in b], tag='UNKNOWN')], ['INSIDE_JOINT'])
+            self.assertEqual((w['offered'], w['rejected'], w['returned'], w['recovered_cells'], w['joint_cells']), (1, 1, 0, 0, 1))
+        with patch.object(U, '_apart', lambda a, b: False): raises(self, 'UNION_LENS_GEOMETRY', U.lens, UNIT(0), UNIT(3))
+        with patch.object(U, 'lens', lambda *a, **k: (F(100), F(100))): raises(self, 'UNION_LENS_ORDER', U.lens_union, PAIR, DOM)
+        w = S.witnesses(self.C, [dict(box=[str(v) for v in b], tag='UNKNOWN')], ['CROSSING']); self.assertEqual(len(w['conflicts']), 1)     # a witness against the class is reported
+
     def test_simplest_square(self):
         self.assertEqual(U._simplest_square(F(1, 4), F(4)), 1); self.assertEqual(U._simplest_square(F(2), F(2)), None)
         self.assertEqual(U._simplest_square(F(9, 4), F(9, 4)), F(3, 2)); self.assertEqual(U._simplest_square(F(2), F(3)), F(3, 2))
@@ -367,6 +377,9 @@ class Series(unittest.TestCase):
         dn, up = I._dn, I._up
         def broken(q): return sum(not (I._gregory(x, True, q) <= t[0] and t[1] <= I._gregory(x, False, q)) for x, t in truth.items())
         with patch.object(I, '_dn', up): self.assertTrue(all(broken(q) for q in (2, 4, 6, 8, 12)))          # lower bound rounded up
+        with patch.object(I, '_dn', up): self.assertEqual(I._gregory(F(1, 3), True, 6), F(21, 64))              # the review's witness value
+        self.assertEqual((I.gaussian_identity(), 2 * 5 ** 6 * 13 ** 6), (150837781250, 150837781250))
+        x = F(1, 3); self.assertLess(x - x ** 3 / 3 + x ** 5 / 5, F(21, 64)); self.assertEqual(I._gregory(x, True, 6), F(5, 16))   # an exact upper partial sum refutes it
         with patch.object(I, '_up', dn): self.assertTrue(all(broken(q) for q in (2, 4, 6, 8, 12)))          # upper bound rounded down
 
 
@@ -396,13 +409,170 @@ class Design(unittest.TestCase):
                     certified=dict(INSIDE_JOINT=dict(cells=0)), witness=dict(rejected=0, conflicts=0, returned=2), by_family=dict(diagonal=fam(2), jordan=fam(1, '1/8')))
         ok = S.evaluate(base); self.assertEqual(set(ok.values()), {'NOT_FALSIFIED'}); self.assertEqual(sorted(ok), [h['id'] for h in sorted(S.HYPOTHESES, key=lambda h: h['id'])])
         def flip(hyp, **change): self.assertEqual({k for k, v in S.evaluate(dict(base, **change)).items() if v == 'FALSIFIED'}, {hyp})
-        flip('H1', violations=1); flip('H2', verdicts=dict(strips=dict(VIOLATED=1))); flip('H2', references_consistent=False)
+        flip('H1', violations=1); flip('H2', verdicts=dict(strips=dict(VIOLATED=1), slices=dict(CONTAINED=3))); flip('H2', references_consistent=False)
         flip('H3', certified=dict(INSIDE_JOINT=dict(cells=1))); flip('H4', runs_with_joint_unknown=0)
         flip('H5', witness=dict(rejected=1, conflicts=0, returned=2)); flip('H5', witness=dict(rejected=0, conflicts=1, returned=2))
         flip('H6', by_family=dict(diagonal=fam(2, out='1/4'), jordan=fam(1, '1/8'))); flip('H7', by_family=dict(diagonal=fam(2), jordan=fam(1)))
         self.assertEqual(S.evaluate(dict(base, witness=dict(rejected=0, conflicts=0, returned=0)))['H5'], 'INCONCLUSIVE')
         self.assertEqual(S.evaluate(dict(base, by_family=dict(diagonal=fam(0), jordan=fam(0))))['H6'], 'INCONCLUSIVE')
         self.assertEqual(set(S.evaluate(dict(base, complete=0)).values()), {'INCONCLUSIVE'})
+
+
+class Shipped(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.files = {n: (ROOT / f'A17g2g_{n}.json').read_bytes() for n in ('EXPLORATION', 'PREREGISTRATION', 'HELDOUT')}
+        cls.expl, cls.reg, cls.held = (json.loads(cls.files[n]) for n in ('EXPLORATION', 'PREREGISTRATION', 'HELDOUT'))
+
+    def test_registration_binds_design_code_and_exploration(self):
+        d = S.design(S.HELDOUT); reg, held = self.reg, self.held
+        self.assertEqual((reg['schema'], reg['status'], reg['release']), (S.REGISTRATION, 'REGISTERED_BEFORE_HELDOUT_RUNS', 'HOLD'))
+        self.assertEqual(reg['design_sha256'], sha(canonical(d))); self.assertEqual(reg['design'], json.loads(canonical(d)))
+        self.assertEqual(reg['code_sha256'], S.code()); self.assertEqual(held['code_sha256'], reg['code_sha256'])       # analysis code unchanged since registration
+        self.assertEqual(reg['exploration'], dict(file='A17g2g_EXPLORATION.json', sha256=sha(self.files['EXPLORATION']), models=[m['label'] for m in S.EXPLORATION]))
+        self.assertEqual(held['registration'], dict(file='A17g2g_PREREGISTRATION.json', sha256=sha(self.files['PREREGISTRATION'])))
+        self.assertEqual(S.registered(ROOT / 'A17g2g_PREREGISTRATION.json'), held['registration'])
+        self.assertTrue(self.expl['finished_utc'] <= reg['written_utc'] < held['started_utc'])
+        self.assertEqual([h['id'] for h in reg['hypotheses']], [h['id'] for h in S.HYPOTHESES]); self.assertEqual(reg['hypotheses'], [dict(h) for h in S.HYPOTHESES])
+        self.assertEqual(held['design'], reg['design']); self.assertEqual(sorted(held['hypotheses']), sorted(h['id'] for h in S.HYPOTHESES))
+
+    def test_the_runner_refuses_a_changed_design_or_changed_code(self):
+        path = ROOT / 'A17g2g_PREREGISTRATION.json'
+        with patch.object(S, 'PROFILES', ((1, 33),)): raises(self, 'STUDY_REGISTRATION_DESIGN', S.registered, path)
+        with patch.object(S, 'HELDOUT', S.HELDOUT[:-1]): raises(self, 'STUDY_REGISTRATION_DESIGN', S.registered, path)
+        with patch.object(S, 'SEED', 1): raises(self, 'STUDY_REGISTRATION_DESIGN', S.registered, path)
+        changed = dict(S.code(), **{'a17g2g_union.py': '0' * 64})
+        with patch.object(S, 'code', lambda: changed): raises(self, 'STUDY_REGISTRATION_CODE', S.registered, path)
+        raises(self, 'STUDY_REGISTRATION_DESIGN', S.registered, ROOT / 'A17g2g_EXPLORATION.json')
+        raises(self, 'STUDY_EXPLORATION', S.registration, ROOT / 'A17g2g_HELDOUT.json')
+
+    def test_a_registration_with_a_forged_design_or_digest_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            for change in (dict(design=dict(self.reg['design'], seed=1)), dict(design_sha256='0' * 64), dict(schema='x'), dict(code_sha256={})):
+                f = Path(d) / 'r.json'; f.write_text(json.dumps(dict(self.reg, **change)))
+                raises(self, 'STUDY_REGISTRATION_CODE' if 'code_sha256' in change else 'STUDY_REGISTRATION_DESIGN', S.registered, f)
+            for change in (dict(schema='x'), dict(part='heldout')):
+                f = Path(d) / 'e.json'; f.write_text(json.dumps(dict(self.expl, **change))); raises(self, 'STUDY_EXPLORATION', S.registration, f)
+
+    def test_every_registered_run_is_there_once(self):
+        want = sorted((m['label'], list(d), list(p)) for m in S.HELDOUT for d in m['domains'] for p in S.PROFILES)
+        rows = self.held['rows']; self.assertEqual(sorted((r['model'], r['domain'], [r['epochs'], r['work']]) for r in rows), want)
+        self.assertEqual([r['order'] for r in rows], list(range(42))); self.assertTrue(all(r['status'] == 'COMPLETE' for r in rows))
+        models = {m['label']: m for m in S.HELDOUT}
+        for r in rows: self.assertEqual(r['claim'], S.claim(models[r['model']], r['domain']))                # the engine certified the registered claim
+
+    def test_heldout_summary(self):
+        s = self.held['summary']; self.assertEqual(self.held['status'], 'SINGLE_RUNS_ONE_HOST_REGISTERED')
+        self.assertEqual((s['runs'], s['complete'], s['not_complete'], s['analysis_errors']), (42, 42, [], []))
+        self.assertEqual((s['violations'], s['boundary_contacts'], s['undecided'], s['ideal_incomplete_runs'], s['intervals_recomputed_equal']), (0, 0, 0, 0, True))
+        self.assertEqual(s['certified'], dict(INSIDE_ONE=dict(cells=246, area='17813/256'), INSIDE_JOINT=dict(cells=0, area='0')))
+        self.assertEqual(s['unknown_area_by_class'], dict(CROSSING='70055/256', INSIDE_JOINT='243/64', INSIDE_ONE='175/32', OUTSIDE='59/32', TOUCH='15/4', UNDECIDED='0'))
+        self.assertEqual((s['runs_with_joint_unknown'], s['engine_width_total'], s['ideal_width_total']), (11, '73859/256', '71015/256'))
+        u = s['unknown_area_by_class']; self.assertEqual(F(s['engine_width_total']) - F(s['ideal_width_total']), F(u['INSIDE_JOINT']) + F(u['INSIDE_ONE']) + F(u['OUTSIDE']))
+        d, j = s['by_family']['diagonal'], s['by_family']['jordan']; self.assertEqual((d['complete'], j['complete']), (24, 18))
+        self.assertEqual((d['unknown_area_by_class']['INSIDE_ONE'], d['unknown_area_by_class']['OUTSIDE'], d['unknown_area_by_class']['INSIDE_JOINT']), ('0', '0', '43/64'))
+        self.assertEqual((j['unknown_area_by_class']['INSIDE_ONE'], j['unknown_area_by_class']['OUTSIDE'], j['unknown_area_by_class']['INSIDE_JOINT']), ('175/32', '59/32', '25/8'))
+        self.assertEqual(s['witness'], dict(offered=285, returned=15, rejected=0, conflicts=0, joint_cells=15, joint_area='43/64', recovered_cells=15, recovered_area='43/64'))
+        self.assertEqual(s['verdicts'], dict(closed_oracle=dict(CONTAINED=21, NOT_SUPPORTED=21), closed_independent=dict(CONTAINED=21, NOT_SUPPORTED=21), strips=dict(CONTAINED=42), slices=dict(CONTAINED=42)))
+        self.assertEqual((s['references'], s['references_consistent'], s['references_overlapping'], s['closed_form_available']), (14, True, 14, 7))
+        self.assertEqual(set(self.held['hypotheses'].values()), {'NOT_FALSIFIED'})
+
+    def test_rows_summary_and_verdicts_follow_from_the_stored_cells(self):
+        """Nothing in the analysis needs the engine again: audit, verdicts, witnesses, summary and
+        hypothesis verdicts are recomputed from the stored claims, cells and references."""
+        for name in ('held', 'expl'):
+            x = getattr(self, name); refs = x['references']
+            for r in x['rows']:
+                self.assertEqual(U.audit(r['claim'], r['cells']), r['audit'], (r['model'], r['order'])); lo, hi = map(F, r['interval']); ref = refs[r['reference']]
+                self.assertEqual(r['verdicts'], {k: I.verdict(None if ref[k] is None else tuple(map(F, ref[k])), lo, hi) for k in S.REFERENCES})
+                self.assertEqual(S.witnesses(r['claim'], r['cells'], r['audit']['classes']), r['witness'])
+                self.assertEqual(len(r['cells']), r['leaves']); self.assertEqual(ref['disks'], r['audit']['disks'])
+            self.assertEqual(S.summary(x['rows'], refs), x['summary'])
+        self.assertEqual(S.evaluate(self.held['summary']), self.held['hypotheses']); self.assertIsNone(self.expl['hypotheses'])
+        self.assertEqual((self.expl['status'], self.expl['registration'], self.expl['summary']['runs'], self.expl['summary']['violations']), ('SINGLE_RUNS_ONE_HOST_EXPLORATION_NOT_EVIDENCE', None, 21, 0))
+
+    def test_every_witness_leaf_passes_the_delivered_leaf_check(self):
+        n = 0
+        for r in self.held['rows']:
+            if r['witness'] is None: continue
+            q = parse(r['claim'])
+            for w in r['witness']['leaves']:
+                b = tuple(F(v) for v in r['cells'][w['index']]['box']); n += 1
+                self.assertEqual(V.check_leaf(q, b, w['leaf']), 'INSIDE'); self.assertEqual(V.policy_tag(q, b), 'UNKNOWN'); self.assertEqual(r['cells'][w['index']]['tag'], 'UNKNOWN')
+                self.assertEqual(r['audit']['classes'][w['index']], 'INSIDE_JOINT'); self.assertTrue(all(x != '0' for x, _ in (w['leaf']['witness'][i] for i in w['pair'])))
+        self.assertEqual(n, 15)
+
+    def test_stored_references(self):
+        refs = self.held['references']; self.assertEqual(len(refs), 14)
+        for k, v in refs.items():
+            have = [tuple(map(F, v[n])) for n in S.REFERENCES if v[n] is not None]; self.assertTrue(all(meets(a, b) for a in have for b in have), k)
+            self.assertEqual(v['strips_status'], 'TARGET_REACHED'); self.assertTrue(F(v['strips'][1]) - F(v['strips'][0]) <= S.STRIP_TARGET)
+            if v['closed_oracle'] is not None: self.assertTrue(all(F(v[n][1]) - F(v[n][0]) < F(1, 1 << 150) for n in ('closed_oracle', 'closed_independent')))
+        m = S.HELDOUT[1]; c = S.claim(m, m['domains'][1]); self.assertEqual(S.reference(c), refs[m['label'] + '|' + ','.join(m['domains'][1])])    # one recomputed in full
+        m = S.HELDOUT[2]; k = m['label'] + '|' + ','.join(m['domains'][1]); self.assertEqual(S.reference(S.claim(m, m['domains'][1])), refs[k])
+        self.assertEqual((refs[k]['strips'], refs[k]['slices'], refs[k]['consistent']), (['1', '1'], ['1', '1'], True))          # enclosures of width 0 that touch do meet
+        m = S.HELDOUT[3]; c = S.claim(m, m['domains'][0]); k = m['label'] + '|' + ','.join(m['domains'][0])
+        self.assertEqual({n: S.pair(U.lens_union(U.disks(c), parse(c).domain, n.split('_')[1])) for n in ('closed_oracle', 'closed_independent')}, {n: refs[k][n] for n in ('closed_oracle', 'closed_independent')})
+
+    def test_summary_counts_only_analysed_runs_and_needs_every_flag(self):
+        rows = [dict(r) for r in self.held['rows'][:6]]; refs = dict(self.held['references']); base = S.summary(rows, refs)
+        self.assertEqual((base['runs'], base['complete'], base['intervals_recomputed_equal'], base['references_consistent']), (6, 6, True, True))
+        one = [dict(rows[0], interval_recomputed_equal=False)] + rows[1:]; self.assertFalse(S.summary(one, refs)['intervals_recomputed_equal'])
+        k = next(iter(refs)); self.assertFalse(S.summary(rows, dict(refs, **{k: dict(refs[k], consistent=False)}))['references_consistent'])
+        failed = dict(model='m', domain=['0', '1', '0', '1'], epochs=1, work=33, status='COMPLETE', analysis_error='Invalid:X')
+        stopped = dict(model='m', domain=['0', '1', '0', '1'], epochs=1, work=33, status='INVALID:X')
+        s = S.summary(rows + [failed, stopped], refs); self.assertEqual((s['runs'], s['complete'], len(s['analysis_errors']), len(s['not_complete'])), (8, 6, 1, 1))
+        self.assertEqual(s['unknown_area_by_class'], base['unknown_area_by_class'])
+
+
+class Runner(unittest.TestCase):
+    """One real engine run through the study path; it reproduces the stored exploration row."""
+    MODEL = dict(S.EXPLORATION[0], domains=S.EXPLORATION[0]['domains'][2:3])
+
+    def stored(self):
+        x = json.loads((ROOT / 'A17g2g_EXPLORATION.json').read_text())
+        return x, next(r for r in x['rows'] if r['model'] == self.MODEL['label'] and r['domain'] == list(self.MODEL['domains'][0]) and (r['epochs'], r['work']) == (1, 33))
+
+    def test_series_reproduces_the_stored_row(self):
+        x, old = self.stored(); lines = []
+        with patch.object(S, 'PROFILES', ((1, 33),)): rows, refs = S.series((self.MODEL,), lines.append)
+        self.assertEqual((len(rows), len(refs), len(lines)), (1, 1, 1)); new = rows[0]; self.assertIn('joint_unknown=1/16', lines[0])
+        for k in ('status', 'claim', 'interval', 'leaves', 'cells', 'cells_sha256', 'audit', 'verdicts', 'witness', 'interval_recomputed_equal', 'reference', 'domain', 'model'):
+            self.assertEqual(new[k], old[k], k)
+        self.assertEqual(refs[new['reference']], x['references'][old['reference']]); self.assertEqual(new['order'], 0)
+        self.assertEqual(new['witness']['recovered_area'], '1/16'); self.assertNotIn('analysis_error', new)
+
+    def test_a_failing_analysis_keeps_the_engine_result(self):
+        def boom(*a): raise Invalid('BOOM')
+        with patch.object(S, 'PROFILES', ((1, 33),)), patch.object(U, 'audit', boom): rows, refs = S.series((self.MODEL,), lambda s: None)
+        r = rows[0]; self.assertEqual((r['status'], r['analysis_error']), ('COMPLETE', 'Invalid:BOOM')); self.assertTrue(r['cells'] and 'audit' not in r and 'witness' not in r)
+        s = S.summary(rows, refs); self.assertEqual((s['runs'], s['complete'], len(s['analysis_errors'])), (1, 0, 1)); self.assertEqual(set(S.evaluate(s).values()), {'INCONCLUSIVE'})
+
+    def test_reference_reports_enclosures_that_do_not_meet(self):
+        c = S.claim(self.MODEL, self.MODEL['domains'][0]); self.assertTrue(S.reference(c)['consistent'])
+        with patch.object(I, 'slices', lambda ds, dom: (F(5), F(6), 1)): self.assertFalse(S.reference(c)['consistent'])
+        with patch.object(U, 'disks', lambda c: None): raises(self, 'STUDY_MODEL', S.reference, c)
+
+    def main(self, *argv):
+        with patch.object(sys, 'argv', ['a17g2g_study.py', *map(str, argv)]), contextlib.redirect_stdout(io.StringIO()): S.main()
+
+    def test_main_writes_new_files_only_and_checks_the_registration_first(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(S, 'PROFILES', ((1, 33),)), patch.object(S, 'EXPLORATION', (self.MODEL,)):
+            out = Path(d) / 'e.json'; self.main('--part', 'exploration', '--out', out); x = json.loads(out.read_text())
+            self.assertEqual((x['schema'], x['part'], x['status'], x['registration'], x['hypotheses'], x['summary']['runs']), (S.SCHEMA, 'exploration', 'SINGLE_RUNS_ONE_HOST_EXPLORATION_NOT_EVIDENCE', None, None, 1))
+            self.assertEqual(x['code_sha256'], S.code()); self.assertEqual(out.read_text(), json.dumps(x, indent=1, sort_keys=True) + '\n')
+            with self.assertRaises(FileExistsError): self.main('--part', 'exploration', '--out', out)
+            reg = Path(d) / 'r.json'; self.main('--part', 'preregister', '--out', reg, '--exploration', out); r = json.loads(reg.read_text())
+            self.assertEqual((r['schema'], r['exploration']['sha256'], r['code_sha256']), (S.REGISTRATION, sha(out.read_bytes()), S.code()))
+            held = Path(d) / 'h.json'                                                            # the design was patched after r.json: profiles differ from the code only inside this block
+            raises(self, 'STUDY_REGISTRATION', self.main, '--part', 'heldout', '--out', held); raises(self, 'STUDY_EXPLORATION', self.main, '--part', 'preregister', '--out', held)
+            with patch.object(S, 'PROFILES', ((1, 17),)): raises(self, 'STUDY_REGISTRATION_DESIGN', self.main, '--part', 'heldout', '--out', held, '--registration', reg)
+            self.assertFalse(held.exists())                                                      # refused before the output file is created
+            with patch.object(S, 'HELDOUT', (self.MODEL,)):
+                reg2 = Path(d) / 'r2.json'; self.main('--part', 'preregister', '--out', reg2, '--exploration', out)
+                self.main('--part', 'heldout', '--out', held, '--registration', reg2); h = json.loads(held.read_text())
+            self.assertEqual((h['part'], h['status'], h['registration'], h['summary']['runs']), ('heldout', 'SINGLE_RUNS_ONE_HOST_REGISTERED', dict(file='r2.json', sha256=sha(reg2.read_bytes())), 1))
+            self.assertEqual(h['hypotheses'], S.evaluate(h['summary'])); self.assertEqual(h['hypotheses']['H4'], 'NOT_FALSIFIED')
 
 
 if __name__ == '__main__':
