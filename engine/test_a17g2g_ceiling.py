@@ -2,6 +2,7 @@
 import contextlib, io, json, random, sys, tempfile, unittest
 from collections import Counter
 from fractions import Fraction as F
+from math import sqrt
 from pathlib import Path
 from unittest.mock import patch
 import a17g2g_ceiling as C
@@ -25,6 +26,9 @@ def norms(m, v, z):
         for (a, b), (c, d) in zip(row, v): x -= F(a) * c - F(b) * d; y -= F(a) * d + F(b) * c
         w.append(x * x + y * y)
     return sum(w), sum(a * a + b * b for a, b in v)
+
+
+def diag3(*c): return S.matrix(tuple(('D', x, y) for x, y in c))
 
 
 def vector(g, n): return [(F(g.randint(-9, 9), 4), F(g.randint(-9, 9), 4)) for _ in range(n - 1)] + [(F(1), F(0))]
@@ -94,6 +98,26 @@ class Decision(unittest.TestCase):
         b = box('-7/4', '-1/4', '-3/4', '3/4')                                                           # in one Jordan disk of radius 3/2, half-diagonal > eps
         self.assertEqual(U.classify(b, U.disks(jordan)), 'INSIDE_ONE'); self.assertEqual(self.check(jordan, b), 'NONE')
 
+    def test_where_eigenvalues_meet(self):
+        """Common point of three circles, and ridges of two disks at the edge of the box."""
+        three = claim(diag3(('-9/10', '0'), ('9/20', '39/50'), ('9/20', '-39/50'))); b = box('-3/10', '3/10', '-3/10', '3/10')
+        with patch.object(C, '_cluster', lambda *a: None): self.assertEqual(self.check(three, b), 'UNDECIDED')
+        self.assertEqual(self.check(three, b), 'VECTOR')
+        for m, b in ((diag3(('-1', '13/20'), ('13/20', '-1/5'), ('-19/20', '1/5')), box('-3/10', '1/2', '-2/5', '2/5')),
+                     (diag3(('-19/20', '-9/20'), ('3/10', '1'), ('11/20', '2/5')), box('-9/20', '1/20', '-1/20', '9/20'))): self.assertEqual(self.check(claim(m), b), 'VECTOR')
+
+    def test_the_scale_of_the_problem_does_not_matter(self):
+        for b in (box('0', '1/4', '0', '1/4'), box('-1', '-3/4', '1/2', '1'), box('-3/4', '1/4', '-1', '0'), box('1', '2', '1', '2')):
+            seen = {self.check(claim([[[str(F(v) * k) for v in z] for z in r] for r in DENSE], str(k), [str(4 * k * i) for i in (-1, 1, -1, 1)]), tuple(v * k for v in b)) for k in (F(1), F(1, 10 ** 8), F(10 ** 6))}
+            self.assertEqual(len(seen), 1); self.assertNotIn('UNDECIDED', seen)
+
+    def test_cluster(self):
+        far = ([0.0, 1.0], [[1, 0], [0, 1]]); self.assertIsNone(C._cluster(far, None)); self.assertIsNone(C._cluster(([0.0, 2e-4, 1.0], [[1, 0, 0], [0, 1, 0], [0, 0, 1]]), None))
+        want = [0.6, 0.48j, -0.64]; e = [0.0, 1e-5, 1e-5], [[1, 0, 0], [0, 1, 0], [0, 0, 1]]                  # largest value 1e-5: only the first is in the cluster
+        self.assertIsNone(C._cluster(e, None)); e = [0.0, 1e-5, 2e-5, 1.0], [[float(i == j) for j in range(4)] for i in range(4)]
+        def f(v): t = sqrt(sum(abs(x) ** 2 for x in v)); return 1 + 1 - abs(sum(complex(a).conjugate() * b for a, b in zip(want + [0], v))) / t
+        v = C._cluster(e, f); self.assertLess(f(v), 1 + 1e-6); self.assertEqual(v[3], 0)
+
     def test_random_sums_against_the_reference(self):
         g = random.Random(5); seen = Counter()
         for _ in range(12):
@@ -153,7 +177,7 @@ class Shipped(unittest.TestCase):
 
     def test_summary_and_binding(self):
         x = self.x; self.assertEqual((x['schema'], x['status'], x['release'], x['heldout_sha256']), (C.SCHEMA, 'POST_HOC_EXPLANATION_NOT_A_REGISTERED_RESULT', 'HOLD', sha(self.raw)))
-        self.assertEqual((x['runs'], x['distinct_partitions'], len(x['cells'])), (42, 33, 30)); self.assertEqual(x['summary'], C.summary(x['cells']))
+        self.assertEqual((x['runs'], x['skipped_runs'], x['distinct_partitions'], len(x['cells'])), (42, 0, 33, 30)); self.assertEqual(x['summary'], C.summary(x['cells']))
         n = Counter((c['oracle'], c.get('answer'), c.get('centre')) for c in x['cells'])
         self.assertEqual(n, {('INSIDE_ONE', 'VECTOR', 'EIGENVECTOR'): 11, ('INSIDE_JOINT', 'VECTOR', 'MIXTURE'): 11, ('INSIDE_JOINT', 'VECTOR', None): 4, ('OUTSIDE', None, None): 4})
         self.assertEqual([c['pieces'] for c in x['cells'] if c['oracle'] == 'OUTSIDE'], [['OUTSIDE', 2]] * 4)
@@ -176,6 +200,15 @@ class Shipped(unittest.TestCase):
         with patch.object(C, 'decide', lambda c, b: ('NONE', (F(1), F(2)))): c = [c for c in C.analyse(self.held['rows'][:1]) if c['oracle'] != 'OUTSIDE']
         for r in c: self.assertEqual((r['answer'], r['point'], 'leaf' in r), ('NONE', ['1', '2'], False))
         self.assertTrue(c)
+
+    def test_runs_without_an_analysis_are_skipped_and_counted(self):
+        good = self.held['rows'][:2]; bare = dict(model='m', domain=['0', '1', '0', '1'], epochs=1, work=33)
+        bad = [dict(bare, status='INVALID:X'), dict(bare, status='COMPLETE', cells=good[0]['cells'], analysis_error='Invalid:X')]
+        self.assertEqual(C.distinct(bad + good), C.distinct(good)); self.assertEqual(C.analyse(bad), [])
+        with tempfile.TemporaryDirectory() as d:
+            h, out = Path(d) / 'h.json', Path(d) / 'o.json'; h.write_text(json.dumps(dict(self.held, rows=bad + good[:1])))
+            with patch.object(sys, 'argv', ['x', '--heldout', str(h), '--out', str(out)]), patch.object(C, 'MATRICES', 1), contextlib.redirect_stdout(io.StringIO()): C.main()
+            x = json.loads(out.read_text()); self.assertEqual((x['runs'], x['skipped_runs'], x['distinct_partitions']), (3, 2, 1))
 
     def test_main(self):
         with tempfile.TemporaryDirectory() as d:

@@ -67,8 +67,27 @@ evidence. What protects its answers:
 - CG-F89 and the corner identity of CG-F90 are tested as exact rational identities with code that
   does not use the engine;
 - against the union reference and the delivered classifier, 4 380 random boxes on direct sums and
-  792 on dense matrices gave no contradiction and no undecided case (ad hoc sweep; a smaller sweep
-  is in the tests, a seeded one with 480 boxes is stored).
+  792 on dense matrices gave no contradiction (ad hoc sweep before the last search step was added;
+  a smaller sweep is in the tests, a seeded one with 480 boxes is stored).
+
+A code review of the pull request found three defects in this module. None changed a stored answer:
+the result file was regenerated and differs only by the new field `skipped_runs`.
+
+- UNDECIDED where three eigenvalues meet, for example three disks with a common point, because only
+  two eigenvectors were mixed. The span of all nearly lowest eigenvectors is searched now. A sweep
+  aimed at such boxes then still left 11 of 2 185 open (weights too coarse, axis-parallel steps stuck
+  at kinks); random directions closed them: 0 of 3 126.
+- Absolute thresholds in the eigenvalue routine made small problems undecidable (scale 1e-8). They
+  are relative now; scales 1e-8, 1 and 1e6 give the same answers.
+- Held-out files with incomplete or unanalysed runs made the script fail. Such runs are skipped and
+  counted.
+
+The review also found that `a17g2g_study.py` would lose finished runs if a reference computation
+failed late in a series. That file is part of the registration and is not changed (NR13).
+
+CodeQL reports the file mode 0o644 of the study output (`a17g2g_study.py`, line 269). This is the
+alert that ADR-003 already classifies for A17g2b and A17g2c (public, non-secret output, opened with
+`O_EXCL`): dismissed there with that reason, and the alert itself is an owner action.
 
 The completeness statement for n >= 3 rests on the convexity of the joint numerical range of three
 Hermitian matrices, credited to Au-Yeung and Poon (1979). It was seen in search excerpts of later
@@ -133,11 +152,12 @@ against the bytes.
 | The identity of CG-F81 is due to Størmer (1896) | Web search, 2026-12-22 | **Secondary evidence only.** A later review of 2026-12-22 reports an encyclopedia entry under his name with the coefficients 6, 2, 1; the page and the original were not reachable from here. The register keeps the identity with its proof and without a name. |
 | (8+i)^6 (57+i)^2 (239+i) = 2 * 5^9 * 13^5 * (1+i) (factorization quoted in working notes; corrected by the review of 2026-12-22) | Integer arithmetic; search of the repository | The correct factor is 150837781250 = 2 * 5^6 * 13^6. The wrong factorization never was in this repository; `gaussian_identity` returns the product itself. A test asserts it. |
 
-`a17g2g_ceiling.py`: 130 mutants, 122 caught, 8 survived: 3 in docstrings, 5
-equivalent or within floating-point tolerance (two convergence thresholds, a tie in the golden
-section, the sign convention of a rotation at 0, the order of two opposite phases). A first run left
-16; the other 8 were gaps in the tests (centre of the cell, limit boundary, labels, mixed argument
-types, last mixture) and are closed. Guard removal: 3 of 3 detected.
+`a17g2g_ceiling.py` (guard removal included): 164 mutants, 142 caught, 22 survived. 12 are in
+docstrings. 10 change nothing an answer depends on: convergence thresholds and ties (6), the sign
+convention of a rotation at 0 (1), surplus start weights that are ignored (1), and the length or
+sign of random steps (2). The first sweep had left 8 real gaps in the tests (centre of the cell,
+limit boundary, labels, mixed argument types, last mixture), which are closed. A later sweep showed
+that a start grid in the cluster search had no effect on any answer; it was removed.
 
 ## Limits
 

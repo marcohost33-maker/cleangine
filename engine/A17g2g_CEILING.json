@@ -1136,6 +1136,7 @@
  "release": "HOLD",
  "runs": 42,
  "schema": "cg-a17g2g-ceiling-v1",
+ "skipped_runs": 0,
  "status": "POST_HOC_EXPLANATION_NOT_A_REGISTERED_RESULT",
  "summary": {
   "H1 thin pair diag(0, 7/4)": {

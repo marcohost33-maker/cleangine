@@ -27,8 +27,9 @@ unions; they say nothing about single cells.
 | `pair_witness` | a rational vector on two eigenvectors of a diagonal matrix that certifies a box INSIDE (CG-F88), a candidate certificate | four linear inequalities in one weight; the leaf is checked by `cg_verify.check_leaf` |
 
 `a17g2g_ceiling.py`, added **after** the held-out runs were analysed (post-hoc, no engine run, no
-registered hypothesis): for any matrix and any box it decides whether some vector certifies the box
-INSIDE, with an exact witness for yes and for no (CG-F89, CG-F90, CG-M68).
+registered hypothesis): for any matrix and any box it searches for a vector that certifies the box
+INSIDE or for a point that proves there is none. Either answer carries an exact witness; if the
+search finds neither it says UNDECIDED (CG-F89, CG-F90, CG-M68).
 
 `a17g2g_study.py` runs the engine through the delivered path on such models and applies all of
 the above to every run.
@@ -165,6 +166,9 @@ reference.
   partition could do better or worse; the search is not examined here.
 - TOUCH cells (15/4 of the UNKNOWN area) contribute no area to the union, but no certificate can
   call them OUTSIDE, because the closed pseudospectrum meets them. They are not counted as slack.
+- `a17g2g_study.py` keeps results in memory until a series ends, and an error in a reference
+  computation would end the series and lose them. That did not happen in the stored runs, and the
+  file stays as it is because its digest is registered. A new study needs a new runner (NR13).
 - The converse of CG-F90 (no obstruction means a vector exists) is cited, not proved here. No
   stored answer depends on it: each carries its own vector or point.
 - Single runs on one host (Linux x86-64, Python 3.13.18, 4 CPUs). Seven models, dimension 2 to
@@ -179,7 +183,7 @@ reference.
 ```
 cd engine
 python -B -m unittest test_a17g2g           # 54 tests; recomputes every audit, verdict and witness from the stored cells
-python -B -m unittest test_a17g2g_ceiling   # 18 tests; distinct counts, exact check of every stored vector
+python -B -m unittest test_a17g2g_ceiling   # 22 tests; distinct counts, exact check of every stored vector
 python a17g2g_ceiling.py --heldout A17g2g_HELDOUT.json --out /tmp/ceiling.json   # about one minute
 python a17g2g_study.py --part heldout --out /tmp/again.json --registration A17g2g_PREREGISTRATION.json
 ```
@@ -194,7 +198,7 @@ deterministic; timing and measurement snapshots differ.
 | `a17g2g_union.py` | the reference and the witness candidate |
 | `a17g2g_study.py` | runner, design, hypotheses, decision rules |
 | `test_a17g2g.py` | 54 tests |
-| `a17g2g_ceiling.py`, `test_a17g2g_ceiling.py` | post-hoc: does any vector certify a box; distinct partitions; 18 tests |
+| `a17g2g_ceiling.py`, `test_a17g2g_ceiling.py` | post-hoc: does any vector certify a box; distinct partitions; 22 tests |
 | `A17g2g_EXPLORATION.json` | 21 exploration runs with cells (not evidence) |
 | `A17g2g_PREREGISTRATION.json` | design, hypotheses, code digests, pushed before the held-out runs |
 | `A17g2g_HELDOUT.json` | 42 registered runs with cells, references, audits, witnesses |

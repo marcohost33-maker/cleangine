@@ -1,8 +1,8 @@
 """A17g2g, post-hoc addition: what a VECTOR certificate can reach, cell by cell.
 
 Written after the held-out runs were analysed. It needs no engine run and tests no registered
-hypothesis; it explains the slack those runs left. For one box it decides whether ANY vector
-certifies the box INSIDE, with an exact witness for either answer:
+hypothesis; it explains the slack those runs left. For one box it asks whether ANY vector
+certifies the box INSIDE and gives an exact witness with either answer (or UNDECIDED):
 
   VECTOR  a rational vector, accepted by cg_verify.check_leaf
   NONE    a rational point p of the box at which cg_verify.point_pd proves that no vector exists
@@ -74,12 +74,13 @@ def certifies(q, box, v):
 def _eigen(h):
     """Eigenvalues ascending and vectors of a small Hermitian matrix, cyclic complex Jacobi."""
     n = len(h); a = [r[:] for r in h]; u = [[complex(i == j) for j in range(n)] for i in range(n)]
+    size = sqrt(sum(abs(x) ** 2 for r in a for x in r))                      # thresholds relative to the matrix
     for _ in range(30):
-        if sum(abs(a[i][j]) ** 2 for i in range(n) for j in range(i)) < 1e-30: break
+        if sqrt(sum(abs(a[i][j]) ** 2 for i in range(n) for j in range(i))) <= 1e-15 * size: break
         for i in range(n):
             for j in range(i + 1, n):
                 m = abs(a[i][j])
-                if m < 1e-18: continue
+                if m <= 1e-18 * size: continue
                 f = a[i][j] / m; k = (a[j][j].real - a[i][i].real) / (2 * m)
                 t = (1 if k >= 0 else -1) / (abs(k) + sqrt(k * k + 1)); c = 1 / sqrt(t * t + 1); s = t * c
                 for r in (a, u):
@@ -119,6 +120,23 @@ def _mixtures(e, steps=16):
         for f in phases: yield [c * x + s * f * y for x, y in zip(e[0], e[1])]
 
 
+def _cluster(e, worst, tol=1e-4):
+    """The best vector of the span of all eigenvectors whose value is within tol of the lowest (relative
+    to the largest): steps in random directions with a fixed seed, because the worst corner has kinks
+    at which steps along the axes get stuck. Needed where eigenvalues meet, for example at the common
+    point of three circles."""
+    top = [v for l, v in zip(*e) if l - e[0][0] <= tol * abs(e[0][-1])]; k = len(top)
+    if k < 2: return None
+    g = random.Random(0)
+    mix = lambda w: [sum(c * v[i] for c, v in zip(w, top)) for i in range(len(top[0]))]; f = lambda w: worst(mix(w))
+    w = [1.0] + [0.0] * (k - 1); best = f(w); step = 0.5
+    while step > 1e-7:
+        new = min(([x + step * complex(g.gauss(0, 1), g.gauss(0, 1)) for x in w] for _ in range(8 * k)), key=f)
+        if f(new) < best * (1 - 1e-12): w, best = new, f(new)
+        else: step /= 2
+    return mix(w)
+
+
 def _rationals(v):
     m = max(v, key=abs); w = [x / m for x in v]
     for d in DENOMINATORS: yield [(F(x.real).limit_denominator(d), F(x.imag).limit_denominator(d)) for x in w]
@@ -138,7 +156,9 @@ def decide(claim, box):
     for d in DENOMINATORS[4:]:
         p = tuple(min(max(F(t).limit_denominator(d), lo), hi) for t, lo, hi in ((x, box[0], box[1]), (y, box[2], box[3])))
         if excludes(q, box, p): return 'NONE', p
-    leaf = _first(q, box, min(_mixtures(at(x, y)[1]), key=worst))
+    e = at(x, y); leaf = _first(q, box, min(_mixtures(e[1]), key=worst))
+    if leaf is None:
+        v = _cluster(e, worst); leaf = None if v is None else _first(q, box, v)
     return ('UNDECIDED', None) if leaf is None else ('VECTOR', leaf)
 
 
@@ -168,10 +188,14 @@ def pieces(claim, box, limit=PIECES):
 
 # ---- application to the stored held-out partitions ------------------------------------------
 
+def analysed(rows): return [r for r in rows if r['status'] == 'COMPLETE' and 'analysis_error' not in r]
+
+
 def distinct(rows):
-    """One row per (model, domain, partition): a larger profile often returns the same cells."""
+    """One row per (model, domain, partition) of the analysed runs: a larger profile often returns the
+    same cells. Runs that did not complete or were not analysed carry no cells to count."""
     seen = {}
-    for r in rows: seen.setdefault((r['model'], tuple(r['domain']), sha(canonical(r['cells']))), r)
+    for r in analysed(rows): seen.setdefault((r['model'], tuple(r['domain']), sha(canonical(r['cells']))), r)
     return list(seen.values())
 
 
@@ -219,7 +243,7 @@ def main():
     a.add_argument('--heldout', type=Path, required=True); a.add_argument('--out', type=Path, required=True); a = a.parse_args()
     raw = a.heldout.read_bytes(); x = json.loads(raw); need(x['part'] == 'heldout', 'CEILING_INPUT'); cells = analyse(x['rows'])
     r = dict(schema=SCHEMA, status='POST_HOC_EXPLANATION_NOT_A_REGISTERED_RESULT', release='HOLD', heldout_sha256=sha(raw),
-             runs=len(x['rows']), distinct_partitions=len(distinct(x['rows'])), cells=cells, summary=summary(cells), dense=dense(SEED, MATRICES))
+             runs=len(x['rows']), skipped_runs=len(x['rows']) - len(analysed(x['rows'])), distinct_partitions=len(distinct(x['rows'])), cells=cells, summary=summary(cells), dense=dense(SEED, MATRICES))
     with a.out.open('x') as f: f.write(json.dumps(r, indent=1, sort_keys=True) + '\n')
     print(json.dumps(r['summary'], indent=1))
 
