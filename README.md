@@ -100,6 +100,17 @@ also lies inside bounds computed by another reviewer with a third method. This i
 implementations, not a proof ([`engine/A17g2f_AUDIT.md`](engine/A17g2f_AUDIT.md)); it closes no gate
 above.
 
+**Stage A17g2g** (analysis only, additive, [`engine/A17g2g_README.md`](engine/A17g2g_README.md)) runs the
+engine on matrices whose disks overlap, the case the A17g2b oracle could not decide cell by cell. An exact
+reference decides whether a cell lies in the union of the disks. Seven models with a pre-registration pushed
+before the held-out runs: 42 runs (33 distinct partitions), 0 certified cells contradict the reference, and
+every engine interval contains the independently enclosed area. A corrected evaluation, in which a missing
+or broken run can never help a hypothesis, gives the same seven verdicts. For the first time cells were found that the
+engine leaves `UNKNOWN` although they are decidable: 3.8 % of the interval width. A later, post-hoc analysis
+shows that every such cell inside the set has a certificate of the existing vector type; only the choice of
+the vector is weak. Using better vectors is a proposal
+([`docs/ADR-005`](docs/ADR-005_vector-choice-in-a-second-classifier.md)); the stage closes no gate above.
+
 ## Quickstart
 
 Linux x86-64 (the native libraries are ELF x86-64 and the audit worker reads `/proc`), Python 3.12+, no third-party packages:
@@ -133,6 +144,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g2c, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 29 modules, 569 tests, 561 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2d, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 30 modules, 610 tests, 602 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2f, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 31 modules, 661 tests, 653 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2g, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 35 modules, 785 tests, 777 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -168,6 +180,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A17g2d_SHA256SUMS  manifest of the additive stage A17g2d
   A17g2e_SHA256SUMS  manifest of the additive stage A17g2e
   A17g2f_SHA256SUMS  manifest of the additive stage A17g2f
+  A17g2g_SHA256SUMS  manifest of the additive stage A17g2g
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
@@ -176,6 +189,7 @@ docs/ADR-001_...     why the delivery is kept byte-identical
 docs/ADR-002_...     how a later stage adds files: its own pinned manifest
 docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
 docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
+docs/ADR-005_...     proposed: better vectors in a second classifier version
 docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
 ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifests.sha256,
@@ -202,6 +216,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2d | calibrated cost model (leave-one-family-out envelope), second pre-registered test on unseen families, erratum for the A17g2b area bounds (analysis only) |
 | A17g2e | rational area bounds for clipped and overlapping disks, remaining A17g2b area rows (analysis only) |
 | A17g2f | area reference without shared transcendental code (second pi identity, exact alternating series, disk-in-rectangle closed form, pi-free strip quadrature); four rows without a verdict decided (analysis only) |
+| A17g2g | exact cell reference and closed-form area for overlapping disks, pre-registered engine study, decision whether any vector certifies a cell (analysis only) |
 
 ## Limits worth knowing
 

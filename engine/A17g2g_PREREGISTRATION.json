@@ -1,0 +1,329 @@
+{
+ "code_sha256": {
+  "a17g2g_study.py": "25778447495ab6a42f891681877067605958e68e407e163889eeafafde407880",
+  "a17g2g_union.py": "791b5287c551c33ab6937ec9d0ebf4a09529b9b02d8f1a203eacb9140166d2f5"
+ },
+ "descriptive": [
+  "share of the UNKNOWN INSIDE_JOINT area that the pair witness recovers on diagonal models",
+  "UNKNOWN area by class on models with a Jordan block (cells the reference decides and the engine leaves open)",
+  "metered arithmetic per run"
+ ],
+ "design": {
+  "cover_limit": 4096,
+  "models": [
+   {
+    "blocks": [
+     [
+      "D",
+      "0",
+      "0"
+     ],
+     [
+      "D",
+      "7/4",
+      "0"
+     ]
+    ],
+    "domains": [
+     [
+      "-3/2",
+      "3",
+      "-3/2",
+      "3/2"
+     ],
+     [
+      "1/3",
+      "4/3",
+      "-2/5",
+      "3/5"
+     ]
+    ],
+    "epsilon": "1",
+    "label": "H1 thin pair diag(0, 7/4)"
+   },
+   {
+    "blocks": [
+     [
+      "D",
+      "-1",
+      "0"
+     ],
+     [
+      "D",
+      "1/2",
+      "0"
+     ]
+    ],
+    "domains": [
+     [
+      "-5/2",
+      "9/4",
+      "-3/2",
+      "3/2"
+     ],
+     [
+      "-2/3",
+      "1/3",
+      "0",
+      "1"
+     ]
+    ],
+    "epsilon": "1",
+    "label": "H2 thick pair diag(-1, 1/2)"
+   },
+   {
+    "blocks": [
+     [
+      "D",
+      "-3/2",
+      "0"
+     ],
+     [
+      "D",
+      "0",
+      "0"
+     ],
+     [
+      "D",
+      "3/2",
+      "0"
+     ]
+    ],
+    "domains": [
+     [
+      "-3",
+      "7/2",
+      "-3/2",
+      "3/2"
+     ],
+     [
+      "1/3",
+      "4/3",
+      "-1/2",
+      "1/2"
+     ]
+    ],
+    "epsilon": "1",
+    "label": "H3 chain diag(-3/2, 0, 3/2)"
+   },
+   {
+    "blocks": [
+     [
+      "D",
+      "0",
+      "0"
+     ],
+     [
+      "D",
+      "3/2",
+      "0"
+     ],
+     [
+      "D",
+      "3/4",
+      "9/5"
+     ]
+    ],
+    "domains": [
+     [
+      "-3/2",
+      "3",
+      "-3/2",
+      "3"
+     ],
+     [
+      "1/4",
+      "5/4",
+      "1/4",
+      "5/4"
+     ]
+    ],
+    "epsilon": "1",
+    "label": "H4 triangle with hole diag(0, 3/2, 3/4+9/5i)"
+   },
+   {
+    "blocks": [
+     [
+      "J",
+      "0",
+      "0",
+      "3"
+     ],
+     [
+      "D",
+      "1/2",
+      "0"
+     ]
+    ],
+    "domains": [
+     [
+      "-5/2",
+      "3",
+      "-5/2",
+      "5/2"
+     ],
+     [
+      "1",
+      "2",
+      "0",
+      "1"
+     ]
+    ],
+    "epsilon": "1",
+    "label": "H5 nested J(0;3) + (1/2)"
+   },
+   {
+    "blocks": [
+     [
+      "J",
+      "-1",
+      "0",
+      "5/4"
+     ],
+     [
+      "D",
+      "1",
+      "0"
+     ]
+    ],
+    "domains": [
+     [
+      "-3",
+      "5/2",
+      "-2",
+      "2"
+     ],
+     [
+      "-1/3",
+      "2/3",
+      "0",
+      "1"
+     ]
+    ],
+    "epsilon": "1",
+    "label": "H6 unequal J(-1;5/4) + (1)"
+   },
+   {
+    "blocks": [
+     [
+      "J",
+      "-1",
+      "0",
+      "5/4"
+     ],
+     [
+      "J",
+      "1",
+      "0",
+      "5/4"
+     ]
+    ],
+    "domains": [
+     [
+      "-3",
+      "7/2",
+      "-2",
+      "2"
+     ],
+     [
+      "-1/3",
+      "2/3",
+      "0",
+      "1"
+     ]
+    ],
+    "epsilon": "1",
+    "label": "H7 two Jordan J(-1;5/4) + J(1;5/4)"
+   }
+  ],
+  "profiles": [
+   [
+    1,
+    33
+   ],
+   [
+    1,
+    129
+   ],
+   [
+    3,
+    129
+   ]
+  ],
+  "seed": 20261222,
+  "strip_leaves": 32768,
+  "strip_target": "1/1000"
+ },
+ "design_sha256": "62f4d5c22d10d55064ca46f66abc13b9a16004e0922544964209a13a074991c8",
+ "exploration": {
+  "file": "A17g2g_EXPLORATION.json",
+  "models": [
+   "E1 diag(-15/16, 15/16)",
+   "E2 J(0;1) + (1)",
+   "E3 J(0;1) + J(1;1)"
+  ],
+  "sha256": "7533ee6b254f99dbb8a8287548e39ab9f9681a5bd4905e8a6ea025818005469d"
+ },
+ "hypotheses": [
+  {
+   "falsified_if": "violations > 0 in any complete held-out run",
+   "id": "H1",
+   "inconclusive_if": "no complete held-out run",
+   "name": "soundness",
+   "statement": "No certified cell contradicts the reference: no INSIDE cell with positive area outside the union, no OUTSIDE cell with positive area inside it."
+  },
+  {
+   "falsified_if": "any verdict VIOLATED, or two enclosures of one model and domain are disjoint",
+   "id": "H2",
+   "inconclusive_if": "no complete held-out run",
+   "name": "area",
+   "statement": "The engine interval meets every rigorous enclosure of the exact area, and the enclosures meet each other."
+  },
+  {
+   "falsified_if": "certified INSIDE_JOINT cells > 0 in any complete held-out run",
+   "id": "H3",
+   "inconclusive_if": "no complete held-out run",
+   "name": "block-local certificates",
+   "statement": "The delivered generator certifies no cell INSIDE that lies in the union and in no single disk (predicted from cg_generate.schur and one exploration model)."
+  },
+  {
+   "falsified_if": "UNKNOWN area of class INSIDE_JOINT is 0 in every complete held-out run",
+   "id": "H4",
+   "inconclusive_if": "no complete held-out run",
+   "name": "certification slack exists",
+   "statement": "At least one held-out run leaves a cell UNKNOWN that lies in the union and in no single disk."
+  },
+  {
+   "falsified_if": "UNKNOWN area of class INSIDE_ONE or OUTSIDE > 0 in any complete held-out run of a diagonal model",
+   "id": "H6",
+   "inconclusive_if": "no complete held-out run of a diagonal model",
+   "name": "diagonal classifier is exact for single disks",
+   "statement": "On diagonal models no UNKNOWN cell lies in one disk and none is disjoint from the union (the DIAGONAL method uses the same exact tests as the reference)."
+  },
+  {
+   "falsified_if": "UNKNOWN area of class INSIDE_ONE and OUTSIDE is 0 in every complete held-out run of a model with a Jordan block",
+   "id": "H7",
+   "inconclusive_if": "no complete held-out run of such a model",
+   "name": "slack on sums with a Jordan block",
+   "statement": "On models with a Jordan block at least one run leaves a cell UNKNOWN that lies in one disk or is disjoint from the union (VECTOR, AFFINE and BERNSTEIN22 are sufficient tests only)."
+  },
+  {
+   "falsified_if": "witness_rejected > 0 or witness_conflicts > 0",
+   "id": "H5",
+   "inconclusive_if": "the candidate returns no leaf in any held-out run",
+   "name": "pair witness is sound",
+   "statement": "Every leaf the pair-witness candidate returns passes cg_verify.check_leaf and belongs to a cell of class INSIDE_ONE or INSIDE_JOINT."
+  }
+ ],
+ "release": "HOLD",
+ "rules": [
+  "Held-out models were not run through the engine before this file was pushed.",
+  "A complete run is a run with status COMPLETE whose analysis finished; a run whose analysis raised is listed under analysis_errors and counts for no hypothesis.",
+  "The reference of the held-out models (disks, enclosures) was computed while the design was written; it uses no engine output.",
+  "Every held-out run is reported, complete or not; none is repeated.",
+  "A deviation from this file is recorded as an erratum in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g2g-preregistration-v1",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-22T01:27:03Z"
+}

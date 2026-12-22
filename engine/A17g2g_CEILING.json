@@ -1,0 +1,1245 @@
+{
+ "cells": [
+  {
+   "answer": "VECTOR",
+   "area": "1/64",
+   "box": [
+    "1/24",
+    "1/6",
+    "7/8",
+    "1"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-1/3",
+    "2/3",
+    "0",
+    "1"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1/2",
+      "1/2"
+     ]
+    ]
+   },
+   "model": "H7 two Jordan J(-1;5/4) + J(1;5/4)",
+   "oracle": "INSIDE_ONE",
+   "pieces": null
+  },
+  {
+   "answer": "VECTOR",
+   "area": "1/64",
+   "box": [
+    "5/6",
+    "23/24",
+    "7/20",
+    "19/40"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "1/3",
+    "4/3",
+    "-2/5",
+    "3/5"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H1 thin pair diag(0, 7/4)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": [
+    "INSIDE",
+    8
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "1/64",
+   "box": [
+    "1/4",
+    "3/8",
+    "7/8",
+    "1"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "1/4",
+    "5/4",
+    "1/4",
+    "5/4"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H4 triangle with hole diag(0, 3/2, 3/4+9/5i)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": [
+    "INSIDE",
+    6
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "1/64",
+   "box": [
+    "3/8",
+    "1/2",
+    "3/4",
+    "7/8"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "1/4",
+    "5/4",
+    "1/4",
+    "5/4"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H4 triangle with hole diag(0, 3/2, 3/4+9/5i)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": [
+    "INSIDE",
+    5
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "1/64",
+   "box": [
+    "1",
+    "9/8",
+    "3/4",
+    "7/8"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "1/4",
+    "5/4",
+    "1/4",
+    "5/4"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H4 triangle with hole diag(0, 3/2, 3/4+9/5i)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": [
+    "INSIDE",
+    5
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "1/64",
+   "box": [
+    "9/8",
+    "5/4",
+    "7/8",
+    "1"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "1/4",
+    "5/4",
+    "1/4",
+    "5/4"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H4 triangle with hole diag(0, 3/2, 3/4+9/5i)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": [
+    "INSIDE",
+    6
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "1/64",
+   "box": [
+    "-7/24",
+    "-1/6",
+    "1/2",
+    "5/8"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "-2/3",
+    "1/3",
+    "0",
+    "1"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H2 thick pair diag(-1, 1/2)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": [
+    "INSIDE",
+    2
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "55/128",
+   "box": [
+    "-29/16",
+    "-9/8",
+    "-5/8",
+    "0"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-5/2",
+    "3",
+    "-5/2",
+    "5/2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-3/7",
+      "-1/8"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H5 nested J(0;3) + (1/2)",
+   "oracle": "INSIDE_ONE",
+   "pieces": [
+    "INSIDE",
+    5
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "55/128",
+   "box": [
+    "-7/16",
+    "1/4",
+    "-15/8",
+    "-5/4"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-5/2",
+    "3",
+    "-5/2",
+    "5/2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1/16",
+      "-7/15"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H5 nested J(0;3) + (1/2)",
+   "oracle": "INSIDE_ONE",
+   "pieces": [
+    "INSIDE",
+    4
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "55/64",
+   "box": [
+    "1/4",
+    "15/16",
+    "-5/4",
+    "0"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-5/2",
+    "3",
+    "-5/2",
+    "5/2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1/4",
+      "-1/4"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H5 nested J(0;3) + (1/2)",
+   "oracle": "INSIDE_ONE",
+   "pieces": null
+  },
+  {
+   "answer": "VECTOR",
+   "area": "55/64",
+   "box": [
+    "1/4",
+    "15/16",
+    "0",
+    "5/4"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-5/2",
+    "3",
+    "-5/2",
+    "5/2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1/4",
+      "1/4"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H5 nested J(0;3) + (1/2)",
+   "oracle": "INSIDE_ONE",
+   "pieces": null
+  },
+  {
+   "answer": "VECTOR",
+   "area": "1/64",
+   "box": [
+    "1/6",
+    "7/24",
+    "5/8",
+    "3/4"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-1/3",
+    "2/3",
+    "0",
+    "1"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "4/7",
+      "1/3"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H6 unequal J(-1;5/4) + (1)",
+   "oracle": "INSIDE_ONE",
+   "pieces": [
+    "INSIDE",
+    3
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "1/16",
+   "box": [
+    "5/6",
+    "23/24",
+    "-2/5",
+    "1/10"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "1/3",
+    "4/3",
+    "-2/5",
+    "3/5"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H1 thin pair diag(0, 7/4)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": [
+    "INSIDE",
+    4
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "13/16",
+   "box": [
+    "-9/16",
+    "1/4",
+    "-1",
+    "0"
+   ],
+   "centre": null,
+   "domain": [
+    "-3",
+    "7/2",
+    "-2",
+    "2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "3/7",
+      "-3/7"
+     ],
+     [
+      "3/4",
+      "0"
+     ],
+     [
+      "-3/8",
+      "-3/8"
+     ]
+    ]
+   },
+   "model": "H7 two Jordan J(-1;5/4) + J(1;5/4)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": null
+  },
+  {
+   "answer": "VECTOR",
+   "area": "13/16",
+   "box": [
+    "-9/16",
+    "1/4",
+    "0",
+    "1"
+   ],
+   "centre": null,
+   "domain": [
+    "-3",
+    "7/2",
+    "-2",
+    "2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "3/7",
+      "3/7"
+     ],
+     [
+      "3/4",
+      "0"
+     ],
+     [
+      "-3/8",
+      "3/8"
+     ]
+    ]
+   },
+   "model": "H7 two Jordan J(-1;5/4) + J(1;5/4)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": null
+  },
+  {
+   "answer": "VECTOR",
+   "area": "27/128",
+   "box": [
+    "3/4",
+    "21/16",
+    "-3/8",
+    "0"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "-3/2",
+    "3",
+    "-3/2",
+    "3/2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "3/4",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H1 thin pair diag(0, 7/4)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": [
+    "INSIDE",
+    5
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "27/128",
+   "box": [
+    "3/4",
+    "21/16",
+    "0",
+    "3/8"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "-3/2",
+    "3",
+    "-3/2",
+    "3/2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "3/4",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H1 thin pair diag(0, 7/4)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": [
+    "INSIDE",
+    5
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "11/32",
+   "box": [
+    "-37/16",
+    "-13/8",
+    "-1/2",
+    "0"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-3",
+    "5/2",
+    "-2",
+    "2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1/2",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H6 unequal J(-1;5/4) + (1)",
+   "oracle": "INSIDE_ONE",
+   "pieces": null
+  },
+  {
+   "area": "11/32",
+   "box": [
+    "-15/16",
+    "-1/4",
+    "-2",
+    "-3/2"
+   ],
+   "domain": [
+    "-3",
+    "5/2",
+    "-2",
+    "2"
+   ],
+   "model": "H6 unequal J(-1;5/4) + (1)",
+   "oracle": "OUTSIDE",
+   "pieces": [
+    "OUTSIDE",
+    2
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "11/32",
+   "box": [
+    "-37/16",
+    "-13/8",
+    "0",
+    "1/2"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-3",
+    "5/2",
+    "-2",
+    "2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1/2",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H6 unequal J(-1;5/4) + (1)",
+   "oracle": "INSIDE_ONE",
+   "pieces": null
+  },
+  {
+   "area": "11/32",
+   "box": [
+    "-15/16",
+    "-1/4",
+    "3/2",
+    "2"
+   ],
+   "domain": [
+    "-3",
+    "5/2",
+    "-2",
+    "2"
+   ],
+   "model": "H6 unequal J(-1;5/4) + (1)",
+   "oracle": "OUTSIDE",
+   "pieces": [
+    "OUTSIDE",
+    2
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "11/32",
+   "box": [
+    "-1/4",
+    "7/16",
+    "-1/2",
+    "0"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "-3",
+    "5/2",
+    "-2",
+    "2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "2/3",
+      "-1/4"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H6 unequal J(-1;5/4) + (1)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": null
+  },
+  {
+   "answer": "VECTOR",
+   "area": "11/32",
+   "box": [
+    "-1/4",
+    "7/16",
+    "0",
+    "1/2"
+   ],
+   "centre": "MIXTURE",
+   "domain": [
+    "-3",
+    "5/2",
+    "-2",
+    "2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "2/3",
+      "1/4"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "model": "H6 unequal J(-1;5/4) + (1)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": null
+  },
+  {
+   "answer": "VECTOR",
+   "area": "55/128",
+   "box": [
+    "-29/16",
+    "-9/8",
+    "0",
+    "5/8"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-5/2",
+    "3",
+    "-5/2",
+    "5/2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-3/7",
+      "1/8"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H5 nested J(0;3) + (1/2)",
+   "oracle": "INSIDE_ONE",
+   "pieces": [
+    "INSIDE",
+    5
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "55/128",
+   "box": [
+    "-7/16",
+    "1/4",
+    "5/4",
+    "15/8"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-5/2",
+    "3",
+    "-5/2",
+    "5/2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1/16",
+      "7/15"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H5 nested J(0;3) + (1/2)",
+   "oracle": "INSIDE_ONE",
+   "pieces": [
+    "INSIDE",
+    4
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "13/32",
+   "box": [
+    "-9/16",
+    "1/4",
+    "-1",
+    "-1/2"
+   ],
+   "centre": null,
+   "domain": [
+    "-3",
+    "7/2",
+    "-2",
+    "2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "3/7",
+      "-3/7"
+     ],
+     [
+      "3/4",
+      "0"
+     ],
+     [
+      "-3/8",
+      "-3/8"
+     ]
+    ]
+   },
+   "model": "H7 two Jordan J(-1;5/4) + J(1;5/4)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": null
+  },
+  {
+   "answer": "VECTOR",
+   "area": "13/32",
+   "box": [
+    "-9/16",
+    "1/4",
+    "1/2",
+    "1"
+   ],
+   "centre": null,
+   "domain": [
+    "-3",
+    "7/2",
+    "-2",
+    "2"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "3/7",
+      "3/7"
+     ],
+     [
+      "3/4",
+      "0"
+     ],
+     [
+      "-3/8",
+      "3/8"
+     ]
+    ]
+   },
+   "model": "H7 two Jordan J(-1;5/4) + J(1;5/4)",
+   "oracle": "INSIDE_JOINT",
+   "pieces": null
+  },
+  {
+   "area": "13/32",
+   "box": [
+    "17/16",
+    "15/8",
+    "-2",
+    "-3/2"
+   ],
+   "domain": [
+    "-3",
+    "7/2",
+    "-2",
+    "2"
+   ],
+   "model": "H7 two Jordan J(-1;5/4) + J(1;5/4)",
+   "oracle": "OUTSIDE",
+   "pieces": [
+    "OUTSIDE",
+    2
+   ]
+  },
+  {
+   "area": "13/32",
+   "box": [
+    "17/16",
+    "15/8",
+    "3/2",
+    "2"
+   ],
+   "domain": [
+    "-3",
+    "7/2",
+    "-2",
+    "2"
+   ],
+   "model": "H7 two Jordan J(-1;5/4) + J(1;5/4)",
+   "oracle": "OUTSIDE",
+   "pieces": [
+    "OUTSIDE",
+    2
+   ]
+  },
+  {
+   "answer": "VECTOR",
+   "area": "1/16",
+   "box": [
+    "-1/12",
+    "1/6",
+    "1/2",
+    "3/4"
+   ],
+   "centre": "EIGENVECTOR",
+   "domain": [
+    "-1/3",
+    "2/3",
+    "0",
+    "1"
+   ],
+   "leaf": {
+    "method": "VECTOR",
+    "tag": "INSIDE",
+    "witness": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1/2",
+      "1/2"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "model": "H6 unequal J(-1;5/4) + (1)",
+   "oracle": "INSIDE_ONE",
+   "pieces": [
+    "INSIDE",
+    3
+   ]
+  }
+ ],
+ "dense": {
+  "boxes": 480,
+  "count": {
+   "INSIDE:VECTOR": 131,
+   "OUTSIDE:NONE": 93,
+   "UNKNOWN:NONE": 136,
+   "UNKNOWN:VECTOR:EIGENVECTOR": 102,
+   "UNKNOWN:VECTOR:MIXTURE": 3,
+   "UNKNOWN:VECTOR:None": 15
+  },
+  "matrices": 80,
+  "seed": 20261222
+ },
+ "distinct_partitions": 33,
+ "heldout_sha256": "23de29ba88db679633d1d577cbd7677bd78c1bb9c2e85e20ed2d60168faf873f",
+ "release": "HOLD",
+ "runs": 42,
+ "schema": "cg-a17g2g-ceiling-v1",
+ "skipped_runs": 0,
+ "status": "POST_HOC_EXPLANATION_NOT_A_REGISTERED_RESULT",
+ "summary": {
+  "H1 thin pair diag(0, 7/4)": {
+   "INSIDE_JOINT:VECTOR": {
+    "area": "1/2",
+    "cells": 4,
+    "pieces": [
+     4,
+     5,
+     5,
+     8
+    ]
+   }
+  },
+  "H2 thick pair diag(-1, 1/2)": {
+   "INSIDE_JOINT:VECTOR": {
+    "area": "1/64",
+    "cells": 1,
+    "pieces": [
+     2
+    ]
+   }
+  },
+  "H4 triangle with hole diag(0, 3/2, 3/4+9/5i)": {
+   "INSIDE_JOINT:VECTOR": {
+    "area": "1/16",
+    "cells": 4,
+    "pieces": [
+     5,
+     5,
+     6,
+     6
+    ]
+   }
+  },
+  "H5 nested J(0;3) + (1/2)": {
+   "INSIDE_ONE:VECTOR": {
+    "area": "55/16",
+    "cells": 6,
+    "pieces": [
+     4,
+     4,
+     5,
+     5,
+     null,
+     null
+    ]
+   }
+  },
+  "H6 unequal J(-1;5/4) + (1)": {
+   "INSIDE_JOINT:VECTOR": {
+    "area": "11/16",
+    "cells": 2,
+    "pieces": [
+     null,
+     null
+    ]
+   },
+   "INSIDE_ONE:VECTOR": {
+    "area": "49/64",
+    "cells": 4,
+    "pieces": [
+     3,
+     3,
+     null,
+     null
+    ]
+   },
+   "OUTSIDE:NOT_APPLICABLE": {
+    "area": "11/16",
+    "cells": 2,
+    "pieces": [
+     2,
+     2
+    ]
+   }
+  },
+  "H7 two Jordan J(-1;5/4) + J(1;5/4)": {
+   "INSIDE_JOINT:VECTOR": {
+    "area": "39/16",
+    "cells": 4,
+    "pieces": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "INSIDE_ONE:VECTOR": {
+    "area": "1/64",
+    "cells": 1,
+    "pieces": [
+     null
+    ]
+   },
+   "OUTSIDE:NOT_APPLICABLE": {
+    "area": "13/16",
+    "cells": 2,
+    "pieces": [
+     2,
+     2
+    ]
+   }
+  }
+ }
+}

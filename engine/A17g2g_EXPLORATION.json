@@ -1,0 +1,10074 @@
+{
+ "code_sha256": {
+  "a17g2g_study.py": "25778447495ab6a42f891681877067605958e68e407e163889eeafafde407880",
+  "a17g2g_union.py": "791b5287c551c33ab6937ec9d0ebf4a09529b9b02d8f1a203eacb9140166d2f5"
+ },
+ "design": {
+  "cover_limit": 4096,
+  "models": [
+   {
+    "blocks": [
+     [
+      "D",
+      "-15/16",
+      "0"
+     ],
+     [
+      "D",
+      "15/16",
+      "0"
+     ]
+    ],
+    "domains": [
+     [
+      "-2",
+      "3",
+      "-2",
+      "2"
+     ],
+     [
+      "-3/8",
+      "5/8",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1/3",
+      "2/3",
+      "-1/2",
+      "1/2"
+     ],
+     [
+      "-1",
+      "1",
+      "-1",
+      "1"
+     ]
+    ],
+    "epsilon": "1",
+    "label": "E1 diag(-15/16, 15/16)"
+   },
+   {
+    "blocks": [
+     [
+      "J",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "D",
+      "1",
+      "0"
+     ]
+    ],
+    "domains": [
+     [
+      "-2",
+      "5/2",
+      "-2",
+      "2"
+     ],
+     [
+      "1/4",
+      "5/4",
+      "-1/3",
+      "2/3"
+     ]
+    ],
+    "epsilon": "1/2",
+    "label": "E2 J(0;1) + (1)"
+   },
+   {
+    "blocks": [
+     [
+      "J",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "J",
+      "1",
+      "0",
+      "1"
+     ]
+    ],
+    "domains": [
+     [
+      "-2",
+      "3",
+      "-2",
+      "2"
+     ]
+    ],
+    "epsilon": "1/2",
+    "label": "E3 J(0;1) + J(1;1)"
+   }
+  ],
+  "profiles": [
+   [
+    1,
+    33
+   ],
+   [
+    1,
+    129
+   ],
+   [
+    3,
+    129
+   ]
+  ],
+  "seed": 20261222,
+  "strip_leaves": 32768,
+  "strip_target": "1/1000"
+ },
+ "finished_utc": "2026-12-22T01:26:45Z",
+ "host": {
+  "cpus": 4,
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "system": "Linux"
+ },
+ "hypotheses": null,
+ "part": "exploration",
+ "references": {
+  "E1 diag(-15/16, 15/16)|-1,1,-1,1": {
+   "closed_independent": null,
+   "closed_oracle": null,
+   "consistent": true,
+   "disks": [
+    [
+     "-15/16",
+     "0",
+     "1"
+    ],
+    [
+     "15/16",
+     "0",
+     "1"
+    ]
+   ],
+   "overlapping": true,
+   "slices": [
+    "1007196539030617071373057/302231454903657293676544",
+    "125939259437497516848969/37778931862957161709568"
+   ],
+   "strips": [
+    "62950266622397044168259/18889465931478580854784",
+    "15742288872167486375861/4722366482869645213696"
+   ],
+   "strips_status": "TARGET_REACHED"
+  },
+  "E1 diag(-15/16, 15/16)|-1/3,2/3,-1/2,1/2": {
+   "closed_independent": null,
+   "closed_oracle": null,
+   "consistent": true,
+   "disks": [
+    [
+     "-15/16",
+     "0",
+     "1"
+    ],
+    [
+     "15/16",
+     "0",
+     "1"
+    ]
+   ],
+   "overlapping": true,
+   "slices": [
+    "296138961698681601913227/302231454903657293676544",
+    "296145792524173485093565/302231454903657293676544"
+   ],
+   "strips": [
+    "9249708929829365221067/9444732965739290427392",
+    "2314782574246880220107/2361183241434822606848"
+   ],
+   "strips_status": "TARGET_REACHED"
+  },
+  "E1 diag(-15/16, 15/16)|-2,3,-2,2": {
+   "closed_independent": [
+    "5631127871510913176905364863484618994536283242081858176578255140880309211671/904625697166532776746648320380374280103671755200316906558262375061821325312",
+    "22524511486043652707621459453938475978145132968327432706313020563521236848043/3618502788666131106986593281521497120414687020801267626233049500247285301248"
+   ],
+   "closed_oracle": [
+    "80023140064766283457307805285333571909749867388681226665501871/12855504354071922204335696738729300820177623950262342682411008",
+    "40011570032383141728653902642666785954874933694340613332886807/6427752177035961102167848369364650410088811975131171341205504"
+   ],
+   "consistent": true,
+   "disks": [
+    [
+     "-15/16",
+     "0",
+     "1"
+    ],
+    [
+     "15/16",
+     "0",
+     "1"
+    ]
+   ],
+   "overlapping": true,
+   "slices": [
+    "15044701335683791301454753/2417851639229258349412352",
+    "30113288850288170984328381/4835703278458516698824704"
+   ],
+   "strips": [
+    "3762367623654102337471785/604462909807314587353088",
+    "7525944165706687867732755/1208925819614629174706176"
+   ],
+   "strips_status": "TARGET_REACHED"
+  },
+  "E1 diag(-15/16, 15/16)|-3/8,5/8,-1/2,1/2": {
+   "closed_independent": null,
+   "closed_oracle": null,
+   "consistent": true,
+   "disks": [
+    [
+     "-15/16",
+     "0",
+     "1"
+    ],
+    [
+     "15/16",
+     "0",
+     "1"
+    ]
+   ],
+   "overlapping": true,
+   "slices": [
+    "148069479350246417899619/151115727451828646838272",
+    "74036449684246569332855/75557863725914323419136"
+   ],
+   "strips": [
+    "289051084714021563349/295147905179352825856",
+    "4629519589270986277239/4722366482869645213696"
+   ],
+   "strips_status": "TARGET_REACHED"
+  },
+  "E2 J(0;1) + (1)|-2,5/2,-2,2": {
+   "closed_independent": [
+    "1320801863767097377625836070198624350014160187290272185180461731108086348277/452312848583266388373324160190187140051835877600158453279131187530910662656",
+    "660400931883548688812918035099312175007080093645136092590230865554043174181/226156424291633194186662080095093570025917938800079226639565593765455331328"
+   ],
+   "closed_oracle": [
+    "9384861696781125158578874378169305359265878417504838077283865/3213876088517980551083924184682325205044405987565585670602752",
+    "18769723393562250317157748756338610718531756835009676154643837/6427752177035961102167848369364650410088811975131171341205504"
+   ],
+   "consistent": true,
+   "disks": [
+    [
+     "0",
+     "0",
+     "3/4"
+    ],
+    [
+     "1",
+     "0",
+     "1/4"
+    ]
+   ],
+   "overlapping": true,
+   "slices": [
+    "1764594528940080380805469/604462909807314587353088",
+    "1765596529836209123825109/604462909807314587353088"
+   ],
+   "strips": [
+    "14118350469003427891463739/4835703278458516698824704",
+    "14123185787776331267116137/4835703278458516698824704"
+   ],
+   "strips_status": "TARGET_REACHED"
+  },
+  "E2 J(0;1) + (1)|1/4,5/4,-1/3,2/3": {
+   "closed_independent": null,
+   "closed_oracle": null,
+   "consistent": true,
+   "disks": [
+    [
+     "0",
+     "0",
+     "3/4"
+    ],
+    [
+     "1",
+     "0",
+     "1/4"
+    ]
+   ],
+   "overlapping": true,
+   "slices": [
+    "200725878163576725321889/226673591177742970257408",
+    "802951544587377056131807/906694364710971881029632"
+   ],
+   "strips": [
+    "12538585507656697164059/14167099448608935641088",
+    "6276375053015228278601/7083549724304467820544"
+   ],
+   "strips_status": "TARGET_REACHED"
+  },
+  "E3 J(0;1) + J(1;1)|-2,3,-2,2": {
+   "closed_independent": [
+    "1803154594536981129112732421123356042820544810914965145553655337752031293059/452312848583266388373324160190187140051835877600158453279131187530910662656",
+    "901577297268490564556366210561678021410272405457482572776827668876015646593/226156424291633194186662080095093570025917938800079226639565593765455331328"
+   ],
+   "closed_oracle": [
+    "6406091993003503862925400444522083073268507330464292499348183/1606938044258990275541962092341162602522202993782792835301376",
+    "12812183986007007725850800889044166146537014660928584998771725/3213876088517980551083924184682325205044405987565585670602752"
+   ],
+   "consistent": true,
+   "disks": [
+    [
+     "0",
+     "0",
+     "3/4"
+    ],
+    [
+     "1",
+     "0",
+     "3/4"
+    ]
+   ],
+   "overlapping": true,
+   "slices": [
+    "301135995184172221366847/75557863725914323419136",
+    "602579500650977090752651/151115727451828646838272"
+   ],
+   "strips": [
+    "4818803088794376955149145/1208925819614629174706176",
+    "1205002985126716839308295/302231454903657293676544"
+   ],
+   "strips_status": "TARGET_REACHED"
+  }
+ },
+ "registration": null,
+ "release": "HOLD",
+ "rows": [
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "29/32",
+      "cells": 10
+     }
+    },
+    "classes": [
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "29/32",
+     "1"
+    ],
+    "ideal_width": "3/32",
+    "interval": [
+     "29/32",
+     "1"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "3/32",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "3/32"
+   },
+   "cells": [
+    {
+     "box": [
+      "-1/3",
+      "-1/12",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "-1/2",
+      "-3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "-3/8",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "-1/2",
+      "-3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "-3/8",
+      "-1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "-1/48",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/48",
+      "1/24",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "-1/48",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/48",
+      "1/24",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "1/4",
+      "3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "3/8",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "1/4",
+      "3/8"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "3/8",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/6",
+      "2/3",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    }
+   ],
+   "cells_sha256": "0e862ce08b12df173ee93d5495ce1a457db4dba7c44c637c80b7db54720e468e",
+   "certificate_digest": "6ead26edaccbda4add41105bd98f43a64fad47c0bedd4ca5da98d40ba2076be0",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-1/3",
+     "2/3",
+     "-1/2",
+     "1/2"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-1/3",
+    "2/3",
+    "-1/2",
+    "1/2"
+   ],
+   "epochs": 1,
+   "epsilon": "1",
+   "interval": [
+    "29/32",
+    "1"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 16,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 61,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 139820,
+        "method_calls": 47087,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 172837
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 66123,
+        "method_calls": 1846,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115585
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 81791,
+        "method_calls": 1288,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115641
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 287734,
+       "method_calls": 50221,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 404063
+      }
+     }
+    ],
+    "generate_calls_per_probe": "47087/61",
+    "generate_method_calls": 47087,
+    "probes_reported": 61,
+    "snapshot_sha256": "7fc1a0b73d26f194cb8bd8499561add129a2312bf034b3d8eaaa5d568b8a2b74"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 0,
+   "reference": "E1 diag(-15/16, 15/16)|-1/3,2/3,-1/2,1/2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 129,
+    "wall_s": 40
+   },
+   "runner_wall_us": 829503,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 6,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "9/16",
+      "cells": 2
+     }
+    },
+    "classes": [
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE"
+    ],
+    "disks": [
+     [
+      "0",
+      "0",
+      "3/4"
+     ],
+     [
+      "1",
+      "0",
+      "1/4"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "9/16",
+     "45/8"
+    ],
+    "ideal_width": "81/16",
+    "interval": [
+     "9/16",
+     "99/16"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "81/16",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "9/16",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "45/8"
+   },
+   "cells": [
+    {
+     "box": [
+      "-2",
+      "-7/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-23/16",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-23/16",
+      "-7/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-23/16",
+      "-7/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-23/16",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-23/16",
+      "-7/8",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-23/16",
+      "-7/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-7/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "11/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "13/16",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "13/16",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "13/16",
+      "11/8",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "11/8",
+      "5/2",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "11/8",
+      "31/16",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "31/16",
+      "5/2",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "13/16",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "13/16",
+      "11/8",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "11/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "11/8",
+      "31/16",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "31/16",
+      "5/2",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "11/8",
+      "5/2",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    }
+   ],
+   "cells_sha256": "69b66fdedead9c8e3240483c41eaba91a8f4e1044e14dd81a19a35d87799fda8",
+   "certificate_digest": "28f6ed1bbd748903fb38241f38addb1b0242c5db7ca46306c372da2d12fceaad",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-2",
+     "5/2",
+     "-2",
+     "2"
+    ],
+    "epsilon": "1/2",
+    "matrix": [
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-2",
+    "5/2",
+    "-2",
+    "2"
+   ],
+   "epochs": 1,
+   "epsilon": "1/2",
+   "interval": [
+    "9/16",
+    "99/16"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 33,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 129,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 700435,
+        "method_calls": 318472,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 718615
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 202701,
+        "method_calls": 64503,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 216084
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 188036,
+        "method_calls": 79701,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 104,
+        "role": "verify",
+        "wall_us": 215700
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 1091172,
+       "method_calls": 462676,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 104,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 1150399
+      }
+     }
+    ],
+    "generate_calls_per_probe": "318472/129",
+    "generate_method_calls": 318472,
+    "probes_reported": 129,
+    "snapshot_sha256": "fe60de0ea1eae433219c7b9f490ecabff942706fcbb1139d682b446d1deafe37"
+   },
+   "model": "E2 J(0;1) + (1)",
+   "order": 1,
+   "reference": "E2 J(0;1) + (1)|-2,5/2,-2,2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 129,
+    "wall_s": 40
+   },
+   "runner_wall_us": 1761866,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "CONTAINED",
+    "closed_oracle": "CONTAINED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": null,
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "0",
+      "cells": 0
+     }
+    },
+    "classes": [
+     "TOUCH",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "0",
+     "20"
+    ],
+    "ideal_width": "20",
+    "interval": [
+     "0",
+     "20"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "75/4",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "5/4",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "20"
+   },
+   "cells": [
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "1/2",
+      "-2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "1/2",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "-2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "-2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    }
+   ],
+   "cells_sha256": "5b4f5c315374815ac01a553ed76a2297c394620a392751ac79b0cb769bf7cc85",
+   "certificate_digest": "d39004baa7b61007618e91d5b65e99788d0dae38337abfaa75d81980296de073",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-2",
+     "3",
+     "-2",
+     "2"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-2",
+    "3",
+    "-2",
+    "2"
+   ],
+   "epochs": 1,
+   "epsilon": "1",
+   "interval": [
+    "0",
+    "20"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 9,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 33,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 137329,
+        "method_calls": 35989,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 165577
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 70379,
+        "method_calls": 725,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115652
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 82188,
+        "method_calls": 558,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115888
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 289896,
+       "method_calls": 37272,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 397117
+      }
+     }
+    ],
+    "generate_calls_per_probe": "35989/33",
+    "generate_method_calls": 35989,
+    "probes_reported": 33,
+    "snapshot_sha256": "498b74f45c02abcd05a4cb56e0d5e4fb019d6af10f0d545c744ff01a71ae9cfd"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 2,
+   "reference": "E1 diag(-15/16, 15/16)|-2,3,-2,2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 33,
+    "wall_s": 40
+   },
+   "runner_wall_us": 808208,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "CONTAINED",
+    "closed_oracle": "CONTAINED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 9,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 33
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "7/8",
+      "cells": 6
+     }
+    },
+    "classes": [
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "7/8",
+     "1"
+    ],
+    "ideal_width": "1/8",
+    "interval": [
+     "7/8",
+     "1"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "1/8",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "1/8"
+   },
+   "cells": [
+    {
+     "box": [
+      "-3/8",
+      "-1/8",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "-1/2",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "-1/2",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/8",
+      "1/4",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/8",
+      "5/8",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    }
+   ],
+   "cells_sha256": "e79cd3695849a73d8c63cc0a6d3697cd409b6dde50b26ec244a0010ab6457734",
+   "certificate_digest": "34e30e49d9bf5212d09b639b7f8c466ffbe1f2bbfb1cae00c18f0e3cc9987da7",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-3/8",
+     "5/8",
+     "-1/2",
+     "1/2"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-3/8",
+    "5/8",
+    "-1/2",
+    "1/2"
+   ],
+   "epochs": 1,
+   "epsilon": "1",
+   "interval": [
+    "7/8",
+    "1"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 9,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 33,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 161055,
+        "method_calls": 28917,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 165891
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 85210,
+        "method_calls": 1085,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115703
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 95444,
+        "method_calls": 879,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 116044
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 341709,
+       "method_calls": 30881,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 397638
+      }
+     }
+    ],
+    "generate_calls_per_probe": "9639/11",
+    "generate_method_calls": 28917,
+    "probes_reported": 33,
+    "snapshot_sha256": "dc23e297a259526f2deac317df46abdf0ba54ce6d08b38e2c49c97948afb7ee9"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 3,
+   "reference": "E1 diag(-15/16, 15/16)|-3/8,5/8,-1/2,1/2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 33,
+    "wall_s": 40
+   },
+   "runner_wall_us": 817452,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 3,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 33
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "1/4",
+      "cells": 1
+     }
+    },
+    "classes": [
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "1/4",
+     "4"
+    ],
+    "ideal_width": "15/4",
+    "interval": [
+     "1/4",
+     "4"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "15/4",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "15/4"
+   },
+   "cells": [
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/2",
+      "0",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "0",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/2",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/2",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    }
+   ],
+   "cells_sha256": "1649ba67b7d23202eb77fc94420fcf205207cde2c70e58f977e3dd94da62bdd5",
+   "certificate_digest": "cfaf870ae1e1547d2672d66b5f9421ed8a0e2080795834eb0b4388201e9cfc38",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-1",
+     "1",
+     "-1",
+     "1"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-1",
+    "1",
+    "-1",
+    "1"
+   ],
+   "epochs": 1,
+   "epsilon": "1",
+   "interval": [
+    "1/4",
+    "4"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 9,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 33,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 165911,
+        "method_calls": 26953,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 215832
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 91674,
+        "method_calls": 781,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 118960
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 95014,
+        "method_calls": 607,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115371
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 352599,
+       "method_calls": 28341,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 450163
+      }
+     }
+    ],
+    "generate_calls_per_probe": "26953/33",
+    "generate_method_calls": 26953,
+    "probes_reported": 33,
+    "snapshot_sha256": "7c5e21318d54dc5d500389cbe4eb602f8f1eda2b764473a48cbedb5971612dbc"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 4,
+   "reference": "E1 diag(-15/16, 15/16)|-1,1,-1,1",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 33,
+    "wall_s": 40
+   },
+   "runner_wall_us": 860659,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 8,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 33
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "7/8",
+      "cells": 6
+     }
+    },
+    "classes": [
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "7/8",
+     "1"
+    ],
+    "ideal_width": "1/8",
+    "interval": [
+     "7/8",
+     "1"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "1/8",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "1/8"
+   },
+   "cells": [
+    {
+     "box": [
+      "-3/8",
+      "-1/8",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "-1/2",
+      "-3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "-3/8",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "-1/2",
+      "-3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "-3/8",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "1/4",
+      "3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "3/8",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "1/4",
+      "3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "3/8",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/8",
+      "5/8",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    }
+   ],
+   "cells_sha256": "6ad6172382663ea33274863f12c121688b913b45571a11d31741069f31058d7a",
+   "certificate_digest": "ee7b249478bdf0de0639ddaf3cd5b3762e109507a221b5d9bb4899bf15e8faa5",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-3/8",
+     "5/8",
+     "-1/2",
+     "1/2"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-3/8",
+    "5/8",
+    "-1/2",
+    "1/2"
+   ],
+   "epochs": 1,
+   "epsilon": "1",
+   "interval": [
+    "7/8",
+    "1"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 14,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 53,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 153996,
+        "method_calls": 46518,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 165785
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 74995,
+        "method_calls": 1444,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115269
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 96876,
+        "method_calls": 1026,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115301
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 325867,
+       "method_calls": 48988,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 396355
+      }
+     }
+    ],
+    "generate_calls_per_probe": "46518/53",
+    "generate_method_calls": 46518,
+    "probes_reported": 53,
+    "snapshot_sha256": "ff21e2863b540587c2eecd732e474b79c14f51e9f877d716b98ca968ba7f33d8"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 5,
+   "reference": "E1 diag(-15/16, 15/16)|-3/8,5/8,-1/2,1/2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 129,
+    "wall_s": 40
+   },
+   "runner_wall_us": 757037,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 8,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "5/2",
+      "cells": 20
+     }
+    },
+    "classes": [
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "5/2",
+     "15/4"
+    ],
+    "ideal_width": "5/4",
+    "interval": [
+     "5/2",
+     "15/4"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "5/4",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "5/4"
+   },
+   "cells": [
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-1",
+      "-7/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-7/8",
+      "-3/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "-1",
+      "-3/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "-1",
+      "-3/4"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "-1/2",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "1/2",
+      "3/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "3/4",
+      "7/8"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "7/8",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "1/4",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "1/2",
+      "3/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "3/4",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "1/2",
+      "3/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "3/4",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "-1",
+      "-3/4"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "-1",
+      "-3/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "-1/2",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "-1",
+      "-7/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "-7/8",
+      "-3/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "1/4",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "1/2",
+      "3/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "3/4",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "1/2",
+      "3/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "3/4",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "1/2",
+      "3/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "3/4",
+      "7/8"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "7/8",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    }
+   ],
+   "cells_sha256": "1a469c237b3ff6e6196eb5ce69f4f5e0c782c7a3f91c6e7fd398ab8dfd7f1791",
+   "certificate_digest": "7ccca2452982ca6c4df2b08b86af263ea821c2f783f6447d96f52f63c52f3eac",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-1",
+     "1",
+     "-1",
+     "1"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-1",
+    "1",
+    "-1",
+    "1"
+   ],
+   "epochs": 3,
+   "epsilon": "1",
+   "interval": [
+    "5/2",
+    "15/4"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 44,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 129,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 276802,
+        "method_calls": 99638,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 316077
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 79625,
+        "method_calls": 4006,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115339
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 81046,
+        "method_calls": 1996,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115914
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 437473,
+       "method_calls": 105640,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 547330
+      }
+     },
+     {
+      "probes_reported": 44,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 162263,
+        "method_calls": 43784,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 165791
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 82208,
+        "method_calls": 9942,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115298
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 85561,
+        "method_calls": 4397,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115213
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 330032,
+       "method_calls": 58123,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 396302
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 114903,
+        "method_calls": 3589,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 165807
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 84965,
+        "method_calls": 12155,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115464
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 101567,
+        "method_calls": 5131,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115527
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 301435,
+       "method_calls": 20875,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 396798
+      }
+     }
+    ],
+    "generate_calls_per_probe": "147011/173",
+    "generate_method_calls": 147011,
+    "probes_reported": 173,
+    "snapshot_sha256": "51a582acb357d8039188ead13b802c39c95b66cbeeab5c665ecbec54edc9f74c"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 6,
+   "reference": "E1 diag(-15/16, 15/16)|-1,1,-1,1",
+   "reserved": {
+    "arithmetic_calls": 38000000,
+    "cpu_s": 92,
+    "probes": 387,
+    "wall_s": 160
+   },
+   "runner_wall_us": 3220756,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 20,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "7/8",
+      "cells": 6
+     }
+    },
+    "classes": [
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "7/8",
+     "1"
+    ],
+    "ideal_width": "1/8",
+    "interval": [
+     "7/8",
+     "1"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "1/8",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "1/8"
+   },
+   "cells": [
+    {
+     "box": [
+      "-3/8",
+      "-1/8",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "-1/2",
+      "-3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "-3/8",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "-1/2",
+      "-3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "-3/8",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "1/4",
+      "3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "0",
+      "3/8",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "1/4",
+      "3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/8",
+      "3/8",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/8",
+      "5/8",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    }
+   ],
+   "cells_sha256": "6ad6172382663ea33274863f12c121688b913b45571a11d31741069f31058d7a",
+   "certificate_digest": "ee7b249478bdf0de0639ddaf3cd5b3762e109507a221b5d9bb4899bf15e8faa5",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-3/8",
+     "5/8",
+     "-1/2",
+     "1/2"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-3/8",
+    "5/8",
+    "-1/2",
+    "1/2"
+   ],
+   "epochs": 3,
+   "epsilon": "1",
+   "interval": [
+    "7/8",
+    "1"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 14,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 53,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 182936,
+        "method_calls": 46518,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 216900
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 72644,
+        "method_calls": 1444,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 116089
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 85844,
+        "method_calls": 1026,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115272
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 341424,
+       "method_calls": 48988,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 448261
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 109617,
+        "method_calls": 1322,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 115677
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 99067,
+        "method_calls": 2605,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115251
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 101876,
+        "method_calls": 1723,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115468
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 310560,
+       "method_calls": 5650,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 346396
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 111611,
+        "method_calls": 1322,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 114859
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 95246,
+        "method_calls": 2605,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115481
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 74278,
+        "method_calls": 1723,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115412
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 281135,
+       "method_calls": 5650,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 345752
+      }
+     }
+    ],
+    "generate_calls_per_probe": "49162/53",
+    "generate_method_calls": 49162,
+    "probes_reported": 53,
+    "snapshot_sha256": "97629287cf3b47c17af5d9bf877961f6b8caef361b9fa1c3f1afda9437f17183"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 7,
+   "reference": "E1 diag(-15/16, 15/16)|-3/8,5/8,-1/2,1/2",
+   "reserved": {
+    "arithmetic_calls": 38000000,
+    "cpu_s": 92,
+    "probes": 387,
+    "wall_s": 160
+   },
+   "runner_wall_us": 2791893,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 8,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "0",
+      "cells": 0
+     }
+    },
+    "classes": [
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING"
+    ],
+    "disks": [
+     [
+      "0",
+      "0",
+      "3/4"
+     ],
+     [
+      "1",
+      "0",
+      "1/4"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "0",
+     "27/2"
+    ],
+    "ideal_width": "27/2",
+    "interval": [
+     "0",
+     "135/8"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "27/2",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "27/8",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "135/8"
+   },
+   "cells": [
+    {
+     "box": [
+      "-2",
+      "-7/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-7/8",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "1/4",
+      "-2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-7/8",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "1/4",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "11/8",
+      "-2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "11/8",
+      "5/2",
+      "-2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "11/8",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "11/8",
+      "5/2",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    }
+   ],
+   "cells_sha256": "6558b06ea24b31992c1f292d05e318a21d8360a83487c5750de3f3967783eaa1",
+   "certificate_digest": "2e7bf9745f5d0f0caf85eb5c68b23198d35da766bf1cdb7b68f13b6dc17919d4",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-2",
+     "5/2",
+     "-2",
+     "2"
+    ],
+    "epsilon": "1/2",
+    "matrix": [
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-2",
+    "5/2",
+    "-2",
+    "2"
+   ],
+   "epochs": 1,
+   "epsilon": "1/2",
+   "interval": [
+    "0",
+    "135/8"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 9,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 33,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 192356,
+        "method_calls": 89054,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 215330
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 86559,
+        "method_calls": 3488,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115373
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 77732,
+        "method_calls": 5145,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 4,
+        "role": "verify",
+        "wall_us": 115278
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 356647,
+       "method_calls": 97687,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 4,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 445981
+      }
+     }
+    ],
+    "generate_calls_per_probe": "89054/33",
+    "generate_method_calls": 89054,
+    "probes_reported": 33,
+    "snapshot_sha256": "dbe57bf7021313e524891e4b5f59079b1cec4847c8149a81abc9cbcaede3b607"
+   },
+   "model": "E2 J(0;1) + (1)",
+   "order": 8,
+   "reference": "E2 J(0;1) + (1)|-2,5/2,-2,2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 33,
+    "wall_s": 40
+   },
+   "runner_wall_us": 910967,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "CONTAINED",
+    "closed_oracle": "CONTAINED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": null,
+   "work": 33
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "15/8",
+      "cells": 4
+     }
+    },
+    "classes": [
+     "OUTSIDE",
+     "OUTSIDE",
+     "TOUCH",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "OUTSIDE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "TOUCH",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "TOUCH",
+     "OUTSIDE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "TOUCH",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "15/8",
+     "175/16"
+    ],
+    "ideal_width": "145/16",
+    "interval": [
+     "15/8",
+     "175/16"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "55/8",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "35/16",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "145/16"
+   },
+   "cells": [
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-2",
+      "-3/2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-3/2",
+      "-1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "1/2",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "1",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "1/2",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "19/8",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "19/8",
+      "3",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "1",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "19/8",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "19/8",
+      "3",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    }
+   ],
+   "cells_sha256": "f2add32d0a776b0fc90c540393594a3551effd79f9b2571aa8df79f54f154ae4",
+   "certificate_digest": "83785a1321a425e3a6ee8df79535f64c5a27ecf0422ad252423e682cf375ada2",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-2",
+     "3",
+     "-2",
+     "2"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-2",
+    "3",
+    "-2",
+    "2"
+   ],
+   "epochs": 1,
+   "epsilon": "1",
+   "interval": [
+    "15/8",
+    "175/16"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 33,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 129,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 310128,
+        "method_calls": 113899,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 316274
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 78146,
+        "method_calls": 3969,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115356
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 72619,
+        "method_calls": 1963,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115613
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 460893,
+       "method_calls": 119831,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 547243
+      }
+     }
+    ],
+    "generate_calls_per_probe": "113899/129",
+    "generate_method_calls": 113899,
+    "probes_reported": 129,
+    "snapshot_sha256": "b122893be9208c67132d2ffaa2b4e9a0976dabe4788cf47d8c17b1d1ccb1aebf"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 9,
+   "reference": "E1 diag(-15/16, 15/16)|-2,3,-2,2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 129,
+    "wall_s": 40
+   },
+   "runner_wall_us": 1008061,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "CONTAINED",
+    "closed_oracle": "CONTAINED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 18,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "25/32",
+      "cells": 12
+     }
+    },
+    "classes": [
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE"
+    ],
+    "disks": [
+     [
+      "0",
+      "0",
+      "3/4"
+     ],
+     [
+      "1",
+      "0",
+      "1/4"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "53/64",
+     "15/16"
+    ],
+    "ideal_width": "7/64",
+    "interval": [
+     "25/32",
+     "15/16"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "7/64",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "3/64",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "5/32"
+   },
+   "cells": [
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "-1/3",
+      "1/6"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "5/8",
+      "-1/3",
+      "-1/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "-1/3",
+      "-5/24"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "-5/24",
+      "-1/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "3/4",
+      "-1/12",
+      "1/6"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "1/6",
+      "5/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "3/8",
+      "5/12",
+      "2/3"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/8",
+      "1/2",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/8",
+      "1/2",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "5/8",
+      "1/6",
+      "5/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "1/6",
+      "7/24"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "7/24",
+      "5/12"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "5/8",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "5/8",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "3/4",
+      "5/4",
+      "-1/3",
+      "1/6"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/4",
+      "5/4",
+      "1/6",
+      "5/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/4",
+      "7/8",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "7/8",
+      "1",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "3/4",
+      "1",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1",
+      "9/8",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "5/4",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1",
+      "5/4",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "OUTSIDE"
+    }
+   ],
+   "cells_sha256": "681f2ecf70bbfefbd25eb7f2c898a0143f3f306a76e3e35572f3ab8e86e4c635",
+   "certificate_digest": "7f65e77b5201b32f17d78fcbdbd31f66a8b3ea9f39b8fff70b87d49aa91f7c3b",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "1/4",
+     "5/4",
+     "-1/3",
+     "2/3"
+    ],
+    "epsilon": "1/2",
+    "matrix": [
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "1/4",
+    "5/4",
+    "-1/3",
+    "2/3"
+   ],
+   "epochs": 3,
+   "epsilon": "1/2",
+   "interval": [
+    "25/32",
+    "15/16"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 24,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 93,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 291092,
+        "method_calls": 161759,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 316135
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 126330,
+        "method_calls": 39619,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 166279
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 129928,
+        "method_calls": 24489,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 8,
+        "role": "verify",
+        "wall_us": 165367
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 547350,
+       "method_calls": 225867,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 8,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 647781
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 118359,
+        "method_calls": 24959,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 165545
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 185657,
+        "method_calls": 78198,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 215840
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 126531,
+        "method_calls": 36493,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 16,
+        "role": "verify",
+        "wall_us": 165639
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 430547,
+       "method_calls": 139650,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 16,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 547024
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 110935,
+        "method_calls": 24959,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 115357
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 198509,
+        "method_calls": 78198,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 216099
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 140639,
+        "method_calls": 36493,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 16,
+        "role": "verify",
+        "wall_us": 165498
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 450083,
+       "method_calls": 139650,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 16,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 496954
+      }
+     }
+    ],
+    "generate_calls_per_probe": "70559/31",
+    "generate_method_calls": 211677,
+    "probes_reported": 93,
+    "snapshot_sha256": "2c87ed00071b87ce08543f691bdc92442c17d505e5c9f1aeb47f3b1c0a77dd41"
+   },
+   "model": "E2 J(0;1) + (1)",
+   "order": 10,
+   "reference": "E2 J(0;1) + (1)|1/4,5/4,-1/3,2/3",
+   "reserved": {
+    "arithmetic_calls": 38000000,
+    "cpu_s": 92,
+    "probes": 387,
+    "wall_s": 160
+   },
+   "runner_wall_us": 3536647,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": null,
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "35/16",
+      "cells": 15
+     }
+    },
+    "classes": [
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "35/16",
+     "63/16"
+    ],
+    "ideal_width": "7/4",
+    "interval": [
+     "35/16",
+     "63/16"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "7/4",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "7/4"
+   },
+   "cells": [
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-1",
+      "-7/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-7/8",
+      "-3/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "-1",
+      "-3/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "-1",
+      "-3/4"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "-1/2",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "1/2",
+      "3/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "3/4",
+      "7/8"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1",
+      "-1/2",
+      "7/8",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/2",
+      "-1/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/4",
+      "0",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "-1",
+      "-3/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "-3/4",
+      "-1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "0",
+      "1/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "1/2",
+      "3/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "1",
+      "3/4",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    }
+   ],
+   "cells_sha256": "2a2c00c11e5582c6fe17e2a6e0b5334f88faa7da032f126296f273f5df1b2876",
+   "certificate_digest": "ee214bfdacd90d9a5cc347eb72f0386ac4056ae6b869ea7805a67cf702f8fbb0",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-1",
+     "1",
+     "-1",
+     "1"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-1",
+    "1",
+    "-1",
+    "1"
+   ],
+   "epochs": 1,
+   "epsilon": "1",
+   "interval": [
+    "35/16",
+    "63/16"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 33,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 129,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 327793,
+        "method_calls": 99638,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 366323
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 90127,
+        "method_calls": 4006,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115370
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 90097,
+        "method_calls": 1996,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115229
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 508017,
+       "method_calls": 105640,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 596922
+      }
+     }
+    ],
+    "generate_calls_per_probe": "99638/129",
+    "generate_method_calls": 99638,
+    "probes_reported": 129,
+    "snapshot_sha256": "13ea8cabc3737bc1247ba5925a0e1b6628d1a39bd4b6bc1cd37a5ba7ac8edc33"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 11,
+   "reference": "E1 diag(-15/16, 15/16)|-1,1,-1,1",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 129,
+    "wall_s": 40
+   },
+   "runner_wall_us": 1069420,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 17,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "0",
+      "cells": 0
+     }
+    },
+    "classes": [
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING"
+    ],
+    "disks": [
+     [
+      "0",
+      "0",
+      "3/4"
+     ],
+     [
+      "1",
+      "0",
+      "3/4"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "0",
+     "75/4"
+    ],
+    "ideal_width": "75/4",
+    "interval": [
+     "0",
+     "75/4"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "75/4",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "75/4"
+   },
+   "cells": [
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "1/2",
+      "-2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "1/2",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "-2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "-2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "0",
+      "2"
+     ],
+     "tag": "UNKNOWN"
+    }
+   ],
+   "cells_sha256": "ae083d39b568cd91c00841ed3e7ac13c481e7ad84943bc7d3bdc2dd9c6752f4a",
+   "certificate_digest": "ffed6c3c6f3c4df50ada7abcda8c559301e4f74781d3d027e9d118628af1347a",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-2",
+     "3",
+     "-2",
+     "2"
+    ],
+    "epsilon": "1/2",
+    "matrix": [
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-2",
+    "3",
+    "-2",
+    "2"
+   ],
+   "epochs": 1,
+   "epsilon": "1/2",
+   "interval": [
+    "0",
+    "75/4"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 9,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 33,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 334423,
+        "method_calls": 169794,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 4,
+        "role": "generate",
+        "wall_us": 366910
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 121329,
+        "method_calls": 12983,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 165841
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 122642,
+        "method_calls": 17308,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 9,
+        "role": "verify",
+        "wall_us": 165642
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 578394,
+       "method_calls": 200085,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 13,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 698393
+      }
+     }
+    ],
+    "generate_calls_per_probe": "56598/11",
+    "generate_method_calls": 169794,
+    "probes_reported": 33,
+    "snapshot_sha256": "74636a9bdc2d55005aec6d07bf4312af7b3afa90da7b2aa840cf6387af8ffbfa"
+   },
+   "model": "E3 J(0;1) + J(1;1)",
+   "order": 12,
+   "reference": "E3 J(0;1) + J(1;1)|-2,3,-2,2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 33,
+    "wall_s": 40
+   },
+   "runner_wall_us": 1201625,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "CONTAINED",
+    "closed_oracle": "CONTAINED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": null,
+   "work": 33
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "9/16",
+      "cells": 2
+     }
+    },
+    "classes": [
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "TOUCH",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "TOUCH",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE"
+    ],
+    "disks": [
+     [
+      "0",
+      "0",
+      "3/4"
+     ],
+     [
+      "1",
+      "0",
+      "1/4"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "9/16",
+     "81/16"
+    ],
+    "ideal_width": "9/2",
+    "interval": [
+     "9/16",
+     "45/8"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "63/16",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "9/16",
+     "TOUCH": "9/16",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "81/16"
+   },
+   "cells": [
+    {
+     "box": [
+      "-2",
+      "-7/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-23/16",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-23/16",
+      "-7/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-23/16",
+      "-7/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-23/16",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-23/16",
+      "-7/8",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-23/16",
+      "-7/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-7/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-7/8",
+      "-5/16",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-5/16",
+      "1/4",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "11/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "13/16",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "13/16",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "13/16",
+      "11/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "13/16",
+      "11/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "11/8",
+      "5/2",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "11/8",
+      "31/16",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "11/8",
+      "31/16",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "31/16",
+      "5/2",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "13/16",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "13/16",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "13/16",
+      "11/8",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "13/16",
+      "11/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/4",
+      "11/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "11/8",
+      "31/16",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "11/8",
+      "31/16",
+      "1/2",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "31/16",
+      "5/2",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "11/8",
+      "5/2",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    }
+   ],
+   "cells_sha256": "a036ef196c42ec1f1e501f665fe1ede1a0d08467a0039d0ad27e9ec30c8ad194",
+   "certificate_digest": "31f884357f6b4956a9439a58b2553379cd4c835af37383104667fd92f8e8cbfe",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-2",
+     "5/2",
+     "-2",
+     "2"
+    ],
+    "epsilon": "1/2",
+    "matrix": [
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-2",
+    "5/2",
+    "-2",
+    "2"
+   ],
+   "epochs": 3,
+   "epsilon": "1/2",
+   "interval": [
+    "9/16",
+    "45/8"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 38,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 129,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 577208,
+        "method_calls": 318472,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 619492
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 161992,
+        "method_calls": 64503,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 165648
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 169162,
+        "method_calls": 79701,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 104,
+        "role": "verify",
+        "wall_us": 215524
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 908362,
+       "method_calls": 462676,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 104,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 1000664
+      }
+     },
+     {
+      "probes_reported": 20,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 290000,
+        "method_calls": 133946,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 316322
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 250393,
+        "method_calls": 137760,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 266368
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 249531,
+        "method_calls": 150145,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 226,
+        "role": "verify",
+        "wall_us": 266192
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 789924,
+       "method_calls": 421851,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 226,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 848882
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 233607,
+        "method_calls": 92739,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 266022
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 329789,
+        "method_calls": 147554,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 366750
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 268794,
+        "method_calls": 160773,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 244,
+        "role": "verify",
+        "wall_us": 315934
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 832190,
+       "method_calls": 401066,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 244,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 948706
+      }
+     }
+    ],
+    "generate_calls_per_probe": "545157/149",
+    "generate_method_calls": 545157,
+    "probes_reported": 149,
+    "snapshot_sha256": "b297379990aba5f13dbc3c2c9c0830db5d60e26abac0d1e43a86c41dc62cfd64"
+   },
+   "model": "E2 J(0;1) + (1)",
+   "order": 13,
+   "reference": "E2 J(0;1) + (1)|-2,5/2,-2,2",
+   "reserved": {
+    "arithmetic_calls": 38000000,
+    "cpu_s": 92,
+    "probes": 387,
+    "wall_s": 160
+   },
+   "runner_wall_us": 6382521,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "CONTAINED",
+    "closed_oracle": "CONTAINED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": null,
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "29/32",
+      "cells": 10
+     }
+    },
+    "classes": [
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "29/32",
+     "1"
+    ],
+    "ideal_width": "3/32",
+    "interval": [
+     "29/32",
+     "1"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "3/32",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "3/32"
+   },
+   "cells": [
+    {
+     "box": [
+      "-1/3",
+      "-1/12",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "-1/2",
+      "-3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "-3/8",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "-1/2",
+      "-3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "-3/8",
+      "-1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "-1/48",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/48",
+      "1/24",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "-1/48",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/48",
+      "1/24",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "1/4",
+      "3/8"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "3/8",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "1/4",
+      "3/8"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "3/8",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/6",
+      "2/3",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    }
+   ],
+   "cells_sha256": "0e862ce08b12df173ee93d5495ce1a457db4dba7c44c637c80b7db54720e468e",
+   "certificate_digest": "6ead26edaccbda4add41105bd98f43a64fad47c0bedd4ca5da98d40ba2076be0",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-1/3",
+     "2/3",
+     "-1/2",
+     "1/2"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-1/3",
+    "2/3",
+    "-1/2",
+    "1/2"
+   ],
+   "epochs": 3,
+   "epsilon": "1",
+   "interval": [
+    "29/32",
+    "1"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 16,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 61,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 217532,
+        "method_calls": 47087,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 266064
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 75136,
+        "method_calls": 1846,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115315
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 84561,
+        "method_calls": 1288,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115247
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 377229,
+       "method_calls": 50221,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 496626
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 110501,
+        "method_calls": 1634,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 115174
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 69737,
+        "method_calls": 3409,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115811
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 92711,
+        "method_calls": 2247,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115281
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 272949,
+       "method_calls": 7290,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 346266
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 88719,
+        "method_calls": 1634,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 115261
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 90099,
+        "method_calls": 3409,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115428
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 103541,
+        "method_calls": 2247,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115486
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 282359,
+       "method_calls": 7290,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 346175
+      }
+     }
+    ],
+    "generate_calls_per_probe": "50355/61",
+    "generate_method_calls": 50355,
+    "probes_reported": 61,
+    "snapshot_sha256": "c1115f5096fc4b99e45e4407ae93a6af807dac0683c3cd1d501dceddffd7e661"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 14,
+   "reference": "E1 diag(-15/16, 15/16)|-1/3,2/3,-1/2,1/2",
+   "reserved": {
+    "arithmetic_calls": 38000000,
+    "cpu_s": 92,
+    "probes": 387,
+    "wall_s": 160
+   },
+   "runner_wall_us": 2951896,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 6,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "5/4",
+      "cells": 4
+     }
+    },
+    "classes": [
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE"
+    ],
+    "disks": [
+     [
+      "0",
+      "0",
+      "3/4"
+     ],
+     [
+      "1",
+      "0",
+      "3/4"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "5/4",
+     "25/4"
+    ],
+    "ideal_width": "5",
+    "interval": [
+     "5/4",
+     "25/4"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "5",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "5"
+   },
+   "cells": [
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "19/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "19/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "19/8",
+      "3",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "19/8",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "7/4",
+      "19/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "19/8",
+      "3",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    }
+   ],
+   "cells_sha256": "2218972989a1f846070d3f006d6bdae9327bf8cefcc8d8ead06dae88b081c5d2",
+   "certificate_digest": "ded068d0c706106f565e098a47abd175c78921213c1b9b79159c4b46bfdbb967",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-2",
+     "3",
+     "-2",
+     "2"
+    ],
+    "epsilon": "1/2",
+    "matrix": [
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-2",
+    "3",
+    "-2",
+    "2"
+   ],
+   "epochs": 3,
+   "epsilon": "1/2",
+   "interval": [
+    "5/4",
+    "25/4"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 40,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 129,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 1184525,
+        "method_calls": 626609,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 4,
+        "role": "generate",
+        "wall_us": 1220101
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 318102,
+        "method_calls": 170820,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 366681
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 300350,
+        "method_calls": 203078,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 142,
+        "role": "verify",
+        "wall_us": 316165
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 1802977,
+       "method_calls": 1000507,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 146,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 1902947
+      }
+     },
+     {
+      "probes_reported": 28,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 640376,
+        "method_calls": 326476,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 2,
+        "role": "generate",
+        "wall_us": 668018
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 912749,
+        "method_calls": 386341,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 919244
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 601913,
+        "method_calls": 391367,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 302,
+        "role": "verify",
+        "wall_us": 619251
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 2155038,
+       "method_calls": 1104184,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 304,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 2206513
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 321889,
+        "method_calls": 236474,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 366455
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 1021770,
+        "method_calls": 433703,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 1069870
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 488411,
+        "method_calls": 415832,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 320,
+        "role": "verify",
+        "wall_us": 518243
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 1832070,
+       "method_calls": 1086009,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 320,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 1954568
+      }
+     }
+    ],
+    "generate_calls_per_probe": "1189559/157",
+    "generate_method_calls": 1189559,
+    "probes_reported": 157,
+    "snapshot_sha256": "0c6522fe7edc6b25b51198d7796c909d4bacf9509717963f81afeef36580cda9"
+   },
+   "model": "E3 J(0;1) + J(1;1)",
+   "order": 15,
+   "reference": "E3 J(0;1) + J(1;1)|-2,3,-2,2",
+   "reserved": {
+    "arithmetic_calls": 38000000,
+    "cpu_s": 92,
+    "probes": 387,
+    "wall_s": 160
+   },
+   "runner_wall_us": 13242324,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "CONTAINED",
+    "closed_oracle": "CONTAINED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": null,
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "5/16",
+      "cells": 1
+     }
+    },
+    "classes": [
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE"
+    ],
+    "disks": [
+     [
+      "0",
+      "0",
+      "3/4"
+     ],
+     [
+      "1",
+      "0",
+      "3/4"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "5/16",
+     "55/8"
+    ],
+    "ideal_width": "105/16",
+    "interval": [
+     "5/16",
+     "55/8"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "105/16",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "105/16"
+   },
+   "cells": [
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-2",
+      "-3/4",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "19/8",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "19/8",
+      "3",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "19/8",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "19/8",
+      "3",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    }
+   ],
+   "cells_sha256": "f5ed909af68510ce3de4ab59c3bb2fd6e6ee206a1fbcac255782e13330084a28",
+   "certificate_digest": "8d5e153648afcfe6dd34d3342e1dbde7369dc47af5077b6c4df627c392551910",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-2",
+     "3",
+     "-2",
+     "2"
+    ],
+    "epsilon": "1/2",
+    "matrix": [
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-2",
+    "3",
+    "-2",
+    "2"
+   ],
+   "epochs": 1,
+   "epsilon": "1/2",
+   "interval": [
+    "5/16",
+    "55/8"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 33,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 129,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 1061254,
+        "method_calls": 626609,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 4,
+        "role": "generate",
+        "wall_us": 1120661
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 315504,
+        "method_calls": 170820,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 318094
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 291477,
+        "method_calls": 203078,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 142,
+        "role": "verify",
+        "wall_us": 317787
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 1668235,
+       "method_calls": 1000507,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 146,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 1756542
+      }
+     }
+    ],
+    "generate_calls_per_probe": "626609/129",
+    "generate_method_calls": 626609,
+    "probes_reported": 129,
+    "snapshot_sha256": "1e01ed12fd492939a2322748b6497f8a134417fbe333143ffa6b403eed62af55"
+   },
+   "model": "E3 J(0;1) + J(1;1)",
+   "order": 16,
+   "reference": "E3 J(0;1) + J(1;1)|-2,3,-2,2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 129,
+    "wall_s": 40
+   },
+   "runner_wall_us": 2620782,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "CONTAINED",
+    "closed_oracle": "CONTAINED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": null,
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "25/32",
+      "cells": 12
+     }
+    },
+    "classes": [
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE"
+    ],
+    "disks": [
+     [
+      "0",
+      "0",
+      "3/4"
+     ],
+     [
+      "1",
+      "0",
+      "1/4"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "53/64",
+     "15/16"
+    ],
+    "ideal_width": "7/64",
+    "interval": [
+     "25/32",
+     "15/16"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "7/64",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "3/64",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "5/32"
+   },
+   "cells": [
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "-1/3",
+      "1/6"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "5/8",
+      "-1/3",
+      "-1/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "-1/3",
+      "-5/24"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "-5/24",
+      "-1/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "3/4",
+      "-1/12",
+      "1/6"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "1/6",
+      "5/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "3/8",
+      "5/12",
+      "2/3"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/8",
+      "1/2",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/8",
+      "1/2",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "5/8",
+      "1/6",
+      "5/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "1/6",
+      "7/24"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "7/24",
+      "5/12"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "5/8",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "5/8",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "5/8",
+      "3/4",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "3/4",
+      "5/4",
+      "-1/3",
+      "1/6"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/4",
+      "5/4",
+      "1/6",
+      "5/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/4",
+      "7/8",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "7/8",
+      "1",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "3/4",
+      "1",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1",
+      "9/8",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "5/4",
+      "5/12",
+      "13/24"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1",
+      "5/4",
+      "13/24",
+      "2/3"
+     ],
+     "tag": "OUTSIDE"
+    }
+   ],
+   "cells_sha256": "681f2ecf70bbfefbd25eb7f2c898a0143f3f306a76e3e35572f3ab8e86e4c635",
+   "certificate_digest": "7f65e77b5201b32f17d78fcbdbd31f66a8b3ea9f39b8fff70b87d49aa91f7c3b",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "1/4",
+     "5/4",
+     "-1/3",
+     "2/3"
+    ],
+    "epsilon": "1/2",
+    "matrix": [
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "1/4",
+    "5/4",
+    "-1/3",
+    "2/3"
+   ],
+   "epochs": 1,
+   "epsilon": "1/2",
+   "interval": [
+    "25/32",
+    "15/16"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 24,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 93,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 478150,
+        "method_calls": 161759,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 518613
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 130175,
+        "method_calls": 39619,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 166200
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 119970,
+        "method_calls": 24489,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 8,
+        "role": "verify",
+        "wall_us": 165571
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 728295,
+       "method_calls": 225867,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 8,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 850384
+      }
+     }
+    ],
+    "generate_calls_per_probe": "161759/93",
+    "generate_method_calls": 161759,
+    "probes_reported": 93,
+    "snapshot_sha256": "4932cfe7794ed2d9fe71353b1398e2636b9589d08578dfcfdadab7fb94ce121c"
+   },
+   "model": "E2 J(0;1) + (1)",
+   "order": 17,
+   "reference": "E2 J(0;1) + (1)|1/4,5/4,-1/3,2/3",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 129,
+    "wall_s": 40
+   },
+   "runner_wall_us": 1323306,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": null,
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "5/2",
+      "cells": 6
+     }
+    },
+    "classes": [
+     "OUTSIDE",
+     "OUTSIDE",
+     "TOUCH",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "OUTSIDE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "CROSSING",
+     "OUTSIDE",
+     "TOUCH",
+     "OUTSIDE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "TOUCH",
+     "OUTSIDE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_ONE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "TOUCH",
+     "OUTSIDE",
+     "OUTSIDE",
+     "CROSSING",
+     "OUTSIDE",
+     "OUTSIDE",
+     "OUTSIDE"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "5/2",
+     "75/8"
+    ],
+    "ideal_width": "55/8",
+    "interval": [
+     "5/2",
+     "75/8"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "45/8",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "5/4",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "55/8"
+   },
+   "cells": [
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-2",
+      "-3/2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-3/2",
+      "-1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "1/2",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "-1/2",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-2",
+      "-11/8",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "1",
+      "3/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-11/8",
+      "-3/4",
+      "3/2",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-3/4",
+      "-1/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "0",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/8",
+      "1/2",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-3/4",
+      "1/2",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "-2",
+      "-3/2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "-3/2",
+      "-1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "-1",
+      "-1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "-1/2",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "-2",
+      "-1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "33/16",
+      "-1",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "33/16",
+      "19/8",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "19/8",
+      "3",
+      "-1",
+      "0"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "7/4",
+      "0",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "1/2",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "1",
+      "3/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "9/8",
+      "3/2",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "9/8",
+      "7/4",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "33/16",
+      "0",
+      "1"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "33/16",
+      "19/8",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "19/8",
+      "3",
+      "0",
+      "1"
+     ],
+     "tag": "OUTSIDE"
+    },
+    {
+     "box": [
+      "7/4",
+      "3",
+      "1",
+      "2"
+     ],
+     "tag": "OUTSIDE"
+    }
+   ],
+   "cells_sha256": "07ed8afdf9619bc6633352f3ea88c1250f15435b252a5dfcf61a7275a0f5a0fb",
+   "certificate_digest": "cdfa87695996560ae486b8bc5e102b640d7229021d34373c23f75bc5c1cb317d",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-2",
+     "3",
+     "-2",
+     "2"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-2",
+    "3",
+    "-2",
+    "2"
+   ],
+   "epochs": 3,
+   "epsilon": "1",
+   "interval": [
+    "5/2",
+    "75/8"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 44,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 129,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 272990,
+        "method_calls": 113899,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 316783
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 73541,
+        "method_calls": 3969,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115264
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 87659,
+        "method_calls": 1963,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115332
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 434190,
+       "method_calls": 119831,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 547379
+      }
+     },
+     {
+      "probes_reported": 44,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 173071,
+        "method_calls": 42657,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 215849
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 84313,
+        "method_calls": 9777,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115385
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 87840,
+        "method_calls": 4278,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115019
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 345224,
+       "method_calls": 56712,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 446253
+      }
+     },
+     {
+      "probes_reported": 0,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 116407,
+        "method_calls": 3281,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 167191
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 108695,
+        "method_calls": 11899,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115187
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 101424,
+        "method_calls": 4959,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115499
+       }
+      },
+      "status": "UNCHANGED",
+      "sums": {
+       "cpu_us": 326526,
+       "method_calls": 20139,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 397877
+      }
+     }
+    ],
+    "generate_calls_per_probe": "159837/173",
+    "generate_method_calls": 159837,
+    "probes_reported": 173,
+    "snapshot_sha256": "a0d7b718b91d7c05615689bcf791c3aee8cb8c67ec2b2e69cc4f389196fb2596"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 18,
+   "reference": "E1 diag(-15/16, 15/16)|-2,3,-2,2",
+   "reserved": {
+    "arithmetic_calls": 38000000,
+    "cpu_s": 92,
+    "probes": 387,
+    "wall_s": 160
+   },
+   "runner_wall_us": 3297433,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "CONTAINED",
+    "closed_oracle": "CONTAINED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "0",
+    "joint_cells": 0,
+    "leaves": [],
+    "offered": 22,
+    "recovered_area": "0",
+    "recovered_cells": 0,
+    "rejected": 0,
+    "returned": 0
+   },
+   "work": 129
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "13/16",
+      "cells": 4
+     }
+    },
+    "classes": [
+     "INSIDE_ONE",
+     "CROSSING",
+     "CROSSING",
+     "INSIDE_JOINT",
+     "INSIDE_ONE",
+     "INSIDE_JOINT",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE"
+    ],
+    "disks": [
+     [
+      "-15/16",
+      "0",
+      "1"
+     ],
+     [
+      "15/16",
+      "0",
+      "1"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "7/8",
+     "1"
+    ],
+    "ideal_width": "1/8",
+    "interval": [
+     "13/16",
+     "1"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "1/8",
+     "INSIDE_JOINT": "1/16",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "3/16"
+   },
+   "cells": [
+    {
+     "box": [
+      "-1/3",
+      "-1/12",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "-1/2",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "-1/2",
+      "-1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "-1/4",
+      "0"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "-1/4",
+      "0"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/24",
+      "0",
+      "1/4"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/24",
+      "1/6",
+      "0",
+      "1/4"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "-1/12",
+      "1/6",
+      "1/4",
+      "1/2"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/6",
+      "2/3",
+      "-1/2",
+      "1/2"
+     ],
+     "tag": "INSIDE"
+    }
+   ],
+   "cells_sha256": "6e5ce84b77ba5b332f553b5cdc1c9749455cd779f5eab67d3bf7f3a54cf2ffdf",
+   "certificate_digest": "0d40df869202b803e447862d9f445d429a887e44ad4264b8e33be5c51bace53d",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "-1/3",
+     "2/3",
+     "-1/2",
+     "1/2"
+    ],
+    "epsilon": "1",
+    "matrix": [
+     [
+      [
+       "-15/16",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "15/16",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "-1/3",
+    "2/3",
+    "-1/2",
+    "1/2"
+   ],
+   "epochs": 1,
+   "epsilon": "1",
+   "interval": [
+    "13/16",
+    "1"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 9,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 33,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 130090,
+        "method_calls": 30494,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 166197
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 71070,
+        "method_calls": 973,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 115279
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 71089,
+        "method_calls": 781,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115646
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 272249,
+       "method_calls": 32248,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 397122
+      }
+     }
+    ],
+    "generate_calls_per_probe": "30494/33",
+    "generate_method_calls": 30494,
+    "probes_reported": 33,
+    "snapshot_sha256": "6ee040d61146dfa49484cb3a3d684b84edb7731e6965b9aa1ea3fccab87bb95c"
+   },
+   "model": "E1 diag(-15/16, 15/16)",
+   "order": 19,
+   "reference": "E1 diag(-15/16, 15/16)|-1/3,2/3,-1/2,1/2",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 33,
+    "wall_s": 40
+   },
+   "runner_wall_us": 846109,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": {
+    "conflicts": [],
+    "joint_area": "1/16",
+    "joint_cells": 2,
+    "leaves": [
+     {
+      "index": 3,
+      "leaf": {
+       "method": "VECTOR",
+       "tag": "INSIDE",
+       "witness": [
+        [
+         "1",
+         "0"
+        ],
+        [
+         "1",
+         "0"
+        ]
+       ]
+      },
+      "pair": [
+       0,
+       1
+      ],
+      "weights": [
+       "241/720",
+       "311/360"
+      ]
+     },
+     {
+      "index": 5,
+      "leaf": {
+       "method": "VECTOR",
+       "tag": "INSIDE",
+       "witness": [
+        [
+         "1",
+         "0"
+        ],
+        [
+         "1",
+         "0"
+        ]
+       ]
+      },
+      "pair": [
+       0,
+       1
+      ],
+      "weights": [
+       "241/720",
+       "311/360"
+      ]
+     }
+    ],
+    "offered": 5,
+    "recovered_area": "1/16",
+    "recovered_cells": 2,
+    "rejected": 0,
+    "returned": 2
+   },
+   "work": 33
+  },
+  {
+   "audit": {
+    "boundary_contacts": [],
+    "certified": {
+     "INSIDE_JOINT": {
+      "area": "0",
+      "cells": 0
+     },
+     "INSIDE_ONE": {
+      "area": "5/8",
+      "cells": 5
+     }
+    },
+    "classes": [
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING",
+     "INSIDE_ONE",
+     "INSIDE_ONE",
+     "CROSSING"
+    ],
+    "disks": [
+     [
+      "0",
+      "0",
+      "3/4"
+     ],
+     [
+      "1",
+      "0",
+      "1/4"
+     ]
+    ],
+    "ideal_complete": true,
+    "ideal_interval": [
+     "3/4",
+     "1"
+    ],
+    "ideal_width": "1/4",
+    "interval": [
+     "5/8",
+     "1"
+    ],
+    "overlapping": true,
+    "scope": "UNION_REFERENCE_NOT_A_PROOF",
+    "undecided": [],
+    "unknown_by_class": {
+     "CROSSING": "1/4",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "1/8",
+     "OUTSIDE": "0",
+     "TOUCH": "0",
+     "UNDECIDED": "0"
+    },
+    "violations": [],
+    "width": "3/8"
+   },
+   "cells": [
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "-1/3",
+      "1/6"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/2",
+      "3/4",
+      "-1/3",
+      "-1/12"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "3/4",
+      "-1/12",
+      "1/6"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "1/6",
+      "5/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "1/4",
+      "1/2",
+      "5/12",
+      "2/3"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "1/2",
+      "3/4",
+      "1/6",
+      "2/3"
+     ],
+     "tag": "UNKNOWN"
+    },
+    {
+     "box": [
+      "3/4",
+      "5/4",
+      "-1/3",
+      "1/6"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/4",
+      "5/4",
+      "1/6",
+      "5/12"
+     ],
+     "tag": "INSIDE"
+    },
+    {
+     "box": [
+      "3/4",
+      "5/4",
+      "5/12",
+      "2/3"
+     ],
+     "tag": "UNKNOWN"
+    }
+   ],
+   "cells_sha256": "ca283397fb27479fb91b2e7a76802d0706180353e6e7ff4306a1657a17543b67",
+   "certificate_digest": "78d31da3a488cf8b2faa854d10d60d098fa064562ff046bdf75f1ad1359177b4",
+   "claim": {
+    "budget": 64,
+    "depth": 6,
+    "domain": [
+     "1/4",
+     "5/4",
+     "-1/3",
+     "2/3"
+    ],
+    "epsilon": "1/2",
+    "matrix": [
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "schema": "cg-a3-claim-v1",
+    "target_unknown": "1/3"
+   },
+   "domain": [
+    "1/4",
+    "5/4",
+    "-1/3",
+    "2/3"
+   ],
+   "epochs": 1,
+   "epsilon": "1/2",
+   "interval": [
+    "5/8",
+    "1"
+   ],
+   "interval_recomputed_equal": true,
+   "leaves": 9,
+   "measurement": {
+    "epochs": [
+     {
+      "probes_reported": 33,
+      "roles": {
+       "generate": {
+        "backend": "STRUCTURED_NORM_A13",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 245063,
+        "method_calls": 61415,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "generate",
+        "wall_us": 266031
+       },
+       "independent": {
+        "backend": "REFERENCE_A14",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 122386,
+        "method_calls": 17473,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "independent",
+        "wall_us": 165558
+       },
+       "verify": {
+        "backend": "GMP_PD",
+        "cpu_scope": "RUSAGE_CHILDREN_DELTA_SERIAL_SUPERVISOR",
+        "cpu_us": 114328,
+        "method_calls": 9766,
+        "method_scope": "FRACTION_AND_SELECTED_INTEGER_KERNELS",
+        "native_calls": 0,
+        "role": "verify",
+        "wall_us": 115659
+       }
+      },
+      "status": "COMMITTED",
+      "sums": {
+       "cpu_us": 481777,
+       "method_calls": 88654,
+       "missing": {
+        "generate": [],
+        "independent": [],
+        "verify": []
+       },
+       "native_calls": 0,
+       "scope": "SUM_OF_RECORDED_ROLE_VALUES_NOT_END_TO_END_NOT_A_BOUND",
+       "unit": "us",
+       "wall_us": 547248
+      }
+     }
+    ],
+    "generate_calls_per_probe": "61415/33",
+    "generate_method_calls": 61415,
+    "probes_reported": 33,
+    "snapshot_sha256": "f751988cc989efed44a0aa9b51332f29f542e5a52b6db0022638635d41569fec"
+   },
+   "model": "E2 J(0;1) + (1)",
+   "order": 20,
+   "reference": "E2 J(0;1) + (1)|1/4,5/4,-1/3,2/3",
+   "reserved": {
+    "arithmetic_calls": 10000000,
+    "cpu_s": 24,
+    "probes": 33,
+    "wall_s": 40
+   },
+   "runner_wall_us": 1019848,
+   "status": "COMPLETE",
+   "verdicts": {
+    "closed_independent": "NOT_SUPPORTED",
+    "closed_oracle": "NOT_SUPPORTED",
+    "slices": "CONTAINED",
+    "strips": "CONTAINED"
+   },
+   "witness": null,
+   "work": 33
+  }
+ ],
+ "schema": "cg-a17g2g-measurements-v1",
+ "started_utc": "2026-12-22T01:25:44Z",
+ "status": "SINGLE_RUNS_ONE_HOST_EXPLORATION_NOT_EVIDENCE",
+ "summary": {
+  "analysis_errors": [],
+  "boundary_contacts": 0,
+  "by_family": {
+   "diagonal": {
+    "complete": 12,
+    "unknown_area_by_class": {
+     "CROSSING": "619/16",
+     "INSIDE_JOINT": "1/16",
+     "INSIDE_ONE": "0",
+     "OUTSIDE": "0",
+     "TOUCH": "75/16",
+     "UNDECIDED": "0"
+    }
+   },
+   "jordan": {
+    "complete": 9,
+    "unknown_area_by_class": {
+     "CROSSING": "1705/32",
+     "INSIDE_JOINT": "0",
+     "INSIDE_ONE": "7/32",
+     "OUTSIDE": "9/2",
+     "TOUCH": "9/16",
+     "UNDECIDED": "0"
+    }
+   }
+  },
+  "certified": {
+   "INSIDE_JOINT": {
+    "area": "0",
+    "cells": 0
+   },
+   "INSIDE_ONE": {
+    "area": "311/16",
+    "cells": 126
+   }
+  },
+  "closed_form_available": 3,
+  "complete": 21,
+  "engine_width_total": "102",
+  "ideal_incomplete_runs": 0,
+  "ideal_width_total": "3111/32",
+  "intervals_recomputed_equal": true,
+  "not_complete": [],
+  "references": 7,
+  "references_consistent": true,
+  "references_overlapping": 7,
+  "runs": 21,
+  "runs_with_joint_unknown": 1,
+  "undecided": 0,
+  "unknown_area_by_class": {
+   "CROSSING": "2943/32",
+   "INSIDE_JOINT": "1/16",
+   "INSIDE_ONE": "7/32",
+   "OUTSIDE": "9/2",
+   "TOUCH": "21/4",
+   "UNDECIDED": "0"
+  },
+  "verdicts": {
+   "closed_independent": {
+    "CONTAINED": 9,
+    "NOT_SUPPORTED": 12
+   },
+   "closed_oracle": {
+    "CONTAINED": 9,
+    "NOT_SUPPORTED": 12
+   },
+   "slices": {
+    "CONTAINED": 21
+   },
+   "strips": {
+    "CONTAINED": 21
+   }
+  },
+  "violations": 0,
+  "witness": {
+   "conflicts": 0,
+   "joint_area": "1/16",
+   "joint_cells": 2,
+   "offered": 130,
+   "recovered_area": "1/16",
+   "recovered_cells": 2,
+   "rejected": 0,
+   "returned": 2
+  }
+ }
+}
