@@ -1,0 +1,61 @@
+{
+ "code_sha256": {
+  "a17g2g_recheck.py": "d1b8808538ebd829bfd188a01f0872db2cc78c0fd97f960179b1df43fc383392",
+  "a17g2g_study.py": "25778447495ab6a42f891681877067605958e68e407e163889eeafafde407880",
+  "a17g2g_union.py": "791b5287c551c33ab6937ec9d0ebf4a09529b9b02d8f1a203eacb9140166d2f5"
+ },
+ "deviation": {
+  "adr": "ADR-003",
+  "defect_class": "A",
+  "engine_runs": 0,
+  "reason": "the registered evaluation drops runs whose analysis raised, and a rejected witness leaf raises (NR14)",
+  "timing": "after the held-out runs were seen"
+ },
+ "heldout_sha256": "23de29ba88db679633d1d577cbd7677bd78c1bb9c2e85e20ed2d60168faf873f",
+ "release": "HOLD",
+ "report": {
+  "changed": [],
+  "hypotheses": {
+   "H1": {
+    "corrected": "NOT_FALSIFIED",
+    "registered": "NOT_FALSIFIED"
+   },
+   "H2": {
+    "corrected": "NOT_FALSIFIED",
+    "registered": "NOT_FALSIFIED"
+   },
+   "H3": {
+    "corrected": "NOT_FALSIFIED",
+    "registered": "NOT_FALSIFIED"
+   },
+   "H4": {
+    "corrected": "NOT_FALSIFIED",
+    "registered": "NOT_FALSIFIED"
+   },
+   "H5": {
+    "corrected": "NOT_FALSIFIED",
+    "registered": "NOT_FALSIFIED"
+   },
+   "H6": {
+    "corrected": "NOT_FALSIFIED",
+    "registered": "NOT_FALSIFIED"
+   },
+   "H7": {
+    "corrected": "NOT_FALSIFIED",
+    "registered": "NOT_FALSIFIED"
+   }
+  },
+  "planned": 42,
+  "read_in_full": 42,
+  "withheld": [],
+  "witness": {
+   "accepted": 15,
+   "conflicts": 0,
+   "leaves_equal_stored": true,
+   "offered": 285,
+   "rejected": 0
+  }
+ },
+ "schema": "cg-a17g2g-recheck-v1",
+ "status": "POST_HOC_CORRECTED_ANALYSIS_BESIDE_THE_REGISTERED_ONE"
+}

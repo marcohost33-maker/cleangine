@@ -104,7 +104,8 @@ above.
 engine on matrices whose disks overlap, the case the A17g2b oracle could not decide cell by cell. An exact
 reference decides whether a cell lies in the union of the disks. Seven models with a pre-registration pushed
 before the held-out runs: 42 runs (33 distinct partitions), 0 certified cells contradict the reference, and
-every engine interval contains the independently enclosed area. For the first time cells were found that the
+every engine interval contains the independently enclosed area. A corrected evaluation, in which a missing
+or broken run can never help a hypothesis, gives the same seven verdicts. For the first time cells were found that the
 engine leaves `UNKNOWN` although they are decidable: 3.8 % of the interval width. A later, post-hoc analysis
 shows that every such cell inside the set has a certificate of the existing vector type; only the choice of
 the vector is weak. Using better vectors is a proposal
@@ -143,7 +144,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g2c, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 29 modules, 569 tests, 561 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2d, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 30 modules, 610 tests, 602 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2f, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 31 modules, 661 tests, 653 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
-| `run_suite.py` with stage A17g2g, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 34 modules, 765 tests, 757 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2g, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 35 modules, 777 tests, 769 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
