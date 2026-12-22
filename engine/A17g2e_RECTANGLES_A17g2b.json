@@ -1,0 +1,99 @@
+{
+ "schema": "cg-a17g2e-rectangles-v1",
+ "release": "HOLD",
+ "status": "ADDITIVE_REFERENCE_NO_MEASUREMENT_REPEATED",
+ "sources": {
+  "A17g2b_MEASUREMENTS.json": "99ffb4ac0b9018dbd752f8150230d55d80315aa0d8cd22760b9efc10ebb91942",
+  "A17g2d_ERRATUM_A17g2b.json": "92c14103e07a20566dc62a1944eb208d5b3e434605c7c363ed6d857afc9e4eb7"
+ },
+ "rows": 126,
+ "distinct_geometries": 30,
+ "bounds_confirmed": 122,
+ "verdicts_added": 4,
+ "added": [
+  {
+   "path": "/audit/47",
+   "model": "jordan-b16",
+   "epsilon": "3/4",
+   "domain": [
+    "-3",
+    "3",
+    "-3",
+    "3"
+   ],
+   "interval": [
+    "189/8",
+    "279/8"
+   ],
+   "stored_verdict": "NOT_SUPPORTED",
+   "verdict": "CONTAINED",
+   "bounds": [
+    "30.332461270913631545967171089626",
+    "30.332461270913631545967171089627"
+   ]
+  },
+  {
+   "path": "/audit/57",
+   "model": "jordan-b16",
+   "epsilon": "3/4",
+   "domain": [
+    "-3",
+    "3",
+    "-3",
+    "3"
+   ],
+   "interval": [
+    "18",
+    "36"
+   ],
+   "stored_verdict": "NOT_SUPPORTED",
+   "verdict": "CONTAINED",
+   "bounds": [
+    "30.332461270913631545967171089626",
+    "30.332461270913631545967171089627"
+   ]
+  },
+  {
+   "path": "/audit/61",
+   "model": "jordan-b16",
+   "epsilon": "3/4",
+   "domain": [
+    "-3",
+    "3",
+    "-3",
+    "3"
+   ],
+   "interval": [
+    "9",
+    "36"
+   ],
+   "stored_verdict": "NOT_SUPPORTED",
+   "verdict": "CONTAINED",
+   "bounds": [
+    "30.332461270913631545967171089626",
+    "30.332461270913631545967171089627"
+   ]
+  },
+  {
+   "path": "/audit/70",
+   "model": "jordan-b16",
+   "epsilon": "3/4",
+   "domain": [
+    "-3",
+    "3",
+    "-3",
+    "3"
+   ],
+   "interval": [
+    "27/2",
+    "36"
+   ],
+   "stored_verdict": "NOT_SUPPORTED",
+   "verdict": "CONTAINED",
+   "bounds": [
+    "30.332461270913631545967171089626",
+    "30.332461270913631545967171089627"
+   ]
+  }
+ ]
+}

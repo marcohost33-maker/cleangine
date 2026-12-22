@@ -79,6 +79,15 @@ printed by A17g2b, which were truncated and did not enclose the area; all verdic
 [`docs/ADR-003`](docs/ADR-003_corrections-to-frozen-stages.md)). Wiring the rule into planning is a
 proposal ([`docs/ADR-004`](docs/ADR-004_capped-single-epoch-in-planning.md)); it closes no gate above.
 
+**Stage A17g2e** (analysis only, additive, [`engine/A17g2e_README.md`](engine/A17g2e_README.md)) extends the
+area reference of A17g2b to two geometries it had to refuse: a disk that crosses several edges of the domain,
+and disks that overlap. Both give rational lower and upper bounds. On the 126 stored A17g2b area rows (30
+distinct geometries) the 4 rows without bounds are now `CONTAINED`, and the 122 existing bounds come out
+again. Both routes use the same frozen pi and cap enclosures and return identical rationals on these rows;
+this checks the decomposition, not the primitives (stage A17g2f checks them without shared code). The
+matrices covered are the same (diagonal, 2x2 Jordan), and the engine has not been run on overlapping models
+yet. It closes no gate above.
+
 **Stage A17g2f** (analysis only, additive, [`engine/A17g2f_README.md`](engine/A17g2f_README.md)) checks the
 area bounds of A17g2b and A17g2d against a reference that shares no transcendental code with the oracle.
 A review had shown that the earlier second computation called the oracle's own pi and cap functions and
@@ -89,7 +98,7 @@ Oracle and reference meet in 122 of 122 rows; the erratum is confirmed without t
 methods decide all 126 stored rows (0 violated), among them the four that had no area verdict, whose area
 also lies inside bounds computed by another reviewer with a third method. This is agreement of
 implementations, not a proof ([`engine/A17g2f_AUDIT.md`](engine/A17g2f_AUDIT.md)); it closes no gate
-above. The name skips A17g2e, which exists as an unpublished local stage.
+above.
 
 ## Quickstart
 
@@ -157,6 +166,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A17g2b_SHA256SUMS  manifest of the additive stage A17g2b
   A17g2c_SHA256SUMS  manifest of the additive stage A17g2c
   A17g2d_SHA256SUMS  manifest of the additive stage A17g2d
+  A17g2e_SHA256SUMS  manifest of the additive stage A17g2e
   A17g2f_SHA256SUMS  manifest of the additive stage A17g2f
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
@@ -190,6 +200,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2b | analytic oracle for certified cells, measurement read-back, reaudit of review round R6 (analysis only) |
 | A17g2c | exact arithmetic demand per role, cost model per probe, pre-registered test of the capped single-epoch rule (analysis only) |
 | A17g2d | calibrated cost model (leave-one-family-out envelope), second pre-registered test on unseen families, erratum for the A17g2b area bounds (analysis only) |
+| A17g2e | rational area bounds for clipped and overlapping disks, remaining A17g2b area rows (analysis only) |
 | A17g2f | area reference without shared transcendental code (second pi identity, exact alternating series, disk-in-rectangle closed form, pi-free strip quadrature); four rows without a verdict decided (analysis only) |
 
 ## Limits worth knowing
