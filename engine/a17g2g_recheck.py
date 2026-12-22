@@ -26,8 +26,9 @@ REJECTED = ('FALSE_VECTOR', 'ZERO_VECTOR', 'WITNESS_SHAPE', 'UNION_WITNESS_REJEC
 OPEN = ('INSIDE_ONE', 'OUTSIDE')
 
 
-def planned(models=S.HELDOUT):
-    return [(m['label'], tuple(d), k, w) for m in models for d in m['domains'] for k, w in S.PROFILES]
+def planned(models):
+    """Every run of the design with the claim it must have."""
+    return {(m['label'], tuple(d), k, w): S.claim(m, d) for m in models for d in m['domains'] for k, w in S.PROFILES}
 
 
 def attempt(claim, box):
@@ -43,20 +44,24 @@ def read(row, ref):
     """(facts, problems) of one run. The engine reports two things, cells and an interval; each is
     judged on its own. A problem blocks a favourable verdict, and the facts found beside it still
     count, so a counterexample is never lost to a second fault."""
-    c = row['claim']; q = parse(c); problems = []; cells = row['cells']
+    c = row['claim']; q = parse(c); problems = []; cells = row.get('cells')
     diagonal = all(q.a[i][j] == U.ZERO for i in range(q.n) for j in range(q.n) if i != j)
-    bounds = [tuple(map(F, ref[k])) for k in S.REFERENCES if ref[k] is not None]
+    bounds = []
+    for k in S.REFERENCES:
+        try:
+            if ref.get(k) is not None: lo, hi = map(F, ref[k]); bounds.append((lo, hi))
+        except Exception as e: problems.append(f'REFERENCE_{k}:{type(e).__name__}:{str(e)[:80]}')
     if not bounds: problems.append('NO_REFERENCE')
     out = dict(diagonal=diagonal, violations=0, joint_certified=0, joint_unknown=False, open=False,
                area_violated=any(x[0] > y[1] for x in bounds for y in bounds), offered=0, rejected=[], conflicts=0, leaves=[])
     def area(name, interval):
         try: lo, hi = map(F, interval); out['area_violated'] |= any(I.verdict(b, lo, hi) == 'VIOLATED' for b in bounds)
         except Exception as e: problems.append(f'{name}:{type(e).__name__}:{str(e)[:80]}')
-    area('REPORTED_INTERVAL', row['interval'])
+    area('REPORTED_INTERVAL', row.get('interval'))
     try: a = U.audit(c, cells)
     except Exception as e: problems.append(f'CELLS:{type(e).__name__}:{str(e)[:80]}'); return out, problems
     area('RECOMPUTED_INTERVAL', a['interval'])
-    if a['interval'] != row['interval']: problems.append('INTERVAL')
+    if a['interval'] != row.get('interval'): problems.append('INTERVAL')
     if a['undecided']: problems.append('UNDECIDED_CELLS')
     out.update(violations=len(a['violations']), joint_certified=a['certified']['INSIDE_JOINT']['cells'],
                joint_unknown=F(a['unknown_by_class']['INSIDE_JOINT']) > 0, open=any(F(a['unknown_by_class'][k]) > 0 for k in OPEN))
@@ -79,9 +84,11 @@ def collect(rows, refs, plan):
     for key in plan:
         r = index.get(key); problems = []
         if r is None: problems = ['MISSING']
-        elif r['status'] != 'COMPLETE': problems = ['STATUS_' + str(r['status'])]
+        elif r.get('status') != 'COMPLETE': problems = ['STATUS_' + str(r.get('status'))]
         else:
-            try: facts[key], problems = read(r, refs[r['reference']])
+            try:
+                facts[key], problems = read(r, refs.get(key[0] + '|' + ','.join(key[1]), {}))
+                if r['claim'] != plan[key]: problems.append('CLAIM_NOT_IN_DESIGN')
             except Exception as e: problems = [f'{type(e).__name__}:{str(e)[:80]}']
         if problems: withheld[key] = problems
     return facts, withheld
@@ -98,15 +105,16 @@ def decide(facts, withheld):
                 H6=universal(any(f['open'] for f in diagonal), diagonal), H7=exists(any(f['open'] for f in jordan), jordan))
 
 
-def recheck(x):
-    """The report for one stored held-out file."""
-    need(x['schema'] == S.SCHEMA and x['part'] == 'heldout', 'RECHECK_INPUT'); plan = planned()
+def recheck(x, models=S.HELDOUT):
+    """The report for one held-out file. The analysis stored by the registered runner is only compared;
+    it is absent where that analysis raised."""
+    need(x['schema'] == S.SCHEMA and x['part'] == 'heldout', 'RECHECK_INPUT'); plan = planned(models)
     facts, withheld = collect(x['rows'], x['references'], plan); new = decide(facts, withheld)
     stored = {(r['model'], tuple(r['domain']), r['epochs'], r['work']): r for r in x['rows']}
-    same = all((stored[k]['witness'] or dict(leaves=[]))['leaves'] == f['leaves'] for k, f in facts.items())
+    old = {k: (stored[k]['witness'] or dict(leaves=[]))['leaves'] for k in facts if 'witness' in stored[k]}
     return dict(planned=len(plan), read_in_full=len(plan) - len(withheld), withheld=[dict(run=[k[0], list(k[1]), k[2], k[3]], reasons=v) for k, v in withheld.items()],
                 witness=dict(offered=sum(f['offered'] for f in facts.values()), accepted=sum(len(f['leaves']) for f in facts.values()),
-                             rejected=sum(len(f['rejected']) for f in facts.values()), conflicts=sum(f['conflicts'] for f in facts.values()), leaves_equal_stored=same),
+                             rejected=sum(len(f['rejected']) for f in facts.values()), conflicts=sum(f['conflicts'] for f in facts.values()), leaves_equal_stored=all(v == facts[k]['leaves'] for k, v in old.items()), runs_compared_with_stored=len(old)),
                 hypotheses={h: dict(registered=x['hypotheses'][h], corrected=new[h]) for h in sorted(new)}, changed=[h for h in sorted(new) if new[h] != x['hypotheses'][h]])
 
 

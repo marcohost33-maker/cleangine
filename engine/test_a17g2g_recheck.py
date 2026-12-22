@@ -25,7 +25,7 @@ class Recheck(unittest.TestCase):
 
     def test_stored_report_is_reproduced_and_changes_no_verdict(self):
         x = json.loads((ROOT / 'A17g2g_RECHECK.json').read_text()); r = R.recheck(self.x); self.assertEqual(x['report'], json.loads(json.dumps(r)))
-        self.assertEqual((r['planned'], r['read_in_full'], r['withheld'], r['changed']), (42, 42, [], [])); self.assertEqual(r['witness'], dict(offered=285, accepted=15, rejected=0, conflicts=0, leaves_equal_stored=True))
+        self.assertEqual((r['planned'], r['read_in_full'], r['withheld'], r['changed']), (42, 42, [], [])); self.assertEqual(r['witness'], dict(offered=285, accepted=15, rejected=0, conflicts=0, leaves_equal_stored=True, runs_compared_with_stored=42))
         self.assertEqual(verdicts(r), dict.fromkeys(ALL, 'NOT_FALSIFIED')); self.assertEqual(x['heldout_sha256'], sha(RAW))
         for n, h in x['code_sha256'].items(): self.assertEqual(h, sha((ROOT / n).read_bytes()), n)
         self.assertEqual((x['deviation']['defect_class'], x['deviation']['engine_runs']), ('A', 0))
@@ -44,6 +44,29 @@ class Recheck(unittest.TestCase):
         with patch.object(U, '_simplest_square', lambda *a: F(50)): r = R.recheck(self.x)
         self.assertGreater(r['witness']['rejected'], 0); self.assertEqual(verdicts(r)['H5'], 'FALSIFIED'); self.assertEqual(r['changed'], ['H5'])
         self.assertEqual((r['withheld'], r['witness']['leaves_equal_stored']), ([], False))
+
+    def test_a_real_failed_analysis_of_the_registered_runner_is_recovered(self):
+        """One engine run through the registered runner with a forced bad leaf, then its own output file."""
+        m = S.HELDOUT[0]; i = next(i for i, r in enumerate(self.x['rows']) if r['model'] == m['label'] and (r['epochs'], r['work']) == (1, 33) and r['witness']['leaves'])
+        models = (dict(m, domains=[self.x['rows'][i]['domain']]),)
+        with patch.object(S, 'PROFILES', ((1, 33),)):
+            with patch.object(U, '_simplest_square', lambda *a: F(50)):
+                rows, refs = S.series(models, lambda s: None); self.assertEqual(rows[0]['analysis_error'], 'Invalid:FALSE_VECTOR'); self.assertNotIn('witness', rows[0])
+                x = json.loads(json.dumps(dict(schema=S.SCHEMA, part='heldout', rows=rows, references=refs, hypotheses=S.evaluate(S.summary(rows, refs))))); r = R.recheck(x, models)
+            self.assertEqual((x['hypotheses']['H5'], verdicts(r)['H5'], r['read_in_full'], r['witness']['rejected'] > 0, r['witness']['runs_compared_with_stored']), ('INCONCLUSIVE', 'FALSIFIED', 1, True, 0))
+            r = R.recheck(x, models); self.assertEqual((verdicts(r)['H5'], verdicts(r)['H1'], r['withheld']), ('NOT_FALSIFIED', 'NOT_FALSIFIED', []))        # same file, sound leaves
+
+    def test_any_missing_field_is_survived_and_never_helps(self):
+        rank = dict(FALSIFIED=0, INCONCLUSIVE=1, NOT_FALSIFIED=2); real = U.audit; cells = [r['cells'] for r in self.x['rows']]
+        i = next(i for i, c in enumerate(cells) if cells.count(c) == 1 and self.x['rows'][i]['witness']); row = self.x['rows'][i]; mine = row['cells']; needed = {'claim', 'cells', 'status'}
+        def audit(c, cells): x = copy.deepcopy(real(c, cells)); x['violations'] += [0] * (cells == mine); return x
+        for k in sorted(set(row) - {'model', 'domain', 'epochs', 'work'}):
+            x = json.loads(RAW); del x['rows'][i][k]; r = R.recheck(x); self.assertTrue(all(rank[v['corrected']] <= rank[v['registered']] for v in r['hypotheses'].values()), k)
+            self.assertEqual(bool(r['withheld']), k in needed | {'interval'}, k)
+            with patch.object(U, 'audit', audit): self.assertEqual(verdicts(R.recheck(x))['H1'], 'INCONCLUSIVE' if k in needed else 'FALSIFIED', k)
+        for k in S.REFERENCES:
+            x = json.loads(RAW); del x['references'][row['reference']][k]; self.assertEqual(R.recheck(x)['withheld'], [], k)
+            x['references'][row['reference']][k] = ['1', 'x']; r = R.recheck(x); self.assertTrue(r['withheld'][0]['reasons'][0].startswith('REFERENCE_' + k)); self.assertEqual(verdicts(r)['H2'], 'INCONCLUSIVE')
 
     def test_every_rejection_reason_counts_and_other_errors_do_not_pass_as_rejections(self):
         c = claim(diag('0', '7/4'), ['0', '1', '0', '1']); b = box('0', '1/4', '0', '1/4')
@@ -116,6 +139,13 @@ class Recheck(unittest.TestCase):
         for bad in (None, ['1'], ['x', 'y'], ['2', '1']):
             x = json.loads(RAW); x['rows'][0]['interval'] = bad; r = R.recheck(x); self.assertTrue(r['withheld'][0]['reasons'][0].startswith('REPORTED_INTERVAL:')); self.assertEqual(verdicts(r)['H2'], 'INCONCLUSIVE')
 
+    def test_runs_are_bound_to_the_design(self):
+        a = self.x['rows'][0]; b = next(r for r in self.x['rows'] if r['model'] != a['model'] and (r['epochs'], r['work']) == (a['epochs'], a['work']))
+        a.update(claim=b['claim'], cells=b['cells'], interval=b['interval'], reference=b['reference']); r = R.recheck(self.x)                         # a sound run under another name
+        self.assertIn('CLAIM_NOT_IN_DESIGN', r['withheld'][0]['reasons']); self.assertIn(verdicts(r)['H1'], ('INCONCLUSIVE', 'FALSIFIED'))
+        x = json.loads(RAW); x['rows'][0]['claim']['epsilon'] = '1/2'; self.assertTrue(R.recheck(x)['withheld'])
+        x = json.loads(RAW); x['rows'][0]['reference'] = b['reference']; self.assertEqual(R.recheck(x)['withheld'], [])                                  # the design names the reference, not the row
+
     def test_one_family_missing_leaves_its_hypothesis_open(self):
         f = {k: R.read(r, self.x['references'][r['reference']])[0] for k, r in enumerate(self.x['rows'])}
         d = {k: v for k, v in f.items() if v['diagonal']}; j = {k: v for k, v in f.items() if not v['diagonal']}; self.assertEqual((len(d), len(j)), (24, 18))
@@ -125,7 +155,7 @@ class Recheck(unittest.TestCase):
         x = json.loads(RAW); x['rows'].append(x['rows'][0]); raises(self, 'RECHECK_PLAN', R.recheck, x)
         x = json.loads(RAW); x['rows'][0]['work'] = 34; raises(self, 'RECHECK_PLAN', R.recheck, x)
         for k, v in (('part', 'exploration'), ('schema', 'x')): raises(self, 'RECHECK_INPUT', R.recheck, dict(self.x, **{k: v}))
-        self.assertEqual(len(set(R.planned())), 42)
+        self.assertEqual(len(set(R.planned(S.HELDOUT))), 42)
 
     def test_main_writes_a_new_file_only(self):
         with tempfile.TemporaryDirectory() as t:

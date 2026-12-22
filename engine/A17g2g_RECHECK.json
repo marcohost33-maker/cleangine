@@ -1,6 +1,6 @@
 {
  "code_sha256": {
-  "a17g2g_recheck.py": "3936dae3a140f190b6b9c1cff64ac8f82048fe42a89352e4688f8a7b154da9e9",
+  "a17g2g_recheck.py": "049deb365b5af6722a79d9b793f291cc8e11e176e64eeb82fa2b5efd688db321",
   "a17g2g_study.py": "25778447495ab6a42f891681877067605958e68e407e163889eeafafde407880",
   "a17g2g_union.py": "791b5287c551c33ab6937ec9d0ebf4a09529b9b02d8f1a203eacb9140166d2f5"
  },
@@ -53,7 +53,8 @@
    "conflicts": 0,
    "leaves_equal_stored": true,
    "offered": 285,
-   "rejected": 0
+   "rejected": 0,
+   "runs_compared_with_stored": 42
   }
  },
  "schema": "cg-a17g2g-recheck-v1",

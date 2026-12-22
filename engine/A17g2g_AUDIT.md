@@ -102,7 +102,11 @@ off or not analysed. The corrected rules do, for every hypothesis. All seven ver
 the stored data. A first draft of the module lost a counterexample if the same run had a second fault;
 a test now covers that. The next automated review found the same class once more: a reported interval
 that disagrees with its cells was only noted, even if it missed the reference. Cells and reported
-interval are now judged separately, also when the cells cannot be read. The registered evaluations of A17g2c and A17g2d do not have the weakness: they
+interval are now judged separately, also when the cells cannot be read. A further review found that the
+module stopped on exactly the runs it is meant to recover, because the registered runner drops the field
+`witness` when an analysis raises. The tests had only altered stored rows; they now also use the output of
+one real run with a forced bad leaf, and remove every field of a run in turn. Claims and references are
+bound to the design. The registered evaluations of A17g2c and A17g2d do not have the weakness: they
 count their 7 and 10 failed runs as evidence.
 
 CodeQL reports the file mode 0o644 of the study output (`a17g2g_study.py`, line 269). This is the
@@ -179,7 +183,7 @@ sign of random steps (2). The first sweep had left 8 real gaps in the tests (cen
 limit boundary, labels, mixed argument types, last mixture), which are closed. A later sweep showed
 that a start grid in the cluster search had no effect on any answer; it was removed.
 
-`a17g2g_recheck.py` (guard removal included): 55 mutants, 51 caught, 4 survived, all 4 in docstrings.
+`a17g2g_recheck.py` (guard removal included): 58 mutants, 54 caught, 4 survived, all 4 in docstrings.
 The digest comparison was left out of the sweep, because it fails on every mutant.
 
 ## Limits
