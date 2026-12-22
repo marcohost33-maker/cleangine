@@ -169,10 +169,12 @@ class Shipped(unittest.TestCase):
         rows = self.rows; self.assertEqual((len(self.held['rows']), len(rows)), (42, 33)); a = [r['audit'] for r in rows]
         zoom = Counter((r['model'], tuple(r['domain'])) for r in rows); self.assertEqual(sum(zoom.values()), 33)
         self.assertEqual(sum(x['certified']['INSIDE_ONE']['cells'] for x in a), 173); self.assertEqual(sum(x['certified']['INSIDE_JOINT']['cells'] for x in a), 0)
+        self.assertEqual(len({(r['model'], tuple(c['box'])) for r in rows for c in r['cells'] if c['tag'] == 'INSIDE'}), 124)        # partitions share boxes
         t = {k: sum(F(x['unknown_by_class'][k]) for x in a) for k in C.SLACK}; self.assertEqual(t, dict(INSIDE_ONE=F(347, 64), INSIDE_JOINT=F(237, 64), OUTSIDE=F(59, 32)))
         w, i = (sum(F(x[k]) for x in a) for k in ('width', 'ideal_width')); self.assertEqual((w, i, w - i), (F(73679, 256), F(70871, 256), sum(t.values())))
         self.assertEqual(sum(F(x['unknown_by_class']['INSIDE_JOINT']) > 0 for x in a), 8)
         leaves = [w for r in rows if r['witness'] for w in r['witness']['leaves']]; self.assertEqual(len(leaves), 9)
+        self.assertEqual(len({(r['model'], tuple(r['cells'][w['index']]['box'])) for r in rows if r['witness'] for w in r['witness']['leaves']}), 9)
         self.assertEqual(Counter(tuple(w['leaf']['witness'][i][0] for i in w['pair']) for w in leaves), {('1', '1'): 7, ('3/4', '1'): 2})
 
     def test_summary_and_binding(self):

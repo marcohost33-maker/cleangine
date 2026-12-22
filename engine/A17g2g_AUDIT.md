@@ -7,7 +7,7 @@
 2. "The engine can certify cells that lie in the union and in no single disk." This was the
    working assumption when the stage was planned. **Falsified during exploration** and then by
    reading `cg_generate.schur`; the registered hypothesis H3 is its negation and was not
-   falsified (0 of 246 certified INSIDE cells, 173 distinct).
+   falsified (0 of 246 certified INSIDE cells; 124 different boxes).
 3. "A17g2b found no certification slack, so the resolution model only has to describe where the
    search splits" (roadmap, item 3). **Falsified for direct sums**: 3.8 % of the engine width
    over the 33 distinct partitions is area the reference decides on the same leaves; on models with a Jordan
@@ -84,6 +84,16 @@ the result file was regenerated and differs only by the new field `skipped_runs`
 
 The review also found that `a17g2g_study.py` would lose finished runs if a reference computation
 failed late in a series. That file is part of the registration and is not changed (NR13).
+
+A second automated review (2026-12-22) had two findings, both confirmed:
+
+- The 173 certified cells of the 33 distinct partitions had been called distinct. They are 124
+  different boxes; partitions share boxes. The 9 witness cells are 9 different boxes.
+- The registered rule for H5 counts leaves that `check_leaf` rejects. In `a17g2g_study.witnesses` that
+  counter cannot rise, because `check_leaf` raises FALSE_VECTOR and only UNION_WITNESS_REJECTED is
+  caught. A rejection would turn the run into an analysis error and remove it from the evaluation.
+  The held-out file has 42 analysed runs and no analysis error, so none was hidden and the verdict on
+  H5 stands. The file is registered and not changed (NR14); a test shows the behaviour.
 
 CodeQL reports the file mode 0o644 of the study output (`a17g2g_study.py`, line 269). This is the
 alert that ADR-003 already classifies for A17g2b and A17g2c (public, non-secret output, opened with

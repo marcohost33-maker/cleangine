@@ -548,6 +548,13 @@ class Runner(unittest.TestCase):
         r = rows[0]; self.assertEqual((r['status'], r['analysis_error']), ('COMPLETE', 'Invalid:BOOM')); self.assertTrue(r['cells'] and 'audit' not in r and 'witness' not in r)
         s = S.summary(rows, refs); self.assertEqual((s['runs'], s['complete'], len(s['analysis_errors'])), (1, 0, 1)); self.assertEqual(set(S.evaluate(s).values()), {'INCONCLUSIVE'})
 
+    def test_a_rejected_leaf_becomes_an_analysis_error(self):
+        """Known weakness of the registered runner (NR14): the run drops out instead of falsifying H5.
+        The stored runs have no analysis error, so no rejection was hidden there."""
+        with patch.object(S, 'PROFILES', ((1, 33),)), patch.object(U, '_simplest_square', lambda *a: F(50)): rows, refs = S.series((self.MODEL,), lambda s: None)
+        s = S.summary(rows, refs); self.assertEqual((rows[0]['analysis_error'], s['complete'], len(s['analysis_errors'])), ('Invalid:FALSE_VECTOR', 0, 1)); self.assertEqual(S.evaluate(s)['H5'], 'INCONCLUSIVE')
+        held = json.loads((ROOT / 'A17g2g_HELDOUT.json').read_text()); self.assertEqual((held['summary']['complete'], held['summary']['analysis_errors'], [r for r in held['rows'] if 'analysis_error' in r]), (42, [], []))
+
     def test_reference_reports_enclosures_that_do_not_meet(self):
         c = S.claim(self.MODEL, self.MODEL['domains'][0]); self.assertTrue(S.reference(c)['consistent'])
         with patch.object(I, 'slices', lambda ds, dom: (F(5), F(6), 1)): self.assertFalse(S.reference(c)['consistent'])

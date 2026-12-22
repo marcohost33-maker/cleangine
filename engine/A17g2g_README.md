@@ -49,16 +49,16 @@ on a domain that contains all disks and on a zoomed domain, at profiles 1x33, 1x
 
 **The 42 runs are 33 different partitions.** A larger profile often returns the same cells: all
 seven zoomed domains give one partition at 1x129 and 3x129, two of them also at 1x33. Sums over
-runs count those cells again. The registered summary and the table below are per run, as
+runs count those cells again. Different partitions can still share single boxes. The registered summary and the table below are per run, as
 registered; the distinct figures follow it and are the ones to quote.
 
 | hypothesis | registered rule | result |
 |---|---|---|
 | H1 soundness | falsified by one certified cell that contradicts the reference | **not falsified**: 0 violations, 0 undecided cells |
 | H2 area | falsified by an engine interval that misses a rigorous enclosure, or two enclosures that miss each other | **not falsified**: 42 of 42 intervals contain the strip enclosure and the slices; 21 of 21 contain both closed forms (the other 21 domains cut a disk: not supported); 14 of 14 references consistent |
-| H3 block-local certificates | falsified by one certified INSIDE cell that lies in no single disk | **not falsified**: 246 certified INSIDE cells (173 distinct), all in one disk |
+| H3 block-local certificates | falsified by one certified INSIDE cell that lies in no single disk | **not falsified**: 246 certified INSIDE cells over the runs, 173 over the distinct partitions, 124 different boxes; all in one disk |
 | H4 slack exists | falsified if no run leaves such a cell UNKNOWN | **not falsified**: 11 of 42 runs, area 243/64 (8 of 33 distinct partitions, 237/64) |
-| H5 pair witness is sound | falsified by a leaf that `check_leaf` rejects or that contradicts the class of its cell | **not falsified**: 15 leaves (9 distinct), 0 rejected, 0 conflicts |
+| H5 pair witness is sound | falsified by a leaf that `check_leaf` rejects or that contradicts the class of its cell | **not falsified**: 15 leaves (9 distinct), 0 rejected, 0 conflicts; a rejection would have appeared as an analysis error, of which there are 0 (NR14) |
 | H6 diagonal classifier exact for single disks | falsified by a diagonal run with UNKNOWN area in one disk or disjoint from the union | **not falsified**: 0 in 24 runs |
 | H7 slack on sums with a Jordan block | falsified if no such run leaves a decidable cell UNKNOWN | **not falsified**: 175/32 in one disk, 59/32 disjoint, 18 runs |
 
@@ -182,7 +182,7 @@ reference.
 
 ```
 cd engine
-python -B -m unittest test_a17g2g           # 54 tests; recomputes every audit, verdict and witness from the stored cells
+python -B -m unittest test_a17g2g           # 55 tests; recomputes every audit, verdict and witness from the stored cells
 python -B -m unittest test_a17g2g_ceiling   # 22 tests; distinct counts, exact check of every stored vector
 python a17g2g_ceiling.py --heldout A17g2g_HELDOUT.json --out /tmp/ceiling.json   # about one minute
 python a17g2g_study.py --part heldout --out /tmp/again.json --registration A17g2g_PREREGISTRATION.json
@@ -197,7 +197,7 @@ deterministic; timing and measurement snapshots differ.
 |---|---|
 | `a17g2g_union.py` | the reference and the witness candidate |
 | `a17g2g_study.py` | runner, design, hypotheses, decision rules |
-| `test_a17g2g.py` | 54 tests |
+| `test_a17g2g.py` | 55 tests |
 | `a17g2g_ceiling.py`, `test_a17g2g_ceiling.py` | post-hoc: does any vector certify a box; distinct partitions; 22 tests |
 | `A17g2g_EXPLORATION.json` | 21 exploration runs with cells (not evidence) |
 | `A17g2g_PREREGISTRATION.json` | design, hypotheses, code digests, pushed before the held-out runs |
