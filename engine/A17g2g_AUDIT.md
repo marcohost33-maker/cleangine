@@ -106,7 +106,12 @@ interval are now judged separately, also when the cells cannot be read. A furthe
 module stopped on exactly the runs it is meant to recover, because the registered runner drops the field
 `witness` when an analysis raises. The tests had only altered stored rows; they now also use the output of
 one real run with a forced bad leaf, and remove every field of a run in turn. Claims and references are
-bound to the design. The registered evaluations of A17g2c and A17g2d do not have the weakness: they
+bound to the design. The opposite error was found next: a cover search that ends at its limit
+(UNDECIDED) counted as a conflict, and a run with a foreign claim could support an existence claim. Now
+an undecided class refutes nothing, a foreign claim gives no facts, a reference with exchanged bounds is
+a problem and no counterexample, and an existence claim needs an example from a run read in full. The
+decision rule is compared with an enumeration of all completions of the withheld runs, 3456 patterns: it
+gives a verdict only if every completion agrees. The registered evaluations of A17g2c and A17g2d do not have the weakness: they
 count their 7 and 10 failed runs as evidence.
 
 CodeQL reports the file mode 0o644 of the study output (`a17g2g_study.py`, line 269). This is the
@@ -183,7 +188,7 @@ sign of random steps (2). The first sweep had left 8 real gaps in the tests (cen
 limit boundary, labels, mixed argument types, last mixture), which are closed. A later sweep showed
 that a start grid in the cluster search had no effect on any answer; it was removed.
 
-`a17g2g_recheck.py` (guard removal included): 58 mutants, 54 caught, 4 survived, all 4 in docstrings.
+`a17g2g_recheck.py` (guard removal included): 65 mutants, 59 caught, 6 survived, all 6 in docstrings.
 The digest comparison was left out of the sweep, because it fails on every mutant.
 
 ## Limits

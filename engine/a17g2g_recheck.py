@@ -24,6 +24,7 @@ import a17g2g_union as U
 SCHEMA = 'cg-a17g2g-recheck-v1'
 REJECTED = ('FALSE_VECTOR', 'ZERO_VECTOR', 'WITNESS_SHAPE', 'UNION_WITNESS_REJECTED')
 OPEN = ('INSIDE_ONE', 'OUTSIDE')
+NOT_INSIDE = ('OUTSIDE', 'TOUCH', 'CROSSING')          # UNDECIDED refutes nothing: the cover search ended at its limit
 
 
 def planned(models):
@@ -49,7 +50,7 @@ def read(row, ref):
     bounds = []
     for k in S.REFERENCES:
         try:
-            if ref.get(k) is not None: lo, hi = map(F, ref[k]); bounds.append((lo, hi))
+            if ref.get(k) is not None: lo, hi = map(F, ref[k]); need(lo <= hi, 'REFERENCE_ORDER'); bounds.append((lo, hi))
         except Exception as e: problems.append(f'REFERENCE_{k}:{type(e).__name__}:{str(e)[:80]}')
     if not bounds: problems.append('NO_REFERENCE')
     out = dict(diagonal=diagonal, violations=0, joint_certified=0, joint_unknown=False, open=False,
@@ -62,7 +63,7 @@ def read(row, ref):
     except Exception as e: problems.append(f'CELLS:{type(e).__name__}:{str(e)[:80]}'); return out, problems
     area('RECOMPUTED_INTERVAL', a['interval'])
     if a['interval'] != row.get('interval'): problems.append('INTERVAL')
-    if a['undecided']: problems.append('UNDECIDED_CELLS')
+    if 'UNDECIDED' in a['classes']: problems.append('UNDECIDED_CELLS')
     out.update(violations=len(a['violations']), joint_certified=a['certified']['INSIDE_JOINT']['cells'],
                joint_unknown=F(a['unknown_by_class']['INSIDE_JOINT']) > 0, open=any(F(a['unknown_by_class'][k]) > 0 for k in OPEN))
     for i, (x, k) in enumerate(zip(cells, a['classes'])):
@@ -71,12 +72,13 @@ def read(row, ref):
         try: what, w = attempt(c, tuple(map(F, x['box'])))
         except Exception as e: problems.append(f'CELL_{i}:{type(e).__name__}:{str(e)[:80]}'); continue
         if what == 'REJECTED': out['rejected'].append(dict(index=i, reason=w))
-        elif what == 'ACCEPTED': out['leaves'].append(dict(index=i, **w)); out['conflicts'] += k not in ('INSIDE_ONE', 'INSIDE_JOINT')
+        elif what == 'ACCEPTED': out['leaves'].append(dict(index=i, **w)); out['conflicts'] += k in NOT_INSIDE
     return out, problems
 
 
 def collect(rows, refs, plan):
-    """Facts by run, and the reasons why a planned run could not be read in full."""
+    """Facts by run, and the reasons why a planned run could not be read in full. A run whose claim
+    is not the planned one says nothing about the design: it gives no facts, for or against."""
     index = {}
     for r in rows:
         key = (r['model'], tuple(r['domain']), r['epochs'], r['work']); need(key in plan and key not in index, 'RECHECK_PLAN'); index[key] = r
@@ -86,23 +88,22 @@ def collect(rows, refs, plan):
         if r is None: problems = ['MISSING']
         elif r.get('status') != 'COMPLETE': problems = ['STATUS_' + str(r.get('status'))]
         else:
-            try:
-                facts[key], problems = read(r, refs.get(key[0] + '|' + ','.join(key[1]), {}))
-                if r['claim'] != plan[key]: problems.append('CLAIM_NOT_IN_DESIGN')
+            try: need(r['claim'] == plan[key], 'CLAIM_NOT_IN_DESIGN'); facts[key], problems = read(r, refs.get(key[0] + '|' + ','.join(key[1]), {}))
             except Exception as e: problems = [f'{type(e).__name__}:{str(e)[:80]}']
         if problems: withheld[key] = problems
     return facts, withheld
 
 
 def decide(facts, withheld):
-    """Universal claims need every planned run, existence claims need one example."""
-    x = list(facts.values()); diagonal = [f for f in x if f['diagonal']]; jordan = [f for f in x if not f['diagonal']]
+    """Universal claims need every planned run, existence claims need one example from a run read in
+    full. A verdict is given only if no content of the withheld runs could change it."""
+    sound = [f for k, f in facts.items() if k not in withheld]; x = list(facts.values()); diagonal = [f for f in x if f['diagonal']]; jordan = [f for f in x if not f['diagonal']]
     def universal(broken, support): return 'FALSIFIED' if broken else 'INCONCLUSIVE' if withheld or not support else 'NOT_FALSIFIED'
     def exists(example, support): return 'NOT_FALSIFIED' if example else 'INCONCLUSIVE' if withheld or not support else 'FALSIFIED'
     return dict(H1=universal(any(f['violations'] for f in x), x), H2=universal(any(f['area_violated'] for f in x), x),
-                H3=universal(any(f['joint_certified'] for f in x), x), H4=exists(any(f['joint_unknown'] for f in x), x),
+                H3=universal(any(f['joint_certified'] for f in x), x), H4=exists(any(f['joint_unknown'] for f in sound), x),
                 H5=universal(any(f['rejected'] or f['conflicts'] for f in x), any(f['leaves'] for f in x)),
-                H6=universal(any(f['open'] for f in diagonal), diagonal), H7=exists(any(f['open'] for f in jordan), jordan))
+                H6=universal(any(f['open'] for f in diagonal), diagonal), H7=exists(any(f['open'] and not f['diagonal'] for f in sound), jordan))
 
 
 def recheck(x, models=S.HELDOUT):

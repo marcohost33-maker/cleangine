@@ -1,6 +1,6 @@
 """Tests of the corrected evaluation (a17g2g_recheck): every hypothesis is forced to fail once, and
 missing evidence never improves a verdict."""
-import contextlib, copy, io, json, sys, tempfile, unittest
+import contextlib, copy, io, itertools, json, sys, tempfile, unittest
 from fractions import Fraction as F
 from pathlib import Path
 from unittest.mock import patch
@@ -122,7 +122,7 @@ class Recheck(unittest.TestCase):
         real = U.audit; row = self.diagonal(); row['interval'][0] = '0'; mine = sha(json.dumps(row['cells']).encode())
         def audit(c, cells):
             x = copy.deepcopy(real(c, cells))
-            if sha(json.dumps(cells).encode()) == mine: x['violations'].append(0); x['undecided'].append(0)
+            if sha(json.dumps(cells).encode()) == mine: x['violations'].append(0); x['classes'][0] = 'UNDECIDED'
             return x
         with patch.object(U, 'audit', audit): r = R.recheck(self.x)
         self.assertEqual(r['withheld'][0]['reasons'], ['INTERVAL', 'UNDECIDED_CELLS']); self.assertEqual(verdicts(r)['H1'], 'FALSIFIED'); self.assertEqual(verdicts(r)['H3'], 'INCONCLUSIVE')
@@ -142,9 +142,50 @@ class Recheck(unittest.TestCase):
     def test_runs_are_bound_to_the_design(self):
         a = self.x['rows'][0]; b = next(r for r in self.x['rows'] if r['model'] != a['model'] and (r['epochs'], r['work']) == (a['epochs'], a['work']))
         a.update(claim=b['claim'], cells=b['cells'], interval=b['interval'], reference=b['reference']); r = R.recheck(self.x)                         # a sound run under another name
-        self.assertIn('CLAIM_NOT_IN_DESIGN', r['withheld'][0]['reasons']); self.assertIn(verdicts(r)['H1'], ('INCONCLUSIVE', 'FALSIFIED'))
+        self.assertEqual(r['withheld'][0]['reasons'], ['Invalid:CLAIM_NOT_IN_DESIGN']); self.assertEqual(verdicts(r)['H1'], 'INCONCLUSIVE')
         x = json.loads(RAW); x['rows'][0]['claim']['epsilon'] = '1/2'; self.assertTrue(R.recheck(x)['withheld'])
         x = json.loads(RAW); x['rows'][0]['reference'] = b['reference']; self.assertEqual(R.recheck(x)['withheld'], [])                                  # the design names the reference, not the row
+
+    def test_a_foreign_claim_gives_no_facts_for_or_against(self):
+        for r in self.x['rows']:
+            if not r['witness']: r['status'] = 'TIMEOUT'                                                                                         # no Jordan run left
+        r = self.diagonal(); r['claim'] = dict(r['claim'], matrix=S.matrix((('J', '0', '0', '100'),))); r['cells'] = [dict(tag='UNKNOWN', box=r['domain'])]
+        self.assertEqual(verdicts(R.recheck(self.x))['H7'], 'INCONCLUSIVE')
+        r['cells'] = [dict(tag='OUTSIDE', box=r['domain'])]; r['interval'] = ['1000', '1001']; got = verdicts(R.recheck(self.x)); self.assertEqual((got['H1'], got['H2']), ('INCONCLUSIVE',) * 2)
+
+    def test_an_undecided_class_refutes_nothing(self):
+        d = F(1, 2 ** 60); b = [str(t) for t in (-d / 2, d / 2, F(1, 2 ** 30), F(5, 2 ** 32))]; a = str(d / 2 ** 32); c = claim(diag(1 - d, d - 1), domain=b)    # the cover search ends at its limit
+        f, problems = R.read(dict(claim=c, cells=[dict(tag='UNKNOWN', box=b)], interval=['0', a]), dict(strips=['0', a]))
+        self.assertEqual((len(f['leaves']), f['conflicts'], f['joint_unknown'], problems), (1, 0, False, ['UNDECIDED_CELLS'])); got = R.decide({0: f}, {0: problems}); self.assertEqual((got['H4'], got['H5']), ('INCONCLUSIVE',) * 2)
+        self.assertEqual(set(R.NOT_INSIDE), set(U.CLASSES) - {'INSIDE_ONE', 'INSIDE_JOINT', 'UNDECIDED'})
+        real = U.audit; row = self.diagonal(); w = row['witness']['leaves'][0]['index']
+        for k in U.CLASSES:
+            def audit(c, cells): x = copy.deepcopy(real(c, cells)); x['classes'][w] = k; return x
+            with patch.object(U, 'audit', audit): f, _ = R.read(row, self.x['references'][row['reference']]); self.assertEqual(f['conflicts'], int(k in R.NOT_INSIDE), k)
+
+    def test_an_inverted_reference_is_a_problem_and_no_counterexample(self):
+        ref = self.x['references'][self.x['rows'][0]['reference']]
+        for k in S.REFERENCES:
+            old = ref[k]; ref[k] = ['2', '1']; r = R.recheck(self.x); ref[k] = old
+            self.assertEqual(r['withheld'][0]['reasons'], [f'REFERENCE_{k}:Invalid:REFERENCE_ORDER']); self.assertEqual(verdicts(r)['H2'], 'INCONCLUSIVE')
+
+    def test_a_verdict_is_given_only_if_no_content_of_the_withheld_runs_changes_it(self):
+        """Every pattern of three runs, each sound, withheld with facts or withheld without, against an
+        enumeration of all completions. A counterexample already read stays; an example from a faulty run does not count."""
+        shape = dict(violations=0, joint_certified=0, joint_unknown=False, open=False, area_violated=False, rejected=[], conflicts=0, leaves=[0])
+        cases = (('H1', 'violations', None, True), ('H2', 'area_violated', None, True), ('H3', 'joint_certified', None, True), ('H5', 'rejected', None, True), ('H5', 'conflicts', None, True),
+                 ('H6', 'open', True, True), ('H4', 'joint_unknown', None, False), ('H7', 'open', False, False)); n = 0
+        for family in ((True, True, False), (True, False, False)):
+            for h, key, only, universal in cases:
+                mine = [i for i in range(3) if only in (None, family[i])]
+                for flags in itertools.product((False, True), repeat=3):
+                    for state in itertools.product(('sound', 'faulty', 'absent'), repeat=3):
+                        facts = {i: dict(shape, diagonal=family[i], **{key: flags[i]}) for i in range(3) if state[i] != 'absent'}; withheld = {i: ['x'] for i in range(3) if state[i] != 'sound'}
+                        free = [(flags[i],) if state[i] == 'sound' or universal and state[i] == 'faulty' and flags[i] else (False, True) for i in mine]
+                        ends = {(any(z) != universal) for z in itertools.product(*free)}; want = 'INCONCLUSIVE' if len(ends) == 2 else 'NOT_FALSIFIED' if ends.pop() else 'FALSIFIED'
+                        got = R.decide(facts, withheld)[h]; n += 1
+                        if got != want: self.assertEqual((got, only is not None and bool(withheld)), ('INCONCLUSIVE', True), (h, key, family, flags, state))                # stricter only: a withheld run of the other family
+        self.assertEqual(n, 2 * 8 * 8 * 27)
 
     def test_one_family_missing_leaves_its_hypothesis_open(self):
         f = {k: R.read(r, self.x['references'][r['reference']])[0] for k, r in enumerate(self.x['rows'])}
