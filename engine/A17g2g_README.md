@@ -197,7 +197,7 @@ reference.
 cd engine
 python -B -m unittest test_a17g2g           # 55 tests; recomputes every audit, verdict and witness from the stored cells
 python -B -m unittest test_a17g2g_ceiling   # 22 tests; distinct counts, exact check of every stored vector
-python -B -m unittest test_a17g2g_recheck   # 12 tests; every hypothesis is forced to fail once
+python -B -m unittest test_a17g2g_recheck   # 13 tests; every hypothesis is forced to fail once
 python a17g2g_recheck.py --heldout A17g2g_HELDOUT.json --out /tmp/recheck.json   # under a second
 python a17g2g_ceiling.py --heldout A17g2g_HELDOUT.json --out /tmp/ceiling.json   # about one minute
 python a17g2g_study.py --part heldout --out /tmp/again.json --registration A17g2g_PREREGISTRATION.json
@@ -214,7 +214,7 @@ deterministic; timing and measurement snapshots differ.
 | `a17g2g_study.py` | runner, design, hypotheses, decision rules |
 | `test_a17g2g.py` | 55 tests |
 | `a17g2g_ceiling.py`, `test_a17g2g_ceiling.py` | post-hoc: does any vector certify a box; distinct partitions; 22 tests |
-| `a17g2g_recheck.py`, `test_a17g2g_recheck.py` | post-hoc: corrected evaluation; 12 tests |
+| `a17g2g_recheck.py`, `test_a17g2g_recheck.py` | post-hoc: corrected evaluation; 13 tests |
 | `A17g2g_EXPLORATION.json` | 21 exploration runs with cells (not evidence) |
 | `A17g2g_PREREGISTRATION.json` | design, hypotheses, code digests, pushed before the held-out runs |
 | `A17g2g_HELDOUT.json` | 42 registered runs with cells, references, audits, witnesses |

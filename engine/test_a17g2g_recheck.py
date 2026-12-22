@@ -104,6 +104,18 @@ class Recheck(unittest.TestCase):
         with patch.object(U, 'audit', audit): r = R.recheck(self.x)
         self.assertEqual(r['withheld'][0]['reasons'], ['INTERVAL', 'UNDECIDED_CELLS']); self.assertEqual(verdicts(r)['H1'], 'FALSIFIED'); self.assertEqual(verdicts(r)['H3'], 'INCONCLUSIVE')
 
+    def test_reported_and_recomputed_interval_are_judged_each(self):
+        def cells(x): x['rows'][0]['cells'][0]['box'] = ['0', '0', '0', '0']
+        for change, reasons in ((lambda x: None, 1), (cells, 1)):                               # readable cells, unreadable cells
+            for bad in (['1000', '1001'], ['0', '1/1000']):
+                x = json.loads(RAW); x['rows'][0]['interval'] = bad; change(x); r = R.recheck(x); self.assertEqual(len(r['withheld'][0]['reasons']), reasons)
+                self.assertEqual({h for h, v in verdicts(r).items() if v == 'FALSIFIED'}, {'H2'}); self.assertEqual(verdicts(r)['H1'], 'INCONCLUSIVE')
+        real = U.audit; first = self.x['rows'][0]['cells']
+        def audit(c, cells): x = copy.deepcopy(real(c, cells)); x['interval'] = ['1000', '1001'] if cells == first else x['interval']; return x
+        with patch.object(U, 'audit', audit): self.assertEqual(verdicts(R.recheck(self.x))['H2'], 'FALSIFIED')
+        for bad in (None, ['1'], ['x', 'y'], ['2', '1']):
+            x = json.loads(RAW); x['rows'][0]['interval'] = bad; r = R.recheck(x); self.assertTrue(r['withheld'][0]['reasons'][0].startswith('REPORTED_INTERVAL:')); self.assertEqual(verdicts(r)['H2'], 'INCONCLUSIVE')
+
     def test_one_family_missing_leaves_its_hypothesis_open(self):
         f = {k: R.read(r, self.x['references'][r['reference']])[0] for k, r in enumerate(self.x['rows'])}
         d = {k: v for k, v in f.items() if v['diagonal']}; j = {k: v for k, v in f.items() if not v['diagonal']}; self.assertEqual((len(d), len(j)), (24, 18))

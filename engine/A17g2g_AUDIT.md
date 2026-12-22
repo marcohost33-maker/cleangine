@@ -100,7 +100,9 @@ rows): a corrected analysis beside the registered one. `a17g2g_recheck.py` is th
 the whole class and not only H5 showed that no registered rule reacts to a run that is missing, broken
 off or not analysed. The corrected rules do, for every hypothesis. All seven verdicts are unchanged on
 the stored data. A first draft of the module lost a counterexample if the same run had a second fault;
-a test now covers that. The registered evaluations of A17g2c and A17g2d do not have the weakness: they
+a test now covers that. The next automated review found the same class once more: a reported interval
+that disagrees with its cells was only noted, even if it missed the reference. Cells and reported
+interval are now judged separately, also when the cells cannot be read. The registered evaluations of A17g2c and A17g2d do not have the weakness: they
 count their 7 and 10 failed runs as evidence.
 
 CodeQL reports the file mode 0o644 of the study output (`a17g2g_study.py`, line 269). This is the
@@ -177,7 +179,7 @@ sign of random steps (2). The first sweep had left 8 real gaps in the tests (cen
 limit boundary, labels, mixed argument types, last mixture), which are closed. A later sweep showed
 that a start grid in the cluster search had no effect on any answer; it was removed.
 
-`a17g2g_recheck.py` (guard removal included): 55 mutants, 52 caught, 3 survived, all 3 in docstrings.
+`a17g2g_recheck.py` (guard removal included): 55 mutants, 51 caught, 4 survived, all 4 in docstrings.
 The digest comparison was left out of the sweep, because it fails on every mutant.
 
 ## Limits

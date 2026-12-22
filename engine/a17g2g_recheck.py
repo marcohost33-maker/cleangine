@@ -40,19 +40,27 @@ def attempt(claim, box):
 
 
 def read(row, ref):
-    """(facts, problems) of one run, recomputed from its cells. A problem blocks a favourable verdict,
-    and the facts found beside it still count, so a counterexample is never lost to a second fault."""
-    c = row['claim']; q = parse(c); a = U.audit(c, row['cells']); lo, hi = map(F, a['interval']); problems = []
+    """(facts, problems) of one run. The engine reports two things, cells and an interval; each is
+    judged on its own. A problem blocks a favourable verdict, and the facts found beside it still
+    count, so a counterexample is never lost to a second fault."""
+    c = row['claim']; q = parse(c); problems = []; cells = row['cells']
     diagonal = all(q.a[i][j] == U.ZERO for i in range(q.n) for j in range(q.n) if i != j)
     bounds = [tuple(map(F, ref[k])) for k in S.REFERENCES if ref[k] is not None]
+    if not bounds: problems.append('NO_REFERENCE')
+    out = dict(diagonal=diagonal, violations=0, joint_certified=0, joint_unknown=False, open=False,
+               area_violated=any(x[0] > y[1] for x in bounds for y in bounds), offered=0, rejected=[], conflicts=0, leaves=[])
+    def area(name, interval):
+        try: lo, hi = map(F, interval); out['area_violated'] |= any(I.verdict(b, lo, hi) == 'VIOLATED' for b in bounds)
+        except Exception as e: problems.append(f'{name}:{type(e).__name__}:{str(e)[:80]}')
+    area('REPORTED_INTERVAL', row['interval'])
+    try: a = U.audit(c, cells)
+    except Exception as e: problems.append(f'CELLS:{type(e).__name__}:{str(e)[:80]}'); return out, problems
+    area('RECOMPUTED_INTERVAL', a['interval'])
     if a['interval'] != row['interval']: problems.append('INTERVAL')
     if a['undecided']: problems.append('UNDECIDED_CELLS')
-    if not bounds: problems.append('NO_REFERENCE')
-    out = dict(diagonal=diagonal, violations=len(a['violations']), joint_certified=a['certified']['INSIDE_JOINT']['cells'],
-               joint_unknown=F(a['unknown_by_class']['INSIDE_JOINT']) > 0, open=any(F(a['unknown_by_class'][k]) > 0 for k in OPEN),
-               area_violated=any(I.verdict(b, lo, hi) == 'VIOLATED' for b in bounds) or any(x[0] > y[1] for x in bounds for y in bounds),
-               offered=0, rejected=[], conflicts=0, leaves=[])
-    for i, (x, k) in enumerate(zip(row['cells'], a['classes'])):
+    out.update(violations=len(a['violations']), joint_certified=a['certified']['INSIDE_JOINT']['cells'],
+               joint_unknown=F(a['unknown_by_class']['INSIDE_JOINT']) > 0, open=any(F(a['unknown_by_class'][k]) > 0 for k in OPEN))
+    for i, (x, k) in enumerate(zip(cells, a['classes'])):
         if not diagonal or x['tag'] != 'UNKNOWN': continue
         out['offered'] += 1
         try: what, w = attempt(c, tuple(map(F, x['box'])))
