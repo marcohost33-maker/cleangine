@@ -45,5 +45,10 @@ class Rest(unittest.TestCase):
             self.assertEqual(sum(c['cells'] for g, v in d.items() if g != 'all' for c in v.values()), len(cells))
         self.assertEqual(Q.describe([dict(runs=dict(search=dict(status='FAILED')))], 'search'), {})
 
+    def test_stored_result(self):
+        x = json.loads((ROOT / 'A17g2h_REST.json').read_text()); self.assertEqual(x['rows'], dict(file='A17g2h_HELDOUT.jsonl', sha256=sha((ROOT / 'A17g2h_HELDOUT.jsonl').read_bytes())))
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'x.json'; Q.main(['--rows', str(ROOT / 'A17g2h_HELDOUT.jsonl'), '--out', str(f)]); self.assertEqual(f.read_bytes(), (ROOT / 'A17g2h_REST.json').read_bytes())
+
 
 if __name__ == '__main__': unittest.main()

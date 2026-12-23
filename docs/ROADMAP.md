@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: 2026-12-22 · RELEASE HOLD
+Status: 2026-12-23 · RELEASE HOLD
 
 This file tracks the priorities of the project report *Cleangine Gesamtbericht Rev05*
 (2026-12-14) against what the repository actually contains. A line is "done" only if the
@@ -29,7 +29,7 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 | Review findings on A17g2b/A17g2c (PR #4) | each finding classified and remedied without editing frozen files | **done** | Truncated area bounds: machine-checked erratum, 126 of 126 verdicts unchanged (`engine/A17g2d_ERRATUM_A17g2b.json`). CodeQL file-mode alerts: dismissed with reason (owner action in the code-scanning UI). Method: `docs/ADR-003_corrections-to-frozen-stages.md`. |
 | Area reference beyond disjoint disks (follows from A17g2b) | rational area bounds for clipped and overlapping disks; stored rows without bounds decided; engine study on overlapping disks | **done** (scoped) | Stage A17g2e: disk against rectangle in every position, unions of overlapping disks by adaptive strips; the 4 `NOT_SUPPORTED` rows of A17g2b are `CONTAINED`, 122 of 122 existing bounds are reproduced (126 rows, 30 distinct geometries). Both routes use the same frozen pi and cap enclosures and return identical rationals on these rows; this checks the decomposition, not the primitives (A17g2f checks them without shared code). Same matrices as A17g2b. The engine study on overlapping disks is stage A17g2g: 42 registered runs (33 distinct partitions) on seven direct sums, 0 violations, 42 of 42 intervals contain the enclosed area. `engine/A17g2e_README.md`, `engine/A17g2e_AUDIT.md`, `engine/A17g2g_README.md`. |
 | Independence of the area reference (review 2026-12-21) | the bounds are checked by a computation that shares no pi, arctangent or cap code with the oracle; rows without a verdict decided | **done** (scoped; agreement, not proof) | Stage A17g2f: second arctangent identity proved in Gaussian integers, alternating series with exact partial sums, half-angle reduction, closed form for a disk in any position (half-planes and corner quadrants), and a pi-free strip quadrature. Oracle and reference meet in 122 of 122 rows (widths 2^-186, 2^-236); erratum confirmed without the oracle; 126 of 126 rows decided by both methods, 0 violated; the four `jordan-b16` rows at eps 3/4 CONTAINED, inside the bounds of the R2 review (another author, integer subdivision). Smallest margin of a verdict 0.196. Not done: formal proof of the oracle functions; closed form for unions where three disks share area or a disk leaves the domain (pairwise overlap: A17g2g); oracle beyond diagonal and 2x2 Jordan. `engine/A17g2f_README.md`, `engine/A17g2f_AUDIT.md`. |
-| Certification slack (follows from A17g2g) | decidable cells left UNKNOWN measured and explained; a decision on a second classifier version | **partial** | 3.8 % of the width over 33 distinct partitions; 0 to 1.8 % on diagonal models, 6.2 to 7.6 % with a Jordan block. Post-hoc: all 26 INSIDE cells have a vector certificate, the 4 OUTSIDE cells need one bisection. Missing: the owner's decision on `docs/ADR-005_vector-choice-in-a-second-classifier.md`, then a registered comparison on engine runs, with a runner that writes each row as it finishes (NR13) and the evaluation rules of CG-M70. `engine/A17g2g_README.md`, `engine/A17g2g_AUDIT.md`. |
+| Certification slack (follows from A17g2g) | decidable cells left UNKNOWN measured and explained; a decision on a second classifier version; a registered comparison | **done** (scoped; not the default) | Stage A17g2h, ADR-005 accepted for the partition certificate. Registered comparison on 96 claims of eight new matrix families at equal probes: interval width -23.6 %, 0 claims wider, metered generate calls -7 %, CPU time of all roles +6 %; every remaining open leaf has an exact proof that no constant vector certifies it. No gain where half the diagonal of the cells exceeds eps. Both delivered verifiers unchanged. Open: offering it in jobs and workspaces (owner decision). `engine/A17g2h_README.md`, `engine/A17g2h_AUDIT.md`. |
 | A17h unified studio | matrix, partition, workspace, evidence and planning in one interface; end-to-end tests including keyboard and recovery | **open** | The A17b/c/f consoles stay separate. |
 
 ## P2
@@ -37,7 +37,7 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 | Item | Exit criterion (Rev05) | Status | Evidence / what is missing |
 | --- | --- | --- | --- |
 | A18 adapters | typed contracts, reference fixtures and target tests in the consuming projects | **open** | No adapter in this repository. |
-| Register maintenance | merge formulas F22/F31, mark F42 as implemented; consolidate the control register to eleven topics | **partial** | Additive corrections for F31 and F42 and the new entries F55-F58, M45-M46 in `engine/A17g2_FORMULAS_METHODS.tsv`; F61-F63 and M48-M52 in `engine/A17g2b_FORMULAS_METHODS.tsv`; F64-F66 and M53-M54 in `engine/A17g2c_FORMULAS_METHODS.tsv`; F67-F69 and M55-M57 in `engine/A17g2d_FORMULAS_METHODS.tsv`; F71-F72 and M58 in `engine/A17g2e_FORMULAS_METHODS.tsv` (F73-F80 and M59-M60 stay unused); F81-F85 and M61-M63 in `engine/A17g2f_FORMULAS_METHODS.tsv`; F86-F90 and M64-M69 in `engine/A17g2g_FORMULAS_METHODS.tsv`. The consolidated register F01-F54 / M01-M44 exists in the report only; the repository holds F01-F30, F43-F46, M01-M20, M33-M34. Bringing the full register into the repository is open. |
+| Register maintenance | merge formulas F22/F31, mark F42 as implemented; consolidate the control register to eleven topics | **partial** | Additive corrections for F31 and F42 and the new entries F55-F58, M45-M46 in `engine/A17g2_FORMULAS_METHODS.tsv`; F61-F63 and M48-M52 in `engine/A17g2b_FORMULAS_METHODS.tsv`; F64-F66 and M53-M54 in `engine/A17g2c_FORMULAS_METHODS.tsv`; F67-F69 and M55-M57 in `engine/A17g2d_FORMULAS_METHODS.tsv`; F71-F72 and M58 in `engine/A17g2e_FORMULAS_METHODS.tsv` (F73-F80 and M59-M60 stay unused); F81-F85 and M61-M63 in `engine/A17g2f_FORMULAS_METHODS.tsv`; F86-F90 and M64-M70 in `engine/A17g2g_FORMULAS_METHODS.tsv`; F91-F94 and M71-M74 in `engine/A17g2h_FORMULAS_METHODS.tsv`. The consolidated register F01-F54 / M01-M44 exists in the report only; the repository holds F01-F30, F43-F46, M01-M20, M33-M34. Bringing the full register into the repository is open. |
 
 ## Proposed order of the next stages
 
@@ -56,13 +56,18 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
    from the sources, a new pre-registration, series with stored cells. A17g2b found no
    certification slack on its models: the unknown area is CROSSING and TOUCH area of the
    leaves, so the model has to describe where the search splits, not how sharp a certificate is.
-   A17g2g limits that statement: on overlapping disks and Jordan sums 3.8 % of the width is slack, so
-   the model needs a second, small term, or the better vectors of ADR-005.
+   A17g2g and A17g2h limit that statement: the delivered search leaves slack (20 % of its width on the
+   A17g2h claims, estimated). With the vectors of A17g2h it holds again: the open cells cross the
+   boundary (95 % of the open area; 1.5 % is slack, 4 % undecided). The model should therefore be built on the A17g2h search, and choosing
+   where to split is now the only lever left for the interval width.
    The A17g2b oracle and stored cells are the reference for that test. Only if that test is
    passed: a decision schema that carries the objective and its assumptions, replayed byte for
    byte before initialization, as A17g does for the width rule (after 1).
-4. **Formal and runtime gates** as soon as the toolchains and the R30 source are available.
-5. **A17h**, then **A18**.
+4. **Offering the A17g2h search in jobs and workspaces** (owner decision). It needs a new job profile
+   that binds the digests of the new generator files; the old profile and its archived jobs stay as they
+   are. Best decided together with 1, because both change what a workspace accepts.
+5. **Formal and runtime gates** as soon as the toolchains and the R30 source are available.
+6. **A17h**, then **A18**.
 
 ## What this roadmap does not claim
 

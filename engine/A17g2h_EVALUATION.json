@@ -1,0 +1,8103 @@
+{
+ "by": {
+  "family": {
+   "bullhead": {
+    "above_ledger_limit": {
+     "delivered": 3,
+     "search": 3,
+     "upgrade": 1
+    },
+    "bytes": {
+     "delivered": 51144,
+     "search": 55094,
+     "upgrade": 57139
+    },
+    "claims": 12,
+    "exclusions": {
+     "excluded": 222,
+     "missed": 0,
+     "open": 0,
+     "unknown": 222
+    },
+    "generate_calls": {
+     "delivered": 15094201,
+     "search": 13592432,
+     "upgrade": 1556489
+    },
+    "generate_cpu_us": {
+     "delivered": 17680741,
+     "search": 23652984,
+     "upgrade": 4942439
+    },
+    "independent_calls": {
+     "delivered": 3139379,
+     "search": 1261683,
+     "upgrade": 6239949
+    },
+    "narrower": {
+     "search": 8,
+     "upgrade": 8
+    },
+    "reduction": {
+     "search": 0.2435,
+     "upgrade": 0.1781
+    },
+    "verify_calls": {
+     "delivered": 1430575,
+     "search": 1148369,
+     "upgrade": 2263929
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "4403/64",
+     "search": "3331/64",
+     "upgrade": "3619/64"
+    }
+   },
+   "circulant": {
+    "above_ledger_limit": {
+     "delivered": 3,
+     "search": 3,
+     "upgrade": 0
+    },
+    "bytes": {
+     "delivered": 65668,
+     "search": 68554,
+     "upgrade": 70196
+    },
+    "claims": 12,
+    "exclusions": {
+     "excluded": 233,
+     "missed": 0,
+     "open": 0,
+     "unknown": 233
+    },
+    "generate_calls": {
+     "delivered": 15424792,
+     "search": 14429658,
+     "upgrade": 1988500
+    },
+    "generate_cpu_us": {
+     "delivered": 18786043,
+     "search": 19691144,
+     "upgrade": 3135867
+    },
+    "independent_calls": {
+     "delivered": 2461285,
+     "search": 1611987,
+     "upgrade": 4826930
+    },
+    "narrower": {
+     "search": 9,
+     "upgrade": 8
+    },
+    "reduction": {
+     "search": 0.2079,
+     "upgrade": 0.1708
+    },
+    "verify_calls": {
+     "delivered": 1905946,
+     "search": 1769790,
+     "upgrade": 3006602
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "4233/64",
+     "search": "3353/64",
+     "upgrade": "1755/32"
+    }
+   },
+   "clement": {
+    "above_ledger_limit": {
+     "delivered": 3,
+     "search": 3,
+     "upgrade": 1
+    },
+    "bytes": {
+     "delivered": 50025,
+     "search": 52390,
+     "upgrade": 54441
+    },
+    "claims": 12,
+    "exclusions": {
+     "excluded": 226,
+     "missed": 0,
+     "open": 0,
+     "unknown": 226
+    },
+    "generate_calls": {
+     "delivered": 13460763,
+     "search": 12773363,
+     "upgrade": 1805065
+    },
+    "generate_cpu_us": {
+     "delivered": 16550103,
+     "search": 20329603,
+     "upgrade": 3187041
+    },
+    "independent_calls": {
+     "delivered": 3369535,
+     "search": 2501105,
+     "upgrade": 6607033
+    },
+    "narrower": {
+     "search": 8,
+     "upgrade": 8
+    },
+    "reduction": {
+     "search": 0.1747,
+     "upgrade": 0.1474
+    },
+    "verify_calls": {
+     "delivered": 1698454,
+     "search": 1682008,
+     "upgrade": 2673054
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "3989/64",
+     "search": "823/16",
+     "upgrade": "3401/64"
+    }
+   },
+   "convdiff": {
+    "above_ledger_limit": {
+     "delivered": 2,
+     "search": 1,
+     "upgrade": 1
+    },
+    "bytes": {
+     "delivered": 56698,
+     "search": 52072,
+     "upgrade": 60742
+    },
+    "claims": 12,
+    "exclusions": {
+     "excluded": 135,
+     "missed": 0,
+     "open": 0,
+     "unknown": 135
+    },
+    "generate_calls": {
+     "delivered": 8344753,
+     "search": 6355714,
+     "upgrade": 735229
+    },
+    "generate_cpu_us": {
+     "delivered": 9579905,
+     "search": 10209577,
+     "upgrade": 2972413
+    },
+    "independent_calls": {
+     "delivered": 2499940,
+     "search": 1022241,
+     "upgrade": 4806111
+    },
+    "narrower": {
+     "search": 5,
+     "upgrade": 5
+    },
+    "reduction": {
+     "search": 0.2864,
+     "upgrade": 0.2295
+    },
+    "verify_calls": {
+     "delivered": 652441,
+     "search": 453514,
+     "upgrade": 943173
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "2811/64",
+     "search": "1003/32",
+     "upgrade": "1083/32"
+    }
+   },
+   "dense2": {
+    "above_ledger_limit": {
+     "delivered": 4,
+     "search": 3,
+     "upgrade": 0
+    },
+    "bytes": {
+     "delivered": 72029,
+     "search": 73341,
+     "upgrade": 75645
+    },
+    "claims": 12,
+    "exclusions": {
+     "excluded": 225,
+     "missed": 0,
+     "open": 0,
+     "unknown": 225
+    },
+    "generate_calls": {
+     "delivered": 21403598,
+     "search": 21077651,
+     "upgrade": 2747196
+    },
+    "generate_cpu_us": {
+     "delivered": 26029723,
+     "search": 32900031,
+     "upgrade": 5378273
+    },
+    "independent_calls": {
+     "delivered": 3001252,
+     "search": 2505192,
+     "upgrade": 5949428
+    },
+    "narrower": {
+     "search": 12,
+     "upgrade": 12
+    },
+    "reduction": {
+     "search": 0.1908,
+     "upgrade": 0.1525
+    },
+    "verify_calls": {
+     "delivered": 2671306,
+     "search": 2545650,
+     "upgrade": 4176939
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "3391/64",
+     "search": "343/8",
+     "upgrade": "1437/32"
+    }
+   },
+   "limacon": {
+    "above_ledger_limit": {
+     "delivered": 2,
+     "search": 1,
+     "upgrade": 1
+    },
+    "bytes": {
+     "delivered": 50835,
+     "search": 53676,
+     "upgrade": 58176
+    },
+    "claims": 12,
+    "exclusions": {
+     "excluded": 182,
+     "missed": 0,
+     "open": 0,
+     "unknown": 182
+    },
+    "generate_calls": {
+     "delivered": 9681706,
+     "search": 8139434,
+     "upgrade": 1035918
+    },
+    "generate_cpu_us": {
+     "delivered": 12802825,
+     "search": 13883132,
+     "upgrade": 3648526
+    },
+    "independent_calls": {
+     "delivered": 3969851,
+     "search": 1716114,
+     "upgrade": 7943071
+    },
+    "narrower": {
+     "search": 9,
+     "upgrade": 9
+    },
+    "reduction": {
+     "search": 0.3225,
+     "upgrade": 0.2811
+    },
+    "verify_calls": {
+     "delivered": 903203,
+     "search": 738445,
+     "upgrade": 1447411
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "3767/64",
+     "search": "319/8",
+     "upgrade": "677/16"
+    }
+   },
+   "parter": {
+    "above_ledger_limit": {
+     "delivered": 3,
+     "search": 3,
+     "upgrade": 0
+    },
+    "bytes": {
+     "delivered": 68106,
+     "search": 72019,
+     "upgrade": 73796
+    },
+    "claims": 12,
+    "exclusions": {
+     "excluded": 217,
+     "missed": 0,
+     "open": 0,
+     "unknown": 217
+    },
+    "generate_calls": {
+     "delivered": 17794924,
+     "search": 17131923,
+     "upgrade": 1766964
+    },
+    "generate_cpu_us": {
+     "delivered": 22636918,
+     "search": 26783735,
+     "upgrade": 4356275
+    },
+    "independent_calls": {
+     "delivered": 2550664,
+     "search": 2070290,
+     "upgrade": 5035748
+    },
+    "narrower": {
+     "search": 10,
+     "upgrade": 10
+    },
+    "reduction": {
+     "search": 0.2713,
+     "upgrade": 0.2337
+    },
+    "verify_calls": {
+     "delivered": 1662213,
+     "search": 1805865,
+     "upgrade": 2636602
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "2073/32",
+     "search": "3021/64",
+     "upgrade": "3177/64"
+    }
+   },
+   "triw": {
+    "above_ledger_limit": {
+     "delivered": 3,
+     "search": 3,
+     "upgrade": 0
+    },
+    "bytes": {
+     "delivered": 60229,
+     "search": 62082,
+     "upgrade": 64154
+    },
+    "claims": 12,
+    "exclusions": {
+     "excluded": 229,
+     "missed": 0,
+     "open": 0,
+     "unknown": 229
+    },
+    "generate_calls": {
+     "delivered": 12728150,
+     "search": 12465986,
+     "upgrade": 2383781
+    },
+    "generate_cpu_us": {
+     "delivered": 18338819,
+     "search": 24030703,
+     "upgrade": 4717389
+    },
+    "independent_calls": {
+     "delivered": 2823698,
+     "search": 2125513,
+     "upgrade": 5588444
+    },
+    "narrower": {
+     "search": 12,
+     "upgrade": 12
+    },
+    "reduction": {
+     "search": 0.2046,
+     "upgrade": 0.1749
+    },
+    "verify_calls": {
+     "delivered": 2302701,
+     "search": 2238301,
+     "upgrade": 3726707
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "1887/32",
+     "search": "1501/32",
+     "upgrade": "1557/32"
+    }
+   }
+  },
+  "frame": {
+   "narrow": {
+    "above_ledger_limit": {
+     "delivered": 6,
+     "search": 6,
+     "upgrade": 0
+    },
+    "bytes": {
+     "delivered": 140002,
+     "search": 149069,
+     "upgrade": 149842
+    },
+    "claims": 32,
+    "exclusions": {
+     "excluded": 474,
+     "missed": 0,
+     "open": 0,
+     "unknown": 474
+    },
+    "generate_calls": {
+     "delivered": 29041673,
+     "search": 28667396,
+     "upgrade": 3342209
+    },
+    "generate_cpu_us": {
+     "delivered": 37055853,
+     "search": 46697446,
+     "upgrade": 8564155
+    },
+    "independent_calls": {
+     "delivered": 5895024,
+     "search": 4279801,
+     "upgrade": 11403988
+    },
+    "narrower": {
+     "search": 21,
+     "upgrade": 21
+    },
+    "reduction": {
+     "search": 0.2361,
+     "upgrade": 0.1795
+    },
+    "verify_calls": {
+     "delivered": 3132736,
+     "search": 3127500,
+     "upgrade": 4720300
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "919/16",
+     "search": "351/8",
+     "upgrade": "377/8"
+    }
+   },
+   "shifted": {
+    "above_ledger_limit": {
+     "delivered": 9,
+     "search": 6,
+     "upgrade": 4
+    },
+    "bytes": {
+     "delivered": 186831,
+     "search": 183165,
+     "upgrade": 205317
+    },
+    "claims": 32,
+    "exclusions": {
+     "excluded": 613,
+     "missed": 0,
+     "open": 0,
+     "unknown": 613
+    },
+    "generate_calls": {
+     "delivered": 47310688,
+     "search": 40487956,
+     "upgrade": 6153672
+    },
+    "generate_cpu_us": {
+     "delivered": 61488585,
+     "search": 68988579,
+     "upgrade": 13784815
+    },
+    "independent_calls": {
+     "delivered": 11791593,
+     "search": 6130218,
+     "upgrade": 23525569
+    },
+    "narrower": {
+     "search": 27,
+     "upgrade": 26
+    },
+    "reduction": {
+     "search": 0.2685,
+     "upgrade": 0.2446
+    },
+    "verify_calls": {
+     "delivered": 5801120,
+     "search": 4920887,
+     "upgrade": 9268588
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "3771/32",
+     "search": "5517/64",
+     "upgrade": "5697/64"
+    }
+   },
+   "wide": {
+    "above_ledger_limit": {
+     "delivered": 8,
+     "search": 8,
+     "upgrade": 0
+    },
+    "bytes": {
+     "delivered": 147901,
+     "search": 156994,
+     "upgrade": 159130
+    },
+    "claims": 32,
+    "exclusions": {
+     "excluded": 582,
+     "missed": 0,
+     "open": 0,
+     "unknown": 582
+    },
+    "generate_calls": {
+     "delivered": 37580526,
+     "search": 36810809,
+     "upgrade": 4523261
+    },
+    "generate_cpu_us": {
+     "delivered": 43860639,
+     "search": 55794884,
+     "upgrade": 9989253
+    },
+    "independent_calls": {
+     "delivered": 6128987,
+     "search": 4404106,
+     "upgrade": 12067157
+    },
+    "narrower": {
+     "search": 25,
+     "upgrade": 25
+    },
+    "reduction": {
+     "search": 0.2239,
+     "upgrade": 0.1783
+    },
+    "verify_calls": {
+     "delivered": 4292983,
+     "search": 4333555,
+     "upgrade": 6885529
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "603/2",
+     "search": "234",
+     "upgrade": "991/4"
+    }
+   }
+  },
+  "n": {
+   "2": {
+    "above_ledger_limit": {
+     "delivered": 0,
+     "search": 0,
+     "upgrade": 0
+    },
+    "bytes": {
+     "delivered": 67602,
+     "search": 67779,
+     "upgrade": 68947
+    },
+    "claims": 24,
+    "exclusions": {
+     "excluded": 463,
+     "missed": 0,
+     "open": 0,
+     "unknown": 463
+    },
+    "generate_calls": {
+     "delivered": 3211193,
+     "search": 3310809,
+     "upgrade": 453966
+    },
+    "generate_cpu_us": {
+     "delivered": 6876211,
+     "search": 7417189,
+     "upgrade": 2559579
+    },
+    "independent_calls": {
+     "delivered": 362027,
+     "search": 356215,
+     "upgrade": 534084
+    },
+    "narrower": {
+     "search": 9,
+     "upgrade": 8
+    },
+    "reduction": {
+     "search": 0.0622,
+     "upgrade": 0.0515
+    },
+    "verify_calls": {
+     "delivered": 412585,
+     "search": 422301,
+     "upgrade": 549295
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "6895/64",
+     "search": "3233/32",
+     "upgrade": "1635/16"
+    }
+   },
+   "3": {
+    "above_ledger_limit": {
+     "delivered": 0,
+     "search": 0,
+     "upgrade": 0
+    },
+    "bytes": {
+     "delivered": 79414,
+     "search": 81170,
+     "upgrade": 84335
+    },
+    "claims": 24,
+    "exclusions": {
+     "excluded": 438,
+     "missed": 0,
+     "open": 0,
+     "unknown": 438
+    },
+    "generate_calls": {
+     "delivered": 7507973,
+     "search": 7577301,
+     "upgrade": 1170468
+    },
+    "generate_cpu_us": {
+     "delivered": 12546256,
+     "search": 15476525,
+     "upgrade": 3862546
+    },
+    "independent_calls": {
+     "delivered": 1089429,
+     "search": 993470,
+     "upgrade": 2015657
+    },
+    "narrower": {
+     "search": 18,
+     "upgrade": 18
+    },
+    "reduction": {
+     "search": 0.162,
+     "upgrade": 0.1368
+    },
+    "verify_calls": {
+     "delivered": 1083118,
+     "search": 1097995,
+     "upgrade": 1670028
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "7641/64",
+     "search": "6403/64",
+     "upgrade": "1649/16"
+    }
+   },
+   "5": {
+    "above_ledger_limit": {
+     "delivered": 1,
+     "search": 0,
+     "upgrade": 0
+    },
+    "bytes": {
+     "delivered": 118242,
+     "search": 122605,
+     "upgrade": 131980
+    },
+    "claims": 24,
+    "exclusions": {
+     "excluded": 400,
+     "missed": 0,
+     "open": 0,
+     "unknown": 400
+    },
+    "generate_calls": {
+     "delivered": 27873854,
+     "search": 26253376,
+     "upgrade": 3643281
+    },
+    "generate_cpu_us": {
+     "delivered": 36026328,
+     "search": 44747477,
+     "upgrade": 8764820
+    },
+    "independent_calls": {
+     "delivered": 5487864,
+     "search": 3439024,
+     "upgrade": 10983073
+    },
+    "narrower": {
+     "search": 23,
+     "upgrade": 23
+    },
+    "reduction": {
+     "search": 0.3166,
+     "upgrade": 0.2563
+    },
+    "verify_calls": {
+     "delivered": 3396192,
+     "search": 3094653,
+     "upgrade": 5495057
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "8247/64",
+     "search": "1409/16",
+     "upgrade": "6133/64"
+    }
+   },
+   "7": {
+    "above_ledger_limit": {
+     "delivered": 22,
+     "search": 20,
+     "upgrade": 4
+    },
+    "bytes": {
+     "delivered": 209476,
+     "search": 217674,
+     "upgrade": 229027
+    },
+    "claims": 24,
+    "exclusions": {
+     "excluded": 368,
+     "missed": 0,
+     "open": 0,
+     "unknown": 368
+    },
+    "generate_calls": {
+     "delivered": 75339867,
+     "search": 68824675,
+     "upgrade": 8751427
+    },
+    "generate_cpu_us": {
+     "delivered": 86956282,
+     "search": 103839718,
+     "upgrade": 17151278
+    },
+    "independent_calls": {
+     "delivered": 16876284,
+     "search": 10025416,
+     "upgrade": 33463900
+    },
+    "narrower": {
+     "search": 23,
+     "upgrade": 23
+    },
+    "reduction": {
+     "search": 0.3796,
+     "upgrade": 0.3144
+    },
+    "verify_calls": {
+     "delivered": 8334944,
+     "search": 7766993,
+     "upgrade": 13160037
+    },
+    "wider": {
+     "search": 0,
+     "upgrade": 0
+    },
+    "width": {
+     "delivered": "7731/64",
+     "search": "1199/16",
+     "upgrade": "1325/16"
+    }
+   }
+  }
+ },
+ "code_sha256": {
+  "a17g2h_run.py": "8fabcb95107874d0799f0786adbfcb9d67bdbf6a9957fd1db1b16a83e7f0cb4f",
+  "a17g2h_search.py": "fb4e825d749e500a28631969c6fc21100b5132582d49fd3a4d6b1f62555a8c21",
+  "a17g2h_study.py": "c00753a8d15be7d0ef7489c21882fc957a19b836e7fdf9780c7368788c35737d",
+  "a17g2h_vector.py": "34b2ffd1ed6258431d2996aceb96e746add8c09713b08bce737b40a02b154573",
+  "a17g2h_worker.py": "8ba14df22b56442be2faa6dcffb648925e4d15332acd2a0dc4d1c5f81d7e6ca7"
+ },
+ "counted": 96,
+ "facts": [
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 24,
+    "missed": [],
+    "open": [],
+    "unknown": 24
+   },
+   "label": "clement-2-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2509,
+     "calls": {
+      "generate": 137252,
+      "independent": 16931,
+      "verify": 25514
+     },
+     "cpu_us": {
+      "generate": 284862,
+      "independent": 87538,
+      "verify": 88676
+     },
+     "interval": [
+      "0",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "47/4"
+    },
+    "search": {
+     "bytes": 2509,
+     "calls": {
+      "generate": 141056,
+      "independent": 16931,
+      "verify": 25514
+     },
+     "cpu_us": {
+      "generate": 306348,
+      "independent": 90416,
+      "verify": 99798
+     },
+     "interval": [
+      "0",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "47/4"
+    },
+    "upgrade": {
+     "bytes": 2509,
+     "calls": {
+      "generate": 26957,
+      "independent": 16931,
+      "verify": 25514
+     },
+     "cpu_us": {
+      "generate": 113545,
+      "independent": 85375,
+      "verify": 92577
+     },
+     "interval": [
+      "0",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "47/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "triw-2-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2624,
+     "calls": {
+      "generate": 123909,
+      "independent": 14026,
+      "verify": 17896
+     },
+     "cpu_us": {
+      "generate": 227818,
+      "independent": 84896,
+      "verify": 90417
+     },
+     "interval": [
+      "3",
+      "23/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "17/2"
+    },
+    "search": {
+     "bytes": 2678,
+     "calls": {
+      "generate": 130755,
+      "independent": 15962,
+      "verify": 20544
+     },
+     "cpu_us": {
+      "generate": 244867,
+      "independent": 97640,
+      "verify": 86839
+     },
+     "interval": [
+      "17/4",
+      "45/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7"
+    },
+    "upgrade": {
+     "bytes": 2797,
+     "calls": {
+      "generate": 20399,
+      "independent": 28627,
+      "verify": 28997
+     },
+     "cpu_us": {
+      "generate": 108735,
+      "independent": 103413,
+      "verify": 103315
+     },
+     "interval": [
+      "17/4",
+      "23/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "29/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "limacon-2-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2519,
+     "calls": {
+      "generate": 113695,
+      "independent": 3793,
+      "verify": 1861
+     },
+     "cpu_us": {
+      "generate": 253680,
+      "independent": 70599,
+      "verify": 66192
+     },
+     "interval": [
+      "4",
+      "37/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/4"
+    },
+    "search": {
+     "bytes": 2519,
+     "calls": {
+      "generate": 117411,
+      "independent": 3793,
+      "verify": 1861
+     },
+     "cpu_us": {
+      "generate": 282483,
+      "independent": 67242,
+      "verify": 72969
+     },
+     "interval": [
+      "4",
+      "37/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/4"
+    },
+    "upgrade": {
+     "bytes": 2519,
+     "calls": {
+      "generate": 2992,
+      "independent": 3793,
+      "verify": 1861
+     },
+     "cpu_us": {
+      "generate": 87753,
+      "independent": 55114,
+      "verify": 68887
+     },
+     "interval": [
+      "4",
+      "37/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 21,
+    "missed": [],
+    "open": [],
+    "unknown": 21
+   },
+   "label": "bullhead-2-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2509,
+     "calls": {
+      "generate": 110071,
+      "independent": 3599,
+      "verify": 1731
+     },
+     "cpu_us": {
+      "generate": 257381,
+      "independent": 72383,
+      "verify": 66284
+     },
+     "interval": [
+      "9/2",
+      "27/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9"
+    },
+    "search": {
+     "bytes": 2509,
+     "calls": {
+      "generate": 113931,
+      "independent": 3599,
+      "verify": 1731
+     },
+     "cpu_us": {
+      "generate": 283098,
+      "independent": 73188,
+      "verify": 66816
+     },
+     "interval": [
+      "9/2",
+      "27/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9"
+    },
+    "upgrade": {
+     "bytes": 2509,
+     "calls": {
+      "generate": 3012,
+      "independent": 3599,
+      "verify": 1731
+     },
+     "cpu_us": {
+      "generate": 123745,
+      "independent": 64765,
+      "verify": 65564
+     },
+     "interval": [
+      "9/2",
+      "27/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 16,
+    "missed": [],
+    "open": [],
+    "unknown": 16
+   },
+   "label": "parter-2-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2565,
+     "calls": {
+      "generate": 139495,
+      "independent": 15325,
+      "verify": 15420
+     },
+     "cpu_us": {
+      "generate": 294797,
+      "independent": 80009,
+      "verify": 81513
+     },
+     "interval": [
+      "2",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/4"
+    },
+    "search": {
+     "bytes": 2707,
+     "calls": {
+      "generate": 146643,
+      "independent": 16469,
+      "verify": 16500
+     },
+     "cpu_us": {
+      "generate": 336314,
+      "independent": 86345,
+      "verify": 89458
+     },
+     "interval": [
+      "4",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    },
+    "upgrade": {
+     "bytes": 2769,
+     "calls": {
+      "generate": 18169,
+      "independent": 31615,
+      "verify": 26267
+     },
+     "cpu_us": {
+      "generate": 102528,
+      "independent": 103322,
+      "verify": 90065
+     },
+     "interval": [
+      "4",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 21,
+    "missed": [],
+    "open": [],
+    "unknown": 21
+   },
+   "label": "convdiff-2-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2711,
+     "calls": {
+      "generate": 129889,
+      "independent": 14082,
+      "verify": 19300
+     },
+     "cpu_us": {
+      "generate": 278666,
+      "independent": 87595,
+      "verify": 82404
+     },
+     "interval": [
+      "17/4",
+      "53/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9"
+    },
+    "search": {
+     "bytes": 2711,
+     "calls": {
+      "generate": 133749,
+      "independent": 14082,
+      "verify": 19300
+     },
+     "cpu_us": {
+      "generate": 291221,
+      "independent": 81236,
+      "verify": 83924
+     },
+     "interval": [
+      "17/4",
+      "53/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9"
+    },
+    "upgrade": {
+     "bytes": 2711,
+     "calls": {
+      "generate": 20581,
+      "independent": 14082,
+      "verify": 19300
+     },
+     "cpu_us": {
+      "generate": 111643,
+      "independent": 80534,
+      "verify": 82682
+     },
+     "interval": [
+      "17/4",
+      "53/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 24,
+    "missed": [],
+    "open": [],
+    "unknown": 24
+   },
+   "label": "circulant-2-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2672,
+     "calls": {
+      "generate": 132963,
+      "independent": 9114,
+      "verify": 11126
+     },
+     "cpu_us": {
+      "generate": 281443,
+      "independent": 75797,
+      "verify": 65098
+     },
+     "interval": [
+      "9/4",
+      "23/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "37/4"
+    },
+    "search": {
+     "bytes": 2672,
+     "calls": {
+      "generate": 137299,
+      "independent": 9114,
+      "verify": 11126
+     },
+     "cpu_us": {
+      "generate": 292341,
+      "independent": 75935,
+      "verify": 82584
+     },
+     "interval": [
+      "9/4",
+      "23/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "37/4"
+    },
+    "upgrade": {
+     "bytes": 2672,
+     "calls": {
+      "generate": 12599,
+      "independent": 9114,
+      "verify": 11126
+     },
+     "cpu_us": {
+      "generate": 94136,
+      "independent": 75184,
+      "verify": 78710
+     },
+     "interval": [
+      "9/4",
+      "23/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "37/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 15,
+    "missed": [],
+    "open": [],
+    "unknown": 15
+   },
+   "label": "dense2-2-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2632,
+     "calls": {
+      "generate": 149095,
+      "independent": 24286,
+      "verify": 29747
+     },
+     "cpu_us": {
+      "generate": 309404,
+      "independent": 79119,
+      "verify": 97416
+     },
+     "interval": [
+      "2",
+      "17/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "13/2"
+    },
+    "search": {
+     "bytes": 2658,
+     "calls": {
+      "generate": 155787,
+      "independent": 24621,
+      "verify": 32159
+     },
+     "cpu_us": {
+      "generate": 332752,
+      "independent": 99875,
+      "verify": 93130
+     },
+     "interval": [
+      "5/2",
+      "33/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "23/4"
+    },
+    "upgrade": {
+     "bytes": 2734,
+     "calls": {
+      "generate": 31494,
+      "independent": 48679,
+      "verify": 50769
+     },
+     "cpu_us": {
+      "generate": 119636,
+      "independent": 124356,
+      "verify": 120251
+     },
+     "interval": [
+      "5/2",
+      "17/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "6"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "clement-2-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2577,
+     "calls": {
+      "generate": 139530,
+      "independent": 17002,
+      "verify": 23017
+     },
+     "cpu_us": {
+      "generate": 285263,
+      "independent": 86452,
+      "verify": 88440
+     },
+     "interval": [
+      "1/8",
+      "15/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    },
+    "search": {
+     "bytes": 2577,
+     "calls": {
+      "generate": 142943,
+      "independent": 17002,
+      "verify": 23017
+     },
+     "cpu_us": {
+      "generate": 280319,
+      "independent": 87925,
+      "verify": 85227
+     },
+     "interval": [
+      "1/8",
+      "15/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    },
+    "upgrade": {
+     "bytes": 2577,
+     "calls": {
+      "generate": 24062,
+      "independent": 17002,
+      "verify": 23017
+     },
+     "cpu_us": {
+      "generate": 103377,
+      "independent": 84904,
+      "verify": 89764
+     },
+     "interval": [
+      "1/8",
+      "15/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "triw-2-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2685,
+     "calls": {
+      "generate": 116068,
+      "independent": 18429,
+      "verify": 17241
+     },
+     "cpu_us": {
+      "generate": 253393,
+      "independent": 73292,
+      "verify": 82713
+     },
+     "interval": [
+      "17/16",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/16"
+    },
+    "search": {
+     "bytes": 2832,
+     "calls": {
+      "generate": 121582,
+      "independent": 18276,
+      "verify": 19698
+     },
+     "cpu_us": {
+      "generate": 291821,
+      "independent": 87305,
+      "verify": 89518
+     },
+     "interval": [
+      "13/8",
+      "27/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    },
+    "upgrade": {
+     "bytes": 2924,
+     "calls": {
+      "generate": 20674,
+      "independent": 38005,
+      "verify": 30560
+     },
+     "cpu_us": {
+      "generate": 103804,
+      "independent": 119233,
+      "verify": 106819
+     },
+     "interval": [
+      "25/16",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 21,
+    "missed": [],
+    "open": [],
+    "unknown": 21
+   },
+   "label": "limacon-2-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2509,
+     "calls": {
+      "generate": 107778,
+      "independent": 3587,
+      "verify": 1719
+     },
+     "cpu_us": {
+      "generate": 249316,
+      "independent": 62768,
+      "verify": 64681
+     },
+     "interval": [
+      "9/8",
+      "27/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9/4"
+    },
+    "search": {
+     "bytes": 2509,
+     "calls": {
+      "generate": 111671,
+      "independent": 3587,
+      "verify": 1719
+     },
+     "cpu_us": {
+      "generate": 276044,
+      "independent": 68794,
+      "verify": 70525
+     },
+     "interval": [
+      "9/8",
+      "27/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9/4"
+    },
+    "upgrade": {
+     "bytes": 2509,
+     "calls": {
+      "generate": 3000,
+      "independent": 3587,
+      "verify": 1719
+     },
+     "cpu_us": {
+      "generate": 92632,
+      "independent": 64988,
+      "verify": 70951
+     },
+     "interval": [
+      "9/8",
+      "27/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 12,
+    "missed": [],
+    "open": [],
+    "unknown": 12
+   },
+   "label": "bullhead-2-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 1850,
+     "calls": {
+      "generate": 61980,
+      "independent": 2280,
+      "verify": 1372
+     },
+     "cpu_us": {
+      "generate": 172700,
+      "independent": 62697,
+      "verify": 69041
+     },
+     "interval": [
+      "13/4",
+      "4"
+     ],
+     "leaves": 22,
+     "read": true,
+     "width": "3/4"
+    },
+    "search": {
+     "bytes": 1850,
+     "calls": {
+      "generate": 64659,
+      "independent": 2280,
+      "verify": 1372
+     },
+     "cpu_us": {
+      "generate": 213604,
+      "independent": 65225,
+      "verify": 70401
+     },
+     "interval": [
+      "13/4",
+      "4"
+     ],
+     "leaves": 22,
+     "read": true,
+     "width": "3/4"
+    },
+    "upgrade": {
+     "bytes": 1850,
+     "calls": {
+      "generate": 2140,
+      "independent": 2280,
+      "verify": 1372
+     },
+     "cpu_us": {
+      "generate": 85080,
+      "independent": 61241,
+      "verify": 64491
+     },
+     "interval": [
+      "13/4",
+      "4"
+     ],
+     "leaves": 22,
+     "read": true,
+     "width": "3/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "parter-2-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2567,
+     "calls": {
+      "generate": 145214,
+      "independent": 19369,
+      "verify": 27519
+     },
+     "cpu_us": {
+      "generate": 299031,
+      "independent": 88820,
+      "verify": 92549
+     },
+     "interval": [
+      "1/16",
+      "29/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    },
+    "search": {
+     "bytes": 2567,
+     "calls": {
+      "generate": 148583,
+      "independent": 19369,
+      "verify": 27519
+     },
+     "cpu_us": {
+      "generate": 319146,
+      "independent": 88868,
+      "verify": 94662
+     },
+     "interval": [
+      "1/16",
+      "29/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    },
+    "upgrade": {
+     "bytes": 2567,
+     "calls": {
+      "generate": 28564,
+      "independent": 19369,
+      "verify": 27519
+     },
+     "cpu_us": {
+      "generate": 114596,
+      "independent": 90371,
+      "verify": 93318
+     },
+     "interval": [
+      "1/16",
+      "29/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 23,
+    "missed": [],
+    "open": [],
+    "unknown": 23
+   },
+   "label": "convdiff-2-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2697,
+     "calls": {
+      "generate": 109279,
+      "independent": 6307,
+      "verify": 5812
+     },
+     "cpu_us": {
+      "generate": 248230,
+      "independent": 58761,
+      "verify": 71232
+     },
+     "interval": [
+      "2",
+      "31/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/8"
+    },
+    "search": {
+     "bytes": 2697,
+     "calls": {
+      "generate": 113480,
+      "independent": 6307,
+      "verify": 5812
+     },
+     "cpu_us": {
+      "generate": 292527,
+      "independent": 71901,
+      "verify": 74623
+     },
+     "interval": [
+      "2",
+      "31/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/8"
+    },
+    "upgrade": {
+     "bytes": 2697,
+     "calls": {
+      "generate": 7219,
+      "independent": 6307,
+      "verify": 5812
+     },
+     "cpu_us": {
+      "generate": 103731,
+      "independent": 76040,
+      "verify": 72095
+     },
+     "interval": [
+      "2",
+      "31/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/8"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 16,
+    "missed": [],
+    "open": [],
+    "unknown": 16
+   },
+   "label": "circulant-2-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2668,
+     "calls": {
+      "generate": 131563,
+      "independent": 16909,
+      "verify": 22759
+     },
+     "cpu_us": {
+      "generate": 276505,
+      "independent": 86683,
+      "verify": 91258
+     },
+     "interval": [
+      "1/4",
+      "21/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "17/16"
+    },
+    "search": {
+     "bytes": 2668,
+     "calls": {
+      "generate": 135332,
+      "independent": 16909,
+      "verify": 22759
+     },
+     "cpu_us": {
+      "generate": 300065,
+      "independent": 85972,
+      "verify": 88411
+     },
+     "interval": [
+      "1/4",
+      "21/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "17/16"
+    },
+    "upgrade": {
+     "bytes": 2668,
+     "calls": {
+      "generate": 23726,
+      "independent": 16909,
+      "verify": 22759
+     },
+     "cpu_us": {
+      "generate": 106623,
+      "independent": 70991,
+      "verify": 86993
+     },
+     "interval": [
+      "1/4",
+      "21/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "17/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "dense2-2-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2613,
+     "calls": {
+      "generate": 141042,
+      "independent": 18838,
+      "verify": 20413
+     },
+     "cpu_us": {
+      "generate": 294546,
+      "independent": 88226,
+      "verify": 74029
+     },
+     "interval": [
+      "1/2",
+      "11/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9/4"
+    },
+    "search": {
+     "bytes": 2735,
+     "calls": {
+      "generate": 147904,
+      "independent": 18430,
+      "verify": 23194
+     },
+     "cpu_us": {
+      "generate": 332202,
+      "independent": 75295,
+      "verify": 92812
+     },
+     "interval": [
+      "15/16",
+      "43/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    },
+    "upgrade": {
+     "bytes": 2799,
+     "calls": {
+      "generate": 23272,
+      "independent": 38355,
+      "verify": 35532
+     },
+     "cpu_us": {
+      "generate": 116097,
+      "independent": 117713,
+      "verify": 100246
+     },
+     "interval": [
+      "13/16",
+      "11/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "clement-2-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3361,
+     "calls": {
+      "generate": 151331,
+      "independent": 19399,
+      "verify": 24068
+     },
+     "cpu_us": {
+      "generate": 312407,
+      "independent": 73967,
+      "verify": 89393
+     },
+     "interval": [
+      "99/64",
+      "279/64"
+     ],
+     "leaves": 41,
+     "read": true,
+     "width": "45/16"
+    },
+    "search": {
+     "bytes": 3288,
+     "calls": {
+      "generate": 153266,
+      "independent": 19230,
+      "verify": 24038
+     },
+     "cpu_us": {
+      "generate": 284790,
+      "independent": 89358,
+      "verify": 77897
+     },
+     "interval": [
+      "27/16",
+      "279/64"
+     ],
+     "leaves": 40,
+     "read": true,
+     "width": "171/64"
+    },
+    "upgrade": {
+     "bytes": 3456,
+     "calls": {
+      "generate": 26032,
+      "independent": 38905,
+      "verify": 42490
+     },
+     "cpu_us": {
+      "generate": 88903,
+      "independent": 120892,
+      "verify": 101279
+     },
+     "interval": [
+      "27/16",
+      "279/64"
+     ],
+     "leaves": 41,
+     "read": true,
+     "width": "171/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 23,
+    "missed": [],
+    "open": [],
+    "unknown": 23
+   },
+   "label": "triw-2-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3633,
+     "calls": {
+      "generate": 160337,
+      "independent": 27502,
+      "verify": 28989
+     },
+     "cpu_us": {
+      "generate": 344645,
+      "independent": 103277,
+      "verify": 101910
+     },
+     "interval": [
+      "153/64",
+      "99/16"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "243/64"
+    },
+    "search": {
+     "bytes": 3637,
+     "calls": {
+      "generate": 163084,
+      "independent": 25004,
+      "verify": 28717
+     },
+     "cpu_us": {
+      "generate": 366991,
+      "independent": 98075,
+      "verify": 101095
+     },
+     "interval": [
+      "189/64",
+      "99/16"
+     ],
+     "leaves": 45,
+     "read": true,
+     "width": "207/64"
+    },
+    "upgrade": {
+     "bytes": 3847,
+     "calls": {
+      "generate": 33059,
+      "independent": 55865,
+      "verify": 49550
+     },
+     "cpu_us": {
+      "generate": 124767,
+      "independent": 144294,
+      "verify": 120487
+     },
+     "interval": [
+      "189/64",
+      "99/16"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "207/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 22,
+    "missed": [],
+    "open": [],
+    "unknown": 22
+   },
+   "label": "limacon-2-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3077,
+     "calls": {
+      "generate": 139276,
+      "independent": 5378,
+      "verify": 2340
+     },
+     "cpu_us": {
+      "generate": 304698,
+      "independent": 69752,
+      "verify": 74940
+     },
+     "interval": [
+      "189/64",
+      "387/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "99/32"
+    },
+    "search": {
+     "bytes": 3077,
+     "calls": {
+      "generate": 144357,
+      "independent": 5378,
+      "verify": 2340
+     },
+     "cpu_us": {
+      "generate": 330557,
+      "independent": 71127,
+      "verify": 74132
+     },
+     "interval": [
+      "189/64",
+      "387/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "99/32"
+    },
+    "upgrade": {
+     "bytes": 3077,
+     "calls": {
+      "generate": 3728,
+      "independent": 5378,
+      "verify": 2340
+     },
+     "cpu_us": {
+      "generate": 96847,
+      "independent": 69340,
+      "verify": 68291
+     },
+     "interval": [
+      "189/64",
+      "387/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "99/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 21,
+    "missed": [],
+    "open": [],
+    "unknown": 21
+   },
+   "label": "bullhead-2-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3076,
+     "calls": {
+      "generate": 126955,
+      "independent": 5442,
+      "verify": 2406
+     },
+     "cpu_us": {
+      "generate": 291974,
+      "independent": 69715,
+      "verify": 69015
+     },
+     "interval": [
+      "153/32",
+      "495/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "189/64"
+    },
+    "search": {
+     "bytes": 3076,
+     "calls": {
+      "generate": 132017,
+      "independent": 5442,
+      "verify": 2406
+     },
+     "cpu_us": {
+      "generate": 320904,
+      "independent": 71285,
+      "verify": 67718
+     },
+     "interval": [
+      "153/32",
+      "495/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "189/64"
+    },
+    "upgrade": {
+     "bytes": 3076,
+     "calls": {
+      "generate": 3732,
+      "independent": 5442,
+      "verify": 2406
+     },
+     "cpu_us": {
+      "generate": 94056,
+      "independent": 66948,
+      "verify": 70947
+     },
+     "interval": [
+      "153/32",
+      "495/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "189/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "parter-2-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3423,
+     "calls": {
+      "generate": 162678,
+      "independent": 31317,
+      "verify": 28859
+     },
+     "cpu_us": {
+      "generate": 335551,
+      "independent": 87623,
+      "verify": 101183
+     },
+     "interval": [
+      "45/16",
+      "351/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "171/64"
+    },
+    "search": {
+     "bytes": 3344,
+     "calls": {
+      "generate": 165744,
+      "independent": 26863,
+      "verify": 27842
+     },
+     "cpu_us": {
+      "generate": 367961,
+      "independent": 100510,
+      "verify": 97922
+     },
+     "interval": [
+      "45/16",
+      "351/64"
+     ],
+     "leaves": 41,
+     "read": true,
+     "width": "171/64"
+    },
+    "upgrade": {
+     "bytes": 3423,
+     "calls": {
+      "generate": 30038,
+      "independent": 31317,
+      "verify": 28859
+     },
+     "cpu_us": {
+      "generate": 118300,
+      "independent": 109192,
+      "verify": 103734
+     },
+     "interval": [
+      "45/16",
+      "351/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "171/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 22,
+    "missed": [],
+    "open": [],
+    "unknown": 22
+   },
+   "label": "convdiff-2-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3655,
+     "calls": {
+      "generate": 149446,
+      "independent": 18936,
+      "verify": 20191
+     },
+     "cpu_us": {
+      "generate": 321698,
+      "independent": 90974,
+      "verify": 93592
+     },
+     "interval": [
+      "261/64",
+      "459/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "99/32"
+    },
+    "search": {
+     "bytes": 3522,
+     "calls": {
+      "generate": 152959,
+      "independent": 18493,
+      "verify": 19894
+     },
+     "cpu_us": {
+      "generate": 349758,
+      "independent": 101256,
+      "verify": 125306
+     },
+     "interval": [
+      "261/64",
+      "459/64"
+     ],
+     "leaves": 41,
+     "read": true,
+     "width": "99/32"
+    },
+    "upgrade": {
+     "bytes": 3655,
+     "calls": {
+      "generate": 21579,
+      "independent": 18936,
+      "verify": 20191
+     },
+     "cpu_us": {
+      "generate": 107348,
+      "independent": 134157,
+      "verify": 93347
+     },
+     "interval": [
+      "261/64",
+      "459/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "99/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 20,
+    "missed": [],
+    "open": [],
+    "unknown": 20
+   },
+   "label": "circulant-2-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3172,
+     "calls": {
+      "generate": 150096,
+      "independent": 20758,
+      "verify": 27553
+     },
+     "cpu_us": {
+      "generate": 320711,
+      "independent": 93691,
+      "verify": 103148
+     },
+     "interval": [
+      "45/32",
+      "279/64"
+     ],
+     "leaves": 39,
+     "read": true,
+     "width": "189/64"
+    },
+    "search": {
+     "bytes": 3206,
+     "calls": {
+      "generate": 155113,
+      "independent": 21041,
+      "verify": 27823
+     },
+     "cpu_us": {
+      "generate": 330741,
+      "independent": 89819,
+      "verify": 89790
+     },
+     "interval": [
+      "99/64",
+      "279/64"
+     ],
+     "leaves": 39,
+     "read": true,
+     "width": "45/16"
+    },
+    "upgrade": {
+     "bytes": 3172,
+     "calls": {
+      "generate": 28879,
+      "independent": 20758,
+      "verify": 27553
+     },
+     "cpu_us": {
+      "generate": 112887,
+      "independent": 91853,
+      "verify": 90876
+     },
+     "interval": [
+      "45/32",
+      "279/64"
+     ],
+     "leaves": 39,
+     "read": true,
+     "width": "189/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 20,
+    "missed": [],
+    "open": [],
+    "unknown": 20
+   },
+   "label": "dense2-2-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3298,
+     "calls": {
+      "generate": 182251,
+      "independent": 29418,
+      "verify": 35732
+     },
+     "cpu_us": {
+      "generate": 377492,
+      "independent": 105529,
+      "verify": 105432
+     },
+     "interval": [
+      "45/32",
+      "297/64"
+     ],
+     "leaves": 43,
+     "read": true,
+     "width": "207/64"
+    },
+    "search": {
+     "bytes": 3231,
+     "calls": {
+      "generate": 181484,
+      "independent": 28033,
+      "verify": 35416
+     },
+     "cpu_us": {
+      "generate": 390335,
+      "independent": 106848,
+      "verify": 106639
+     },
+     "interval": [
+      "117/64",
+      "297/64"
+     ],
+     "leaves": 41,
+     "read": true,
+     "width": "45/16"
+    },
+    "upgrade": {
+     "bytes": 3430,
+     "calls": {
+      "generate": 38059,
+      "independent": 59229,
+      "verify": 62051
+     },
+     "cpu_us": {
+      "generate": 128810,
+      "independent": 195679,
+      "verify": 139236
+     },
+     "interval": [
+      "27/16",
+      "297/64"
+     ],
+     "leaves": 43,
+     "read": true,
+     "width": "189/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 20,
+    "missed": [],
+    "open": [],
+    "unknown": 20
+   },
+   "label": "clement-3-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2866,
+     "calls": {
+      "generate": 299624,
+      "independent": 46535,
+      "verify": 52277
+     },
+     "cpu_us": {
+      "generate": 480523,
+      "independent": 127166,
+      "verify": 105765
+     },
+     "interval": [
+      "2",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/4"
+    },
+    "search": {
+     "bytes": 2866,
+     "calls": {
+      "generate": 305036,
+      "independent": 46535,
+      "verify": 52277
+     },
+     "cpu_us": {
+      "generate": 788317,
+      "independent": 129517,
+      "verify": 106016
+     },
+     "interval": [
+      "2",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/4"
+    },
+    "upgrade": {
+     "bytes": 2866,
+     "calls": {
+      "generate": 53934,
+      "independent": 46535,
+      "verify": 52277
+     },
+     "cpu_us": {
+      "generate": 151169,
+      "independent": 127059,
+      "verify": 108300
+     },
+     "interval": [
+      "2",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "triw-3-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3026,
+     "calls": {
+      "generate": 281939,
+      "independent": 30373,
+      "verify": 37633
+     },
+     "cpu_us": {
+      "generate": 528913,
+      "independent": 152502,
+      "verify": 124064
+     },
+     "interval": [
+      "2",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/4"
+    },
+    "search": {
+     "bytes": 3165,
+     "calls": {
+      "generate": 302734,
+      "independent": 33211,
+      "verify": 47022
+     },
+     "cpu_us": {
+      "generate": 580468,
+      "independent": 109175,
+      "verify": 108639
+     },
+     "interval": [
+      "17/4",
+      "45/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7"
+    },
+    "upgrade": {
+     "bytes": 3287,
+     "calls": {
+      "generate": 41548,
+      "independent": 61652,
+      "verify": 58409
+     },
+     "cpu_us": {
+      "generate": 130973,
+      "independent": 146544,
+      "verify": 114754
+     },
+     "interval": [
+      "4",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 21,
+    "missed": [],
+    "open": [],
+    "unknown": 21
+   },
+   "label": "limacon-3-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2942,
+     "calls": {
+      "generate": 300528,
+      "independent": 41390,
+      "verify": 42013
+     },
+     "cpu_us": {
+      "generate": 501359,
+      "independent": 116975,
+      "verify": 106734
+     },
+     "interval": [
+      "3",
+      "53/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "41/4"
+    },
+    "search": {
+     "bytes": 3065,
+     "calls": {
+      "generate": 308545,
+      "independent": 33920,
+      "verify": 41465
+     },
+     "cpu_us": {
+      "generate": 577979,
+      "independent": 107613,
+      "verify": 107502
+     },
+     "interval": [
+      "17/4",
+      "53/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9"
+    },
+    "upgrade": {
+     "bytes": 3102,
+     "calls": {
+      "generate": 44934,
+      "independent": 82654,
+      "verify": 69380
+     },
+     "cpu_us": {
+      "generate": 141421,
+      "independent": 176653,
+      "verify": 135341
+     },
+     "interval": [
+      "4",
+      "53/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "37/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 20,
+    "missed": [],
+    "open": [],
+    "unknown": 20
+   },
+   "label": "bullhead-3-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2880,
+     "calls": {
+      "generate": 261642,
+      "independent": 37276,
+      "verify": 22422
+     },
+     "cpu_us": {
+      "generate": 372822,
+      "independent": 115193,
+      "verify": 88865
+     },
+     "interval": [
+      "3",
+      "59/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "47/4"
+    },
+    "search": {
+     "bytes": 3106,
+     "calls": {
+      "generate": 272195,
+      "independent": 31872,
+      "verify": 25643
+     },
+     "cpu_us": {
+      "generate": 464639,
+      "independent": 107307,
+      "verify": 97131
+     },
+     "interval": [
+      "21/4",
+      "29/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "37/4"
+    },
+    "upgrade": {
+     "bytes": 3154,
+     "calls": {
+      "generate": 26767,
+      "independent": 75750,
+      "verify": 34831
+     },
+     "cpu_us": {
+      "generate": 134925,
+      "independent": 165958,
+      "verify": 113228
+     },
+     "interval": [
+      "5",
+      "59/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "parter-3-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2858,
+     "calls": {
+      "generate": 347270,
+      "independent": 45872,
+      "verify": 45757
+     },
+     "cpu_us": {
+      "generate": 551771,
+      "independent": 134003,
+      "verify": 103305
+     },
+     "interval": [
+      "2",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/4"
+    },
+    "search": {
+     "bytes": 3005,
+     "calls": {
+      "generate": 354336,
+      "independent": 36072,
+      "verify": 44136
+     },
+     "cpu_us": {
+      "generate": 793659,
+      "independent": 117734,
+      "verify": 109810
+     },
+     "interval": [
+      "17/4",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/2"
+    },
+    "upgrade": {
+     "bytes": 3126,
+     "calls": {
+      "generate": 49664,
+      "independent": 93043,
+      "verify": 77698
+     },
+     "cpu_us": {
+      "generate": 176197,
+      "independent": 195685,
+      "verify": 141579
+     },
+     "interval": [
+      "4",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "convdiff-3-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3712,
+     "calls": {
+      "generate": 253182,
+      "independent": 12855,
+      "verify": 13180
+     },
+     "cpu_us": {
+      "generate": 431097,
+      "independent": 84750,
+      "verify": 85623
+     },
+     "interval": [
+      "17/2",
+      "63/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "29/4"
+    },
+    "search": {
+     "bytes": 3712,
+     "calls": {
+      "generate": 258345,
+      "independent": 12855,
+      "verify": 13180
+     },
+     "cpu_us": {
+      "generate": 634455,
+      "independent": 80235,
+      "verify": 88062
+     },
+     "interval": [
+      "17/2",
+      "63/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "29/4"
+    },
+    "upgrade": {
+     "bytes": 3712,
+     "calls": {
+      "generate": 14693,
+      "independent": 12855,
+      "verify": 13180
+     },
+     "cpu_us": {
+      "generate": 125153,
+      "independent": 87340,
+      "verify": 86793
+     },
+     "interval": [
+      "17/2",
+      "63/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "29/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 24,
+    "missed": [],
+    "open": [],
+    "unknown": 24
+   },
+   "label": "circulant-3-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2838,
+     "calls": {
+      "generate": 314514,
+      "independent": 22207,
+      "verify": 29174
+     },
+     "cpu_us": {
+      "generate": 528126,
+      "independent": 105410,
+      "verify": 94979
+     },
+     "interval": [
+      "1/4",
+      "13"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "51/4"
+    },
+    "search": {
+     "bytes": 3018,
+     "calls": {
+      "generate": 320071,
+      "independent": 24271,
+      "verify": 31382
+     },
+     "cpu_us": {
+      "generate": 556765,
+      "independent": 96235,
+      "verify": 121941
+     },
+     "interval": [
+      "9/4",
+      "13"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "43/4"
+    },
+    "upgrade": {
+     "bytes": 3080,
+     "calls": {
+      "generate": 32663,
+      "independent": 45713,
+      "verify": 53861
+     },
+     "cpu_us": {
+      "generate": 124688,
+      "independent": 123929,
+      "verify": 121112
+     },
+     "interval": [
+      "9/4",
+      "13"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "43/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 14,
+    "missed": [],
+    "open": [],
+    "unknown": 14
+   },
+   "label": "dense2-3-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3014,
+     "calls": {
+      "generate": 384977,
+      "independent": 55170,
+      "verify": 73672
+     },
+     "cpu_us": {
+      "generate": 601806,
+      "independent": 142458,
+      "verify": 129986
+     },
+     "interval": [
+      "5/4",
+      "15/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "25/4"
+    },
+    "search": {
+     "bytes": 3108,
+     "calls": {
+      "generate": 392970,
+      "independent": 56214,
+      "verify": 74776
+     },
+     "cpu_us": {
+      "generate": 556218,
+      "independent": 152401,
+      "verify": 135557
+     },
+     "interval": [
+      "9/4",
+      "15/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/4"
+    },
+    "upgrade": {
+     "bytes": 3166,
+     "calls": {
+      "generate": 75866,
+      "independent": 110607,
+      "verify": 126687
+     },
+     "cpu_us": {
+      "generate": 163213,
+      "independent": 235616,
+      "verify": 189899
+     },
+     "interval": [
+      "2",
+      "15/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "11/2"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 24,
+    "missed": [],
+    "open": [],
+    "unknown": 24
+   },
+   "label": "clement-3-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2799,
+     "calls": {
+      "generate": 301821,
+      "independent": 41793,
+      "verify": 58863
+     },
+     "cpu_us": {
+      "generate": 492656,
+      "independent": 128479,
+      "verify": 118691
+     },
+     "interval": [
+      "0",
+      "47/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "47/16"
+    },
+    "search": {
+     "bytes": 2799,
+     "calls": {
+      "generate": 307278,
+      "independent": 41793,
+      "verify": 58863
+     },
+     "cpu_us": {
+      "generate": 556372,
+      "independent": 118205,
+      "verify": 119492
+     },
+     "interval": [
+      "0",
+      "47/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "47/16"
+    },
+    "upgrade": {
+     "bytes": 2799,
+     "calls": {
+      "generate": 60844,
+      "independent": 41793,
+      "verify": 58863
+     },
+     "cpu_us": {
+      "generate": 152314,
+      "independent": 115900,
+      "verify": 116447
+     },
+     "interval": [
+      "0",
+      "47/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "47/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "triw-3-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3076,
+     "calls": {
+      "generate": 253647,
+      "independent": 43045,
+      "verify": 33024
+     },
+     "cpu_us": {
+      "generate": 439915,
+      "independent": 124729,
+      "verify": 101460
+     },
+     "interval": [
+      "17/16",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/16"
+    },
+    "search": {
+     "bytes": 3277,
+     "calls": {
+      "generate": 262855,
+      "independent": 36703,
+      "verify": 33551
+     },
+     "cpu_us": {
+      "generate": 552225,
+      "independent": 117886,
+      "verify": 102596
+     },
+     "interval": [
+      "13/8",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/8"
+    },
+    "upgrade": {
+     "bytes": 3369,
+     "calls": {
+      "generate": 37507,
+      "independent": 87512,
+      "verify": 55357
+     },
+     "cpu_us": {
+      "generate": 162324,
+      "independent": 172750,
+      "verify": 125019
+     },
+     "interval": [
+      "25/16",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 16,
+    "missed": [],
+    "open": [],
+    "unknown": 16
+   },
+   "label": "limacon-3-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3052,
+     "calls": {
+      "generate": 236716,
+      "independent": 39078,
+      "verify": 16409
+     },
+     "cpu_us": {
+      "generate": 425495,
+      "independent": 113408,
+      "verify": 72279
+     },
+     "interval": [
+      "29/16",
+      "63/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "17/8"
+    },
+    "search": {
+     "bytes": 3421,
+     "calls": {
+      "generate": 253469,
+      "independent": 36453,
+      "verify": 22726
+     },
+     "cpu_us": {
+      "generate": 571179,
+      "independent": 107827,
+      "verify": 98812
+     },
+     "interval": [
+      "43/16",
+      "31/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "19/16"
+    },
+    "upgrade": {
+     "bytes": 3482,
+     "calls": {
+      "generate": 22240,
+      "independent": 80610,
+      "verify": 28873
+     },
+     "cpu_us": {
+      "generate": 139459,
+      "independent": 185512,
+      "verify": 100727
+     },
+     "interval": [
+      "41/16",
+      "63/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "11/8"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 6,
+    "missed": [],
+    "open": [],
+    "unknown": 6
+   },
+   "label": "bullhead-3-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 1894,
+     "calls": {
+      "generate": 174776,
+      "independent": 35830,
+      "verify": 47863
+     },
+     "cpu_us": {
+      "generate": 333405,
+      "independent": 113261,
+      "verify": 104398
+     },
+     "interval": [
+      "0",
+      "3/8"
+     ],
+     "leaves": 18,
+     "read": true,
+     "width": "3/8"
+    },
+    "search": {
+     "bytes": 1894,
+     "calls": {
+      "generate": 177067,
+      "independent": 35830,
+      "verify": 47863
+     },
+     "cpu_us": {
+      "generate": 349509,
+      "independent": 108160,
+      "verify": 106107
+     },
+     "interval": [
+      "0",
+      "3/8"
+     ],
+     "leaves": 18,
+     "read": true,
+     "width": "3/8"
+    },
+    "upgrade": {
+     "bytes": 1894,
+     "calls": {
+      "generate": 48401,
+      "independent": 35830,
+      "verify": 47863
+     },
+     "cpu_us": {
+      "generate": 130940,
+      "independent": 107941,
+      "verify": 106744
+     },
+     "interval": [
+      "0",
+      "3/8"
+     ],
+     "leaves": 18,
+     "read": true,
+     "width": "3/8"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "parter-3-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2911,
+     "calls": {
+      "generate": 310527,
+      "independent": 51273,
+      "verify": 45612
+     },
+     "cpu_us": {
+      "generate": 511177,
+      "independent": 128887,
+      "verify": 113949
+     },
+     "interval": [
+      "7/4",
+      "51/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "23/16"
+    },
+    "search": {
+     "bytes": 3068,
+     "calls": {
+      "generate": 320600,
+      "independent": 52821,
+      "verify": 47268
+     },
+     "cpu_us": {
+      "generate": 649671,
+      "independent": 165893,
+      "verify": 142793
+     },
+     "interval": [
+      "31/16",
+      "51/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "5/4"
+    },
+    "upgrade": {
+     "bytes": 3130,
+     "calls": {
+      "generate": 49337,
+      "independent": 103329,
+      "verify": 74935
+     },
+     "cpu_us": {
+      "generate": 161896,
+      "independent": 211128,
+      "verify": 135918
+     },
+     "interval": [
+      "31/16",
+      "51/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "5/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 4,
+    "missed": [],
+    "open": [],
+    "unknown": 4
+   },
+   "label": "convdiff-3-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3027,
+     "calls": {
+      "generate": 157679,
+      "independent": 39577,
+      "verify": 16930
+     },
+     "cpu_us": {
+      "generate": 316531,
+      "independent": 119777,
+      "verify": 78505
+     },
+     "interval": [
+      "7/2",
+      "4"
+     ],
+     "leaves": 24,
+     "read": true,
+     "width": "1/2"
+    },
+    "search": {
+     "bytes": 3318,
+     "calls": {
+      "generate": 168666,
+      "independent": 41641,
+      "verify": 19138
+     },
+     "cpu_us": {
+      "generate": 402775,
+      "independent": 140376,
+      "verify": 99780
+     },
+     "interval": [
+      "15/4",
+      "4"
+     ],
+     "leaves": 24,
+     "read": true,
+     "width": "1/4"
+    },
+    "upgrade": {
+     "bytes": 3380,
+     "calls": {
+      "generate": 22299,
+      "independent": 80399,
+      "verify": 29817
+     },
+     "cpu_us": {
+      "generate": 144918,
+      "independent": 168256,
+      "verify": 113418
+     },
+     "interval": [
+      "15/4",
+      "4"
+     ],
+     "leaves": 24,
+     "read": true,
+     "width": "1/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 10,
+    "missed": [],
+    "open": [],
+    "unknown": 10
+   },
+   "label": "circulant-3-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2278,
+     "calls": {
+      "generate": 189615,
+      "independent": 28089,
+      "verify": 38108
+     },
+     "cpu_us": {
+      "generate": 359624,
+      "independent": 110805,
+      "verify": 118623
+     },
+     "interval": [
+      "1/4",
+      "7/8"
+     ],
+     "leaves": 22,
+     "read": true,
+     "width": "5/8"
+    },
+    "search": {
+     "bytes": 2278,
+     "calls": {
+      "generate": 192916,
+      "independent": 28089,
+      "verify": 38108
+     },
+     "cpu_us": {
+      "generate": 387215,
+      "independent": 109192,
+      "verify": 98053
+     },
+     "interval": [
+      "1/4",
+      "7/8"
+     ],
+     "leaves": 22,
+     "read": true,
+     "width": "5/8"
+    },
+    "upgrade": {
+     "bytes": 2278,
+     "calls": {
+      "generate": 38982,
+      "independent": 28089,
+      "verify": 38108
+     },
+     "cpu_us": {
+      "generate": 121004,
+      "independent": 104299,
+      "verify": 94688
+     },
+     "interval": [
+      "1/4",
+      "7/8"
+     ],
+     "leaves": 22,
+     "read": true,
+     "width": "5/8"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "dense2-3-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 2979,
+     "calls": {
+      "generate": 371935,
+      "independent": 56954,
+      "verify": 64465
+     },
+     "cpu_us": {
+      "generate": 607134,
+      "independent": 128321,
+      "verify": 134614
+     },
+     "interval": [
+      "3/4",
+      "45/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "33/16"
+    },
+    "search": {
+     "bytes": 3059,
+     "calls": {
+      "generate": 381377,
+      "independent": 54841,
+      "verify": 66528
+     },
+     "cpu_us": {
+      "generate": 649318,
+      "independent": 150783,
+      "verify": 135299
+     },
+     "interval": [
+      "1",
+      "11/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    },
+    "upgrade": {
+     "bytes": 3138,
+     "calls": {
+      "generate": 67510,
+      "independent": 114175,
+      "verify": 107583
+     },
+     "cpu_us": {
+      "generate": 187120,
+      "independent": 223004,
+      "verify": 176483
+     },
+     "interval": [
+      "1",
+      "45/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "29/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "clement-3-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3785,
+     "calls": {
+      "generate": 344181,
+      "independent": 63133,
+      "verify": 53259
+     },
+     "cpu_us": {
+      "generate": 471692,
+      "independent": 128176,
+      "verify": 123838
+     },
+     "interval": [
+      "135/64",
+      "45/8"
+     ],
+     "leaves": 43,
+     "read": true,
+     "width": "225/64"
+    },
+    "search": {
+     "bytes": 3720,
+     "calls": {
+      "generate": 322703,
+      "independent": 50631,
+      "verify": 51850
+     },
+     "cpu_us": {
+      "generate": 623227,
+      "independent": 146145,
+      "verify": 115230
+     },
+     "interval": [
+      "99/32",
+      "45/8"
+     ],
+     "leaves": 39,
+     "read": true,
+     "width": "81/32"
+    },
+    "upgrade": {
+     "bytes": 4085,
+     "calls": {
+      "generate": 57641,
+      "independent": 128027,
+      "verify": 91150
+     },
+     "cpu_us": {
+      "generate": 167850,
+      "independent": 242026,
+      "verify": 171856
+     },
+     "interval": [
+      "45/16",
+      "45/8"
+     ],
+     "leaves": 43,
+     "read": true,
+     "width": "45/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 23,
+    "missed": [],
+    "open": [],
+    "unknown": 23
+   },
+   "label": "triw-3-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3988,
+     "calls": {
+      "generate": 374062,
+      "independent": 71651,
+      "verify": 71151
+     },
+     "cpu_us": {
+      "generate": 590047,
+      "independent": 192605,
+      "verify": 139538
+     },
+     "interval": [
+      "9/4",
+      "99/16"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "63/16"
+    },
+    "search": {
+     "bytes": 4084,
+     "calls": {
+      "generate": 369095,
+      "independent": 63763,
+      "verify": 72005
+     },
+     "cpu_us": {
+      "generate": 770800,
+      "independent": 155114,
+      "verify": 137331
+     },
+     "interval": [
+      "189/64",
+      "99/16"
+     ],
+     "leaves": 45,
+     "read": true,
+     "width": "207/64"
+    },
+    "upgrade": {
+     "bytes": 4306,
+     "calls": {
+      "generate": 76976,
+      "independent": 144724,
+      "verify": 121250
+     },
+     "cpu_us": {
+      "generate": 236636,
+      "independent": 262309,
+      "verify": 189509
+     },
+     "interval": [
+      "189/64",
+      "99/16"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "207/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 27,
+    "missed": [],
+    "open": [],
+    "unknown": 27
+   },
+   "label": "limacon-3-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4032,
+     "calls": {
+      "generate": 377358,
+      "independent": 70125,
+      "verify": 46725
+     },
+     "cpu_us": {
+      "generate": 698898,
+      "independent": 226879,
+      "verify": 115235
+     },
+     "interval": [
+      "99/32",
+      "513/64"
+     ],
+     "leaves": 49,
+     "read": true,
+     "width": "315/64"
+    },
+    "search": {
+     "bytes": 4120,
+     "calls": {
+      "generate": 364559,
+      "independent": 53076,
+      "verify": 44826
+     },
+     "cpu_us": {
+      "generate": 713120,
+      "independent": 130935,
+      "verify": 112598
+     },
+     "interval": [
+      "135/32",
+      "513/64"
+     ],
+     "leaves": 45,
+     "read": true,
+     "width": "243/64"
+    },
+    "upgrade": {
+     "bytes": 4508,
+     "calls": {
+      "generate": 54219,
+      "independent": 143220,
+      "verify": 77917
+     },
+     "cpu_us": {
+      "generate": 198556,
+      "independent": 290644,
+      "verify": 158122
+     },
+     "interval": [
+      "135/32",
+      "513/64"
+     ],
+     "leaves": 49,
+     "read": true,
+     "width": "243/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 26,
+    "missed": [],
+    "open": [],
+    "unknown": 26
+   },
+   "label": "bullhead-3-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4633,
+     "calls": {
+      "generate": 402191,
+      "independent": 55620,
+      "verify": 72695
+     },
+     "cpu_us": {
+      "generate": 694065,
+      "independent": 143796,
+      "verify": 132877
+     },
+     "interval": [
+      "99/64",
+      "171/32"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "243/64"
+    },
+    "search": {
+     "bytes": 4316,
+     "calls": {
+      "generate": 410410,
+      "independent": 55409,
+      "verify": 72668
+     },
+     "cpu_us": {
+      "generate": 889681,
+      "independent": 117168,
+      "verify": 130980
+     },
+     "interval": [
+      "27/16",
+      "171/32"
+     ],
+     "leaves": 46,
+     "read": true,
+     "width": "117/32"
+    },
+    "upgrade": {
+     "bytes": 4751,
+     "calls": {
+      "generate": 76481,
+      "independent": 110890,
+      "verify": 128538
+     },
+     "cpu_us": {
+      "generate": 193919,
+      "independent": 234341,
+      "verify": 195418
+     },
+     "interval": [
+      "27/16",
+      "171/32"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "117/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 20,
+    "missed": [],
+    "open": [],
+    "unknown": 20
+   },
+   "label": "parter-3-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3891,
+     "calls": {
+      "generate": 454270,
+      "independent": 77284,
+      "verify": 56582
+     },
+     "cpu_us": {
+      "generate": 714384,
+      "independent": 175673,
+      "verify": 124993
+     },
+     "interval": [
+      "81/32",
+      "27/4"
+     ],
+     "leaves": 48,
+     "read": true,
+     "width": "135/32"
+    },
+    "search": {
+     "bytes": 4030,
+     "calls": {
+      "generate": 425439,
+      "independent": 51479,
+      "verify": 53049
+     },
+     "cpu_us": {
+      "generate": 1252418,
+      "independent": 137514,
+      "verify": 124346
+     },
+     "interval": [
+      "63/16",
+      "27/4"
+     ],
+     "leaves": 43,
+     "read": true,
+     "width": "45/16"
+    },
+    "upgrade": {
+     "bytes": 4401,
+     "calls": {
+      "generate": 63405,
+      "independent": 158447,
+      "verify": 95172
+     },
+     "cpu_us": {
+      "generate": 215813,
+      "independent": 252113,
+      "verify": 146676
+     },
+     "interval": [
+      "243/64",
+      "27/4"
+     ],
+     "leaves": 48,
+     "read": true,
+     "width": "189/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "convdiff-3-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5312,
+     "calls": {
+      "generate": 258217,
+      "independent": 19845,
+      "verify": 17872
+     },
+     "cpu_us": {
+      "generate": 619462,
+      "independent": 115261,
+      "verify": 89343
+     },
+     "interval": [
+      "207/32",
+      "567/64"
+     ],
+     "leaves": 36,
+     "read": true,
+     "width": "153/64"
+    },
+    "search": {
+     "bytes": 5312,
+     "calls": {
+      "generate": 264199,
+      "independent": 19845,
+      "verify": 17872
+     },
+     "cpu_us": {
+      "generate": 612170,
+      "independent": 95847,
+      "verify": 89831
+     },
+     "interval": [
+      "207/32",
+      "567/64"
+     ],
+     "leaves": 36,
+     "read": true,
+     "width": "153/64"
+    },
+    "upgrade": {
+     "bytes": 5312,
+     "calls": {
+      "generate": 19334,
+      "independent": 19845,
+      "verify": 17872
+     },
+     "cpu_us": {
+      "generate": 146548,
+      "independent": 98637,
+      "verify": 91971
+     },
+     "interval": [
+      "207/32",
+      "567/64"
+     ],
+     "leaves": 36,
+     "read": true,
+     "width": "153/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "circulant-3-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3739,
+     "calls": {
+      "generate": 351342,
+      "independent": 36054,
+      "verify": 47461
+     },
+     "cpu_us": {
+      "generate": 485075,
+      "independent": 110837,
+      "verify": 101778
+     },
+     "interval": [
+      "81/64",
+      "135/32"
+     ],
+     "leaves": 37,
+     "read": true,
+     "width": "189/64"
+    },
+    "search": {
+     "bytes": 3592,
+     "calls": {
+      "generate": 353670,
+      "independent": 36953,
+      "verify": 48538
+     },
+     "cpu_us": {
+      "generate": 517807,
+      "independent": 122116,
+      "verify": 118451
+     },
+     "interval": [
+      "27/16",
+      "135/32"
+     ],
+     "leaves": 36,
+     "read": true,
+     "width": "81/32"
+    },
+    "upgrade": {
+     "bytes": 3846,
+     "calls": {
+      "generate": 49972,
+      "independent": 71859,
+      "verify": 80762
+     },
+     "cpu_us": {
+      "generate": 143786,
+      "independent": 164033,
+      "verify": 142406
+     },
+     "interval": [
+      "45/32",
+      "135/32"
+     ],
+     "leaves": 37,
+     "read": true,
+     "width": "45/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 22,
+    "missed": [],
+    "open": [],
+    "unknown": 22
+   },
+   "label": "dense2-3-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3882,
+     "calls": {
+      "generate": 505960,
+      "independent": 68400,
+      "verify": 79971
+     },
+     "cpu_us": {
+      "generate": 790279,
+      "independent": 155710,
+      "verify": 121262
+     },
+     "interval": [
+      "45/32",
+      "81/16"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "117/32"
+    },
+    "search": {
+     "bytes": 3837,
+     "calls": {
+      "generate": 488766,
+      "independent": 59193,
+      "verify": 73261
+     },
+     "cpu_us": {
+      "generate": 1026538,
+      "independent": 159269,
+      "verify": 171412
+     },
+     "interval": [
+      "63/32",
+      "81/16"
+     ],
+     "leaves": 44,
+     "read": true,
+     "width": "99/32"
+    },
+    "upgrade": {
+     "bytes": 4163,
+     "calls": {
+      "generate": 85251,
+      "independent": 138099,
+      "verify": 129645
+     },
+     "cpu_us": {
+      "generate": 211724,
+      "independent": 277207,
+      "verify": 192455
+     },
+     "interval": [
+      "63/32",
+      "81/16"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "99/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "clement-5-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3921,
+     "calls": {
+      "generate": 1075464,
+      "independent": 191307,
+      "verify": 176545
+     },
+     "cpu_us": {
+      "generate": 1368530,
+      "independent": 305965,
+      "verify": 193468
+     },
+     "interval": [
+      "2",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/4"
+    },
+    "search": {
+     "bytes": 4265,
+     "calls": {
+      "generate": 1099923,
+      "independent": 125846,
+      "verify": 160393
+     },
+     "cpu_us": {
+      "generate": 1631996,
+      "independent": 233114,
+      "verify": 171065
+     },
+     "interval": [
+      "17/4",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/2"
+    },
+    "upgrade": {
+     "bytes": 4295,
+     "calls": {
+      "generate": 183856,
+      "independent": 381921,
+      "verify": 287811
+     },
+     "cpu_us": {
+      "generate": 263750,
+      "independent": 569425,
+      "verify": 280945
+     },
+     "interval": [
+      "4",
+      "47/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "triw-5-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4720,
+     "calls": {
+      "generate": 995137,
+      "independent": 165376,
+      "verify": 173997
+     },
+     "cpu_us": {
+      "generate": 1425110,
+      "independent": 286804,
+      "verify": 192664
+     },
+     "interval": [
+      "2",
+      "21/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "17/2"
+    },
+    "search": {
+     "bytes": 4828,
+     "calls": {
+      "generate": 1019931,
+      "independent": 184502,
+      "verify": 193745
+     },
+     "cpu_us": {
+      "generate": 1753530,
+      "independent": 310462,
+      "verify": 211417
+     },
+     "interval": [
+      "13/4",
+      "41/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7"
+    },
+    "upgrade": {
+     "bytes": 5007,
+     "calls": {
+      "generate": 179878,
+      "independent": 326773,
+      "verify": 277243
+     },
+     "cpu_us": {
+      "generate": 299978,
+      "independent": 499394,
+      "verify": 273263
+     },
+     "interval": [
+      "13/4",
+      "21/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "29/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 20,
+    "missed": [],
+    "open": [],
+    "unknown": 20
+   },
+   "label": "limacon-5-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4231,
+     "calls": {
+      "generate": 956395,
+      "independent": 145645,
+      "verify": 49666
+     },
+     "cpu_us": {
+      "generate": 1078622,
+      "independent": 258526,
+      "verify": 129653
+     },
+     "interval": [
+      "4",
+      "63/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "47/4"
+    },
+    "search": {
+     "bytes": 4826,
+     "calls": {
+      "generate": 982728,
+      "independent": 109503,
+      "verify": 53320
+     },
+     "cpu_us": {
+      "generate": 1799269,
+      "independent": 209941,
+      "verify": 132803
+     },
+     "interval": [
+      "8",
+      "63/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    },
+    "upgrade": {
+     "bytes": 4758,
+     "calls": {
+      "generate": 59911,
+      "independent": 291295,
+      "verify": 79559
+     },
+     "cpu_us": {
+      "generate": 367297,
+      "independent": 450844,
+      "verify": 162816
+     },
+     "interval": [
+      "7",
+      "63/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "35/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 21,
+    "missed": [],
+    "open": [],
+    "unknown": 21
+   },
+   "label": "bullhead-5-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4020,
+     "calls": {
+      "generate": 1088241,
+      "independent": 120225,
+      "verify": 70720
+     },
+     "cpu_us": {
+      "generate": 1380158,
+      "independent": 221045,
+      "verify": 139222
+     },
+     "interval": [
+      "5/2",
+      "59/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "49/4"
+    },
+    "search": {
+     "bytes": 4584,
+     "calls": {
+      "generate": 1103194,
+      "independent": 65757,
+      "verify": 66205
+     },
+     "cpu_us": {
+      "generate": 2198702,
+      "independent": 155557,
+      "verify": 126501
+     },
+     "interval": [
+      "23/4",
+      "59/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9"
+    },
+    "upgrade": {
+     "bytes": 4400,
+     "calls": {
+      "generate": 79663,
+      "independent": 239070,
+      "verify": 108166
+     },
+     "cpu_us": {
+      "generate": 442737,
+      "independent": 391360,
+      "verify": 162467
+     },
+     "interval": [
+      "9/2",
+      "59/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "41/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "parter-5-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4598,
+     "calls": {
+      "generate": 1292517,
+      "independent": 169297,
+      "verify": 122288
+     },
+     "cpu_us": {
+      "generate": 1576161,
+      "independent": 287454,
+      "verify": 137306
+     },
+     "interval": [
+      "3",
+      "27/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/2"
+    },
+    "search": {
+     "bytes": 4937,
+     "calls": {
+      "generate": 1299940,
+      "independent": 146767,
+      "verify": 136085
+     },
+     "cpu_us": {
+      "generate": 2080500,
+      "independent": 254138,
+      "verify": 178598
+     },
+     "interval": [
+      "21/4",
+      "13"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    },
+    "upgrade": {
+     "bytes": 4964,
+     "calls": {
+      "generate": 129467,
+      "independent": 336843,
+      "verify": 195411
+     },
+     "cpu_us": {
+      "generate": 301589,
+      "independent": 533338,
+      "verify": 244540
+     },
+     "interval": [
+      "5",
+      "27/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "17/2"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 15,
+    "missed": [],
+    "open": [],
+    "unknown": 15
+   },
+   "label": "convdiff-5-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4208,
+     "calls": {
+      "generate": 1018585,
+      "independent": 130357,
+      "verify": 43405
+     },
+     "cpu_us": {
+      "generate": 1182018,
+      "independent": 204251,
+      "verify": 128978
+     },
+     "interval": [
+      "13/2",
+      "16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "19/2"
+    },
+    "search": {
+     "bytes": 5061,
+     "calls": {
+      "generate": 1007854,
+      "independent": 29388,
+      "verify": 29952
+     },
+     "cpu_us": {
+      "generate": 1697354,
+      "independent": 112100,
+      "verify": 111933
+     },
+     "interval": [
+      "23/2",
+      "16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9/2"
+    },
+    "upgrade": {
+     "bytes": 5101,
+     "calls": {
+      "generate": 59237,
+      "independent": 267029,
+      "verify": 76125
+     },
+     "cpu_us": {
+      "generate": 344270,
+      "independent": 341534,
+      "verify": 165385
+     },
+     "interval": [
+      "21/2",
+      "16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "11/2"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "circulant-5-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4769,
+     "calls": {
+      "generate": 1251423,
+      "independent": 192654,
+      "verify": 198547
+     },
+     "cpu_us": {
+      "generate": 1365744,
+      "independent": 349884,
+      "verify": 200083
+     },
+     "interval": [
+      "1",
+      "43/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/4"
+    },
+    "search": {
+     "bytes": 5091,
+     "calls": {
+      "generate": 1238294,
+      "independent": 170525,
+      "verify": 194148
+     },
+     "cpu_us": {
+      "generate": 1738282,
+      "independent": 287060,
+      "verify": 228891
+     },
+     "interval": [
+      "7/2",
+      "43/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "29/4"
+    },
+    "upgrade": {
+     "bytes": 5168,
+     "calls": {
+      "generate": 205983,
+      "independent": 383557,
+      "verify": 325298
+     },
+     "cpu_us": {
+      "generate": 265321,
+      "independent": 601133,
+      "verify": 331630
+     },
+     "interval": [
+      "3",
+      "43/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "dense2-5-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5139,
+     "calls": {
+      "generate": 1476778,
+      "independent": 240058,
+      "verify": 223576
+     },
+     "cpu_us": {
+      "generate": 1724618,
+      "independent": 400147,
+      "verify": 256856
+     },
+     "interval": [
+      "2",
+      "45/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "37/4"
+    },
+    "search": {
+     "bytes": 5408,
+     "calls": {
+      "generate": 1501313,
+      "independent": 161701,
+      "verify": 194315
+     },
+     "cpu_us": {
+      "generate": 1798712,
+      "independent": 307284,
+      "verify": 212531
+     },
+     "interval": [
+      "4",
+      "43/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "27/4"
+    },
+    "upgrade": {
+     "bytes": 5553,
+     "calls": {
+      "generate": 232776,
+      "independent": 478364,
+      "verify": 352728
+     },
+     "cpu_us": {
+      "generate": 323714,
+      "independent": 787868,
+      "verify": 379873
+     },
+     "interval": [
+      "4",
+      "45/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "29/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 13,
+    "missed": [],
+    "open": [],
+    "unknown": 13
+   },
+   "label": "clement-5-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 3990,
+     "calls": {
+      "generate": 965871,
+      "independent": 229356,
+      "verify": 125161
+     },
+     "cpu_us": {
+      "generate": 1447604,
+      "independent": 363297,
+      "verify": 163639
+     },
+     "interval": [
+      "3/2",
+      "3"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "3/2"
+    },
+    "search": {
+     "bytes": 4524,
+     "calls": {
+      "generate": 992543,
+      "independent": 153090,
+      "verify": 115255
+     },
+     "cpu_us": {
+      "generate": 1393671,
+      "independent": 279665,
+      "verify": 162021
+     },
+     "interval": [
+      "2",
+      "3"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "1"
+    },
+    "upgrade": {
+     "bytes": 4358,
+     "calls": {
+      "generate": 132076,
+      "independent": 458019,
+      "verify": 195470
+     },
+     "cpu_us": {
+      "generate": 232749,
+      "independent": 572281,
+      "verify": 237476
+     },
+     "interval": [
+      "7/4",
+      "3"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "5/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "triw-5-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4687,
+     "calls": {
+      "generate": 877631,
+      "independent": 150135,
+      "verify": 109861
+     },
+     "cpu_us": {
+      "generate": 1609471,
+      "independent": 286044,
+      "verify": 166395
+     },
+     "interval": [
+      "13/16",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "43/16"
+    },
+    "search": {
+     "bytes": 5165,
+     "calls": {
+      "generate": 884801,
+      "independent": 114789,
+      "verify": 109444
+     },
+     "cpu_us": {
+      "generate": 1868409,
+      "independent": 178106,
+      "verify": 152770
+     },
+     "interval": [
+      "13/8",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/8"
+    },
+    "upgrade": {
+     "bytes": 5252,
+     "calls": {
+      "generate": 120420,
+      "independent": 300963,
+      "verify": 176804
+     },
+     "cpu_us": {
+      "generate": 334970,
+      "independent": 480299,
+      "verify": 251204
+     },
+     "interval": [
+      "25/16",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 2,
+    "missed": [],
+    "open": [],
+    "unknown": 2
+   },
+   "label": "limacon-5-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4200,
+     "calls": {
+      "generate": 637025,
+      "independent": 432982,
+      "verify": 89478
+     },
+     "cpu_us": {
+      "generate": 649044,
+      "independent": 680280,
+      "verify": 211009
+     },
+     "interval": [
+      "27/8",
+      "4"
+     ],
+     "leaves": 28,
+     "read": true,
+     "width": "5/8"
+    },
+    "search": {
+     "bytes": 4115,
+     "calls": {
+      "generate": 444106,
+      "independent": 155723,
+      "verify": 56882
+     },
+     "cpu_us": {
+      "generate": 807855,
+      "independent": 396764,
+      "verify": 148834
+     },
+     "interval": [
+      "31/8",
+      "4"
+     ],
+     "leaves": 18,
+     "read": true,
+     "width": "1/8"
+    },
+    "upgrade": {
+     "bytes": 4910,
+     "calls": {
+      "generate": 100437,
+      "independent": 868305,
+      "verify": 145481
+     },
+     "cpu_us": {
+      "generate": 308318,
+      "independent": 1169811,
+      "verify": 292074
+     },
+     "interval": [
+      "31/8",
+      "4"
+     ],
+     "leaves": 28,
+     "read": true,
+     "width": "1/8"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "bullhead-5-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4073,
+     "calls": {
+      "generate": 949271,
+      "independent": 190730,
+      "verify": 105612
+     },
+     "cpu_us": {
+      "generate": 1024369,
+      "independent": 322641,
+      "verify": 177538
+     },
+     "interval": [
+      "1",
+      "29/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/8"
+    },
+    "search": {
+     "bytes": 4778,
+     "calls": {
+      "generate": 965296,
+      "independent": 113388,
+      "verify": 94301
+     },
+     "cpu_us": {
+      "generate": 1701577,
+      "independent": 214777,
+      "verify": 180011
+     },
+     "interval": [
+      "7/4",
+      "29/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/8"
+    },
+    "upgrade": {
+     "bytes": 4631,
+     "calls": {
+      "generate": 117420,
+      "independent": 382416,
+      "verify": 174401
+     },
+     "cpu_us": {
+      "generate": 306290,
+      "independent": 610910,
+      "verify": 236121
+     },
+     "interval": [
+      "13/8",
+      "29/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "2"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "parter-5-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4672,
+     "calls": {
+      "generate": 1138384,
+      "independent": 233088,
+      "verify": 118693
+     },
+     "cpu_us": {
+      "generate": 1505624,
+      "independent": 459368,
+      "verify": 200674
+     },
+     "interval": [
+      "29/16",
+      "15/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/16"
+    },
+    "search": {
+     "bytes": 5195,
+     "calls": {
+      "generate": 1169353,
+      "independent": 179674,
+      "verify": 129711
+     },
+     "cpu_us": {
+      "generate": 1891721,
+      "independent": 284036,
+      "verify": 181248
+     },
+     "interval": [
+      "39/16",
+      "59/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "5/4"
+    },
+    "upgrade": {
+     "bytes": 5228,
+     "calls": {
+      "generate": 129899,
+      "independent": 466761,
+      "verify": 190595
+     },
+     "cpu_us": {
+      "generate": 283170,
+      "independent": 716802,
+      "verify": 275700
+     },
+     "interval": [
+      "19/8",
+      "15/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "11/8"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 0,
+    "missed": [],
+    "open": [],
+    "unknown": 0
+   },
+   "label": "convdiff-5-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 1977,
+     "calls": {
+      "generate": 39502,
+      "independent": 30950,
+      "verify": 12254
+     },
+     "cpu_us": {
+      "generate": 123116,
+      "independent": 141623,
+      "verify": 90946
+     },
+     "interval": [
+      "4",
+      "4"
+     ],
+     "leaves": 1,
+     "read": true,
+     "width": "0"
+    },
+    "search": {
+     "bytes": 1977,
+     "calls": {
+      "generate": 39502,
+      "independent": 30950,
+      "verify": 12254
+     },
+     "cpu_us": {
+      "generate": 120933,
+      "independent": 87472,
+      "verify": 86574
+     },
+     "interval": [
+      "4",
+      "4"
+     ],
+     "leaves": 1,
+     "read": true,
+     "width": "0"
+    },
+    "upgrade": {
+     "bytes": 1977,
+     "calls": {
+      "generate": 12320,
+      "independent": 30950,
+      "verify": 12254
+     },
+     "cpu_us": {
+      "generate": 98956,
+      "independent": 109761,
+      "verify": 87503
+     },
+     "interval": [
+      "4",
+      "4"
+     ],
+     "leaves": 1,
+     "read": true,
+     "width": "0"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 22,
+    "missed": [],
+    "open": [],
+    "unknown": 22
+   },
+   "label": "circulant-5-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4740,
+     "calls": {
+      "generate": 1062596,
+      "independent": 107841,
+      "verify": 90420
+     },
+     "cpu_us": {
+      "generate": 1441501,
+      "independent": 215621,
+      "verify": 158842
+     },
+     "interval": [
+      "1/4",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "13/4"
+    },
+    "search": {
+     "bytes": 5304,
+     "calls": {
+      "generate": 1082433,
+      "independent": 62744,
+      "verify": 74858
+     },
+     "cpu_us": {
+      "generate": 1650761,
+      "independent": 149055,
+      "verify": 130879
+     },
+     "interval": [
+      "19/16",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "37/16"
+    },
+    "upgrade": {
+     "bytes": 5153,
+     "calls": {
+      "generate": 97464,
+      "independent": 215099,
+      "verify": 145498
+     },
+     "cpu_us": {
+      "generate": 216180,
+      "independent": 352579,
+      "verify": 200713
+     },
+     "interval": [
+      "7/8",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/8"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "dense2-5-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5149,
+     "calls": {
+      "generate": 1445682,
+      "independent": 208014,
+      "verify": 165695
+     },
+     "cpu_us": {
+      "generate": 1676601,
+      "independent": 375979,
+      "verify": 253071
+     },
+     "interval": [
+      "17/16",
+      "57/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "5/2"
+    },
+    "search": {
+     "bytes": 5607,
+     "calls": {
+      "generate": 1475908,
+      "independent": 187370,
+      "verify": 164036
+     },
+     "cpu_us": {
+      "generate": 2228762,
+      "independent": 334262,
+      "verify": 275005
+     },
+     "interval": [
+      "27/16",
+      "57/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/8"
+    },
+    "upgrade": {
+     "bytes": 5610,
+     "calls": {
+      "generate": 175288,
+      "independent": 415444,
+      "verify": 249737
+     },
+     "cpu_us": {
+      "generate": 699428,
+      "independent": 652578,
+      "verify": 446171
+     },
+     "interval": [
+      "25/16",
+      "57/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "2"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "clement-5-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5061,
+     "calls": {
+      "generate": 1489292,
+      "independent": 436589,
+      "verify": 270710
+     },
+     "cpu_us": {
+      "generate": 1858371,
+      "independent": 696148,
+      "verify": 325209
+     },
+     "interval": [
+      "153/64",
+      "387/64"
+     ],
+     "leaves": 49,
+     "read": true,
+     "width": "117/32"
+    },
+    "search": {
+     "bytes": 5379,
+     "calls": {
+      "generate": 1340030,
+      "independent": 246783,
+      "verify": 246741
+     },
+     "cpu_us": {
+      "generate": 2667002,
+      "independent": 406936,
+      "verify": 298944
+     },
+     "interval": [
+      "117/32",
+      "387/64"
+     ],
+     "leaves": 43,
+     "read": true,
+     "width": "153/64"
+    },
+    "upgrade": {
+     "bytes": 5547,
+     "calls": {
+      "generate": 279937,
+      "independent": 874821,
+      "verify": 454225
+     },
+     "cpu_us": {
+      "generate": 439333,
+      "independent": 1280988,
+      "verify": 382403
+     },
+     "interval": [
+      "207/64",
+      "387/64"
+     ],
+     "leaves": 49,
+     "read": true,
+     "width": "45/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 22,
+    "missed": [],
+    "open": [],
+    "unknown": 22
+   },
+   "label": "triw-5-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5765,
+     "calls": {
+      "generate": 1274239,
+      "independent": 280549,
+      "verify": 232658
+     },
+     "cpu_us": {
+      "generate": 2009714,
+      "independent": 473026,
+      "verify": 261347
+     },
+     "interval": [
+      "135/64",
+      "387/64"
+     ],
+     "leaves": 48,
+     "read": true,
+     "width": "63/16"
+    },
+    "search": {
+     "bytes": 5957,
+     "calls": {
+      "generate": 1217188,
+      "independent": 230494,
+      "verify": 231875
+     },
+     "cpu_us": {
+      "generate": 2828956,
+      "independent": 392039,
+      "verify": 294532
+     },
+     "interval": [
+      "189/64",
+      "387/64"
+     ],
+     "leaves": 45,
+     "read": true,
+     "width": "99/32"
+    },
+    "upgrade": {
+     "bytes": 6306,
+     "calls": {
+      "generate": 244352,
+      "independent": 560623,
+      "verify": 385347
+     },
+     "cpu_us": {
+      "generate": 564948,
+      "independent": 1385567,
+      "verify": 373904
+     },
+     "interval": [
+      "189/64",
+      "387/64"
+     ],
+     "leaves": 48,
+     "read": true,
+     "width": "99/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 13,
+    "missed": [],
+    "open": [],
+    "unknown": 13
+   },
+   "label": "limacon-5-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5141,
+     "calls": {
+      "generate": 1067163,
+      "independent": 382773,
+      "verify": 88785
+     },
+     "cpu_us": {
+      "generate": 1508733,
+      "independent": 691582,
+      "verify": 217970
+     },
+     "interval": [
+      "297/64",
+      "9"
+     ],
+     "leaves": 45,
+     "read": true,
+     "width": "279/64"
+    },
+    "search": {
+     "bytes": 5349,
+     "calls": {
+      "generate": 798657,
+      "independent": 158925,
+      "verify": 63790
+     },
+     "cpu_us": {
+      "generate": 1401033,
+      "independent": 278496,
+      "verify": 152733
+     },
+     "interval": [
+      "459/64",
+      "9"
+     ],
+     "leaves": 32,
+     "read": true,
+     "width": "117/64"
+    },
+    "upgrade": {
+     "bytes": 6644,
+     "calls": {
+      "generate": 113096,
+      "independent": 779567,
+      "verify": 149820
+     },
+     "cpu_us": {
+      "generate": 494572,
+      "independent": 1077956,
+      "verify": 261547
+     },
+     "interval": [
+      "459/64",
+      "9"
+     ],
+     "leaves": 45,
+     "read": true,
+     "width": "117/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 22,
+    "missed": [],
+    "open": [],
+    "unknown": 22
+   },
+   "label": "bullhead-5-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5509,
+     "calls": {
+      "generate": 1623310,
+      "independent": 333281,
+      "verify": 227936
+     },
+     "cpu_us": {
+      "generate": 2224399,
+      "independent": 641987,
+      "verify": 312718
+     },
+     "interval": [
+      "135/64",
+      "243/32"
+     ],
+     "leaves": 55,
+     "read": true,
+     "width": "351/64"
+    },
+    "search": {
+     "bytes": 5660,
+     "calls": {
+      "generate": 1309511,
+      "independent": 166883,
+      "verify": 187839
+     },
+     "cpu_us": {
+      "generate": 2702823,
+      "independent": 251352,
+      "verify": 235342
+     },
+     "interval": [
+      "9/2",
+      "243/32"
+     ],
+     "leaves": 43,
+     "read": true,
+     "width": "99/32"
+    },
+    "upgrade": {
+     "bytes": 6637,
+     "calls": {
+      "generate": 245318,
+      "independent": 676862,
+      "verify": 383382
+     },
+     "cpu_us": {
+      "generate": 642364,
+      "independent": 1007320,
+      "verify": 465639
+     },
+     "interval": [
+      "261/64",
+      "243/32"
+     ],
+     "leaves": 55,
+     "read": true,
+     "width": "225/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "parter-5-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5566,
+     "calls": {
+      "generate": 1624731,
+      "independent": 318421,
+      "verify": 133149
+     },
+     "cpu_us": {
+      "generate": 2078613,
+      "independent": 535626,
+      "verify": 212152
+     },
+     "interval": [
+      "99/32",
+      "243/32"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "9/2"
+    },
+    "search": {
+     "bytes": 5690,
+     "calls": {
+      "generate": 1280809,
+      "independent": 135919,
+      "verify": 112856
+     },
+     "cpu_us": {
+      "generate": 2116067,
+      "independent": 380127,
+      "verify": 173237
+     },
+     "interval": [
+      "81/16",
+      "243/32"
+     ],
+     "leaves": 37,
+     "read": true,
+     "width": "81/32"
+    },
+    "upgrade": {
+     "bytes": 6650,
+     "calls": {
+      "generate": 150622,
+      "independent": 645603,
+      "verify": 220736
+     },
+     "cpu_us": {
+      "generate": 348201,
+      "independent": 918291,
+      "verify": 326225
+     },
+     "interval": [
+      "315/64",
+      "243/32"
+     ],
+     "leaves": 47,
+     "read": true,
+     "width": "171/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 6,
+    "missed": [],
+    "open": [],
+    "unknown": 6
+   },
+   "label": "convdiff-5-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 9747,
+     "calls": {
+      "generate": 642206,
+      "independent": 153307,
+      "verify": 68537
+     },
+     "cpu_us": {
+      "generate": 834140,
+      "independent": 287333,
+      "verify": 165877
+     },
+     "interval": [
+      "513/64",
+      "9"
+     ],
+     "leaves": 26,
+     "read": true,
+     "width": "63/64"
+    },
+    "search": {
+     "bytes": 6375,
+     "calls": {
+      "generate": 607943,
+      "independent": 149382,
+      "verify": 64145
+     },
+     "cpu_us": {
+      "generate": 1187347,
+      "independent": 291038,
+      "verify": 158306
+     },
+     "interval": [
+      "261/32",
+      "9"
+     ],
+     "leaves": 22,
+     "read": true,
+     "width": "27/32"
+    },
+    "upgrade": {
+     "bytes": 9904,
+     "calls": {
+      "generate": 72064,
+      "independent": 302417,
+      "verify": 102343
+     },
+     "cpu_us": {
+      "generate": 308229,
+      "independent": 407711,
+      "verify": 217735
+     },
+     "interval": [
+      "261/32",
+      "9"
+     ],
+     "leaves": 26,
+     "read": true,
+     "width": "27/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 21,
+    "missed": [],
+    "open": [],
+    "unknown": 21
+   },
+   "label": "circulant-5-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5949,
+     "calls": {
+      "generate": 1732962,
+      "independent": 300516,
+      "verify": 240701
+     },
+     "cpu_us": {
+      "generate": 2235229,
+      "independent": 509205,
+      "verify": 309162
+     },
+     "interval": [
+      "63/64",
+      "387/64"
+     ],
+     "leaves": 51,
+     "read": true,
+     "width": "81/16"
+    },
+    "search": {
+     "bytes": 6097,
+     "calls": {
+      "generate": 1436093,
+      "independent": 173412,
+      "verify": 208272
+     },
+     "cpu_us": {
+      "generate": 2202917,
+      "independent": 327129,
+      "verify": 234252
+     },
+     "interval": [
+      "99/32",
+      "387/64"
+     ],
+     "leaves": 42,
+     "read": true,
+     "width": "189/64"
+    },
+    "upgrade": {
+     "bytes": 7011,
+     "calls": {
+      "generate": 254389,
+      "independent": 610961,
+      "verify": 415475
+     },
+     "cpu_us": {
+      "generate": 363886,
+      "independent": 907934,
+      "verify": 432721
+     },
+     "interval": [
+      "189/64",
+      "387/64"
+     ],
+     "leaves": 51,
+     "read": true,
+     "width": "99/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 25,
+    "missed": [],
+    "open": [],
+    "unknown": 25
+   },
+   "label": "dense2-5-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 6410,
+     "calls": {
+      "generate": 2149449,
+      "independent": 344413,
+      "verify": 257798
+     },
+     "cpu_us": {
+      "generate": 2698838,
+      "independent": 629522,
+      "verify": 351844
+     },
+     "interval": [
+      "63/32",
+      "207/32"
+     ],
+     "leaves": 51,
+     "read": true,
+     "width": "9/2"
+    },
+    "search": {
+     "bytes": 6433,
+     "calls": {
+      "generate": 1956026,
+      "independent": 185509,
+      "verify": 194231
+     },
+     "cpu_us": {
+      "generate": 3279298,
+      "independent": 517096,
+      "verify": 229174
+     },
+     "interval": [
+      "189/64",
+      "207/32"
+     ],
+     "leaves": 45,
+     "read": true,
+     "width": "225/64"
+    },
+    "upgrade": {
+     "bytes": 6916,
+     "calls": {
+      "generate": 267408,
+      "independent": 689410,
+      "verify": 391148
+     },
+     "cpu_us": {
+      "generate": 514570,
+      "independent": 1117294,
+      "verify": 473769
+     },
+     "interval": [
+      "45/16",
+      "207/32"
+     ],
+     "leaves": 51,
+     "read": true,
+     "width": "117/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "clement-7-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 6078,
+     "calls": {
+      "generate": 2873151,
+      "independent": 561978,
+      "verify": 344210
+     },
+     "cpu_us": {
+      "generate": 3077211,
+      "independent": 866533,
+      "verify": 355483
+     },
+     "interval": [
+      "17/4",
+      "55/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "19/2"
+    },
+    "search": {
+     "bytes": 6599,
+     "calls": {
+      "generate": 2739986,
+      "independent": 581701,
+      "verify": 426168
+     },
+     "cpu_us": {
+      "generate": 3017709,
+      "independent": 820238,
+      "verify": 374968
+     },
+     "interval": [
+      "8",
+      "53/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/4"
+    },
+    "upgrade": {
+     "bytes": 7284,
+     "calls": {
+      "generate": 373036,
+      "independent": 1122757,
+      "verify": 584071
+     },
+     "cpu_us": {
+      "generate": 357244,
+      "independent": 1275412,
+      "verify": 556574
+     },
+     "interval": [
+      "8",
+      "55/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "23/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 14,
+    "missed": [],
+    "open": [],
+    "unknown": 14
+   },
+   "label": "triw-7-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 8347,
+     "calls": {
+      "generate": 2683719,
+      "independent": 531179,
+      "verify": 567171
+     },
+     "cpu_us": {
+      "generate": 3104947,
+      "independent": 685125,
+      "verify": 342499
+     },
+     "interval": [
+      "5/4",
+      "8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "27/4"
+    },
+    "search": {
+     "bytes": 8521,
+     "calls": {
+      "generate": 2689715,
+      "independent": 535298,
+      "verify": 572611
+     },
+     "cpu_us": {
+      "generate": 4522938,
+      "independent": 739612,
+      "verify": 383002
+     },
+     "interval": [
+      "9/4",
+      "8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "23/4"
+    },
+    "upgrade": {
+     "bytes": 8580,
+     "calls": {
+      "generate": 572764,
+      "independent": 1039774,
+      "verify": 960749
+     },
+     "cpu_us": {
+      "generate": 726916,
+      "independent": 1791332,
+      "verify": 661290
+     },
+     "interval": [
+      "9/4",
+      "8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "23/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 16,
+    "missed": [],
+    "open": [],
+    "unknown": 16
+   },
+   "label": "limacon-7-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 6514,
+     "calls": {
+      "generate": 2343508,
+      "independent": 652205,
+      "verify": 167782
+     },
+     "cpu_us": {
+      "generate": 2797996,
+      "independent": 1294442,
+      "verify": 276048
+     },
+     "interval": [
+      "5",
+      "63/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "43/4"
+    },
+    "search": {
+     "bytes": 7774,
+     "calls": {
+      "generate": 2328892,
+      "independent": 271008,
+      "verify": 201271
+     },
+     "cpu_us": {
+      "generate": 3643635,
+      "independent": 467926,
+      "verify": 331444
+     },
+     "interval": [
+      "43/4",
+      "31/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "19/4"
+    },
+    "upgrade": {
+     "bytes": 7640,
+     "calls": {
+      "generate": 190857,
+      "independent": 1301872,
+      "verify": 280375
+     },
+     "cpu_us": {
+      "generate": 599079,
+      "independent": 1711082,
+      "verify": 441659
+     },
+     "interval": [
+      "10",
+      "63/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "23/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "bullhead-7-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 6329,
+     "calls": {
+      "generate": 2960225,
+      "independent": 465632,
+      "verify": 204435
+     },
+     "cpu_us": {
+      "generate": 2959317,
+      "independent": 551070,
+      "verify": 281651
+     },
+     "interval": [
+      "3",
+      "59/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "47/4"
+    },
+    "search": {
+     "bytes": 7247,
+     "calls": {
+      "generate": 2950800,
+      "independent": 185647,
+      "verify": 163127
+     },
+     "cpu_us": {
+      "generate": 5055310,
+      "independent": 322177,
+      "verify": 214932
+     },
+     "interval": [
+      "7",
+      "59/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    },
+    "upgrade": {
+     "bytes": 6920,
+     "calls": {
+      "generate": 218459,
+      "independent": 919398,
+      "verify": 303936
+     },
+     "cpu_us": {
+      "generate": 927077,
+      "independent": 1371809,
+      "verify": 396384
+     },
+     "interval": [
+      "21/4",
+      "59/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "19/2"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "parter-7-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 11289,
+     "calls": {
+      "generate": 3711850,
+      "independent": 265979,
+      "verify": 295699
+     },
+     "cpu_us": {
+      "generate": 4203614,
+      "independent": 477201,
+      "verify": 244727
+     },
+     "interval": [
+      "0",
+      "43/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "43/4"
+    },
+    "search": {
+     "bytes": 11783,
+     "calls": {
+      "generate": 3652989,
+      "independent": 276386,
+      "verify": 309305
+     },
+     "cpu_us": {
+      "generate": 5147265,
+      "independent": 505735,
+      "verify": 334768
+     },
+     "interval": [
+      "13/4",
+      "43/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/2"
+    },
+    "upgrade": {
+     "bytes": 11899,
+     "calls": {
+      "generate": 306640,
+      "independent": 518693,
+      "verify": 481102
+     },
+     "cpu_us": {
+      "generate": 654923,
+      "independent": 708654,
+      "verify": 359998
+     },
+     "interval": [
+      "3",
+      "43/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 8,
+    "missed": [],
+    "open": [],
+    "unknown": 8
+   },
+   "label": "convdiff-7-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 6418,
+     "calls": {
+      "generate": 2895133,
+      "independent": 752222,
+      "verify": 144301
+     },
+     "cpu_us": {
+      "generate": 2546560,
+      "independent": 1115044,
+      "verify": 297240
+     },
+     "interval": [
+      "17/2",
+      "16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "15/2"
+    },
+    "search": {
+     "bytes": 7011,
+     "calls": {
+      "generate": 2054824,
+      "independent": 56405,
+      "verify": 58150
+     },
+     "cpu_us": {
+      "generate": 3081881,
+      "independent": 138549,
+      "verify": 218804
+     },
+     "interval": [
+      "14",
+      "16"
+     ],
+     "leaves": 24,
+     "read": true,
+     "width": "2"
+    },
+    "upgrade": {
+     "bytes": 7658,
+     "calls": {
+      "generate": 166506,
+      "independent": 1507397,
+      "verify": 238344
+     },
+     "cpu_us": {
+      "generate": 721088,
+      "independent": 2138720,
+      "verify": 427858
+     },
+     "interval": [
+      "25/2",
+      "16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/2"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "circulant-7-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 10576,
+     "calls": {
+      "generate": 3005996,
+      "independent": 481440,
+      "verify": 419966
+     },
+     "cpu_us": {
+      "generate": 3407985,
+      "independent": 802064,
+      "verify": 326788
+     },
+     "interval": [
+      "1",
+      "45/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "41/4"
+    },
+    "search": {
+     "bytes": 10926,
+     "calls": {
+      "generate": 3008787,
+      "independent": 447321,
+      "verify": 456032
+     },
+     "cpu_us": {
+      "generate": 3381168,
+      "independent": 580182,
+      "verify": 362464
+     },
+     "interval": [
+      "13/4",
+      "11"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "31/4"
+    },
+    "upgrade": {
+     "bytes": 11004,
+     "calls": {
+      "generate": 429585,
+      "independent": 945463,
+      "verify": 655501
+     },
+     "cpu_us": {
+      "generate": 509419,
+      "independent": 1385813,
+      "verify": 668207
+     },
+     "interval": [
+      "3",
+      "45/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "33/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 14,
+    "missed": [],
+    "open": [],
+    "unknown": 14
+   },
+   "label": "dense2-7-wide",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 11867,
+     "calls": {
+      "generate": 4472359,
+      "independent": 670599,
+      "verify": 651952
+     },
+     "cpu_us": {
+      "generate": 4477580,
+      "independent": 1054283,
+      "verify": 602756
+     },
+     "interval": [
+      "5/4",
+      "31/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "13/2"
+    },
+    "search": {
+     "bytes": 12125,
+     "calls": {
+      "generate": 4540776,
+      "independent": 676830,
+      "verify": 660112
+     },
+     "cpu_us": {
+      "generate": 5924709,
+      "independent": 1080717,
+      "verify": 688124
+     },
+     "interval": [
+      "5/2",
+      "31/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/4"
+    },
+    "upgrade": {
+     "bytes": 12186,
+     "calls": {
+      "generate": 658371,
+      "independent": 1321702,
+      "verify": 1027222
+     },
+     "cpu_us": {
+      "generate": 875391,
+      "independent": 2187013,
+      "verify": 862441
+     },
+     "interval": [
+      "9/4",
+      "31/4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "11/2"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "clement-7-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 6117,
+     "calls": {
+      "generate": 2341750,
+      "independent": 522137,
+      "verify": 125628
+     },
+     "cpu_us": {
+      "generate": 2473427,
+      "independent": 622920,
+      "verify": 249288
+     },
+     "interval": [
+      "9/4",
+      "4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "7/4"
+    },
+    "search": {
+     "bytes": 6779,
+     "calls": {
+      "generate": 2378071,
+      "independent": 534593,
+      "verify": 141948
+     },
+     "cpu_us": {
+      "generate": 2946652,
+      "independent": 822426,
+      "verify": 278950
+     },
+     "interval": [
+      "21/8",
+      "4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "11/8"
+    },
+    "upgrade": {
+     "bytes": 6841,
+     "calls": {
+      "generate": 147453,
+      "independent": 1036847,
+      "verify": 186549
+     },
+     "cpu_us": {
+      "generate": 366507,
+      "independent": 1299362,
+      "verify": 332928
+     },
+     "interval": [
+      "21/8",
+      "4"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "11/8"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "triw-7-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 8318,
+     "calls": {
+      "generate": 2226195,
+      "independent": 592558,
+      "verify": 425962
+     },
+     "cpu_us": {
+      "generate": 2893108,
+      "independent": 941419,
+      "verify": 475907
+     },
+     "interval": [
+      "3/4",
+      "51/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/16"
+    },
+    "search": {
+     "bytes": 8534,
+     "calls": {
+      "generate": 2200229,
+      "independent": 329083,
+      "verify": 381245
+     },
+     "cpu_us": {
+      "generate": 4188299,
+      "independent": 434384,
+      "verify": 242014
+     },
+     "interval": [
+      "17/16",
+      "49/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "2"
+    },
+    "upgrade": {
+     "bytes": 8573,
+     "calls": {
+      "generate": 433739,
+      "independent": 1162532,
+      "verify": 650591
+     },
+     "cpu_us": {
+      "generate": 709381,
+      "independent": 1569922,
+      "verify": 614474
+     },
+     "interval": [
+      "1",
+      "51/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "35/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 0,
+    "missed": [],
+    "open": [],
+    "unknown": 0
+   },
+   "label": "limacon-7-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 5418,
+     "calls": {
+      "generate": 920901,
+      "independent": 765137,
+      "verify": 158963
+     },
+     "cpu_us": {
+      "generate": 914800,
+      "independent": 1064176,
+      "verify": 287922
+     },
+     "interval": [
+      "15/4",
+      "4"
+     ],
+     "leaves": 14,
+     "read": true,
+     "width": "1/4"
+    },
+    "search": {
+     "bytes": 5506,
+     "calls": {
+      "generate": 697819,
+      "independent": 480441,
+      "verify": 119773
+     },
+     "cpu_us": {
+      "generate": 650530,
+      "independent": 720319,
+      "verify": 227018
+     },
+     "interval": [
+      "4",
+      "4"
+     ],
+     "leaves": 10,
+     "read": true,
+     "width": "0"
+    },
+    "upgrade": {
+     "bytes": 5901,
+     "calls": {
+      "generate": 166870,
+      "independent": 1515280,
+      "verify": 228776
+     },
+     "cpu_us": {
+      "generate": 305635,
+      "independent": 2155538,
+      "verify": 385984
+     },
+     "interval": [
+      "4",
+      "4"
+     ],
+     "leaves": 14,
+     "read": true,
+     "width": "0"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 14,
+    "missed": [],
+    "open": [],
+    "unknown": 14
+   },
+   "label": "bullhead-7-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 6380,
+     "calls": {
+      "generate": 2703877,
+      "independent": 603787,
+      "verify": 207658
+     },
+     "cpu_us": {
+      "generate": 2873922,
+      "independent": 858072,
+      "verify": 329292
+     },
+     "interval": [
+      "11/8",
+      "61/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/16"
+    },
+    "search": {
+     "bytes": 7735,
+     "calls": {
+      "generate": 2650088,
+      "independent": 377599,
+      "verify": 234840
+     },
+     "cpu_us": {
+      "generate": 3893476,
+      "independent": 579104,
+      "verify": 265488
+     },
+     "interval": [
+      "39/16",
+      "59/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "5/4"
+    },
+    "upgrade": {
+     "bytes": 7451,
+     "calls": {
+      "generate": 232378,
+      "independent": 1204012,
+      "verify": 322054
+     },
+     "cpu_us": {
+      "generate": 601225,
+      "independent": 1364205,
+      "verify": 480125
+     },
+     "interval": [
+      "9/4",
+      "61/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "25/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 17,
+    "missed": [],
+    "open": [],
+    "unknown": 17
+   },
+   "label": "parter-7-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 11369,
+     "calls": {
+      "generate": 3558464,
+      "independent": 484490,
+      "verify": 256381
+     },
+     "cpu_us": {
+      "generate": 3810560,
+      "independent": 778410,
+      "verify": 280796
+     },
+     "interval": [
+      "3/4",
+      "29/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "23/8"
+    },
+    "search": {
+     "bytes": 12399,
+     "calls": {
+      "generate": 3499258,
+      "independent": 437666,
+      "verify": 359427
+     },
+     "cpu_us": {
+      "generate": 4986375,
+      "independent": 853389,
+      "verify": 391826
+     },
+     "interval": [
+      "15/8",
+      "7/2"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "13/8"
+    },
+    "upgrade": {
+     "bytes": 12059,
+     "calls": {
+      "generate": 270932,
+      "independent": 955715,
+      "verify": 399084
+     },
+     "cpu_us": {
+      "generate": 757569,
+      "independent": 1462846,
+      "verify": 423865
+     },
+     "interval": [
+      "3/2",
+      "29/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "17/8"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 0,
+    "missed": [],
+    "open": [],
+    "unknown": 0
+   },
+   "label": "convdiff-7-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 4253,
+     "calls": {
+      "generate": 124672,
+      "independent": 102139,
+      "verify": 35064
+     },
+     "cpu_us": {
+      "generate": 207102,
+      "independent": 199082,
+      "verify": 140393
+     },
+     "interval": [
+      "4",
+      "4"
+     ],
+     "leaves": 1,
+     "read": true,
+     "width": "0"
+    },
+    "search": {
+     "bytes": 4253,
+     "calls": {
+      "generate": 124672,
+      "independent": 102139,
+      "verify": 35064
+     },
+     "cpu_us": {
+      "generate": 178550,
+      "independent": 219281,
+      "verify": 128629
+     },
+     "interval": [
+      "4",
+      "4"
+     ],
+     "leaves": 1,
+     "read": true,
+     "width": "0"
+    },
+    "upgrade": {
+     "bytes": 4253,
+     "calls": {
+      "generate": 35178,
+      "independent": 102139,
+      "verify": 35064
+     },
+     "cpu_us": {
+      "generate": 138184,
+      "independent": 206199,
+      "verify": 122235
+     },
+     "interval": [
+      "4",
+      "4"
+     ],
+     "leaves": 1,
+     "read": true,
+     "width": "0"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 19,
+    "missed": [],
+    "open": [],
+    "unknown": 19
+   },
+   "label": "circulant-7-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 10564,
+     "calls": {
+      "generate": 2914449,
+      "independent": 378046,
+      "verify": 296952
+     },
+     "cpu_us": {
+      "generate": 2922371,
+      "independent": 620371,
+      "verify": 360452
+     },
+     "interval": [
+      "1/4",
+      "57/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "53/16"
+    },
+    "search": {
+     "bytes": 11540,
+     "calls": {
+      "generate": 2785892,
+      "independent": 209852,
+      "verify": 238556
+     },
+     "cpu_us": {
+      "generate": 3722815,
+      "independent": 385153,
+      "verify": 248407
+     },
+     "interval": [
+      "25/16",
+      "57/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "2"
+    },
+    "upgrade": {
+     "bytes": 11306,
+     "calls": {
+      "generate": 312527,
+      "independent": 744903,
+      "verify": 462393
+     },
+     "cpu_us": {
+      "generate": 400899,
+      "independent": 1106931,
+      "verify": 484092
+     },
+     "interval": [
+      "9/8",
+      "57/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "39/16"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 21,
+    "missed": [],
+    "open": [],
+    "unknown": 21
+   },
+   "label": "dense2-7-narrow",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 11913,
+     "calls": {
+      "generate": 4186233,
+      "independent": 425274,
+      "verify": 367828
+     },
+     "cpu_us": {
+      "generate": 5918312,
+      "independent": 707945,
+      "verify": 539119
+     },
+     "interval": [
+      "1/2",
+      "25/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "21/8"
+    },
+    "search": {
+     "bytes": 12109,
+     "calls": {
+      "generate": 4227043,
+      "independent": 380369,
+      "verify": 400771
+     },
+     "cpu_us": {
+      "generate": 8043068,
+      "independent": 645998,
+      "verify": 418021
+     },
+     "interval": [
+      "15/16",
+      "49/16"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "17/8"
+    },
+    "upgrade": {
+     "bytes": 12278,
+     "calls": {
+      "generate": 378031,
+      "independent": 831052,
+      "verify": 555860
+     },
+     "cpu_us": {
+      "generate": 778779,
+      "independent": 1276852,
+      "verify": 508131
+     },
+     "interval": [
+      "7/8",
+      "25/8"
+     ],
+     "leaves": 33,
+     "read": true,
+     "width": "9/4"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 18,
+    "missed": [],
+    "open": [],
+    "unknown": 18
+   },
+   "label": "clement-7-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 6961,
+     "calls": {
+      "generate": 3341496,
+      "independent": 1223375,
+      "verify": 419202
+     },
+     "cpu_us": {
+      "generate": 3997557,
+      "independent": 1968671,
+      "verify": 515395
+     },
+     "interval": [
+      "63/16",
+      "243/32"
+     ],
+     "leaves": 45,
+     "read": true,
+     "width": "117/32"
+    },
+    "search": {
+     "bytes": 7085,
+     "calls": {
+      "generate": 2850528,
+      "independent": 666970,
+      "verify": 355944
+     },
+     "cpu_us": {
+      "generate": 5833200,
+      "independent": 1024493,
+      "verify": 311737
+     },
+     "interval": [
+      "81/16",
+      "243/32"
+     ],
+     "leaves": 37,
+     "read": true,
+     "width": "81/32"
+    },
+    "upgrade": {
+     "bytes": 7824,
+     "calls": {
+      "generate": 439237,
+      "independent": 2443475,
+      "verify": 671617
+     },
+     "cpu_us": {
+      "generate": 750300,
+      "independent": 3290559,
+      "verify": 734589
+     },
+     "interval": [
+      "81/16",
+      "243/32"
+     ],
+     "leaves": 45,
+     "read": true,
+     "width": "81/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 22,
+    "missed": [],
+    "open": [],
+    "unknown": 22
+   },
+   "label": "triw-7-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 9360,
+     "calls": {
+      "generate": 3361267,
+      "independent": 898875,
+      "verify": 587118
+     },
+     "cpu_us": {
+      "generate": 4911738,
+      "independent": 1473218,
+      "verify": 517066
+     },
+     "interval": [
+      "99/64",
+      "171/32"
+     ],
+     "leaves": 48,
+     "read": true,
+     "width": "243/64"
+    },
+    "search": {
+     "bytes": 9404,
+     "calls": {
+      "generate": 3104017,
+      "independent": 538428,
+      "verify": 527844
+     },
+     "cpu_us": {
+      "generate": 6061399,
+      "independent": 1276952,
+      "verify": 632950
+     },
+     "interval": [
+      "9/4",
+      "171/32"
+     ],
+     "leaves": 43,
+     "read": true,
+     "width": "99/32"
+    },
+    "upgrade": {
+     "bytes": 9906,
+     "calls": {
+      "generate": 602465,
+      "independent": 1781394,
+      "verify": 931850
+     },
+     "cpu_us": {
+      "generate": 1213957,
+      "independent": 2533502,
+      "verify": 809560
+     },
+     "interval": [
+      "9/4",
+      "171/32"
+     ],
+     "leaves": 48,
+     "read": true,
+     "width": "99/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 6,
+    "missed": [],
+    "open": [],
+    "unknown": 6
+   },
+   "label": "limacon-7-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 7200,
+     "calls": {
+      "generate": 2481363,
+      "independent": 1427758,
+      "verify": 237462
+     },
+     "cpu_us": {
+      "generate": 3420184,
+      "independent": 2607472,
+      "verify": 532367
+     },
+     "interval": [
+      "369/64",
+      "9"
+     ],
+     "leaves": 40,
+     "read": true,
+     "width": "207/64"
+    },
+    "search": {
+     "bytes": 7395,
+     "calls": {
+      "generate": 1587220,
+      "independent": 404307,
+      "verify": 128472
+     },
+     "cpu_us": {
+      "generate": 2829448,
+      "independent": 661026,
+      "verify": 267393
+     },
+     "interval": [
+      "261/32",
+      "9"
+     ],
+     "leaves": 24,
+     "read": true,
+     "width": "27/32"
+    },
+    "upgrade": {
+     "bytes": 9126,
+     "calls": {
+      "generate": 273634,
+      "independent": 2867510,
+      "verify": 381310
+     },
+     "cpu_us": {
+      "generate": 816957,
+      "independent": 4724322,
+      "verify": 631058
+     },
+     "interval": [
+      "261/32",
+      "9"
+     ],
+     "leaves": 40,
+     "read": true,
+     "width": "27/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 22,
+    "missed": [],
+    "open": [],
+    "unknown": 22
+   },
+   "label": "bullhead-7-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 7991,
+     "calls": {
+      "generate": 4631662,
+      "independent": 1285677,
+      "verify": 465725
+     },
+     "cpu_us": {
+      "generate": 5096229,
+      "independent": 2934901,
+      "verify": 623829
+     },
+     "interval": [
+      "81/32",
+      "261/32"
+     ],
+     "leaves": 57,
+     "read": true,
+     "width": "45/8"
+    },
+    "search": {
+     "bytes": 8339,
+     "calls": {
+      "generate": 3443264,
+      "independent": 217977,
+      "verify": 250374
+     },
+     "cpu_us": {
+      "generate": 5579661,
+      "independent": 399542,
+      "verify": 260868
+     },
+     "interval": [
+      "81/16",
+      "261/32"
+     ],
+     "leaves": 41,
+     "read": true,
+     "width": "99/32"
+    },
+    "upgrade": {
+     "bytes": 9866,
+     "calls": {
+      "generate": 502718,
+      "independent": 2584400,
+      "verify": 755249
+     },
+     "cpu_us": {
+      "generate": 1260081,
+      "independent": 3638843,
+      "verify": 1002307
+     },
+     "interval": [
+      "315/64",
+      "261/32"
+     ],
+     "leaves": 57,
+     "read": true,
+     "width": "207/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 20,
+    "missed": [],
+    "open": [],
+    "unknown": 20
+   },
+   "label": "parter-7-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 12397,
+     "calls": {
+      "generate": 4909524,
+      "independent": 838949,
+      "verify": 516254
+     },
+     "cpu_us": {
+      "generate": 6755635,
+      "independent": 1601968,
+      "verify": 586177
+     },
+     "interval": [
+      "27/16",
+      "405/64"
+     ],
+     "leaves": 49,
+     "read": true,
+     "width": "297/64"
+    },
+    "search": {
+     "bytes": 13294,
+     "calls": {
+      "generate": 4668229,
+      "independent": 690805,
+      "verify": 542167
+     },
+     "cpu_us": {
+      "generate": 6842638,
+      "independent": 1336516,
+      "verify": 512687
+     },
+     "interval": [
+      "27/8",
+      "99/16"
+     ],
+     "leaves": 46,
+     "read": true,
+     "width": "45/16"
+    },
+    "upgrade": {
+     "bytes": 13580,
+     "calls": {
+      "generate": 540227,
+      "independent": 1675013,
+      "verify": 819224
+     },
+     "cpu_us": {
+      "generate": 1121493,
+      "independent": 2744063,
+      "verify": 615864
+     },
+     "interval": [
+      "207/64",
+      "405/64"
+     ],
+     "leaves": 49,
+     "read": true,
+     "width": "99/32"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 1,
+    "missed": [],
+    "open": [],
+    "unknown": 1
+   },
+   "label": "convdiff-7-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 8981,
+     "calls": {
+      "generate": 2566963,
+      "independent": 1219363,
+      "verify": 255595
+     },
+     "cpu_us": {
+      "generate": 2471285,
+      "independent": 1909067,
+      "verify": 498875
+     },
+     "interval": [
+      "459/64",
+      "9"
+     ],
+     "leaves": 30,
+     "read": true,
+     "width": "117/64"
+    },
+    "search": {
+     "bytes": 6123,
+     "calls": {
+      "generate": 1429521,
+      "independent": 540754,
+      "verify": 158753
+     },
+     "cpu_us": {
+      "generate": 1360606,
+      "independent": 920101,
+      "verify": 312890
+     },
+     "interval": [
+      "567/64",
+      "9"
+     ],
+     "leaves": 15,
+     "read": true,
+     "width": "9/64"
+    },
+    "upgrade": {
+     "bytes": 10382,
+     "calls": {
+      "generate": 284219,
+      "independent": 2443755,
+      "verify": 372871
+     },
+     "cpu_us": {
+      "generate": 622345,
+      "independent": 3880393,
+      "verify": 697873
+     },
+     "interval": [
+      "567/64",
+      "9"
+     ],
+     "leaves": 30,
+     "read": true,
+     "width": "9/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 22,
+    "missed": [],
+    "open": [],
+    "unknown": 22
+   },
+   "label": "circulant-7-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 11703,
+     "calls": {
+      "generate": 4187273,
+      "independent": 867657,
+      "verify": 483179
+     },
+     "cpu_us": {
+      "generate": 5161729,
+      "independent": 1391435,
+      "verify": 537251
+     },
+     "interval": [
+      "81/64",
+      "99/16"
+     ],
+     "leaves": 50,
+     "read": true,
+     "width": "315/64"
+    },
+    "search": {
+     "bytes": 12162,
+     "calls": {
+      "generate": 3583758,
+      "independent": 411756,
+      "verify": 418188
+     },
+     "cpu_us": {
+      "generate": 4610267,
+      "independent": 718945,
+      "verify": 428601
+     },
+     "interval": [
+      "99/32",
+      "99/16"
+     ],
+     "leaves": 43,
+     "read": true,
+     "width": "99/32"
+    },
+    "upgrade": {
+     "bytes": 12838,
+     "calls": {
+      "generate": 501731,
+      "independent": 1734505,
+      "verify": 768268
+     },
+     "cpu_us": {
+      "generate": 677038,
+      "independent": 4027293,
+      "verify": 963203
+     },
+     "interval": [
+      "189/64",
+      "99/16"
+     ],
+     "leaves": 50,
+     "read": true,
+     "width": "207/64"
+    }
+   },
+   "upgrade_kept": true
+  },
+  {
+   "conflicts": 0,
+   "exclusions": {
+    "excluded": 21,
+    "missed": [],
+    "open": [],
+    "unknown": 21
+   },
+   "label": "dense2-7-shifted",
+   "rejected": [],
+   "runs": {
+    "delivered": {
+     "bytes": 13133,
+     "calls": {
+      "generate": 5937837,
+      "independent": 859828,
+      "verify": 700457
+     },
+     "cpu_us": {
+      "generate": 6553113,
+      "independent": 1496042,
+      "verify": 679666
+     },
+     "interval": [
+      "81/64",
+      "315/64"
+     ],
+     "leaves": 49,
+     "read": true,
+     "width": "117/32"
+    },
+    "search": {
+     "bytes": 13031,
+     "calls": {
+      "generate": 5628297,
+      "independent": 672081,
+      "verify": 626851
+     },
+     "cpu_us": {
+      "generate": 8338119,
+      "independent": 1176010,
+      "verify": 453856
+     },
+     "interval": [
+      "63/32",
+      "315/64"
+     ],
+     "leaves": 44,
+     "read": true,
+     "width": "189/64"
+    },
+    "upgrade": {
+     "bytes": 13672,
+     "calls": {
+      "generate": 713870,
+      "independent": 1704312,
+      "verify": 1087977
+     },
+     "cpu_us": {
+      "generate": 1259791,
+      "independent": 2663422,
+      "verify": 996519
+     },
+     "interval": [
+      "63/32",
+      "315/64"
+     ],
+     "leaves": 49,
+     "read": true,
+     "width": "189/64"
+    }
+   },
+   "upgrade_kept": true
+  }
+ ],
+ "files": [
+  {
+   "file": "A17g2h_HELDOUT.jsonl",
+   "sha256": "28bbf119ef79ee801d370713decc1e5c4525ae5c6ae2724f7fae78064669dcbb"
+  }
+ ],
+ "headers": [
+  {
+   "code_sha256": {
+    "a17g2h_run.py": "8fabcb95107874d0799f0786adbfcb9d67bdbf6a9957fd1db1b16a83e7f0cb4f",
+    "a17g2h_search.py": "fb4e825d749e500a28631969c6fc21100b5132582d49fd3a4d6b1f62555a8c21",
+    "a17g2h_study.py": "c00753a8d15be7d0ef7489c21882fc957a19b836e7fdf9780c7368788c35737d",
+    "a17g2h_vector.py": "34b2ffd1ed6258431d2996aceb96e746add8c09713b08bce737b40a02b154573",
+    "a17g2h_worker.py": "8ba14df22b56442be2faa6dcffb648925e4d15332acd2a0dc4d1c5f81d7e6ca7"
+   },
+   "host": {
+    "cpus": 4,
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "system": "Linux"
+   },
+   "part": "heldout",
+   "registration_sha256": "8ed87a41810e49143d837c126f5f4320e2d5a7db485428961c0e5312196bc5f4",
+   "schema": "cg-a17g2h-header-v1",
+   "shard": "1/3",
+   "started_utc": "2026-12-23T00:21:12Z"
+  },
+  {
+   "code_sha256": {
+    "a17g2h_run.py": "8fabcb95107874d0799f0786adbfcb9d67bdbf6a9957fd1db1b16a83e7f0cb4f",
+    "a17g2h_search.py": "fb4e825d749e500a28631969c6fc21100b5132582d49fd3a4d6b1f62555a8c21",
+    "a17g2h_study.py": "c00753a8d15be7d0ef7489c21882fc957a19b836e7fdf9780c7368788c35737d",
+    "a17g2h_vector.py": "34b2ffd1ed6258431d2996aceb96e746add8c09713b08bce737b40a02b154573",
+    "a17g2h_worker.py": "8ba14df22b56442be2faa6dcffb648925e4d15332acd2a0dc4d1c5f81d7e6ca7"
+   },
+   "host": {
+    "cpus": 4,
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "system": "Linux"
+   },
+   "part": "heldout",
+   "registration_sha256": "8ed87a41810e49143d837c126f5f4320e2d5a7db485428961c0e5312196bc5f4",
+   "schema": "cg-a17g2h-header-v1",
+   "shard": "2/3",
+   "started_utc": "2026-12-23T00:21:12Z"
+  },
+  {
+   "code_sha256": {
+    "a17g2h_run.py": "8fabcb95107874d0799f0786adbfcb9d67bdbf6a9957fd1db1b16a83e7f0cb4f",
+    "a17g2h_search.py": "fb4e825d749e500a28631969c6fc21100b5132582d49fd3a4d6b1f62555a8c21",
+    "a17g2h_study.py": "c00753a8d15be7d0ef7489c21882fc957a19b836e7fdf9780c7368788c35737d",
+    "a17g2h_vector.py": "34b2ffd1ed6258431d2996aceb96e746add8c09713b08bce737b40a02b154573",
+    "a17g2h_worker.py": "8ba14df22b56442be2faa6dcffb648925e4d15332acd2a0dc4d1c5f81d7e6ca7"
+   },
+   "host": {
+    "cpus": 4,
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "system": "Linux"
+   },
+   "part": "heldout",
+   "registration_sha256": "8ed87a41810e49143d837c126f5f4320e2d5a7db485428961c0e5312196bc5f4",
+   "schema": "cg-a17g2h-header-v1",
+   "shard": "3/3",
+   "started_utc": "2026-12-23T00:21:12Z"
+  }
+ ],
+ "hypotheses": {
+  "H1": "NOT_FALSIFIED",
+  "H2": "NOT_FALSIFIED",
+  "H3": "NOT_FALSIFIED",
+  "H4": "NOT_FALSIFIED",
+  "H5": "NOT_FALSIFIED",
+  "H6": "NOT_FALSIFIED"
+ },
+ "missing": [],
+ "outside": [],
+ "part": "heldout",
+ "planned": 96,
+ "release": "HOLD",
+ "rows": 96,
+ "schema": "cg-a17g2h-evaluation-v1",
+ "total": {
+  "above_ledger_limit": {
+   "delivered": 23,
+   "search": 20,
+   "upgrade": 4
+  },
+  "bytes": {
+   "delivered": 474734,
+   "search": 489228,
+   "upgrade": 514289
+  },
+  "claims": 96,
+  "exclusions": {
+   "excluded": 1669,
+   "missed": 0,
+   "open": 0,
+   "unknown": 1669
+  },
+  "generate_calls": {
+   "delivered": 113932887,
+   "search": 105966161,
+   "upgrade": 14019142
+  },
+  "generate_cpu_us": {
+   "delivered": 142405077,
+   "search": 171480909,
+   "upgrade": 32338223
+  },
+  "independent_calls": {
+   "delivered": 23815604,
+   "search": 14814125,
+   "upgrade": 46996714
+  },
+  "narrower": {
+   "search": 73,
+   "upgrade": 72
+  },
+  "reduction": {
+   "search": 0.2364,
+   "upgrade": 0.1948
+  },
+  "verify_calls": {
+   "delivered": 13226839,
+   "search": 12381942,
+   "upgrade": 20874417
+  },
+  "wider": {
+   "search": 0,
+   "upgrade": 0
+  },
+  "width": {
+   "delivered": "15257/32",
+   "search": "23301/64",
+   "upgrade": "24569/64"
+  }
+ }
+}

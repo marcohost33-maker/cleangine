@@ -1,0 +1,197 @@
+{
+ "limit": 400,
+ "margin": 1e-06,
+ "modes": {
+  "delivered": {
+   "all": {
+    "CROSSING": {
+     "area": "5789/16",
+     "cells": 1583
+    },
+    "INSIDE": {
+     "area": "6105/64",
+     "cells": 442
+    },
+    "OUTSIDE": {
+     "area": "329/64",
+     "cells": 15
+    },
+    "UNDECIDED": {
+     "area": "231/16",
+     "cells": 55
+    }
+   },
+   "n=2": {
+    "CROSSING": {
+     "area": "735/8",
+     "cells": 420
+    },
+    "INSIDE": {
+     "area": "355/64",
+     "cells": 23
+    },
+    "OUTSIDE": {
+     "area": "3/2",
+     "cells": 5
+    },
+    "UNDECIDED": {
+     "area": "141/16",
+     "cells": 39
+    }
+   },
+   "n=3": {
+    "CROSSING": {
+     "area": "771/8",
+     "cells": 413
+    },
+    "INSIDE": {
+     "area": "1081/64",
+     "cells": 78
+    },
+    "OUTSIDE": {
+     "area": "1/2",
+     "cells": 1
+    },
+    "UNDECIDED": {
+     "area": "45/8",
+     "cells": 16
+    }
+   },
+   "n=5": {
+    "CROSSING": {
+     "area": "5889/64",
+     "cells": 388
+    },
+    "INSIDE": {
+     "area": "1099/32",
+     "cells": 165
+    },
+    "OUTSIDE": {
+     "area": "5/2",
+     "cells": 5
+    },
+    "UNDECIDED": {
+     "area": "0",
+     "cells": 0
+    }
+   },
+   "n=7": {
+    "CROSSING": {
+     "area": "5219/64",
+     "cells": 362
+    },
+    "INSIDE": {
+     "area": "2471/64",
+     "cells": 176
+    },
+    "OUTSIDE": {
+     "area": "41/64",
+     "cells": 4
+    },
+    "UNDECIDED": {
+     "area": "0",
+     "cells": 0
+    }
+   }
+  },
+  "search": {
+   "all": {
+    "CROSSING": {
+     "area": "11023/32",
+     "cells": 1595
+    },
+    "INSIDE": {
+     "area": "11/32",
+     "cells": 3
+    },
+    "OUTSIDE": {
+     "area": "325/64",
+     "cells": 16
+    },
+    "UNDECIDED": {
+     "area": "227/16",
+     "cells": 55
+    }
+   },
+   "n=2": {
+    "CROSSING": {
+     "area": "2903/32",
+     "cells": 419
+    },
+    "INSIDE": {
+     "area": "0",
+     "cells": 0
+    },
+    "OUTSIDE": {
+     "area": "3/2",
+     "cells": 5
+    },
+    "UNDECIDED": {
+     "area": "141/16",
+     "cells": 39
+    }
+   },
+   "n=3": {
+    "CROSSING": {
+     "area": "6005/64",
+     "cells": 418
+    },
+    "INSIDE": {
+     "area": "11/32",
+     "cells": 3
+    },
+    "OUTSIDE": {
+     "area": "1/2",
+     "cells": 1
+    },
+    "UNDECIDED": {
+     "area": "43/8",
+     "cells": 16
+    }
+   },
+   "n=5": {
+    "CROSSING": {
+     "area": "1377/16",
+     "cells": 396
+    },
+    "INSIDE": {
+     "area": "0",
+     "cells": 0
+    },
+    "OUTSIDE": {
+     "area": "2",
+     "cells": 4
+    },
+    "UNDECIDED": {
+     "area": "0",
+     "cells": 0
+    }
+   },
+   "n=7": {
+    "CROSSING": {
+     "area": "4727/64",
+     "cells": 362
+    },
+    "INSIDE": {
+     "area": "0",
+     "cells": 0
+    },
+    "OUTSIDE": {
+     "area": "69/64",
+     "cells": 6
+    },
+    "UNDECIDED": {
+     "area": "0",
+     "cells": 0
+    }
+   }
+  }
+ },
+ "release": "HOLD",
+ "rows": {
+  "file": "A17g2h_HELDOUT.jsonl",
+  "sha256": "28bbf119ef79ee801d370713decc1e5c4525ae5c6ae2724f7fae78064669dcbb"
+ },
+ "schema": "cg-a17g2h-rest-v1",
+ "status": "POST_HOC_FLOATING_POINT_ESTIMATE"
+}

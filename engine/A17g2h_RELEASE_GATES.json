@@ -1,0 +1,21 @@
+{
+  "schema": "cg-a17g2h-release-gates-v1",
+  "release": "HOLD",
+  "scoped": "PASS",
+  "inherits": "A17g_RELEASE_GATES.json and the A17g2 to A17g2g gate files (unchanged; every gate listed there keeps its state unless named below)",
+  "gates": {
+    "additive_stage_manifest": "PASS_SCOPED",
+    "registration_pushed_before_heldout": "PASS_COMMIT_0e05f1f",
+    "hypotheses": "H1_H2_H3_H4_H5_H6_NOT_FALSIFIED",
+    "heldout_claims_read": "96_OF_96",
+    "both_delivered_verifiers_on_every_certificate": "PASS_288_OF_288",
+    "sharper_classifier_partition_certificate": "PASS_SCOPED_NOT_DEFAULT",
+    "sharper_classifier_map_certificate": "NOT_OFFERED",
+    "integration_into_jobs_ledger_workspaces": "OPEN_NEEDS_OWNER_DECISION",
+    "float_work_metered": "NO_BOUNDED_BY_CPU_AND_WALL_LIMITS",
+    "formal_proof": "NOT_RUN",
+    "second_host": "CI_REPRODUCES_CERTIFICATES_NO_TIMING",
+    "windows": "NOT_RUN",
+    "legal_production_qualification": "OPEN"
+  }
+}

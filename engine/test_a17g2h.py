@@ -386,4 +386,32 @@ class Study(unittest.TestCase):
         self.assertEqual(T.raw('bullhead', 4)[3], [(F(7, 10), 0), (1, 0), (0, 0), (0, 0)]); self.assertEqual(T.raw('bullhead', 4)[0][1], (0, 2)); self.assertEqual(T.raw('limacon', 3)[0], [(0, 0), (1, 0), (1, 0)]); self.assertEqual(T.raw('triw', 3)[1], [(0, 0), (1, 0), (-1, 0)]); self.assertEqual(T.raw('convdiff', 2), [[(2, 0), (F(-1, 4), 0)], [(F(-7, 4), 0), (2, 0)]])
 
 
+class Heldout(unittest.TestCase):
+    """The stored result follows from the stored rows. Small dimensions are verified again in full here."""
+    @classmethod
+    def setUpClass(cls):
+        cls.file = ROOT / 'A17g2h_HELDOUT.jsonl'; cls.heads, cls.rows = T.load_rows([cls.file]); cls.stored = json.loads((ROOT / 'A17g2h_EVALUATION.json').read_text()); cls.facts = {x['label']: x for x in cls.stored['facts']}
+
+    def test_bound_to_the_registration(self):
+        r = json.loads((ROOT / 'A17g2h_PREREGISTRATION.json').read_text()); self.assertEqual(self.stored['files'], [dict(file=self.file.name, sha256=sha(self.file.read_bytes()))]); self.assertEqual(self.stored['headers'], self.heads); self.assertEqual(r['exploration'], [dict(file='A17g2h_EXPLORATION.jsonl', sha256=sha((ROOT / 'A17g2h_EXPLORATION.jsonl').read_bytes()))])
+        self.assertEqual(sorted(h['shard'] for h in self.heads), ['1/3', '2/3', '3/3'])
+        for h in self.heads: self.assertEqual((h['part'], h['registration_sha256'], h['code_sha256']), ('heldout', sha((ROOT / 'A17g2h_PREREGISTRATION.json').read_bytes()), r['code_sha256'])); self.assertGreater(h['started_utc'], r['written_utc'])
+
+    def test_verdicts_and_sums_follow_from_the_facts(self):
+        p = T.plan('heldout'); names = [T.label(x) for x in p]; self.assertEqual(sorted(names), sorted(r['label'] for r in self.rows)); self.assertEqual(self.stored['hypotheses'], T.judge(self.facts, names, {T.label(x): x['n'] for x in p})); self.assertEqual(self.stored['total'], T.plain(T.totals(self.stored['facts'])))
+        self.assertEqual((self.stored['counted'], self.stored['missing'], self.stored['outside']), (96, [], [])); self.assertEqual(set(self.stored['hypotheses'].values()), {'NOT_FALSIFIED'}); t = self.stored['total']
+        self.assertEqual((t['width']['delivered'], t['width']['upgrade'], t['width']['search'], t['reduction']['search'], t['wider'], t['exclusions']), ('15257/32', '24569/64', '23301/64', 0.2364, dict(upgrade=0, search=0), dict(unknown=1669, excluded=1669, open=0, missed=0)))
+        for g in ('frame', 'family', 'n'):
+            for v, x in self.stored['by'][g].items(): self.assertEqual(x, T.plain(T.totals([self.facts[T.label(y)] for y in p if str(y[g]) == v])))
+
+    def test_facts_follow_from_the_certificates(self):
+        rows = [r for r in self.rows if r['n'] == 2 or (r['n'], r['frame']) == (3, 'narrow') or r['label'] == 'clement-5-narrow']; self.assertEqual(len(rows), 33)
+        for r in rows: self.assertEqual(self.facts[r['label']], T.plain(T.inspect(r)), r['label'])
+        for r in self.rows:                                                          # the others: interval and size as stored
+            for m in T.MODES: c = r['runs'][m]['certificate']; f = self.facts[r['label']]['runs'][m]; self.assertEqual((c['interval'], len(c['leaves']), V.identity(c)), (f['interval'], f['leaves'], c['digest']))
+
+    def test_one_registered_search_again(self):
+        r = next(r for r in self.rows if r['label'] == 'dense2-3-narrow'); self.assertEqual(S.generate(r['claim'], r['work'])[0], r['runs']['search']['certificate']); self.assertEqual(A9.generate(r['claim'], r['work'])[0], r['runs']['delivered']['certificate'])
+
+
 if __name__ == '__main__': unittest.main()
