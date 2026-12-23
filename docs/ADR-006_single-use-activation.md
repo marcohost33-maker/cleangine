@@ -104,10 +104,45 @@ interleaved step by step, a crash before any step, earlier copies of the ledger 
 | one shared name for the prepared file | same | the anchored state is lost for good |
 | workspace created before the entry | same | one decision granted twice |
 
-So each of the anchor, the order and the file names is needed. A model of small cases is not a proof, and it says
-nothing about the code that will be written. It covers activations; the entries for single cases (step 6) follow the
-same three steps but were not modelled separately. It assumes that heads never collide, that a synced file stays, and
-that the anchor behaves as specified.
+So each of the anchor, the order and the file names is needed.
+
+`docs/models/case_model.py` does the same for step 6, the start of each case as an entry of the ledger. Here earlier
+copies of the ledger directory, of a workspace, or of both are restored at any time, and the answer of the anchor may
+be lost. Checked: no case begins twice; none begins unless its activation is `ACTIVE`; no charge or start leaves the
+anchored history; and from every reachable state ordinary steps lead to an end (every activation final, every case
+done or forfeited) or, after a restore, to an explicit refusal. In every proposal row a complete run is reachable.
+
+| case | states | result |
+|---|---|---|
+| proposal, two clients, one case, restored copies | 44 219 | no violation |
+| proposal, one client, two cases, restored copies | 76 341 | no violation |
+| proposal, two clients, two cases, activation done, restored copies | 5 879 | no violation |
+| proposal, one client, two workspaces, activation done, restored copies | 45 152 | no violation |
+| proposal, three clients, two cases | 9 497 | no violation |
+| work before the anchor step | stops at the first violation | one case begun twice |
+| start recorded in the workspace only, restored copy | same | one case begun twice |
+| interrupted case run again | same | one case begun twice |
+| no anchor, restored copy | same | one case begun twice |
+| cases may start before `ACTIVE` | same | a case begun without an active activation |
+| forfeited case refunded | same | a charge leaves the anchored history |
+| existing prepared file refused | all 106 | after one crash no step is possible any more |
+| after a lost answer, the own head in the anchor counts as won, two clients | stops at the first violation | one case begun twice |
+
+The result for the proposal depends on two readings that the text above does not spell out:
+
+- **A lost answer is an interruption.** Two clients that start the same case prepare the same state and so the same head.
+  A client without an answer that finds this head in the anchor cannot tell who won; it must not begin work. (In the
+  model, resuming is safe with one client, or if the entry also names the client.)
+- **"Create only" must accept an existing file with the same content.** After a crash between steps 1 and 2 the
+  file is there, and the repeated change has the same head and the same name. The model of the activations assumes this too.
+
+The ledger holds the start of a case, not its outcome. If an older workspace is restored after a case was done, that
+case is forfeited in the restored copy while the other copy says done. It is not run again, but the ledger cannot say
+which copy is right.
+
+Models of small cases are not a proof, and they say nothing about the code that will be written. Two clients with two
+workspaces were not completed for step 6 (more than 250 000 states). Both models assume that heads never collide, that
+a synced file stays whole, and that the anchor behaves as specified.
 
 ## Failure cases the tests of the stage must cover
 
