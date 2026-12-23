@@ -1,0 +1,119 @@
+"""A17g3: the register that only moves forward, changed by compare-and-swap (docs/ADR-006).
+
+An anchor holds the head of the current project ledger and nothing else.
+  read()             the anchored head, or None if there is none yet
+  advance(old,new)   True: this call moved the anchor from old to new. False: it did not, and will not.
+  Unknown            no answer. The anchor may have moved, or may still move. Only read() can tell.
+Every other Invalid raised by advance means that the anchor was not moved by this call.
+"""
+import os, re, secrets, signal, subprocess, tempfile
+from pathlib import Path
+from urllib.parse import urlsplit
+import a17d_workspace as W
+from cg_contract import Invalid, canonical, integer, keys, load, need, sha
+D=W.D
+
+class Unknown(Invalid):pass
+
+class LocalAnchor:
+    """A file on this machine. Orders parallel clients and survives a crash. Whoever restores this file
+    together with the ledger restores the past, and nothing here notices it."""
+    kind='LOCAL_FILE'; protection='NO_ROLLBACK_PROTECTION'
+
+    def __init__(self,path):self.path=W.path(path)
+
+    def identity(self):return dict(kind=self.kind,protection=self.protection,location=sha(str(self.path).encode()))
+
+    def read(self):
+        if not os.path.lexists(self.path):return None
+        o=load(D.S.B.regular_read(self.path,4096),4096);keys(o,'schema head');need(o['schema']=='cg-a17g3-local-anchor-v1','ANCHOR_CONTENT')
+        return D.S.B.pin(o['head'])
+
+    def advance(self,old,new):
+        D.S.B.pin(new)
+        with D.A9.lock(self.path):
+            if self.read()!=old:return False
+            try:D.A9.atomic(self.path,canonical(dict(schema='cg-a17g3-local-anchor-v1',head=new)))
+            except Exception as e:raise Unknown('ANCHOR_NO_ANSWER') from e
+            return True
+
+class GitAnchor:
+    """A branch of a git repository on another machine, one commit per head, the head in the message.
+
+    The push names the exact commit it replaces (--force-with-lease=ref:commit). A plain push would not do: it
+    also succeeds when the branch stands at any earlier ancestor. The exit code would not do either: a push of a
+    commit that is already there reports success ("up to date"), whatever predecessor was named. So every commit
+    is unique, and only the status of the ref in the porcelain output counts.
+
+    The protection is that of the server. It must refuse forced updates and the deletion of the branch, and its
+    storage must not be restored together with the ledger. This class cannot check either.
+    """
+    kind='GIT_BRANCH'; protection='AS_FAR_AS_THE_SERVER_KEEPS_ITS_HISTORY'
+    FORMAT=re.compile(r'cg-a17g3-anchor-v1 ([0-9a-f]{64}) [0-9a-f]{32}\n')
+    # Variables that point git to another repository. The rest stays: proxies, certificates, ssh, credentials.
+    LOCATION=('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_COMMON_DIR','GIT_NAMESPACE')
+
+    def __init__(self,url,branch,seconds=60):
+        need(type(url) is str and 1<=len(url)<=500 and url.isprintable() and ' ' not in url and not url.startswith('-') and '::' not in url,'ANCHOR_URL')
+        if '://' in url:u=urlsplit(url);need(u.password is None and (u.username is None or u.scheme=='ssh'),'ANCHOR_URL_HOLDS_CREDENTIALS')
+        need(type(branch) is str and len(branch)<=100 and re.fullmatch(r'[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*',branch) is not None and not branch.startswith('-'),'ANCHOR_BRANCH')
+        self.url=url;self.ref='refs/heads/'+branch;self.seconds=integer(seconds,1,600)
+
+    def identity(self):return dict(kind=self.kind,protection=self.protection,location=sha(canonical([self.url,self.ref])))
+
+    def git(self,repo,*args):
+        """(exit code, output). Unknown after the time limit: a push may have arrived."""
+        env={k:v for k,v in os.environ.items() if k not in self.LOCATION};who='cleangine-anchor'
+        env.update(LC_ALL='C',GIT_TERMINAL_PROMPT='0',GIT_ALLOW_PROTOCOL='file:https:ssh',GIT_AUTHOR_NAME=who,GIT_AUTHOR_EMAIL='anchor@invalid',GIT_COMMITTER_NAME=who,GIT_COMMITTER_EMAIL='anchor@invalid')
+        settings=('core.hooksPath=/dev/null','push.negotiate=false','push.followTags=false','push.gpgSign=false','push.recurseSubmodules=no','gc.auto=0')
+        try:p=subprocess.Popen(['git','--git-dir',str(repo),*(x for s in settings for x in ('-c',s)),*args],env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,start_new_session=True)
+        except OSError as e:raise Invalid('GIT_NOT_AVAILABLE') from e
+        try:out,_=p.communicate(timeout=self.seconds)
+        except subprocess.TimeoutExpired as e:raise Unknown('ANCHOR_NO_ANSWER') from e
+        finally:
+            if p.returncode is None:
+                try:os.killpg(p.pid,signal.SIGKILL)
+                except ProcessLookupError:pass
+                p.communicate()
+        return p.returncode,out.decode('utf-8','replace')
+
+    def local(self,repo,*args):
+        code,out=self.git(repo,*args);need(code==0,'GIT_LOCAL_STEP');return out
+
+    def fetch(self,repo):
+        """(commit, head) at the server, or (None, None). An unreachable server is Unknown, never "no branch"."""
+        code,out=self.git(repo,'ls-remote','--exit-code','--refs',self.url,self.ref)
+        if code==2:return None,None
+        if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
+        code,_=self.git(repo,'fetch','--quiet','--no-tags','--depth=1',self.url,self.ref)
+        if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
+        commit=self.local(repo,'rev-parse','--verify','FETCH_HEAD^{commit}').strip();m=self.FORMAT.fullmatch(self.local(repo,'cat-file','commit',commit).partition('\n\n')[2])
+        need(m is not None,'ANCHOR_CONTENT');return commit,m.group(1)
+
+    def scratch(self):return tempfile.TemporaryDirectory(prefix='cg-anchor-',ignore_cleanup_errors=True)
+
+    def read(self):
+        with self.scratch() as d:
+            self.local(d,'init','--quiet','--bare');return self.fetch(d)[1]
+
+    def advance(self,old,new):
+        D.S.B.pin(new)
+        with self.scratch() as d:
+            self.local(d,'init','--quiet','--bare');before,head=self.fetch(d)
+            if head!=old:return False
+            tree=self.local(d,'hash-object','-t','tree','-w','/dev/null').strip()
+            commit=self.local(d,'commit-tree',tree,*(('-p',before) if before else ()),'-m',f'cg-a17g3-anchor-v1 {new} {secrets.token_hex(16)}').strip()
+            return self.verdict(*self.push(d,commit,before),commit,old)
+
+    def push(self,repo,commit,before):return self.git(repo,'push','--porcelain',f'--force-with-lease={self.ref}:{before or ""}',self.url,f'{commit}:{self.ref}')
+
+    def verdict(self,code,out,commit,old):
+        """What the status line of the ref proves. Anything that is not understood is no answer."""
+        rows=[x.split('\t') for x in out.splitlines() if '\t' in x];rows=[x for x in rows if len(x)==3 and x[1]==f'{commit}:{self.ref}']
+        if len(rows)!=1:raise Unknown('ANCHOR_NO_ANSWER')
+        flag,_,text=rows[0]
+        if code==0 and flag in (' ','*'):return True
+        if flag=='!' and text.startswith('[rejected]'):return False
+        if flag=='!' and text.startswith('[remote rejected]'):             # another client was faster, or the server forbids it
+            need(self.read()!=old,'ANCHOR_REFUSED_BY_SERVER');return False
+        raise Unknown('ANCHOR_NO_ANSWER')

@@ -51,6 +51,8 @@ class CaseModel(unittest.TestCase):
     def test_an_own_head_in_the_anchor_does_not_name_the_winner(self):
         self.assertEqual(M.check(resume=True, rollback=False, clients=1)[1], {})
         self.assertEqual(M.check(resume=True, rollback=False, name_attempt=True)[1], {})
+        n, bad, _ = M.check(resume=True, name_attempt=True, rollback=False, clients=3, cases=2)
+        self.assertEqual((n, bad), (122532, {}))
 
     def test_a_complete_run_needs_no_fault(self):
         trace = M.check(clients=1, cases=2, rollback=False)[2]["COMPLETE"]

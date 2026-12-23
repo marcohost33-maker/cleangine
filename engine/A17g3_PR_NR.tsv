@@ -1,0 +1,12 @@
+ID	Type	Result	Evidence	Scope
+CG-A17g3-PR01	PR	A decision becomes a workspace at most once and all activations stay within fixed project limits, reached exactly and refused when exceeded by one in any field	a17g3_project.activate; test_a17g3.Rules	Clients of this ledger
+CG-A17g3-PR02	PR	No case began twice in 1983 runs with restored ledgers, workspaces or both, in 102 single stops, and with a second client at every step	A17g3_AUDIT.md; test_a17g3.Faults	Work replaced by a counter; anchor not restored
+CG-A17g3-PR03	PR	A lost answer is resolved without giving up the case: the own head in the anchor proves the win, because no two attempts share a head	CG-M76; test_a17g3.Answers; case_model.py 938502 states	The anchor can be read again
+CG-A17g3-PR04	PR	A git branch works as an exact compare-and-swap register over file and http transport; one step takes about 54 ms on a local repository, 0.6 ms with the local file	a17g3_anchor.GitAnchor; test_a17g3_anchor	git 2.43, one host, no network delay
+CG-A17g3-PR05	PR	87 of 88 variants of the code are caught by the tests; the one left changes no result	A17g3_AUDIT.md	The sweep script is not in the repository
+CG-A17g3-NR01	NR	A push without force is not a compare-and-swap: it is accepted from any ancestor. ADR-006 had assumed otherwise	A17g3_AUDIT.md claim 1	git 2.43
+CG-A17g3-NR02	NR	An exact lease alone gives two winners if two clients push the same commit: up to date, exit code 0	test_same_commit_is_not_a_win	git 2.43
+CG-A17g3-NR03	NR	With a local file as anchor, restoring ledger, workspace and anchor together lets a case begin twice	test_restored_local_anchor_is_not_covered	Limit of every anchor on the same machine
+CG-A17g3-NR04	NR	The same plan under another budget is another decision and can be activated as well; it is charged again	A17g3_README.md, Limits	Single use is by digest
+CG-A17g3-NR05	NR	a17g_adaptive.initialize and a17d_workspace still allow forks to whoever holds the key	scope in every status report	Delivered files are frozen (ADR-001)
+CG-A17g3-NR06	NR	No hosted git service, no Windows and no power failure was tried	A17g3_RELEASE_GATES.json	Open

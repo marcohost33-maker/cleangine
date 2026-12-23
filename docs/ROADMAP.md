@@ -12,8 +12,8 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 
 | Item | Exit criterion (Rev05) | Status | Evidence / what is missing |
 | --- | --- | --- | --- |
-| Repository hardening | external manifest pin and additive check; strict failure classification; rebuild comparison of the native libraries; security settings before publication | **done**, one part in review | pinned manifest and inventory (`scripts/check_manifest.py`, `ci/engine_manifest.sha256`); additive stage manifests (ADR-002, `ci/stage_manifests.sha256`); exact final-line classification of host-bound tests (`scripts/run_suite.py`); native rebuild job in CI; `SECURITY.md`. The Debian snapshot pin of the rebuild toolchain is a separate open pull request. |
-| A17g3 project authority | persistent project-wide resource contract; atomic single-use activation; no refund of failed reservations; external freshness bound | **open**, design proposed | `docs/ADR-006_single-use-activation.md` with an exhaustively checked model of the protocol; no engine code. A17g admits a plan per workspace; a decision can still be initialized into several destinations. Needs a design decision (ADR) on the anchor for freshness before code. |
+| Repository hardening | external manifest pin and additive check; strict failure classification; rebuild comparison of the native libraries; security settings before publication | **done** | pinned manifest and inventory (`scripts/check_manifest.py`, `ci/engine_manifest.sha256`); additive stage manifests (ADR-002, `ci/stage_manifests.sha256`); exact final-line classification of host-bound tests (`scripts/run_suite.py`); native rebuild job in CI; `SECURITY.md`. The rebuild toolchain comes from a pinned Debian snapshot (pull request #2). |
+| A17g3 project authority | persistent project-wide resource contract; atomic single-use activation; no refund of failed reservations; external freshness bound | **partial**, built, owner decision open | Stage A17g3 (`engine/A17g3_README.md`, `engine/A17g3_AUDIT.md`): project ledger with fixed limits, one workspace per decision, one start per case, no refund, a git branch on another machine as anchor. Checked by an exhaustive model and by faults at every step of the real code. Open: acceptance of `docs/ADR-006_single-use-activation.md`, a run against a hosted git service, a power failure. It binds the clients of the ledger only; `initialize` of A17g still forks. |
 | Formal and runtime | Lean/Lake and FLINT installed and run; independent toolchain pin; process-tree cap; original R30; physical failure tests | **open** | Gates `lean`, `lake`, `flint`, `original_R30`, `physical_power_failure`, `global_resource_limits` in `engine/A17g_RELEASE_GATES.json` are unchanged. Needs infrastructure the CI runner does not have (toolchains, the R30 source, hardware). |
 
 ## P1 - science and usability
@@ -37,15 +37,14 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 | Item | Exit criterion (Rev05) | Status | Evidence / what is missing |
 | --- | --- | --- | --- |
 | A18 adapters | typed contracts, reference fixtures and target tests in the consuming projects | **open** | No adapter in this repository. |
-| Register maintenance | merge formulas F22/F31, mark F42 as implemented; consolidate the control register to eleven topics | **partial** | Additive corrections for F31 and F42 and the new entries F55-F58, M45-M46 in `engine/A17g2_FORMULAS_METHODS.tsv`; F61-F63 and M48-M52 in `engine/A17g2b_FORMULAS_METHODS.tsv`; F64-F66 and M53-M54 in `engine/A17g2c_FORMULAS_METHODS.tsv`; F67-F69 and M55-M57 in `engine/A17g2d_FORMULAS_METHODS.tsv`; F71-F72 and M58 in `engine/A17g2e_FORMULAS_METHODS.tsv` (F73-F80 and M59-M60 stay unused); F81-F85 and M61-M63 in `engine/A17g2f_FORMULAS_METHODS.tsv`; F86-F90 and M64-M70 in `engine/A17g2g_FORMULAS_METHODS.tsv`; F91-F94 and M71-M74 in `engine/A17g2h_FORMULAS_METHODS.tsv`. The consolidated register F01-F54 / M01-M44 exists in the report only; the repository holds F01-F30, F43-F46, M01-M20, M33-M34. Bringing the full register into the repository is open. |
+| Register maintenance | merge formulas F22/F31, mark F42 as implemented; consolidate the control register to eleven topics | **partial** | Additive corrections for F31 and F42 and the new entries F55-F58, M45-M46 in `engine/A17g2_FORMULAS_METHODS.tsv`; F61-F63 and M48-M52 in `engine/A17g2b_FORMULAS_METHODS.tsv`; F64-F66 and M53-M54 in `engine/A17g2c_FORMULAS_METHODS.tsv`; F67-F69 and M55-M57 in `engine/A17g2d_FORMULAS_METHODS.tsv`; F71-F72 and M58 in `engine/A17g2e_FORMULAS_METHODS.tsv` (F73-F80 and M59-M60 stay unused); F81-F85 and M61-M63 in `engine/A17g2f_FORMULAS_METHODS.tsv`; F86-F90 and M64-M70 in `engine/A17g2g_FORMULAS_METHODS.tsv`; F91-F94 and M71-M74 in `engine/A17g2h_FORMULAS_METHODS.tsv`; F95-F96 and M75-M78 in `engine/A17g3_FORMULAS_METHODS.tsv`. The consolidated register F01-F54 / M01-M44 exists in the report only; the repository holds F01-F30, F43-F46, M01-M20, M33-M34. Bringing the full register into the repository is open. |
 
 ## Proposed order of the next stages
 
-1. **A17g3 design (ADR first).** Proposed in `docs/ADR-006_single-use-activation.md`, waiting for the
-   owner's answers to its open questions. The single-use activation and the project-wide contract change
-   what a decision is allowed to do. That is an authority change, so the design is reviewed
-   before code: state machine, what anchors freshness, how a lost response is reconciled, and
-   the failure model that the tests must cover.
+1. **A17g3: owner decision and first real use.** The stage is built with the cautious answer to each question
+   of `docs/ADR-006_single-use-activation.md` and connected to nothing. Next: the owner accepts or changes
+   those answers; then a repository for the anchor with a rule against forced updates and deletion, and one
+   small project run against it. After that, new workspaces should be created through the ledger only.
 2. **Planning decision on the capped single epoch** (after A17g2d). The calibrated model was safe,
    calibrated and (narrowly) useful on two rounds of unseen families: 84 admitted single epochs, 0
    failed. Proposal: `docs/ADR-004_capped-single-epoch-in-planning.md` (the capped profile as an

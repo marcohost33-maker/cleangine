@@ -1,7 +1,9 @@
 # ADR-006: Single-use activation and a project-wide resource contract (A17g3)
 
-Status: **proposed** (2026-12-23). Design only, no engine code. A17g3 changes what a decision is allowed
-to do, so the design is reviewed before anything is built (roadmap, order of the next stages, item 1).
+Status: **proposed, built for review** (2026-12-23). The first version was a design only. Stage A17g3 now
+implements it (`engine/A17g3_README.md`), additive and connected to nothing. Accepting this ADR is the owner's
+decision; merging the stage is the way to do it. Where building it showed that the text was wrong or left something
+open, see "Changes made while building".
 
 ## Context
 
@@ -144,6 +146,32 @@ Models of small cases are not a proof, and they say nothing about the code that 
 workspaces were not completed for step 6 (more than 250 000 states). Both models assume that heads never collide, that
 a synced file stays whole, and that the anchor behaves as specified.
 
+## Changes made while building
+
+1. **A push that is not forced is not a compare-and-swap.** The table above says that the server rejects a push that is
+   not a fast-forward. True, but a fast-forward is accepted from *any* ancestor: a client that expects head B wins also when
+   the branch stands at A, before B. Tried with git 2.43. The anchor therefore pushes with
+   `--force-with-lease=<ref>:<commit>`, which names the exact predecessor.
+2. **The lease is not enough either.** If two clients push the *same* commit, the second is told "up to date" with exit
+   code 0, although its lease is wrong: two winners. So every commit is unique, and only the status of the ref in the
+   porcelain output counts.
+3. **Each attempt has a random key** in its state. Then no two attempts share a head, the two readings above are not
+   needed any more, and a client that lost the answer may go on if it finds its own head in the anchor. If the anchor cannot
+   be read either, the case stays an interruption. A head that is *not* there proves nothing: the push may still arrive.
+4. **A push that arrives late** is harmless: either the anchor has moved on and refuses it, or it adds a start or a charge
+   that nobody uses. The next client publishes that state; the case is then forfeited.
+5. **The unit of single use is the digest of the decision**, not the plan. The same plan under another budget can be
+   activated again; it is charged again.
+
+| case (`docs/models/case_model.py`, the entry names the attempt, a lost answer is resolved by reading) | states | result |
+|---|---|---|
+| two clients, one case, restored copies | 938 502 | no violation |
+| three clients, two cases | 122 532 | no violation |
+| two clients, two cases, activation done, restored copies | more than 1 500 000 | not completed |
+
+The model has one key per client, the code one per attempt, and the model has no late push. Both are covered
+by tests of the code only.
+
 ## Failure cases the tests of the stage must cover
 
 Crash before and after each of the three steps and during the creation of the workspace; two processes at once;
@@ -161,8 +189,11 @@ source moved on; limits reached exactly and exceeded by one; a partial workspace
 - `initialize` of A17g stays as it is (frozen). Code that wants single use must call the new function; the old
   one still allows forks, and the receipt of the new stage has to say so.
 
-## Open questions for the owner
+## Questions for the owner
 
-1. Which anchor: only (a), or (a) and (b)?
-2. Are the limits fixed for ever, or may the owner raise them by a separate, recorded act?
-3. Should the search of A17g2h be offered in the same stage (roadmap, item 4)?
+The stage is built with the cautious answer to each. None of them is decided by that.
+
+1. Which anchor: only (a), or (a) and (b)? *Built: both; the caller names one, there is no default and no fallback.*
+2. Are the limits fixed for ever, or may the owner raise them by a separate, recorded act? *Built: fixed. An act that
+   raises them can be added later; one that exists cannot be taken away from old projects.*
+3. Should the search of A17g2h be offered in the same stage (roadmap, item 4)? *Built: no. It needs a job profile of its own.*
