@@ -1,0 +1,605 @@
+{
+ "code_sha256": {
+  "a17g2h_run.py": "8fabcb95107874d0799f0786adbfcb9d67bdbf6a9957fd1db1b16a83e7f0cb4f",
+  "a17g2h_search.py": "fb4e825d749e500a28631969c6fc21100b5132582d49fd3a4d6b1f62555a8c21",
+  "a17g2h_study.py": "c00753a8d15be7d0ef7489c21882fc957a19b836e7fdf9780c7368788c35737d",
+  "a17g2h_vector.py": "34b2ffd1ed6258431d2996aceb96e746add8c09713b08bce737b40a02b154573",
+  "a17g2h_worker.py": "8ba14df22b56442be2faa6dcffb648925e4d15332acd2a0dc4d1c5f81d7e6ca7"
+ },
+ "descriptive": [
+  "width reduction per frame, family and size",
+  "certificate bytes",
+  "CPU time per role",
+  "runs above the 2 000 000 calls per role of the delivered jobs",
+  "n = 2: leaves with neither a vector nor an exclusion"
+ ],
+ "design": {
+  "frames": {
+   "narrow": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "1",
+    "work": 129
+   },
+   "shifted": {
+    "budget": 128,
+    "epsilon": "3/4",
+    "offset": [
+     "1/5",
+     "-1/7"
+    ],
+    "radius": "3/2",
+    "work": 257
+   },
+   "wide": {
+    "budget": 128,
+    "epsilon": "1",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "2",
+    "work": 129
+   }
+  },
+  "limits": {
+   "bits": 8192,
+   "cpu": 120,
+   "memory": 512,
+   "ops": 20000000,
+   "seconds": 120
+  },
+  "modes": [
+   "delivered",
+   "upgrade",
+   "search"
+  ],
+  "plan": [
+   {
+    "claim_sha256": "b9c79956fac4899b595587c47cde56dc96d5f80c8f6746eebc56a71d27f18140",
+    "label": "clement-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8405f6a1e42b6c2d411060c485c902c52400e4578c66963be584aefac25ff511",
+    "label": "triw-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "da3315cdd44dba8ad36cde253e967a65d915f7e64d6cf1eed8a72f8805eb326e",
+    "label": "limacon-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7961dfbc39425e88ea00ad158271c6a07ac3dae34bcfcd2f277a8d6d2fc43dc0",
+    "label": "bullhead-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3baa513e8b65e576459ecfaa6d91bbdb60e3e239ba2f3d61e64b525ec1e5615a",
+    "label": "parter-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "650201df97f8bb1f135a6d1e4ee68632dd85fcdda783cb05cec9bfde43e661d9",
+    "label": "convdiff-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "46d036d2fa9f2b93d4d37e93a349ef4c4d29b4ed41627ba72df62b08b9efd3b5",
+    "label": "circulant-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "261d3a38b9c595e9a28dff8be75c47a540c92462c622d92f593dd2e56ae2d8a3",
+    "label": "dense2-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ce1acc026b7e7f0a8711f9a36ffc6ac348b1448abc22f2c08e9804a9480dd8b7",
+    "label": "clement-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "eddaa254ac7b170d8290dece5a91ee6889039902a7e75852e81f370e74cdb2bf",
+    "label": "triw-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "be13f4723b478c5ca81c61c64debbb2ae1309c03b7f2413463850e36ef3867ad",
+    "label": "limacon-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f653bb8f1c47604c5d4922ba2d4b68376aec5ca0cadd45a869e0135cfc1942bb",
+    "label": "bullhead-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "eaa0966abc1cdfe68adcd5eb2e44cd69f387f88e86ed36c4bd7a1d35a741987c",
+    "label": "parter-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "4d69d67ab167225eb61ab0659ac465f2007fa2e511233ceebf088b8b3bc0482e",
+    "label": "convdiff-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8bcb9c48a712cfb004773921aab2664b59389f4ad1e076be3cf0fb33c594bd0e",
+    "label": "circulant-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f28eb54a847fddff2bca6b9a1791c571da9dc3b2e871c936a41de3a0958445b7",
+    "label": "dense2-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "35c7588e2ff4f1e1af14babbde8f402efecd3f36f40024a686ae4daa3a918c0b",
+    "label": "clement-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "38f1aadf3f45fb422f074281cb5423988a5c757c7ed9fea00bde909177cf52dc",
+    "label": "triw-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "7bf96e5e3264439c268de079f5b0ac136af94e663f9d380056385db76b213e2e",
+    "label": "limacon-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "bbba5f87f47c7ec4f0fdeb9e8eca3fbfe213b0e3ba99273e4387898c1551436b",
+    "label": "bullhead-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "a1c7cfae49c3701a59f9e28327340cb2677237e449ed3acfae581d6920fb1455",
+    "label": "parter-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "42ae6e926c09470430bd5855ce98d2405e610f8181456593625b7b24b3344ad1",
+    "label": "convdiff-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "4e1444afdf3b7bb3d04f9b621ace8d25e31393a778a4aee3ff017acf2085ca57",
+    "label": "circulant-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "bdcbbe196d4b7b3507a520c3867bdf22e53b3bf8885bf157315d8fe4213aa0fb",
+    "label": "dense2-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "dbec2d16d175e4821b9829ecde4e4a1db0fb372f1842959c07d76bf75a872431",
+    "label": "clement-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "96a44a44e570c17117495817cea02918ec7d4b1ef59f8c684fefab01cdad40a8",
+    "label": "triw-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "fa4ce0a82611401a16a1173e45859671ef82e034f047346ec60ed66041a74ef3",
+    "label": "limacon-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c65cdde264a859d695adf474141de9516667d05e8d47055ce9b114e09b89f535",
+    "label": "bullhead-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "bd2c45b7f79a69b829a2ae6f62e8a9b6b3d7626ad483add753f641697fe9531a",
+    "label": "parter-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c87697532e602f8308d246dacab57f9b5e64f09da6723180cae9ff23540ced77",
+    "label": "convdiff-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f4eeebf36bffbcd4550af30df4c7f6a9f213053184bf50511b53fd0258c6ca6a",
+    "label": "circulant-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cac1fe9db9f8e4906e87314c920a53dfcd4d06cfa5b1d5f6e5bafd0ce6243eea",
+    "label": "dense2-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1ca44eb729c9617c14a544fb4a76eea1c0ba3a53f9291121bccf412c4c8489e9",
+    "label": "clement-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "714a1c9b0edff6978c43a7314f6b3f88be648bb5b2eb1e8528300e35b45b9e1f",
+    "label": "triw-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e4f5598c67f46b79f204feca316bb701c81ddb2d56f7ffecd55f847daa32dbc2",
+    "label": "limacon-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "eb97ca5ec9bdd7441cd37a4919b22bed760f1d29cac3babaa8907f41868cf8d0",
+    "label": "bullhead-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f70163e348584be92e6f2d3fc25b1e5cc77e46e26646376bad1f174a4a12d7cb",
+    "label": "parter-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2470bacbaca1c47806d9b9a6bf409f630863fbf64b3c86cb02b1f217ab7339b0",
+    "label": "convdiff-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "46c8cd1779c8d3b1b728154179641647c9ad9c75e69a8ae9f25413c6ca98ddcb",
+    "label": "circulant-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "474f9677c15aa0f24c0ed8b8aa18f6128d63885bbf993dcbfaa82403d62f3955",
+    "label": "dense2-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "45d3ef0118720f2d35dbdbd6f347f84e0fe13583b344755a12430ed1c95eb41b",
+    "label": "clement-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "86ac4c93454e9cbe8be8b18380f7e81ef82f2d739a81abf59f9a0dea2ad1ee22",
+    "label": "triw-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "b0a3ed03c947fcf46984f2436b14c3b31d83146e95dff8d4bd297cb581107f49",
+    "label": "limacon-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "dfa76930315e09e4751bac629226ba597ab19c900c6273f17f5b563aa6da528d",
+    "label": "bullhead-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "c29b39095a072fd9965ecbbb062f9339e149c480074ac1de73168191d1388ba5",
+    "label": "parter-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "8042238db56cef8604fe1f172a003696623367a81cf0893d3910b6690a5ca722",
+    "label": "convdiff-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "4edd312e627886bb962667aa89af1a7c947e15f20b2f31ae6bf6a4ecd3c71305",
+    "label": "circulant-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "9d8cab2986be7e687b0df15468ee99448df601c4c61535cd58a45b75f5f22fc2",
+    "label": "dense2-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "5df70bfffab11b270e89917489ba69b64d763c7e97b06b2cec4c18775fbc4ad2",
+    "label": "clement-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5e787e1482499c6ab46d1f2ede60952830d8715c72ae4d0a038ac265e5c25a6b",
+    "label": "triw-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "50dfed649eeaf49408279bd788516a0337f731dd3dbc24050df73827f8984d0a",
+    "label": "limacon-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d6a216c0a0e566480f5bc5c7897cafafdb83e32f46a8232591e7aa4fd63bc37e",
+    "label": "bullhead-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d7d2ace24415762983ce97fb946f81bb6f95695a60991e3b3ee2ea54e69a4177",
+    "label": "parter-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "22fa99c6ff2c7d74d6047a42ce7927d8c8a0a584de6e04358243b639ad23b68c",
+    "label": "convdiff-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b5014d082b012a73bdf547d6a929c25a42e9a7fcfed60723f4abab6695edf2dd",
+    "label": "circulant-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ea92c907c043609ba3b5e07329f6282dea7ecaeaee0353736ac217c1f62a4e36",
+    "label": "dense2-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "68e0361a8ec3fa40be690c215afd5ad13456afea6edef866888babc4a729cd69",
+    "label": "clement-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e7b008480c9f0b4a40eec4de7e1d9c83a4e2def9eb86323b0e9640fb570e6d65",
+    "label": "triw-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e98e33a474eabd247ad3c10e797430ebe4183b01311cdd13a57b78354a47d4b6",
+    "label": "limacon-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "933b253d48b48731cbf65037166efabea1d4b1ede11f1568f84be845d92bfa46",
+    "label": "bullhead-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6b7dc78cd712890250c9eaf275bc931baeb9b7fd0fb1d91809bfb29b6390a56f",
+    "label": "parter-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1818855c5d98bfafc8d01e4268528cab4f4f8c74acff389c2a62ff6920174b5a",
+    "label": "convdiff-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c31e7eaba56ed1a5f2b71a3c44dc844fee4cb7f1f73bbac375ebf6e9b7c9c53d",
+    "label": "circulant-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "9e9d02aa375b55ae8f5d314e90d7c8e4d4d69b11aa63c94f54cf35831e26bc66",
+    "label": "dense2-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b16688a7459a874a6f4443f3d9f687876eb57d492b92a1c2dd21b1461442a045",
+    "label": "clement-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "c35a727936c177bdf09c5ab5674b752b8acdc984c25e7f4f7bf04aa855a7e531",
+    "label": "triw-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "758660c472c4f42df2a3c3763a7d4a2049d9058c40f3ad005364d5a1810659c2",
+    "label": "limacon-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "fa18816a1c3b28cb62b997a26a67d18697f3c60da2d2ee8e3de70f8c2d534a1a",
+    "label": "bullhead-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "47d6ad35c10930402c433c93710539cf95af55a53f2c25dcf41879a942e00d88",
+    "label": "parter-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "019a69a8d0fa742895ed639aa83eb825e1a814f84e5342b435f825ea110f46e4",
+    "label": "convdiff-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "ea591da616e6aab53396f45c8f9e8023ee471353377ef9700773f0c6fb42ae7e",
+    "label": "circulant-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "4d16594938f08a2b0f4c17faa7d86a2d803d4e16ea5ad94ec508cac9c58cdbde",
+    "label": "dense2-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "a65729354f74defe736d559636ae0c138dd0e083a332e5065149a687b3f065fe",
+    "label": "clement-7-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "56a80c2f02b0e4338e0c981cc956a98b3d878907c67c803f992d2bc513cae392",
+    "label": "triw-7-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "fec7ce1696e8f9d0ac39682a19120f1180d6226a7d750ac3abc1dcbc210f69b7",
+    "label": "limacon-7-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0421fa073cce7b23ce7cdf0e49cd2c4b8be952f4c3292d2b7f6376df778ff349",
+    "label": "bullhead-7-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a64ea7390f75342bd8aacfcb147606b4613ef0df7f2767c7b45ff79212ffefc9",
+    "label": "parter-7-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "48f4e9f064bba3311604e57947deec014e4801f16eeef402ac27802e326d417f",
+    "label": "convdiff-7-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b8a291abd680128afb0777d37de220cd24f2b9dcd7152e89a7c847cc6e7616ca",
+    "label": "circulant-7-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "99fbcfac3452afb41c9e39b1d98e9c9363589c66ff4e4941838e687fbd14b8dd",
+    "label": "dense2-7-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e72fc751606a822fa5748b759ff474ea5e72b2bc44b3bc3c421990b269b81edb",
+    "label": "clement-7-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c55b39df26ba0a275e5f54a813a6010251df408c222309d3c2b0ea5b0a88f472",
+    "label": "triw-7-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3fda423aebe8eabc00f48880e4722e571e8555ae0d17bf71e121ba4c44e0417d",
+    "label": "limacon-7-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2065336f557863b68fcc6d0a91a352b414ee84533971b1f2313c0acafcddc97c",
+    "label": "bullhead-7-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1612ce968e419e76e780b22482f1088db232f23cb186cb1ece2b15b323910d7e",
+    "label": "parter-7-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "440dfa2e2d57cf9e0dc1b10ceef51fdf392bef07303f9be4eea6f14db7bcce86",
+    "label": "convdiff-7-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "01b8b849536505f4ee2989f9ddeb9711f6a2680f9ec284f4009bba92899a16df",
+    "label": "circulant-7-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "fb9ec8e76350da98c992f1617676d241ad71be068ab362105b8ea73f0e6892fe",
+    "label": "dense2-7-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a131be65fdfc21834b609ae6a771f6394ce1f81a68ab97419ca6e148cc67b052",
+    "label": "clement-7-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "ed374f691fecc5fe5942f04a5770018614f4b81a71fe4a458699fe8f37979b62",
+    "label": "triw-7-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "b12fff3af11dc810c03ba89016138322918859dfb7388198dda842644a168d2a",
+    "label": "limacon-7-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "5df71946ac1b058af0b4120cbb53c7d5cbc713d6c1d780c40a016dd39e3e7409",
+    "label": "bullhead-7-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "81cbae47b84ca32b2c97256e1a429d41710d0526c537f2860676698949dfa32e",
+    "label": "parter-7-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "152d64a1e2f8ac2d53705abedd8de1192f0612704492abd3531628cab22e439d",
+    "label": "convdiff-7-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "4ba9263c1d09f66f2945a214626e4f3305db89f49af9f1c18328c952a20ea5d4",
+    "label": "circulant-7-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "811dd7505e8e73569cae05a0e7cedddd4daa28dd1b069665597aa3d9f8bc10c2",
+    "label": "dense2-7-shifted",
+    "work": 257
+   }
+  ],
+  "seed": 20261223
+ },
+ "design_sha256": "9f32ff8a57fb5611bf02d88ebb38416e3dc1dd947b805c82c5aab1af9392de42",
+ "exploration": [
+  {
+   "file": "A17g2h_EXPLORATION.jsonl",
+   "sha256": "d6c6e3d503a64c3c85c107ed37e050dd13bdaa419d09509688cbc49ed7476f59"
+  }
+ ],
+ "hypotheses": [
+  {
+   "falsified_if": "one rejected certificate or one such pair of cells",
+   "id": "H1",
+   "kind": "universal",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate, and no cell certified INSIDE in one of the three partitions of a claim shares area with a cell certified OUTSIDE in another."
+  },
+  {
+   "falsified_if": "one claim where it does not",
+   "id": "H2",
+   "kind": "universal",
+   "name": "upgrade is never worse",
+   "statement": "The upgrade keeps the paths, every certified leaf and the upper end of the interval, and does not lower the lower end (CG-F93, a check of the implementation)."
+  },
+  {
+   "falsified_if": "one claim with a wider interval",
+   "id": "H3",
+   "kind": "universal",
+   "name": "search is never worse",
+   "statement": "With the same number of probes the interval of the new search is at most as wide as that of the delivered search. Not a theorem: the search is greedy."
+  },
+  {
+   "falsified_if": "total width of search > 9/10 of the total width of delivered",
+   "id": "H4",
+   "kind": "total",
+   "name": "effect",
+   "statement": "Summed over all planned claims the new search reduces the interval width by at least 10 %."
+  },
+  {
+   "falsified_if": "one such leaf without that proof, or one that a vector certifies",
+   "id": "H5",
+   "kind": "universal",
+   "name": "nothing left for a vector",
+   "statement": "For n >= 3, every leaf the new search leaves UNKNOWN has an exact proof that no constant vector certifies it."
+  },
+  {
+   "falsified_if": "total calls of search > 21/20 of the total calls of delivered",
+   "id": "H6",
+   "kind": "total",
+   "name": "cost",
+   "statement": "Summed over all planned claims the metered calls of the generate role grow by at most 5 %."
+  }
+ ],
+ "release": "HOLD",
+ "rules": [
+  "No held-out claim was run through any search before this file was pushed.",
+  "Every row is reported; none is repeated.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g2h-preregistration-v1",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-23T00:20:55Z"
+}
