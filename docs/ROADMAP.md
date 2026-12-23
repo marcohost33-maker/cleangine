@@ -13,7 +13,7 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 | Item | Exit criterion (Rev05) | Status | Evidence / what is missing |
 | --- | --- | --- | --- |
 | Repository hardening | external manifest pin and additive check; strict failure classification; rebuild comparison of the native libraries; security settings before publication | **done**, one part in review | pinned manifest and inventory (`scripts/check_manifest.py`, `ci/engine_manifest.sha256`); additive stage manifests (ADR-002, `ci/stage_manifests.sha256`); exact final-line classification of host-bound tests (`scripts/run_suite.py`); native rebuild job in CI; `SECURITY.md`. The Debian snapshot pin of the rebuild toolchain is a separate open pull request. |
-| A17g3 project authority | persistent project-wide resource contract; atomic single-use activation; no refund of failed reservations; external freshness bound | **open** | Not started. A17g admits a plan per workspace; a decision can still be initialized into several destinations. Needs a design decision (ADR) on the anchor for freshness before code. |
+| A17g3 project authority | persistent project-wide resource contract; atomic single-use activation; no refund of failed reservations; external freshness bound | **open**, design proposed | `docs/ADR-006_single-use-activation.md` with an exhaustively checked model of the protocol; no engine code. A17g admits a plan per workspace; a decision can still be initialized into several destinations. Needs a design decision (ADR) on the anchor for freshness before code. |
 | Formal and runtime | Lean/Lake and FLINT installed and run; independent toolchain pin; process-tree cap; original R30; physical failure tests | **open** | Gates `lean`, `lake`, `flint`, `original_R30`, `physical_power_failure`, `global_resource_limits` in `engine/A17g_RELEASE_GATES.json` are unchanged. Needs infrastructure the CI runner does not have (toolchains, the R30 source, hardware). |
 
 ## P1 - science and usability
@@ -41,7 +41,8 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 
 ## Proposed order of the next stages
 
-1. **A17g3 design (ADR first).** The single-use activation and the project-wide contract change
+1. **A17g3 design (ADR first).** Proposed in `docs/ADR-006_single-use-activation.md`, waiting for the
+   owner's answers to its open questions. The single-use activation and the project-wide contract change
    what a decision is allowed to do. That is an authority change, so the design is reviewed
    before code: state machine, what anchors freshness, how a lost response is reconciled, and
    the failure model that the tests must cover.

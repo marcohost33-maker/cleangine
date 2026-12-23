@@ -198,7 +198,9 @@ docs/ADR-001_...     why the delivery is kept byte-identical
 docs/ADR-002_...     how a later stage adds files: its own pinned manifest
 docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
 docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
-docs/ADR-005_...     proposed: better vectors in a second classifier version
+docs/ADR-005_...     better vectors in a second search, accepted for the partition certificate
+docs/ADR-006_...     proposed: single-use activation and a project-wide resource contract (A17g3)
+docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
 ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifests.sha256,
