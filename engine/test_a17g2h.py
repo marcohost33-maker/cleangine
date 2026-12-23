@@ -318,6 +318,10 @@ class Study(unittest.TestCase):
         for reason, n in (('VERIFY:WORKER_ERROR:2:Invalid: INTERVAL', 1), ('INDEPENDENT:WORKER_ERROR:2:Invalid: X', 1), ('VERIFY:WORKER_ERROR:2:ArithmeticLimit: ARITHMETIC_OP_LIMIT', 0), ('VERIFY:WORKER_TIMEOUT', 0), ('VERIFY:WORKER_ERROR:-9:', 0), ('GENERATE:WORKER_ERROR:2:Invalid: CERT_SIZE', 0)):
             x = self.one(lambda r: failed(r, reason)); self.assertEqual((len(x['rejected']), x['runs']['search']['read']), (n, False), reason)
 
+    def test_upgrade_of_another_certificate_is_rejected(self):
+        row = next(r for r in T.load_rows([ROOT / 'A17g2h_EXPLORATION.jsonl'])[1] if r['runs']['upgrade']['certificate']['parent'] is not None); self.assertEqual(T.inspect(row)['rejected'], [])
+        other = {**row, 'runs': {**row['runs'], 'delivered': row['runs']['search']}}; self.assertEqual(T.inspect(other)['rejected'], ['upgrade'])
+
     def test_upgrade_kept_needs_every_part(self):
         a = ROWS['dense-3-narrow']['runs']['delivered']['certificate']
         for f in (lambda c: c['leaves'].pop(), lambda c: next(x for x in c['leaves'] if x['proof']['tag'] == 'INSIDE').update(proof=dict(tag='INSIDE', method='other')), lambda c: c['interval'].__setitem__(1, '9'), lambda c: c['interval'].__setitem__(0, '0')):

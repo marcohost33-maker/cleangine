@@ -24,6 +24,11 @@ class Rest(unittest.TestCase):
         self.assertEqual(Q.locate(DIAG, 1.0, (1.0, 2.0, -1.0, 1.0), 50), ('UNDECIDED', 50))     # touches both disks
         self.assertEqual(Q.locate(DIAG, 1.0, (-0.5, 0.5, -0.5, 0.5), 4)[0], 'UNDECIDED')
 
+    def test_side_comes_from_the_bound_not_from_the_margin(self):
+        """Every value lies within the margin of eps, so no value alone decides the side."""
+        one = [[(0.0, 0.0)]]
+        for lo, hi, k in ((1.0000004, 1.0000006, 'OUTSIDE'), (0.9999994, 0.9999996, 'INSIDE'), (0.9999996, 1.0000005, 'UNDECIDED')): self.assertEqual(Q.locate(one, 1.0, (lo, hi, -1e-8, 1e-8))[0], k, (lo, hi))
+
     def test_against_the_exact_reference(self):
         """Cells of the last stage, whose class is known exactly."""
         x = json.loads((ROOT / 'A17g2g_CEILING.json').read_text()); h = json.loads((ROOT / 'A17g2g_HELDOUT.json').read_text()); claims = {(r['model'], tuple(r['domain'])): r['claim'] for r in h['rows']}

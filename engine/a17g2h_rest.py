@@ -5,7 +5,8 @@ Every UNKNOWN leaf is bisected until one of three answers holds:
   CROSSING   two points of the cell lie clearly on different sides of eps: only splitting helps
   INSIDE     the whole cell lies in the pseudospectrum: slack, a certificate is missing
   OUTSIDE    the whole cell lies outside: slack, a certificate is missing
-UNDECIDED is the answer when LIMIT values were not enough.
+UNDECIDED is the answer when LIMIT values were not enough, or when the pieces lie on both sides but no
+two values differ from eps clearly.
 
 These are floating-point estimates with a margin, not certificates. They describe where the remaining
 width comes from and decide nothing. Not registered; written after the held-out runs had started.
@@ -42,14 +43,15 @@ def locate(a, eps, box, limit=LIMIT):
         for y in box[2:]:
             value(x, y)
             if low and high: return 'CROSSING', n
-    todo = [box]
+    todo = [box]; inside = outside = False                                           # sides proved for whole pieces
     while todo:
         if n >= limit: return 'UNDECIDED', n
         x, u, y, w = todo.pop(0); p, q = (x + u) / 2, (y + w) / 2; v = value(p, q); h = X.sqrt((u - p) * (u - p) + (w - q) * (w - q))
         if low and high: return 'CROSSING', n
-        if v + h <= eps or v - h >= eps: continue
+        if v + h <= eps: inside = True; continue
+        if v - h >= eps: outside = True; continue
         todo += [(x, p, y, q), (p, u, y, q), (x, p, q, w), (p, u, q, w)]
-    return ('OUTSIDE' if high else 'INSIDE'), n
+    inside, outside = inside or low, outside or high; return ('UNDECIDED' if inside and outside else 'OUTSIDE' if outside else 'INSIDE'), n
 
 
 def describe(rows, mode):

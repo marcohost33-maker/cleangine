@@ -35,6 +35,9 @@ demand closest to that limit is 1 975 439, 1.2 % away, sixty times the observed 
   treated as an exclusion. The code was right, nothing tested it. Now `test_equality_is_no_exclusion`.
 - **Triplicate rows.** The first evaluation dropped a claim that occurred twice and took it back at the
   third occurrence. Fixed before the registration.
+- **Wrong side in the post-hoc analysis** (found in review). `a17g2h_rest.locate` called a cell INSIDE when every
+  value lay within the margin just above eps, although the bound had proved it OUTSIDE. The side now comes from
+  the bound. The stored analysis was computed again and is byte-identical: no stored cell was affected.
 - **The exploration was repeated** after the last text change in the study module, so that its header
   names the registered code. The certificates did not change.
 
@@ -59,17 +62,20 @@ implementation from the definition (leading minors of the real form of sigma_min
 
 ## Mutation sweep
 
-Operator, boundary and guard mutants, run with the tests of the module.
+Operator, boundary and guard mutants, run with the tests of the module. First sweep before, second sweep
+after the tests that the first one led to.
 
-| module | mutants | caught | survivors |
-|---|---|---|---|
-| `a17g2h_vector.py` | 329 | 270 | 59: comments and docstrings, equal-value ties, tolerances of the floating-point part, overwritten start values; the relevant ones got tests afterwards |
-| `a17g2h_search.py` | 37 | 30 | 7: guards that the search cannot reach; budget, depth and basis branch got tests afterwards |
-| `a17g2h_run.py` | 36 | 21 | 15: guards on worker output and timing fields; got tests afterwards |
-| `a17g2h_study.py` | 155 | 115 | 40: texts, held-out constants (now bound by the registration test), report fields; got tests afterwards |
-| `a17g2h_rest.py` | 50 | 38 | 12: docstrings, margins, ties |
+| module | mutants | survivors, first | survivors, second | what survives |
+|---|---|---|---|---|
+| `a17g2h_vector.py` | 329 | 59 | 55 | comments and docstrings, equal-value ties, tolerances and stopping rules of the floating-point part, start values that are overwritten; none in the exact test or the exact exclusion |
+| `a17g2h_search.py` | 37 | 7 | 4 | the size limit, and a budget guard behind an earlier one |
+| `a17g2h_run.py` | 36 | 15 | 9 | docstrings, timing fields, a guard that the binding before it already covers |
+| `a17g2h_study.py` | 155 | 40 | 23 | texts, constants of the held-out models (bound by the digest of the registration), one parent binding, which has a test since |
+| `a17g2h_rest.py` | 50 | 12 | not repeated | docstrings, margins, ties |
 
-The counts are those of the first sweep of each module, before the added tests. It was not repeated in full.
+The second sweep of the study module first reported 0 survivors. That was no result: one test compares the digest of
+the file with the registration, so it fails for every change, also in a comment. The number above was taken without
+that test, after a change of text only had been shown to survive.
 
 ## Attribution
 

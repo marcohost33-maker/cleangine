@@ -152,7 +152,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g2d, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 30 modules, 610 tests, 602 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2f, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 31 modules, 661 tests, 653 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2g, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 35 modules, 785 tests, 777 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
-| `run_suite.py` with stage A17g2h, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 37 modules, 837 tests, 829 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2h, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 37 modules, 839 tests, 831 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
