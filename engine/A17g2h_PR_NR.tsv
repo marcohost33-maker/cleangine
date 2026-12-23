@@ -1,0 +1,13 @@
+ID	Type	Result	Evidence	Scope
+CG-A17g2h-PR01	PR	Width of the new search 23.6 % below the delivered search at equal probes on 96 registered claims; 73 narrower, 0 wider	A17g2h_EVALUATION.json total; hypotheses H3, H4	Eight families, n = 2, 3, 5, 7, three frames, one host
+CG-A17g2h-PR02	PR	An existing certificate can be upgraded without a new cell: -19.5 % width, never worse by construction, accepted as refinement by both delivered verifiers	a17g2h_search.upgrade; CG-F93; hypothesis H2	Every valid partition certificate
+CG-A17g2h-PR03	PR	All 1669 leaves the new search leaves UNKNOWN carry an exact proof that no constant vector certifies them	A17g2h_EVALUATION.json exclusions; hypothesis H5	Constant vectors only
+CG-A17g2h-PR04	PR	No verifier change was needed: the partition receipt claims soundness only	docs/ADR-005 decision; test_search_extends_every_tag	Not the map certificate of cg_verify
+CG-A17g2h-PR05	PR	One closed form replaces the four corner evaluations; the proposer decides 256 used boxes in 0.6 s where the ceiling analysis of A17g2g took 24 s	a17g2h_vector; CG-F91; exploration script	One host, not registered
+CG-A17g2h-PR06	PR	Certificates are byte-identical on Python 3.12 and 3.13 (108 exploration runs)	test_same_certificate_on_every_host in CI on both versions	x86-64
+CG-A17g2h-NR01	NR	No gain at all on coarse partitions: a vector needs half the diagonal of the box to be at most eps	CG-F94; test_half_diagonal_above_epsilon_has_no_vector	Exact, every matrix; includes the frame of A17g2 to A17g2d at eps 1/2
+CG-A17g2h-NR02	NR	The estimate of ADR-005 (at most 3.8 %) was far too low because it was taken from direct sums at fixed leaves	A17g2h_AUDIT.md claim 1	Do not transfer a slack share between model classes
+CG-A17g2h-NR03	NR	Metered calls of the generate role are not deterministic: they depend on the hash seed (up to 0.02 %), also for the delivered worker	A17g2h_AUDIT.md correction to A17g2c	No stored decision affected
+CG-A17g2h-NR04	NR	Fewer metered calls and more CPU time: floating-point work is invisible to the meter	A17g2h_EVALUATION.json generate_calls, generate_cpu_us	Judge cost by both
+CG-A17g2h-NR05	NR	A second sharper test for INSIDE cells is not worth building: about 3 of 1669 remaining cells lie completely inside	A17g2h_REST.json	Floating-point estimate, post hoc
+CG-A17g2h-NR06	NR	Correct code without a test for equality: two mutants that would have made an exclusion wrong survived the first test set	test_equality_is_no_exclusion	Test the equality case of every strict inequality that carries a claim
