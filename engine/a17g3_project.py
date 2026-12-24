@@ -178,9 +178,9 @@ def forfeit_case(root,k,anchor,digest,destkey,head):
 def follows(w,at,head,destkey):
     """Is the workspace state w, whose head is at, the state with this head or at most one case further? Every state names the
     head before it. Between a closed case and the state before the case lies the reservation, which can be computed."""
-    if head in (at,w['previous']):return True
-    if not w['events'] or w['events'][-1]['status']=='RESERVED':return False
-    r=copy.deepcopy(w);r['events'][-1].update(status='RESERVED',report_sha256=None,register_pin=None);r.update(seq=w['seq']-1,previous=head);return hmac.compare_digest(W.mac(destkey,r),w['previous'])
+    r=copy.deepcopy(w);r.update(seq=w['seq']-1,previous=head)
+    for e in r['events'][-1:]:e.update(status='RESERVED',report_sha256=None,register_pin=None)
+    return head in (at,w['previous']) or W.mac(destkey,r)==w['previous']
 
 def latest_head(root,k,anchor,digest,destkey,head):
     """The head of the workspace now, for a caller whose last call was interrupted and returned none. head is the last one the

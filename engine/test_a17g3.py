@@ -109,6 +109,11 @@ def count(xs):
     with w.counting(),s.on(w):w.begin(xs)
     return s.n
 
+def told(f,*a):
+    """The name of the refusal, or None."""
+    try:f(*a)
+    except Invalid as e:return str(e)
+
 class Rules(unittest.TestCase):
  def refused(self,name,f,*a):
     with self.assertRaisesRegex(Invalid,f'^{name}$'):f(*a)
@@ -137,7 +142,7 @@ class Rules(unittest.TestCase):
     x=G.decide(s,SK,v['head'],budget(1),[dict(epochs=1,work=9)]);old=v['head'];run_case(s,SK,old);w=World();w.create();self.refused('WORKSPACE_PIN',lambda:P.activate(*w.base(),s,SK,old,x,x['digest'],w.dest(x),DK))
  def test_destination(self):
     w=self.world();(w.dir/'there').mkdir()
-    for d in (w.root/'inside',w.dir,SOURCE/'inside'):self.refused('EXTERNAL_DESTINATION',w.activate,ONE,d)
+    for d in (w.root/'inside',w.dir,SOURCE/'inside',SOURCE):self.refused('EXTERNAL_DESTINATION',w.activate,ONE,d)
     self.refused('DESTINATION_EXISTS',w.activate,ONE,w.dir/'there');self.refused('DESTINATION_EXISTS',w.activate,ONE,w.dir/'no'/'parent');self.assertEqual(w.status()['sequence'],0)
     w.activate(ONE,w.dir/'gone');shutil.rmtree(w.dir/'gone');self.refused('DESTINATION_TWICE',w.activate,TWO,w.dir/'gone')
  def test_destination_inside_another_record(self):
@@ -200,18 +205,18 @@ class Rules(unittest.TestCase):
  def test_a_reader_costs_no_case(self):
     """inspect and decide hold the lock of the workspace for a while. Before the start is recorded: refused, nothing spent.
     After that: the client waits."""
-    w=self.world();w.activate(TWO);h=w.status()['head']
-    with P.D.A9.lock(w.dest(TWO)/'workspace.json'):self.refused('CHECKPOINT_BUSY',w.run,TWO)
+    w=self.world();w.activate(TWO);h=w.status()['head'];stop=P.threading.Event();stop.set()
+    with P.D.A9.lock(w.dest(TWO)/'workspace.json'):self.refused('CHECKPOINT_BUSY',lambda:P.run_case(*w.base(),TWO['digest'],DK,w.head(TWO),stop))
     self.assertEqual((w.status()['head'],w.starts),(h,[]))
     for i,name in enumerate(('reserve','perform')):
         f=self.reader(getattr(W,name),w,2)
-        with mock.patch.object(W,name,f):r=w.run(TWO)
-        self.assertEqual((f.calls,len(w.starts),[e['status'] for e in r['workspace']['events']]),(3,i+1,['COMPLETE']*(i+1)))
+        with mock.patch.object(W,name,f):self.assertIsNone(told(w.run,TWO))
+        self.assertEqual((f.calls,len(w.starts),w.status()['activations'][0]['started']),(3,i+1,i+1))
     w.check(self,'');w=self.world();w.activate(TWO)
     with mock.patch.object(W,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
     f=self.reader(W.abandon,w,2)
-    with mock.patch.object(W,'abandon',f):self.assertEqual(w.forfeit_case(TWO)['workspace']['events'][0]['status'],'ABANDONED')
-    self.assertEqual(f.calls,3)
+    with mock.patch.object(W,'abandon',f):self.assertIsNone(told(w.forfeit_case,TWO))
+    self.assertEqual((f.calls,W.read(w.dest(TWO),DK,w.head(TWO))[0]['events'][0]['status']),(3,'ABANDONED'))
  def test_what_ends_the_wait(self):
     w=self.world();w.activate(TWO);stop=P.threading.Event();f=self.reader(W.perform,w,99);h=w.head(TWO)
     def g(*a):
@@ -219,30 +224,28 @@ class Rules(unittest.TestCase):
         return f(*a)
     with mock.patch.object(W,'perform',g):self.refused('CHECKPOINT_BUSY',lambda:P.run_case(*w.base(),TWO['digest'],DK,h,stop))
     self.assertEqual((f.calls,w.starts),(3,[]));w.forfeit_case(TWO)
-    with mock.patch.object(W,'reserve',side_effect=Invalid('OTHER')) as f:self.refused('OTHER',w.run,TWO)
-    self.assertEqual(f.call_count,1)
+    with mock.patch.object(W,'reserve',side_effect=[Invalid('OTHER'),AssertionError('tried again')]):self.refused('OTHER',w.run,TWO)
  def test_latest_head(self):
     """After an interruption the caller has the head from before the case. It leads to the present one, an earlier copy does not."""
     w=self.world();self.refused('DECISION_NOT_ACTIVATED',w.latest_head,TWO,'0'*64);v=w.activate(TWO);first=v['activations'][0]['workspace_head'];d=w.dest(TWO);old=w.dir/'old';shutil.copytree(d,old)
-    now=lambda head:w.latest_head(TWO,head)['workspace']['head'];self.assertEqual(now(first),first)
+    def now(head):
+        try:return w.latest_head(TWO,head)['workspace']['head']
+        except Invalid as e:return str(e)
+    self.assertEqual([now(x) for x in (first,None,'x',first+'\n','0'*64)],[first]+['EXTERNAL_PIN_REQUIRED']*3+['WORKSPACE_PIN'])
     with mock.patch.object(W,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
     reserved=now(first);self.assertEqual((reserved,now(reserved)),(w.head(TWO),)*2);self.refused('WORKSPACE_PIN',lambda:P.forfeit_case(*w.base(),TWO['digest'],DK,first))
     v=P.forfeit_case(*w.base(),TWO['digest'],DK,reserved);second=v['workspace']['head'];self.assertEqual([now(x) for x in (first,reserved,second)],[second]*3)
     w.run(TWO);r=w.latest_head(TWO,second);last=w.head(TWO);self.assertEqual((r['workspace']['head'],[e['status'] for e in r['workspace']['events']],r['project']),(last,['ABANDONED','COMPLETE'],w.status()))
-    for x in (first,reserved,'0'*64):self.refused('WORKSPACE_PIN',now,x)
-    for x in (None,'x',last+'\n'):self.assertRaises(Invalid,now,x)
-    self.refused('WORKSPACE_PIN',w.latest_head,TWO,last,SK)
-    with P.D.A9.lock(d/'workspace.json'):self.refused('CHECKPOINT_BUSY',now,last)
-    d.rename(w.dir/'newer');old.rename(d)
-    for x in (reserved,second,last):self.refused('WORKSPACE_PIN',now,x)
-    self.assertEqual((now(first),len(w.starts)),(first,1));self.refused('CASE_ALREADY_STARTED',w.run,TWO)
+    self.assertEqual([now(x) for x in (first,reserved)],['WORKSPACE_PIN']*2);self.refused('WORKSPACE_PIN',w.latest_head,TWO,last,SK)
+    with P.D.A9.lock(d/'workspace.json'):self.assertEqual(now(last),'CHECKPOINT_BUSY')
+    d.rename(w.dir/'newer');old.rename(d);self.assertEqual([now(x) for x in (reserved,second,last,first)],['WORKSPACE_PIN']*3+[first]);self.assertEqual(len(w.starts),1);self.refused('CASE_ALREADY_STARTED',w.run,TWO)
  def test_latest_head_two_cases_further(self):
     """Both cases open and closed in every way, without a client that noted the heads in between."""
     for a,b in itertools.product(('COMPLETE','FAILED'),repeat=2):
         w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head']
         for x in (a,b):
             with mock.patch.object(W.S,'run',w.work if x=='COMPLETE' else mock.Mock(side_effect=RuntimeError)):r=w.run(TWO)
-            self.assertEqual(r['workspace']['events'][-1]['status'],x);last=h;h=r['workspace']['head'];self.assertEqual(w.latest_head(TWO,last)['workspace']['head'],h)
+            self.assertEqual(r['workspace']['events'][-1]['status'],x);last=h;h=r['workspace']['head'];self.assertIsNone(told(w.latest_head,TWO,last));self.assertEqual(w.latest_head(TWO,last)['workspace']['head'],h)
         self.refused('WORKSPACE_PIN',w.latest_head,TWO,w.status()['activations'][0]['workspace_head'])
  def test_latest_head_outside_the_ledger(self):
     w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head'];W.reserve(w.dest(TWO),DK,h);self.refused('CASE_OUTSIDE_LEDGER',w.latest_head,TWO,h)

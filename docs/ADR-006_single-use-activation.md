@@ -162,6 +162,13 @@ a synced file stays whole, and that the anchor behaves as specified.
    that nobody uses. The next client publishes that state; the case is then forfeited.
 5. **The unit of single use is the digest of the decision**, not the plan. The same plan under another budget can be
    activated again; it is charged again.
+6. **A refused push is not a lost one.** git repeats a push whose answer was lost on a connection that had been kept open.
+   The first one arrived, so the second one is refused. The first version took this for the success of somebody else and deleted
+   the state it had prepared, which was the anchored one: the project could not be used again. Now a refusal is followed by a
+   look at the history of the branch. The own commit in it proves the win, also when others have moved on; a history that went on
+   from the expected predecessor without it proves the loss; anything else is no answer.
+7. **Readers.** `inspect` and `decide` lock a workspace while they read. The start of a case was recorded first and the lock asked for
+   afterwards, so a reader could cost a case. Now the lock is asked for before the start is recorded, and after that the client waits.
 
 | case (`docs/models/case_model.py`, the entry names the attempt, a lost answer is resolved by reading) | states | result |
 |---|---|---|

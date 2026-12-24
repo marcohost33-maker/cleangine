@@ -128,5 +128,5 @@ class GitAnchor:
         except Invalid as e:raise Unknown('ANCHOR_NO_ANSWER') from e
         if commit in seen:return True
         need(tip!=before,'ANCHOR_REFUSED_BY_SERVER')                       # it still stands there: the server forbids it
-        if tip is None or before not in (None,*seen):raise Unknown('ANCHOR_NO_ANSWER')
+        if before not in (None,*seen):raise Unknown('ANCHOR_NO_ANSWER')
         return False

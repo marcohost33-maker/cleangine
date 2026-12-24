@@ -16,6 +16,11 @@ def racer(make,args,new,gate,out):
     try:out.put((new,make(*args).advance(H[0],new)))
     except Exception as e:out.put((new,type(e).__name__+':'+str(e)))
 
+def says(a,old,new):
+    """What advance answers: True, False, or the kind of the exception."""
+    try:return a.advance(old,new)
+    except Invalid as e:return type(e).__name__
+
 class Contract:
  """What every anchor must do."""
  parallel=multiprocessing.get_context('fork')
@@ -131,15 +136,15 @@ class Git(Contract,unittest.TestCase):
     for text in self.REFUSALS:
         self.fresh();a=self.make();b=self.make()
         for old,new in ((None,H[0]),(H[0],H[1])):
-            with self.refusal(a,text):self.assertIs(a.advance(old,new),True)
+            with self.refusal(a,text):self.assertIs(says(a,old,new),True)
             self.assertEqual(a.read(),new)
-        with self.refusal(a,text,lambda:(b.advance(H[2],H[3]),b.advance(H[3],H[4]))):self.assertIs(a.advance(H[1],H[2]),True)
+        with self.refusal(a,text,lambda:(b.advance(H[2],H[3]),b.advance(H[3],H[4]))):self.assertIs(says(a,H[1],H[2]),True)
         self.assertEqual(a.read(),H[4])
  def test_refusal_and_somebody_else_has_moved_on(self):
     for text in self.REFUSALS:
         self.fresh();a=self.make();b=self.make()
-        with self.refusal(a,text,lambda:b.advance(None,H[1]),push=False):self.assertIs(a.advance(None,H[0]),False)
-        with self.refusal(a,text,lambda:(b.advance(H[1],H[2]),b.advance(H[2],H[3])),push=False):self.assertIs(a.advance(H[1],H[4]),False)
+        with self.refusal(a,text,lambda:b.advance(None,H[1]),push=False):self.assertIs(says(a,None,H[0]),False)
+        with self.refusal(a,text,lambda:(b.advance(H[1],H[2]),b.advance(H[2],H[3])),push=False):self.assertIs(says(a,H[1],H[4]),False)
         self.assertEqual(a.read(),H[3])
  def test_refusal_that_cannot_be_checked(self):
     """The history is out of reach, gone, or not ours: no answer, whatever the push had done."""
@@ -153,7 +158,7 @@ class Git(Contract,unittest.TestCase):
                         elif harm=='deleted':git('-C',self.repo,'update-ref','-d',a.ref)
                         elif harm=='reset':git('-C',self.repo,'update-ref',a.ref,first)
                         else:git('-C',self.repo,'update-ref',a.ref,git('-C',self.repo,'-c','user.name=x','-c','user.email=x@invalid','commit-tree',self.tip()+'^{tree}','-m','x').strip())
-                    with self.refusal(a,text,then,push):self.assertRaises(Unknown,a.advance,H[1],H[2])
+                    with self.refusal(a,text,then,push):self.assertEqual(says(a,H[1],H[2]),'Unknown')
  def test_time_limit(self):
     a=self.make(seconds=2);a.advance(None,H[0]);hook=self.repo/'hooks'/'pre-receive';hook.parent.mkdir(exist_ok=True);hook.write_text('#!/bin/sh\nsleep 30\n');hook.chmod(0o755);t=time.monotonic();self.assertRaises(Unknown,a.advance,H[0],H[1]);self.assertLess(time.monotonic()-t,20)
  def test_verdict_table(self):
@@ -176,7 +181,7 @@ class Git(Contract,unittest.TestCase):
  def test_surrounding_repository_is_ignored(self):
     other=server(self.d,'other.git');popen=subprocess.Popen;seen=[]
     def spy(a,**kw):seen.append(set(kw['env']));return popen(a,**kw)
-    with mock.patch.dict(os.environ,{k:str(other) for k in self.AROUND},GIT_SSH_COMMAND='kept'),mock.patch.object(A.subprocess,'Popen',spy):a=self.make();self.assertTrue(a.advance(None,H[0]));self.assertEqual(a.read(),H[0])
+    with mock.patch.dict(os.environ,{k:str(other) for k in self.AROUND},GIT_SSH_COMMAND='kept'),mock.patch.object(A.subprocess,'Popen',spy):a=self.make();self.assertIs(says(a,None,H[0]),True);self.assertEqual(a.read(),H[0])
     self.assertEqual(git('-C',other,'count-objects').split()[0],'0');self.assertGreater(len(seen),5)
     for names in seen:self.assertEqual(names&set(self.AROUND),set());self.assertIn('GIT_SSH_COMMAND',names)
  def test_arguments(self):
@@ -250,7 +255,7 @@ class OverHttp(Git):
     push=a.push;told=[]
     def f(*x):r=push(*x);told.append(r[1]);return r
     self.web.plan=[(cut,act)]
-    with mock.patch.object(a,'push',f):r=a.advance(old,new)
+    with mock.patch.object(a,'push',f):r=says(a,old,new)
     self.assertEqual((self.web.plan,len(told)),([],1));return r,'[remote rejected]' in told[0]
  def test_one_answer_is_lost(self):
     """The client sends the push again by itself and is refused, because the first one arrived. It has won all the same."""
