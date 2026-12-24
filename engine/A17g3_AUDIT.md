@@ -68,9 +68,14 @@ One test drew its list of variables from the class it tests, so that a name remo
 list is written out now. Compared with `git rev-parse --local-env-vars`, five names were missing in the class; with all of them
 set, the old code stopped with an error (nothing worse was seen).
 
+46 faults were put into the corrected places, one at a time: guards removed, conditions reversed, limits moved by one, each name of
+the list left out. Each makes the test that was written for it fail by an assertion (one of them three different tests; another
+gave no clear result in the first run and was repeated). The numbers of the table above were counted again for the corrected version and are the same.
+
 ## Mutation sweep
 
-This section is about the first version (`5af873d`); the sweep was not repeated for the corrected one.
+This section is about the first version (`5af873d`). The sweep was not repeated for the corrected one; its script is not in the
+repository.
 
 88 variants of the three modules: every guard removed once (`need(...)`), and 34 faults put in by hand, such as no attempt key, the
 anchor before the file, work before the ledger, a fixed file name. **87 were caught, 1 survives**: git's
