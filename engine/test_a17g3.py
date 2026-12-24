@@ -117,6 +117,10 @@ def told(f,*a):
 class Rules(unittest.TestCase):
  def refused(self,name,f,*a):
     with self.assertRaisesRegex(Invalid,f'^{name}$'):f(*a)
+ def name(self,f,*a):
+    """What the call ends with, also if it is an error of the system instead of a refusal."""
+    try:f(*a)
+    except (Invalid,OSError) as e:return str(e) if isinstance(e,Invalid) else type(e).__name__
  def world(self,**kw):
     w=World(**kw);self.enterContext(w.counting());w.create();return w
  def test_decision_is_used_once(self):
@@ -145,6 +149,21 @@ class Rules(unittest.TestCase):
     for d in (w.root/'inside',w.dir,SOURCE/'inside',SOURCE):self.refused('EXTERNAL_DESTINATION',w.activate,ONE,d)
     self.refused('DESTINATION_EXISTS',w.activate,ONE,w.dir/'there');self.refused('DESTINATION_EXISTS',w.activate,ONE,w.dir/'no'/'parent');self.assertEqual(w.status()['sequence'],0)
     w.activate(ONE,w.dir/'gone');shutil.rmtree(w.dir/'gone');self.refused('DESTINATION_TWICE',w.activate,TWO,w.dir/'gone')
+ def test_destination_without_hard_links(self):
+    """The workspace could not be written there. Refused before the decision is spent."""
+    w=self.world();far=w.dir/'far';far.mkdir();link=os.link
+    def f(x,y,**kw):
+        if Path(y).is_relative_to(far):raise PermissionError('links')
+        return link(x,y,**kw)
+    with mock.patch.object(os,'link',f):self.assertEqual(self.name(w.activate,ONE,far/'ws'),'DESTINATION_WITHOUT_LINKS')
+    self.assertEqual((list(far.iterdir()),w.status()['sequence']),([],0));w.activate(ONE,far/'ws');self.assertEqual([x.name for x in far.iterdir()],['ws'])
+ def test_an_old_head_pushed_again_revives_no_copy(self):
+    """Anybody who may push can put an old head on top of the anchor. A copy from that time must not count again."""
+    d=Path(tempfile.mkdtemp(dir=BASE));repo=Net.server(d);w=self.world(anchor=GitAnchor('file://'+str(repo),'anchor'));old=w.activate(TWO)['head'];copies=[(x,w.dir/('copy-'+x.name)) for x in (w.root,w.dest(TWO))]
+    for x,y in copies:shutil.copytree(x,y)
+    w.run(TWO);Net.plain_push(d,repo,'anchor',Net.says_head(old));self.refused('ANCHOR_REPEATS_A_HEAD',w.status)
+    for x,y in copies:shutil.rmtree(x);y.rename(x)
+    self.refused('ANCHOR_REPEATS_A_HEAD',w.run,TWO);self.assertEqual(len(w.starts),1)
  def test_destination_inside_another_record(self):
     """A folder in a workspace can take the place of its next case, and is restored together with it."""
     w=self.world();w.activate(TWO);v=self.world();h=v.status()['head']
@@ -207,6 +226,7 @@ class Rules(unittest.TestCase):
     After that: the client waits."""
     w=self.world();w.activate(TWO);h=w.status()['head'];stop=P.threading.Event();stop.set()
     with P.D.A9.lock(w.dest(TWO)/'workspace.json'):self.refused('CHECKPOINT_BUSY',lambda:P.run_case(*w.base(),TWO['digest'],DK,w.head(TWO),stop))
+    self.refused('STOPPED_BEFORE_START',lambda:P.run_case(*w.base(),TWO['digest'],DK,w.head(TWO),stop))
     self.assertEqual((w.status()['head'],w.starts),(h,[]))
     for i,name in enumerate(('reserve','perform')):
         f=self.reader(getattr(W,name),w,2)
@@ -226,8 +246,8 @@ class Rules(unittest.TestCase):
     def g(*a):
         if f.calls==2:stop.set()
         return f(*a)
-    with mock.patch.object(W,'perform',g):self.refused('CHECKPOINT_BUSY',lambda:P.run_case(*w.base(),TWO['digest'],DK,h,stop))
-    self.assertEqual((f.calls,w.starts),(3,[]));w.forfeit_case(TWO)
+    with mock.patch.object(W,'perform',g):self.refused('STOPPED_AFTER_START',lambda:P.run_case(*w.base(),TWO['digest'],DK,h,stop))
+    self.assertEqual((f.calls,w.starts,w.status()['activations'][0]['started']),(3,[],1));w.forfeit_case(TWO)
     with mock.patch.object(W,'reserve',side_effect=[Invalid('OTHER'),AssertionError('tried again')]):self.refused('OTHER',w.run,TWO)
  def test_latest_head(self):
     """After an interruption the caller has the head from before the case. It leads to the present one, an earlier copy does not."""
@@ -269,23 +289,40 @@ class Rules(unittest.TestCase):
         else:W.init(d,DK,ONE['selected']['plan'])
         with self.assertRaises((Invalid,OSError)):P.settle(*w.base(),TWO,DK)
         self.refused('ACTIVATION_NOT_ACTIVE',lambda:P.run_case(*w.base(),TWO['digest'],DK,'0'*64));v=P.forfeit(*w.base(),TWO['digest']);self.assertEqual(v['charged'],times(2));self.refused('DECISION_ALREADY_USED',w.activate,TWO,w.dir/'x');self.refused('ACTIVATION_FINAL',lambda:P.settle(*w.base(),TWO,DK));self.refused('ACTIVATION_FINAL',lambda:P.forfeit(*w.base(),TWO['digest']))
+ def test_folder_without_a_workspace(self):
+    """The client stopped between the folder and the file in it. The folder is removed by hand; then the activation can be finished."""
+    w=self.world();publish=W.B.publish_new
+    def f(path,raw):
+        if Path(path).name=='workspace.json':raise Crash
+        return publish(path,raw)
+    with mock.patch.object(W.B,'publish_new',f):self.assertRaises(Crash,w.activate,ONE)
+    self.assertEqual(list(w.dest(ONE).iterdir()),[]);self.assertEqual(self.name(P.settle,*w.base(),ONE,DK),'DESTINATION_INCOMPLETE');w.dest(ONE).rmdir();self.assertEqual(P.settle(*w.base(),ONE,DK)['activations'][0]['status'],'ACTIVE')
  def test_settle_needs_the_same_key(self):
     w=self.world()
     with mock.patch.object(W,'init',side_effect=Crash):self.assertRaises(Crash,w.activate,ONE)
     self.refused('DESTINATION_KEY',lambda:P.settle(*w.base(),ONE,b'z'*32));x=copy.deepcopy(ONE);x['selected']['plan']['cases'][0]['label']='y';self.refused('DECISION_PIN',lambda:P.settle(*w.base(),x,DK));self.assertFalse(w.dest(ONE).exists());self.assertEqual(P.settle(*w.base(),ONE,DK)['activations'][0]['status'],'ACTIVE')
  def test_room_for_what_must_still_be_written(self):
-    """Once an activation is accepted, its cases and its end fit. Tightest cap that accepts it."""
+    """Once an activation is accepted, its cases and its end fit. Tightest cap that accepts it. The second time the
+    sequence number gets its second digit between the two steps of the activation."""
+    third=G.decide(SOURCE,SK,HEAD,budget(3),[dict(epochs=1,work=9)])
+    def nine(w):
+        for x in (ONE,OTHER):w.activate(x);w.run(x)
+        with mock.patch.object(W,'init',side_effect=Crash):self.assertRaises(Crash,w.activate,third)
+        self.assertEqual(P.forfeit(*w.base(),third['digest'])['sequence'],8)
+    for before in (lambda w:None,nine):
+        with self.subTest(before.__name__):self.tightest(before)
+ def tightest(self,before):
     def accepted(cap):
-        w=self.world();h=w.anchor.read()
+        w=self.world(limits=times(5));before(w);h=w.anchor.read()
         with mock.patch.object(P,'CAP',cap):
             try:w.activate(TWO)
-            except Invalid as e:self.assertEqual((str(e),w.anchor.read(),w.dest(TWO).exists()),('PROJECT_FULL',h,False));return None
+            except Invalid as e:self.assertEqual((str(e).replace('INPUT_SIZE','PROJECT_FULL'),w.anchor.read(),w.dest(TWO).exists()),('PROJECT_FULL',h,False));return None
         return w
-    low,high=1000,4000;self.assertIsNone(accepted(low))
+    low,high=1000,8000;self.assertIsNone(accepted(low))
     while high-low>1:low,high=(low,mid) if accepted(mid:=(low+high)//2) else (mid,high)
     w=accepted(high)
     with mock.patch.object(P,'CAP',high):w.run(TWO);w.run(TWO)
-    w=self.world()
+    w=self.world(limits=times(5));before(w)
     with mock.patch.object(W,'init',side_effect=Crash),mock.patch.object(P,'CAP',high):self.assertRaises(Crash,w.activate,TWO);P.forfeit(*w.base(),TWO['digest'])
  def test_state_rules(self):
     w=self.world();w.activate(TWO);w.run(TWO);s,_=P.read(w.root/'project.json',w.root,K);P.validate(s,w.root)

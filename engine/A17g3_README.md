@@ -41,13 +41,17 @@ After an interruption `status` shows what is open. It also publishes a state tha
 
 | `status` shows | next |
 |---|---|
-| activation `INTENT` | `settle` finishes the same activation. If something else is at the destination: `forfeit`, the charge stays |
+| activation `INTENT` | `settle` finishes the same activation. `DESTINATION_INCOMPLETE`: the client stopped between the folder and its file; remove the empty folder, then `settle`. If something else is at the destination: `forfeit`, the charge stays |
 | a case `started` whose call returned no head | `latest-head` with the last head you have, see below. If it shows the case as `RESERVED`, or fewer cases than `started`: `forfeit-case`, the case is not run again. Otherwise the case is closed: go on with `run-case` |
 | `PROJECT_STALE` | the ledger is an earlier copy. Find the current one; nothing repairs it |
-| `ANCHOR_WENT_BACK`, `NOTHING_ANCHORED` | the anchor was reset. The project stays stopped; the way out is a new project |
+| `ANCHOR_WENT_BACK`, `NOTHING_ANCHORED` | the anchor was reset, or `create` was interrupted before it moved the anchor. The project stays stopped; the way out is a new project |
+| `ANCHOR_REPEATS_A_HEAD`, `ANCHOR_CONTENT` | somebody else pushed to the branch. It stays unusable, also after another push; the way out is a new project with a new branch |
+| `ANCHOR_BRANCH_AMBIGUOUS` | the full name of another branch ends with the full name of this one. Rename the other |
+| `ANCHOR_REFUSED_BY_SERVER` | the server did not take the push, and nothing began. Look at the rules of the branch and the rights of the account |
 | `ANCHOR_ANSWER_LOST`, `ANCHOR_UNREACHABLE` | nothing began. Call `status` again when the anchor can be reached |
 
-Stop a client that may still be working before you use `forfeit-case`: its result would be refused.
+Stop a client that may still be working before you use `forfeit-case`: its work would be lost. If an older workspace came
+back in the meantime, that client would at its end even replace what was done since.
 
 **The head after an interruption.** `--dest-head` says which state of the workspace you mean; that is how an earlier copy
 is noticed. So keep the last head you were given, and do not copy one from `workspace.json`: a restored copy would then vouch for
@@ -57,7 +61,8 @@ workspace is still there or at most one case further; this follows from the MACs
 head you give is refused (`WORKSPACE_PIN`). If you want to go on with a restored copy, you decide that, by giving the head that belongs to it.
 
 `CHECKPOINT_BUSY`: somebody else works on the project or reads the workspace (`inspect`, `decide`). Nothing was spent, call again. If
-a reader comes after the start is recorded, `run-case` waits until it is gone. `PROJECT_MOVED_ON`: another client was faster, call again.
+a reader comes after the start is recorded, `run-case` waits until it is gone. Code that calls `run_case` with a `stop` event gets
+`STOPPED_BEFORE_START` (nothing was spent) or, while waiting, `STOPPED_AFTER_START` (the start is spent: `forfeit-case`). `PROJECT_MOVED_ON`: another client was faster, call again.
 
 ## The anchor
 
@@ -66,12 +71,15 @@ a reader comes after the start is recorded, `run-case` waits until it is gone. `
 | parallel clients, crashes, lost answers | covered | covered |
 | ledger or workspace restored from a copy | covered, unless the anchor file is restored too | covered |
 | everything on the machine restored | **not covered** (`NO_ROLLBACK_PROTECTION`) | covered, as far as the server keeps its history |
-| needs | a path outside the project | a repository, git, credentials, one round trip per step |
+| needs | a path outside the project | a repository, git, credentials, several connections per step |
 
 The server must refuse forced updates and the deletion of the branch, for everybody:
 `receive.denyNonFastForwards` and `receive.denyDeletes` on a plain repository, a ruleset without bypass on a hosted
-one. The code cannot check this. The branch holds HMAC values only, no plan and no name. Credentials come from git's own
-configuration; a URL with a password or a token is refused. git's error text is not shown; `git ls-remote URL` shows it.
+one. The code cannot check this. **Only the clients of this project may push to the branch.** The right to push is
+enough, without force and without a key, to put an old head on top again. The client reads the whole history each time and refuses
+a head that occurs twice, so no restored copy counts again; but the project ends there. The branch holds HMAC values only, no
+plan and no name. Credentials come from git's own configuration; a URL with a user name and password, a query or a fragment is
+refused. A token inside the path is not recognized: do not put one there. git's error text is not shown; `git ls-remote URL` shows it.
 
 ## Rules and why
 
@@ -98,5 +106,10 @@ configuration; a URL with a password or a token is refused. git's error text is 
   `workspace.json` or `project.json` in a folder above. A folder that lost this file, or another kind of record, is not noticed.
 - `states/` keeps every state that was anchored, and those without an answer. A project holds at most 512 KiB of entries (`PROJECT_FULL`); room for
   the cases of accepted activations is reserved.
+- The server has to use SHA-1 for its objects, which is the default of git today. With SHA-256 `create` fails.
+- The destination needs hard links; that is tried before the decision is spent. Two destinations that differ only in case are not
+  recognized as one folder where the file system does not distinguish them.
+- The head of an attempt that lost was never on the branch. If somebody pushes it there, that is no repetition. Only the client of
+  that attempt knew it, and it published no ledger under it.
 - A changed module file stops an existing project (`PROJECT_PROFILE`), as with A17d workspaces.
 - The search of A17g2h is not offered here. Not tried: a hosted git service, Windows, a power failure.

@@ -10,13 +10,13 @@ anchor moved, not before and not after. Each attempt carries a random key, so no
 and finding the own head in the anchor proves that this attempt moved it. The permission to begin a case exists
 only in the running call of run_case. It is never read back from the ledger.
 """
-import copy, hashlib, hmac, os, re, secrets, threading
+import copy, hashlib, hmac, os, re, secrets, tempfile, threading
 from pathlib import Path
 import a17g_adaptive as G
 import a17g3_anchor as Anchor
 from cg_contract import Invalid, canonical, integer, keys, load, need, sha
 W=G.W; S=G.S; D=G.D; B=G.B; FIELDS=G.FIELDS
-SCHEMA='cg-a17g3-project-v1'; CAP=512*1024; CASE_BYTES=160
+SCHEMA='cg-a17g3-project-v1'; CAP=512*1024; CASE_BYTES=160; SEQ_DIGITS=10
 INTENT,ACTIVE,FORFEITED='INTENT','ACTIVE','FORFEITED'
 SCOPE='SINGLE_USE_FOR_CLIENTS_OF_THIS_LEDGER_ONLY_A17G_INITIALIZE_STILL_FORKS'
 
@@ -75,7 +75,7 @@ def commit(root,k,anchor,s,h):
     """Make s the successor of the state with head h, or raise. Returns only if this attempt moved the anchor."""
     # validate refuses a sum above a limit and a destination used before, before anything is written
     s['attempt']=secrets.token_hex(16);s['previous']=h;s['seq']+=h is not None;validate(s,root);new=mac(k,s);raw=canonical(dict(state=s,head=new))
-    need(len(raw)+CASE_BYTES*sum(e['cases']-starts(s,e['decision']) for e in activations(s) if e['status']!=FORFEITED)<=CAP,'PROJECT_FULL')
+    need(len(raw)+SEQ_DIGITS-len(str(s['seq']))+CASE_BYTES*sum(e['cases']-starts(s,e['decision']) for e in activations(s) if e['status']!=FORFEITED)<=CAP,'PROJECT_FULL')
     B.publish_new(prepared(root,new),raw)
     try:won=anchor.advance(h,new)
     except Anchor.Unknown:
@@ -87,6 +87,12 @@ def outside(p,reason):
     """Not inside any workspace or project, whoever made it: there it could take the place of a case, and it would be
     restored together with the rest. They are recognized by the names of their files."""
     need(not any(os.path.lexists(a/name) for a in p.parents for name in ('workspace.json','project.json')),reason)
+
+def linkable(folder):
+    """A workspace is published with a hard link. Tried before the decision is spent, not after."""
+    try:
+        with tempfile.TemporaryDirectory(prefix='.cg-a17g3-',dir=folder) as d:x=Path(d)/'x';x.write_bytes(b'');os.link(x,Path(d)/'y')
+    except OSError as e:raise Invalid('DESTINATION_WITHOUT_LINKS') from e
 
 def create(root,k,anchor,limits):
     """A new project with limits that cannot be changed later. The anchor must be unused."""
@@ -114,14 +120,14 @@ def activate(root,k,anchor,source,sourcekey,sourcehead,decision,expected,dest,de
         s,h=current(root,k,anchor);need(find(s,expected) is None,'DECISION_ALREADY_USED')
         need(canonical(G.decide(source,sourcekey,sourcehead,decision['budget'],decision['profiles'],decision['candidates']))==canonical(decision),'DECISION_REPLAY');need(decision['selected'] is not None,'NO_AFFORDABLE_UNSAMPLED_CASE')
         outside(dest,'EXTERNAL_DESTINATION');need(not any(x.is_relative_to(dest) for x in (root,source)),'EXTERNAL_DESTINATION');need(dest.parent.is_dir() and not os.path.lexists(dest),'DESTINATION_EXISTS')
-        plan=decision['selected']['plan']
+        linkable(dest.parent);plan=decision['selected']['plan']
         s['entries'].append(dict(kind='activation',decision=expected,source=sha(canonical(decision['source'])),plan_sha256=S.digest(plan),cases=len(plan['cases']),charge=dict(plan['total']),destination=str(dest),workspace_head=first_head(dest,destkey,plan),status=INTENT))
         s,h=commit(root,k,anchor,s,h);return complete(root,k,anchor,s,h,decision,destkey)
 
 def complete(root,k,anchor,s,h,decision,destkey):
     e=find(s,decision['digest']);dest=Path(e['destination']);plan=decision['selected']['plan'];need(first_head(dest,destkey,plan)==e['workspace_head'],'DESTINATION_KEY')
     if not os.path.lexists(dest):W.init(dest,destkey,plan)
-    W.read(dest,destkey,e['workspace_head']);e['status']=ACTIVE;return view(*commit(root,k,anchor,s,h))
+    need(os.path.lexists(dest/'workspace.json'),'DESTINATION_INCOMPLETE');W.read(dest,destkey,e['workspace_head']);e['status']=ACTIVE;return view(*commit(root,k,anchor,s,h))
 
 def intent(s,digest):
     e=find(s,digest);need(e is not None,'DECISION_NOT_ACTIVATED');need(e['status']==INTENT,'ACTIVATION_FINAL');return e
@@ -148,11 +154,13 @@ def usable(s,digest,destkey,head):
 
 def patiently(stop,f,*a):
     """f(*a) as soon as nobody reads the workspace. f takes the lock of the workspace before it does anything, so
-    CHECKPOINT_BUSY means that nothing was done. The start is spent already: giving up would lose the case. Only stop ends the wait."""
+    CHECKPOINT_BUSY means that nothing was done. The start is spent already: giving up would lose the case. Only stop ends the wait,
+    and the answer then has a name of its own."""
     while True:
         try:return f(*a)
         except Invalid as e:
-            if str(e)!='CHECKPOINT_BUSY' or stop.wait(.05):raise
+            if str(e)!='CHECKPOINT_BUSY':raise
+            if stop.wait(.05):raise Invalid('STOPPED_AFTER_START') from e
 
 def run_case(root,k,anchor,digest,destkey,head,stop=None):
     """Begin the next case and run it. A start that is in the ledger already is never begun again, whoever wrote it."""
@@ -161,12 +169,13 @@ def run_case(root,k,anchor,digest,destkey,head,stop=None):
         s,h=current(root,k,anchor);e,w,n,m=usable(s,digest,destkey,head);dest=Path(e['destination']);need(n==m and not (n and w['events'][-1]['status']=='RESERVED'),'CASE_ALREADY_STARTED');need(n<e['cases'],'ALL_CASES_STARTED')
         need(not os.path.lexists(dest/w['plan']['cases'][n]['id']),'CASE_PATH_EXISTS')
         with D.A9.lock(dest/'workspace.json'):pass                         # in use: refuse now, while it costs nothing
-        s['entries'].append(dict(kind='case',decision=digest,index=n));s,h=commit(root,k,anchor,s,h)
+        need(not stop.is_set(),'STOPPED_BEFORE_START');s['entries'].append(dict(kind='case',decision=digest,index=n));s,h=commit(root,k,anchor,s,h)
     v=patiently(stop,W.reserve,dest,destkey,head);return dict(project=view(s,h),workspace=patiently(stop,W.perform,dest,destkey,v['head'],stop))
 
 def forfeit_case(root,k,anchor,digest,destkey,head):
     """Close a case that was started and has no outcome in this workspace: interrupted, or the workspace is a restored copy.
-    Stop the client that may still be working on it first. Its result would be refused, but the work would be lost."""
+    Stop the client that may still be working on it first. Its work would be lost; if an older workspace
+    came back meanwhile, its result would even replace what was done since."""
     root=W.path(root)
     with lock(root):
         s,h=current(root,k,anchor);e,w,n,m=usable(s,digest,destkey,head);dest=Path(e['destination']);pending=bool(n) and w['events'][-1]['status']=='RESERVED';need(pending or n<m,'NO_INTERRUPTED_CASE')

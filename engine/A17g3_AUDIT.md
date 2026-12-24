@@ -16,6 +16,8 @@
 5. "A confirmed start must never come back out of the ledger as a permission" (review R2). **Confirmed** and built that way.
 6. "If git reports that the push was refused, this attempt has lost" (first version of this stage). **Falsified**, see "Second look".
 7. "Whoever only reads a workspace does no harm" (never written down, but assumed). **Falsified**, see "Second look".
+8. "A server that refuses force and deletion keeps the anchor from going back" (ADR-006 and README until commit `9eca41b`).
+   **Falsified**, see "Third look".
 
 ## Faults at every step of the real code
 
@@ -71,6 +73,29 @@ set, the old code stopped with an error (nothing worse was seen).
 46 faults were put into the corrected places, one at a time: guards removed, conditions reversed, limits moved by one, each name of
 the list left out. Each makes the test that was written for it fail by an assertion (one of them three different tests; another
 gave no clear result in the first run and was repeated). The numbers of the table above were counted again for the corrected version and are the same.
+
+## Third look, before the merge
+
+A second attack, on commit `9eca41b`, by a reviewer who had not built the stage. By its report no case began twice through 222 faults
+on the network, 1912 pairs of crashes and 1359 killed processes. It found the following all the same.
+
+- **The anchor could be set back without force and without a key.** An ordinary commit with an old head on top is a fast-forward.
+  Every server setting that the README asks for lets it pass. The client looked at the tip only, so a ledger and a workspace restored
+  from that time counted again, and a case began twice. Now the client reads the whole history: one line of commits, each with a
+  valid head, none twice. Such a push ends the project instead of reviving a copy. Until now the right head put on top by hand
+  repaired a mistaken push. That is no longer possible, on purpose: it cannot be told from the attack.
+- **The scratch repository followed the default object format of git.** With `GIT_DEFAULT_HASH=sha256` an existing project
+  answered `ANCHOR_UNREACHABLE`, and git plans to make SHA-256 its default. The format is now named.
+- A branch whose full name ends with the full name of the anchor was read in its place, because git compares the ends of names. Now
+  this is refused by name.
+- `run_case` recorded a start although it had been told to stop before, and reported a stop while waiting as `CHECKPOINT_BUSY`, which
+  means that nothing was spent. A destination without hard links spent the decision. A folder without its file ended `settle` with
+  an error of the system. An accepted activation could miss one byte of room when the sequence number got another digit. All
+  are corrected.
+- Several sentences of the README promised more than the code does. They are corrected as well.
+
+The new tests were run on the old code first and failed there. Then 16 faults were put into the new places, one at a time; each
+makes its test fail by an assertion.
 
 ## Mutation sweep
 

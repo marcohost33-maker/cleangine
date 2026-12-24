@@ -11,6 +11,12 @@ def server(d,name='server.git',strict=True):
     p=Path(d)/name;git('init','--quiet','--bare',p)
     if strict:git('-C',p,'config','receive.denyNonFastForwards','true');git('-C',p,'config','receive.denyDeletes','true')
     return p
+def says_head(h):return f'cg-a17g3-anchor-v1 {h} '+'0'*32
+def plain_push(d,repo,branch,*messages):
+    """What anybody with the right to push can do: ordinary commits on top, an ordinary push. No force and no key."""
+    work=tempfile.mkdtemp(dir=d);git('clone','--quiet','--branch',branch,repo,work)
+    for m in messages:git('-C',work,'-c','user.name=x','-c','user.email=x@invalid','commit','--quiet','--allow-empty','-m',m)
+    git('-C',work,'push','--quiet','origin','HEAD:refs/heads/'+branch)
 def racer(make,args,new,gate,out):
     gate.wait()
     try:out.put((new,make(*args).advance(H[0],new)))
@@ -70,9 +76,8 @@ class Git(Contract,unittest.TestCase):
     with mock.patch.object(a,'push',late):self.assertRaises(Unknown,a.advance,H[1],H[2])   # refused; but this server forgets, so what it has now proves nothing
     self.assertEqual(a.read(),H[0])
  def test_only_the_lease_refuses(self):
-    """Races on a server that accepts everything. By default git also refuses because the
-    client's copy is shallow; shallowUpdate turns that off, so that nothing but the lease is left."""
-    self.repo=server(self.d,'open.git',strict=False);git('-C',self.repo,'config','receive.shallowUpdate','true');self.args=(self.url(self.repo),'anchor/main');a=self.make();b=self.make();push=a.push
+    """Races on a server that accepts everything, so that nothing but the lease is left."""
+    self.repo=server(self.d,'open.git',strict=False);self.args=(self.url(self.repo),'anchor/main');a=self.make();b=self.make();push=a.push
     def late(*x):b.advance(None,H[1]);return push(*x)
     with mock.patch.object(a,'push',late):self.assertIs(a.advance(None,H[0]),False)
     self.assertEqual(a.read(),H[1])
@@ -111,8 +116,8 @@ class Git(Contract,unittest.TestCase):
     self.assertEqual(a.read(),H[0])
  def test_answer_lost_after_success(self):
     a=self.make();push=a.push
-    for lost in ((128,''),(1,'garbage'),(0,'')):
-        old=a.read();new=H[1] if old!=H[1] else H[2]
+    for new,lost in zip(H,((128,''),(1,'garbage'),(0,''))):
+        old=a.read()
         with mock.patch.object(a,'push',lambda *x:(push(*x),lost)[1]):self.assertRaises(Unknown,a.advance,old,new)
         self.assertEqual(a.read(),new)
  def test_server_refuses(self):
@@ -169,6 +174,35 @@ class Git(Contract,unittest.TestCase):
     work=self.d/'work';git('init','--quiet',work);git('-C',work,'-c','user.name=x','-c','user.email=x@invalid','commit','--quiet','--allow-empty','-m','cg-a17g3-anchor-v1 '+H[0]);git('-C',work,'push','--quiet',self.args[0],'HEAD:refs/heads/anchor/main')
     with self.assertRaisesRegex(Invalid,'ANCHOR_CONTENT'):self.make().read()
     self.assertRaises(Invalid,self.make().advance,H[0],H[1])
+ def test_an_old_head_pushed_again(self):
+    """A strict server accepts it: it is a fast-forward. The head stands at the tip again, so the tip alone says nothing."""
+    for more in ((),(H[3],)):
+        with self.subTest(more=len(more)):
+            self.fresh();a=self.make()
+            for old,new in ((None,H[0]),(H[0],H[1]),(H[1],H[2])):a.advance(old,new)
+            plain_push(self.d,self.repo,'anchor/main',*map(says_head,(H[0],*more)))
+            for f in (a.read,lambda:a.advance(H[0],H[4]),lambda:a.advance(H[2],H[4]),lambda:a.advance(H[3],H[4])):
+                with self.assertRaisesRegex(Invalid,'^ANCHOR_REPEATS_A_HEAD$') as e:f()
+                self.assertNotIsInstance(e.exception,Unknown)
+ def test_the_whole_history_is_one_chain_of_heads(self):
+    a=self.make();a.advance(None,H[0]);a.advance(H[0],H[1]);plain_push(self.d,self.repo,'anchor/main','note',says_head(H[2]))
+    with self.assertRaisesRegex(Invalid,'^ANCHOR_CONTENT$'):a.read()
+    self.fresh();a=self.make();a.advance(None,H[0]);first=self.tip();a.advance(H[0],H[1])
+    merge=git('-C',self.repo,'-c','user.name=x','-c','user.email=x@invalid','commit-tree',first+'^{tree}','-p',self.tip(),'-p',first,'-m',says_head(H[2])).strip();git('-C',self.repo,'update-ref','refs/heads/anchor/main',merge)
+    with self.assertRaisesRegex(Invalid,'^ANCHOR_CONTENT$'):a.read()
+ def test_default_object_format_does_not_matter(self):
+    """git can be told, and a later version will by itself, to make new repositories with SHA-256."""
+    a=self.make()
+    with mock.patch.dict(os.environ,GIT_DEFAULT_HASH='sha256'):self.assertIs(says(a,None,H[0]),True);self.assertIs(says(a,H[0],H[1]),True);self.assertEqual(a.read(),H[1])
+ def test_branch_whose_name_ends_the_same(self):
+    """git compares the ends of names, also for the target of a push. The other branch is neither read nor moved."""
+    for both in (False,True):
+        with self.subTest(both=both):
+            self.fresh();a=self.make();other=GitAnchor(self.args[0],'refs/heads/anchor/main')
+            if both:a.advance(None,H[0])
+            other.advance(None,H[5])
+            for f in (a.read,*(lambda x=x:a.advance(x,H[1]) for x in (None,H[0],H[5]))):self.assertRaisesRegex(Invalid,'^ANCHOR_BRANCH_AMBIGUOUS$',f)
+            self.assertIs(other.advance(H[5],H[6]),True);self.assertEqual(other.read(),H[6])
  def test_strict_server_keeps_the_history(self):
     """Not a property of this code but of the settings the README asks for."""
     a=self.make();a.advance(None,H[0]);first=self.tip();a.advance(H[0],H[1])
@@ -185,7 +219,7 @@ class Git(Contract,unittest.TestCase):
     self.assertEqual(git('-C',other,'count-objects').split()[0],'0');self.assertGreater(len(seen),5)
     for names in seen:self.assertEqual(names&set(self.AROUND),set());self.assertIn('GIT_SSH_COMMAND',names)
  def test_arguments(self):
-    for url in ('','-x','--upload-pack=x','ext::sh -c x','a b','https://u:p@example.org/x','https://token@example.org/x','x\ny',None):self.assertRaises(Invalid,GitAnchor,url,'b')
+    for url in ('','-x','--upload-pack=x','ext::sh -c x','a b','https://u:p@example.org/x','https://token@example.org/x','https://example.org/x?token=t','https://example.org/x#t','x\ny',None):self.assertRaises(Invalid,GitAnchor,url,'b')
     for branch in ('','-x','a..b','a b','a/','/a','a:b','+a','a.lock','a\n',None):self.assertRaises(Invalid,GitAnchor,'file:///x',branch)
     GitAnchor('ssh://git@example.org/x','a/b-c_1');GitAnchor('git@example.org:x','a');self.assertRaises(Invalid,GitAnchor,'x','b',0)
  def test_identity(self):

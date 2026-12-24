@@ -170,6 +170,10 @@ a synced file stays whole, and that the anchor behaves as specified.
    answer is right or missing, never wrong.
 7. **Readers.** `inspect` and `decide` lock a workspace while they read. The start of a case was recorded first and the lock asked for
    afterwards, so a reader could cost a case. Now the lock is asked for before the start is recorded, and after that the client waits.
+8. **Forward in history is not forward in content.** The text above asks the server to refuse forced updates and deletion. Whoever may
+   push can still put an ordinary commit with an *old* head on top, and a copy from that time matches the anchor again. So the client
+   reads the whole history and refuses it unless it is one chain of valid heads, none twice. Such a push ends the project, for
+   good; only the clients of the project should have the right to push. The models assume an anchor that only the clients move.
 
 | case (`docs/models/case_model.py`, the entry names the attempt, a lost answer is resolved by reading) | states | result |
 |---|---|---|

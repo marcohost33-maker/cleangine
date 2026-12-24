@@ -6,7 +6,7 @@ An anchor holds the head of the current project ledger and nothing else.
   Unknown            no answer. The anchor may have moved, or may still move. Only read() can tell.
 Every other Invalid raised by advance means that this call had not moved the anchor when it was last looked at.
 """
-import os, re, secrets, signal, subprocess, tempfile
+import contextlib, os, re, secrets, signal, subprocess, tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 import a17d_workspace as W
@@ -47,18 +47,23 @@ class GitAnchor:
     loss: over a connection that breaks, git sends the push again by itself, and the second one is refused because of
     the first. After a refusal the history of the branch decides.
 
-    The protection is that of the server. It must refuse forced updates and the deletion of the branch, and its
+    The whole history is read each time, not only the tip: whoever may push can put a commit with an old head on top, without
+    force and without a key, and a restored copy would match the tip. So the history has to be one chain of heads, none twice.
+    A branch that fails this stays unusable. Only the clients of the project should have the right to push.
+
+    The rest of the protection is that of the server. It must refuse forced updates and the deletion of the branch, and its
     storage must not be restored together with the ledger. This class cannot check either.
     """
     kind='GIT_BRANCH'; protection='AS_FAR_AS_THE_SERVER_KEEPS_ITS_HISTORY'
-    FORMAT=re.compile(r'cg-a17g3-anchor-v1 ([0-9a-f]{64}) [0-9a-f]{32}\n')
+    # One commit as rev-list shows it: its name, at most one parent, the message.
+    FORMAT=re.compile(r'\n?commit ([0-9a-f]{40})\n(?:[0-9a-f]{40})?\ncg-a17g3-anchor-v1 ([0-9a-f]{64}) [0-9a-f]{32}\n*')
     # Variables that point git to another repository or to another history. The rest stays: proxies, certificates, ssh, credentials.
     LOCATION=('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_COMMON_DIR','GIT_NAMESPACE',
               'GIT_SHALLOW_FILE','GIT_GRAFT_FILE','GIT_REPLACE_REF_BASE','GIT_PREFIX','GIT_IMPLICIT_WORK_TREE')
 
     def __init__(self,url,branch,seconds=60):
         need(type(url) is str and 1<=len(url)<=500 and url.isprintable() and ' ' not in url and not url.startswith('-') and '::' not in url,'ANCHOR_URL')
-        if '://' in url:u=urlsplit(url);need(u.password is None and (u.username is None or u.scheme=='ssh'),'ANCHOR_URL_HOLDS_CREDENTIALS')
+        if '://' in url:u=urlsplit(url);need(not u.query and not u.fragment,'ANCHOR_URL');need(u.password is None and (u.username is None or u.scheme=='ssh'),'ANCHOR_URL_HOLDS_CREDENTIALS')
         need(type(branch) is str and len(branch)<=100 and re.fullmatch(r'[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*',branch) is not None and not branch.startswith('-'),'ANCHOR_BRANCH')
         self.url=url;self.ref='refs/heads/'+branch;self.seconds=integer(seconds,1,600)
 
@@ -83,26 +88,31 @@ class GitAnchor:
     def local(self,repo,*args):
         code,out=self.git(repo,*args);need(code==0,'GIT_LOCAL_STEP');return out
 
-    def fetch(self,repo,depth=('--depth=1',)):
-        """(commit, head) at the server, or (None, None). An unreachable server is Unknown, never "no branch"."""
+    def fetch(self,repo):
+        """[(commit, head)] at the server, the newest first; [] without a branch. An unreachable server is Unknown, never "no branch"."""
         code,out=self.git(repo,'ls-remote','--exit-code','--refs',self.url,self.ref)
-        if code==2:return None,None
+        if code not in (0,2):raise Unknown('ANCHOR_UNREACHABLE')
+        names=[x.split('\t')[-1] for x in out.splitlines()]                 # also those that only end like this one: git would push
+        need(names in ([],[self.ref]),'ANCHOR_BRANCH_AMBIGUOUS')            # to such a branch, or to neither
+        if not names:return []
+        code,_=self.git(repo,'fetch','--quiet','--no-tags',self.url,self.ref)
         if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
-        code,_=self.git(repo,'fetch','--quiet','--no-tags',*depth,self.url,self.ref)
-        if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
-        commit=self.local(repo,'rev-parse','--verify','FETCH_HEAD^{commit}').strip();m=self.FORMAT.fullmatch(self.local(repo,'cat-file','commit',commit).partition('\n\n')[2])
-        need(m is not None,'ANCHOR_CONTENT');return commit,m.group(1)
+        rows=[self.FORMAT.fullmatch(x) for x in self.local(repo,'rev-list','--encoding=UTF-8','--format=%P%n%B%x00','FETCH_HEAD').split('\0')[:-1]]
+        need(rows and all(rows),'ANCHOR_CONTENT');rows=[m.groups() for m in rows];need(len({h for _,h in rows})==len(rows),'ANCHOR_REPEATS_A_HEAD');return rows
 
-    def scratch(self):return tempfile.TemporaryDirectory(prefix='cg-anchor-',ignore_cleanup_errors=True)
+    @contextlib.contextmanager
+    def scratch(self):
+        """An empty repository. SHA-1 by name: the default of git can be changed, and the server's objects have to fit."""
+        with tempfile.TemporaryDirectory(prefix='cg-anchor-',ignore_cleanup_errors=True) as d:self.local(d,'init','--quiet','--bare','--object-format=sha1');yield d
 
     def read(self):
         with self.scratch() as d:
-            self.local(d,'init','--quiet','--bare');return self.fetch(d)[1]
+            rows=self.fetch(d);return rows[0][1] if rows else None
 
     def advance(self,old,new):
         D.S.B.pin(new)
         with self.scratch() as d:
-            self.local(d,'init','--quiet','--bare');before,head=self.fetch(d)
+            before,head=(self.fetch(d) or [(None,None)])[0]
             if head!=old:return False
             tree=self.local(d,'hash-object','-t','tree','-w','/dev/null').strip()
             commit=self.local(d,'commit-tree',tree,*(('-p',before) if before else ()),'-m',f'cg-a17g3-anchor-v1 {new} {secrets.token_hex(16)}').strip()
@@ -124,9 +134,9 @@ class GitAnchor:
         """After a refusal: did the branch take this commit all the same? No other call makes the same commit. If it is in
         the history, this call moved the anchor, also if others have moved on since. If the history went on from before
         without it, it never was there and never will be, because the push names before. Anything else proves nothing."""
-        try:tip,_=self.fetch(repo,());seen=self.local(repo,'rev-list',tip).split() if tip else []
+        try:seen=[c for c,_ in self.fetch(repo)]
         except Invalid as e:raise Unknown('ANCHOR_NO_ANSWER') from e
         if commit in seen:return True
-        need(tip!=before,'ANCHOR_REFUSED_BY_SERVER')                       # it still stands there: the server forbids it
+        need((seen or [None])[0]!=before,'ANCHOR_REFUSED_BY_SERVER')                       # it still stands there: the server forbids it
         if before not in (None,*seen):raise Unknown('ANCHOR_NO_ANSWER')
         return False
