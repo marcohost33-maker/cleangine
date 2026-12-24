@@ -55,7 +55,9 @@ An attack on the finished stage (commit `5af873d`) found four things that its te
   predecessor without it is a loss; everything else is no answer, and the prepared state stays. The test server speaks
   HTTP/1.1. It loses single answers at the creation, both steps of an activation and the start of cases.
 - **A reader could cost a case.** `inspect` and `decide` lock a workspace. `run_case` recorded the start and only then asked for
-  the lock. With a reader in an endless loop 11 of 12 starts were spent without work. Now it asks before, and waits afterwards.
+  the lock. With a reader in an endless loop 11 of 12 starts were spent without work. Now it asks before, and waits afterwards. The
+  first correction let `forfeit_case` wait as well. That was wrong: the lock may belong to the client that works on the case, and
+  the call would have waited for the end of the case that it is to close. `test_second_client_at_every_step` did not end.
 - **After an interruption the head needed for `forfeit-case` could not be had**, except by copying it out of the workspace, which
   is what the head is there to check. `latest-head` derives the step from the last known head instead.
 - **A destination inside another workspace was accepted** and took the place of its next case. It is refused now, and so are a

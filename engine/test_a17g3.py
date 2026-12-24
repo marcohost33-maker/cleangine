@@ -212,11 +212,15 @@ class Rules(unittest.TestCase):
         f=self.reader(getattr(W,name),w,2)
         with mock.patch.object(W,name,f):self.assertIsNone(told(w.run,TWO))
         self.assertEqual((f.calls,len(w.starts),w.status()['activations'][0]['started']),(3,i+1,i+1))
-    w.check(self,'');w=self.world();w.activate(TWO)
-    with mock.patch.object(W,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
-    f=self.reader(W.abandon,w,2)
-    with mock.patch.object(W,'abandon',f):self.assertIsNone(told(w.forfeit_case,TWO))
-    self.assertEqual((f.calls,W.read(w.dest(TWO),DK,w.head(TWO))[0]['events'][0]['status']),(3,'ABANDONED'))
+    w.check(self,'')
+ def test_a_case_is_not_closed_while_the_workspace_is_in_use(self):
+    """forfeit_case is refused and changes nothing. It must not wait: perhaps for the end of the very case that it is to close."""
+    for name in ('reserve','perform'):
+        w=self.world();w.activate(TWO)
+        with mock.patch.object(W,name,side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+        h=w.head(TWO)
+        with P.D.A9.lock(w.dest(TWO)/'workspace.json'):self.assertEqual((told(w.forfeit_case,TWO),w.head(TWO)),('CHECKPOINT_BUSY',h))
+        self.assertIsNone(told(w.forfeit_case,TWO));self.assertEqual([e['status'] for e in W.read(w.dest(TWO),DK,w.head(TWO))[0]['events']],['ABANDONED']);self.assertIsNone(told(w.latest_head,TWO,h));w.run(TWO);self.assertEqual(len(w.starts),1)
  def test_what_ends_the_wait(self):
     w=self.world();w.activate(TWO);stop=P.threading.Event();f=self.reader(W.perform,w,99);h=w.head(TWO)
     def g(*a):
@@ -346,7 +350,10 @@ class Network(unittest.TestCase):
     self.w=w=World();self.repo=Net.server(w.dir);self.web=self.enterContext(Net.web(w.dir));w.anchor=GitAnchor(Net.address(self.web,self.repo),'anchor');self.enterContext(w.counting())
  def lost(self,f,*a,act=None,steps=1):
     """f changes the ledger in so many steps. Each of them loses its first answer, and the repeated push is answered."""
-    self.web.plan=[('after',act),('',None)]*steps;r=f(*a);self.assertEqual(self.web.plan,[]);self.assertTrue((self.w.root/'states'/f'{self.w.anchor.read()}.json').exists());return r
+    self.web.plan=[('after',act),('',None)]*steps
+    try:r=f(*a)
+    except Invalid as e:self.fail(e)
+    self.assertEqual(self.web.plan,[]);self.assertTrue((self.w.root/'states'/f'{self.w.anchor.read()}.json').exists());return r
  def test_every_change_survives_a_lost_answer(self):
     w=self.w;h=self.lost(w.create)['head'];self.assertEqual(w.status()['head'],h);self.assertEqual(self.lost(w.activate,TWO,steps=2)['activations'][0]['status'],'ACTIVE')
     for i in (1,2):r=self.lost(w.run,TWO);self.assertEqual((r['project']['head'],len(w.starts)),(w.status()['head'],i))

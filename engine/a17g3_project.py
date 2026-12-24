@@ -170,10 +170,12 @@ def forfeit_case(root,k,anchor,digest,destkey,head):
     root=W.path(root)
     with lock(root):
         s,h=current(root,k,anchor);e,w,n,m=usable(s,digest,destkey,head);dest=Path(e['destination']);pending=bool(n) and w['events'][-1]['status']=='RESERVED';need(pending or n<m,'NO_INTERRUPTED_CASE')
-        if not pending:                                                    # not W.reserve: a restored copy may already hold the folder of the case
+        if pending:v=W.abandon(dest,destkey,head)                          # no patience: it might be the client that works on this case
+        else:                                                              # not W.reserve: a restored copy may already hold the folder of the case
             with D.A9.lock(dest/'workspace.json'):
-                w,at=W.read(dest,destkey,head);w['events'].append(dict(id=w['plan']['cases'][n]['id'],status='RESERVED',charge=S.budget(w['plan']['epochs'],w['plan']['work']),report_sha256=None,register_pin=None));head=W.write(dest,destkey,w,at)['head']
-        return dict(project=view(s,h),workspace=patiently(threading.Event(),W.abandon,dest,destkey,head))
+                w,at=W.read(dest,destkey,head);w['events'].append(dict(id=w['plan']['cases'][n]['id'],status='RESERVED',charge=S.budget(w['plan']['epochs'],w['plan']['work']),report_sha256=None,register_pin=None));at=W.write(dest,destkey,w,at)['head']
+                w['events'][-1]['status']='ABANDONED';v=W.write(dest,destkey,w,at)
+        return dict(project=view(s,h),workspace=v)
 
 def follows(w,at,head,destkey):
     """Is the workspace state w, whose head is at, the state with this head or at most one case further? Every state names the
