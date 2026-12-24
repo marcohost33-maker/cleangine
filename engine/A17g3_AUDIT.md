@@ -65,8 +65,6 @@ One test drew its list of variables from the class it tests, so that a name remo
 list is written out now. Compared with `git rev-parse --local-env-vars`, five names were missing in the class; with all of them
 set, the old code stopped with an error (nothing worse was seen).
 
-@@MUT@@
-
 ## Mutation sweep
 
 This section is about the first version (`5af873d`); the sweep was not repeated for the corrected one.
