@@ -10,7 +10,7 @@ def key(p,*roots):
     return P.D.S.key_read(p)
 def document(p,cap):return load(P.D.S.B.regular_read(p,cap),cap)
 
-NEEDS={'create':'limits','status':'','activate':'decision decision_pin source source_key source_head dest dest_key','settle':'decision dest_key','forfeit':'decision_pin','run-case':'decision_pin dest_key dest_head','forfeit-case':'decision_pin dest_key dest_head'}
+NEEDS={'create':'limits','status':'','activate':'decision decision_pin source source_key source_head dest dest_key','settle':'decision dest_key','forfeit':'decision_pin','run-case':'decision_pin dest_key dest_head','forfeit-case':'decision_pin dest_key dest_head','latest-head':'decision_pin dest_key dest_head'}
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=list(NEEDS));p.add_argument('project',type=Path);p.add_argument('--key',type=Path,required=True)
@@ -26,6 +26,6 @@ def main(argv=None):
     elif a.action=='activate':v=P.activate(*base,a.source,key(a.source_key,a.source,a.project),a.source_head,document(a.decision,P.G.CAP),a.decision_pin,a.dest,key(a.dest_key,a.dest,a.project))
     elif a.action=='settle':v=P.settle(*base,document(a.decision,P.G.CAP),key(a.dest_key,a.project))
     elif a.action=='forfeit':v=P.forfeit(*base,a.decision_pin)
-    else:v={'run-case':P.run_case,'forfeit-case':P.forfeit_case}[a.action](*base,a.decision_pin,key(a.dest_key,a.project),a.dest_head)
+    else:v={'run-case':P.run_case,'forfeit-case':P.forfeit_case,'latest-head':P.latest_head}[a.action](*base,a.decision_pin,key(a.dest_key,a.project),a.dest_head)
     print(canonical(v).decode())
 if __name__=='__main__':main()

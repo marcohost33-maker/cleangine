@@ -12,6 +12,7 @@ from cg_contract import Invalid,canonical
 from test_a17g import budget,source
 from test_a17c import c
 from test_a17g import cand
+import test_a17g3_anchor as Net
 G,W=P.G,P.W
 K,SK,DK=b'p'*32,b'g'*32,b'n'*32
 UNIT=G.S.budget(1,9)
@@ -37,6 +38,7 @@ class World:
     def head(self,x):return json.loads((self.dest(x)/'workspace.json').read_bytes())['head']
     def run(self,x):return P.run_case(*self.base(),x['digest'],DK,self.head(x))
     def forfeit_case(self,x):return P.forfeit_case(*self.base(),x['digest'],DK,self.head(x))
+    def latest_head(self,x,head,key=DK):return P.latest_head(*self.base(),x['digest'],key,head)
     def status(self):return P.status(*self.base())
     def anchored(self):return json.loads((self.root/'states'/f'{self.anchor.read()}.json').read_bytes())['state']
     def work(self,plan,folder,stop):
@@ -138,6 +140,12 @@ class Rules(unittest.TestCase):
     for d in (w.root/'inside',w.dir,SOURCE/'inside'):self.refused('EXTERNAL_DESTINATION',w.activate,ONE,d)
     self.refused('DESTINATION_EXISTS',w.activate,ONE,w.dir/'there');self.refused('DESTINATION_EXISTS',w.activate,ONE,w.dir/'no'/'parent');self.assertEqual(w.status()['sequence'],0)
     w.activate(ONE,w.dir/'gone');shutil.rmtree(w.dir/'gone');self.refused('DESTINATION_TWICE',w.activate,TWO,w.dir/'gone')
+ def test_destination_inside_another_record(self):
+    """A folder in a workspace can take the place of its next case, and is restored together with it."""
+    w=self.world();w.activate(TWO);v=self.world();h=v.status()['head']
+    for d in (w.dest(TWO)/'case-01',w.dest(TWO)/'case-01'/'x',w.root/'states'/'x'):
+        d.parent.mkdir(exist_ok=True);self.refused('EXTERNAL_DESTINATION',v.activate,ONE,d);self.refused('EXTERNAL_PROJECT',P.create,d,K,LocalAnchor(v.dir/'free.json'),times(1));self.refused('EXTERNAL_ANCHOR',P.create,v.dir/'new',K,LocalAnchor(d),times(1));self.assertFalse(d.exists())
+    self.assertEqual((v.status()['head'],(v.dir/'new').exists(),(v.dir/'free.json').exists()),(h,False,False));(w.dest(TWO)/'case-01').rmdir();w.run(TWO);w.run(TWO);v.activate(ONE,w.dir/'beside')
  def test_keys(self):
     w=self.world();self.refused('PROJECT_KEY',P.status,w.root,b'x'*32,w.anchor);self.refused('KEY_LENGTH',P.create,w.dir/'new',b'short',LocalAnchor(w.dir/'a2'),times(1));self.assertFalse((w.dir/'new').exists())
  def test_creation(self):
@@ -182,6 +190,62 @@ class Rules(unittest.TestCase):
         with mock.patch.object(m,'__file__',Cli.__file__):self.assertNotEqual(P.code(),h)
  def test_folder_of_the_case_exists(self):
     w=self.world();w.activate(ONE);(w.dest(ONE)/'case-01').mkdir();self.refused('CASE_PATH_EXISTS',w.run,ONE);self.assertEqual(w.status()['activations'][0]['started'],0)
+ def reader(self,x,w,times):
+    """Stands for a function of W: the first calls find the lock of the workspace taken."""
+    def f(*a,**kw):
+        f.calls+=1
+        if f.calls>times:return x(*a,**kw)
+        with P.D.A9.lock(w.dest(TWO)/'workspace.json'):return x(*a,**kw)
+    f.calls=0;return f
+ def test_a_reader_costs_no_case(self):
+    """inspect and decide hold the lock of the workspace for a while. Before the start is recorded: refused, nothing spent.
+    After that: the client waits."""
+    w=self.world();w.activate(TWO);h=w.status()['head']
+    with P.D.A9.lock(w.dest(TWO)/'workspace.json'):self.refused('CHECKPOINT_BUSY',w.run,TWO)
+    self.assertEqual((w.status()['head'],w.starts),(h,[]))
+    for i,name in enumerate(('reserve','perform')):
+        f=self.reader(getattr(W,name),w,2)
+        with mock.patch.object(W,name,f):r=w.run(TWO)
+        self.assertEqual((f.calls,len(w.starts),[e['status'] for e in r['workspace']['events']]),(3,i+1,['COMPLETE']*(i+1)))
+    w.check(self,'');w=self.world();w.activate(TWO)
+    with mock.patch.object(W,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+    f=self.reader(W.abandon,w,2)
+    with mock.patch.object(W,'abandon',f):self.assertEqual(w.forfeit_case(TWO)['workspace']['events'][0]['status'],'ABANDONED')
+    self.assertEqual(f.calls,3)
+ def test_what_ends_the_wait(self):
+    w=self.world();w.activate(TWO);stop=P.threading.Event();f=self.reader(W.perform,w,99);h=w.head(TWO)
+    def g(*a):
+        if f.calls==2:stop.set()
+        return f(*a)
+    with mock.patch.object(W,'perform',g):self.refused('CHECKPOINT_BUSY',lambda:P.run_case(*w.base(),TWO['digest'],DK,h,stop))
+    self.assertEqual((f.calls,w.starts),(3,[]));w.forfeit_case(TWO)
+    with mock.patch.object(W,'reserve',side_effect=Invalid('OTHER')) as f:self.refused('OTHER',w.run,TWO)
+    self.assertEqual(f.call_count,1)
+ def test_latest_head(self):
+    """After an interruption the caller has the head from before the case. It leads to the present one, an earlier copy does not."""
+    w=self.world();self.refused('DECISION_NOT_ACTIVATED',w.latest_head,TWO,'0'*64);v=w.activate(TWO);first=v['activations'][0]['workspace_head'];d=w.dest(TWO);old=w.dir/'old';shutil.copytree(d,old)
+    now=lambda head:w.latest_head(TWO,head)['workspace']['head'];self.assertEqual(now(first),first)
+    with mock.patch.object(W,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+    reserved=now(first);self.assertEqual((reserved,now(reserved)),(w.head(TWO),)*2);self.refused('WORKSPACE_PIN',lambda:P.forfeit_case(*w.base(),TWO['digest'],DK,first))
+    v=P.forfeit_case(*w.base(),TWO['digest'],DK,reserved);second=v['workspace']['head'];self.assertEqual([now(x) for x in (first,reserved,second)],[second]*3)
+    w.run(TWO);r=w.latest_head(TWO,second);last=w.head(TWO);self.assertEqual((r['workspace']['head'],[e['status'] for e in r['workspace']['events']],r['project']),(last,['ABANDONED','COMPLETE'],w.status()))
+    for x in (first,reserved,'0'*64):self.refused('WORKSPACE_PIN',now,x)
+    for x in (None,'x',last+'\n'):self.assertRaises(Invalid,now,x)
+    self.refused('WORKSPACE_PIN',w.latest_head,TWO,last,SK)
+    with P.D.A9.lock(d/'workspace.json'):self.refused('CHECKPOINT_BUSY',now,last)
+    d.rename(w.dir/'newer');old.rename(d)
+    for x in (reserved,second,last):self.refused('WORKSPACE_PIN',now,x)
+    self.assertEqual((now(first),len(w.starts)),(first,1));self.refused('CASE_ALREADY_STARTED',w.run,TWO)
+ def test_latest_head_two_cases_further(self):
+    """Both cases open and closed in every way, without a client that noted the heads in between."""
+    for a,b in itertools.product(('COMPLETE','FAILED'),repeat=2):
+        w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head']
+        for x in (a,b):
+            with mock.patch.object(W.S,'run',w.work if x=='COMPLETE' else mock.Mock(side_effect=RuntimeError)):r=w.run(TWO)
+            self.assertEqual(r['workspace']['events'][-1]['status'],x);last=h;h=r['workspace']['head'];self.assertEqual(w.latest_head(TWO,last)['workspace']['head'],h)
+        self.refused('WORKSPACE_PIN',w.latest_head,TWO,w.status()['activations'][0]['workspace_head'])
+ def test_latest_head_outside_the_ledger(self):
+    w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head'];W.reserve(w.dest(TWO),DK,h);self.refused('CASE_OUTSIDE_LEDGER',w.latest_head,TWO,h)
  def test_failed_work_is_not_repeated(self):
     w=self.world();w.activate(ONE)
     with mock.patch.object(W.S,'run',side_effect=RuntimeError):self.assertEqual(w.run(ONE)['workspace']['events'][0]['status'],'FAILED')
@@ -271,6 +335,28 @@ class Answers(unittest.TestCase):
         w.create()
         with self.patched(w,0,1,1):self.assertRaises(Invalid,w.activate,ONE)
         w.activate(TWO);self.assertIs(self.pending(),False);self.assertEqual([e['decision'] for e in w.status()['activations']],[TWO['digest']])
+
+class Network(unittest.TestCase):
+ """The git anchor over a connection that breaks, with the project above it. Net.Backend carries out the push, its answer
+ is lost, and git sends it again by itself."""
+ def setUp(self):
+    self.w=w=World();self.repo=Net.server(w.dir);self.web=self.enterContext(Net.web(w.dir));w.anchor=GitAnchor(Net.address(self.web,self.repo),'anchor');self.enterContext(w.counting())
+ def lost(self,f,*a,act=None):
+    self.web.plan=[('after',act)];r=f(*a);self.assertEqual(self.web.plan,[]);self.assertTrue((self.w.root/'states'/f'{self.w.anchor.read()}.json').exists());return r
+ def test_every_change_survives_a_lost_answer(self):
+    w=self.w;h=self.lost(w.create)['head'];self.assertEqual(w.status()['head'],h);self.assertEqual(self.lost(w.activate,TWO)['activations'][0]['status'],'ACTIVE')
+    for i in (1,2):r=self.lost(w.run,TWO);self.assertEqual((r['project']['head'],len(w.starts)),(w.status()['head'],i))
+    self.refused('ALL_CASES_STARTED',w.run,TWO);w.check(self,'')
+ refused=Rules.refused
+ def test_and_somebody_else_has_moved_on(self):
+    """The own start stands in the history below the change of another client. It is begun, once."""
+    w=self.w;w.create();w.activate(TWO)
+    with mock.patch.object(P,'lock',lambda root:contextlib.nullcontext()):r=self.lost(w.run,TWO,act=lambda:w.activate(ONE))
+    self.assertEqual((len(w.starts),r['workspace']['events'][0]['status']),(1,'COMPLETE'));self.assertEqual([e['started'] for e in w.status()['activations']],[1,0]);w.finish([TWO,ONE]);self.assertEqual(len(w.starts),3);w.check(self,'')
+ def test_a_loser_is_told_so(self):
+    w=self.w;w.create();w.activate(TWO);n=len(list((w.root/'states').iterdir()))
+    with mock.patch.object(P,'lock',lambda root:contextlib.nullcontext()):self.web.plan=[('',lambda:w.activate(ONE))];self.refused('PROJECT_MOVED_ON',w.run,TWO)
+    self.assertEqual((w.starts,w.status()['activations'][0]['started'],len(list((w.root/'states').iterdir()))),([],0,n+2))
 
 class Faults(unittest.TestCase):
  @classmethod
@@ -400,6 +486,7 @@ class Whole(unittest.TestCase):
     for _ in range(2):v=cli('run-case',*pin,*dest,'--dest-head',h);h=v['workspace']['head']
     self.assertEqual([e['status'] for e in v['workspace']['events']],['COMPLETE']*2);self.assertEqual(v['workspace']['reserved'],times(2));s=cli('status');self.assertEqual((s['remaining'],s['activations'][0]['started']),(times(0),2));self.assertEqual(s['head'],GitAnchor('file://'+str(server),'anchor').read())
     self.assertEqual(int(subprocess.run(['git','-C',server,'rev-list','--count','anchor'],check=True,capture_output=True,text=True).stdout),s['sequence']+1);G.compare_rounds(SOURCE,SK,HEAD,d/'next',DK,h,TWO['candidates'])
+    self.assertEqual(cli('latest-head',*pin,*dest,'--dest-head',v['workspace']['head'])['workspace'],v['workspace'])
     for a in (['forfeit',*pin],['settle','--decision',d/'decision.json',*dest],['forfeit-case',*pin,*dest,'--dest-head',h],['run-case',*pin,*dest,'--dest-head',h]):self.assertRaises(Invalid,cli,*a)
     with contextlib.redirect_stderr(io.StringIO()):self.assertRaises(SystemExit,cli,'activate')
     shutil.copy(d/'k',d/'project'/'k');common[2]=str(d/'project'/'k')
