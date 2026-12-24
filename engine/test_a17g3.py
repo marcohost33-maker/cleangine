@@ -344,10 +344,11 @@ class Network(unittest.TestCase):
  is lost, and git sends it again by itself."""
  def setUp(self):
     self.w=w=World();self.repo=Net.server(w.dir);self.web=self.enterContext(Net.web(w.dir));w.anchor=GitAnchor(Net.address(self.web,self.repo),'anchor');self.enterContext(w.counting())
- def lost(self,f,*a,act=None):
-    self.web.plan=[('after',act)];r=f(*a);self.assertEqual(self.web.plan,[]);self.assertTrue((self.w.root/'states'/f'{self.w.anchor.read()}.json').exists());return r
+ def lost(self,f,*a,act=None,steps=1):
+    """f changes the ledger in so many steps. Each of them loses its first answer, and the repeated push is answered."""
+    self.web.plan=[('after',act),('',None)]*steps;r=f(*a);self.assertEqual(self.web.plan,[]);self.assertTrue((self.w.root/'states'/f'{self.w.anchor.read()}.json').exists());return r
  def test_every_change_survives_a_lost_answer(self):
-    w=self.w;h=self.lost(w.create)['head'];self.assertEqual(w.status()['head'],h);self.assertEqual(self.lost(w.activate,TWO)['activations'][0]['status'],'ACTIVE')
+    w=self.w;h=self.lost(w.create)['head'];self.assertEqual(w.status()['head'],h);self.assertEqual(self.lost(w.activate,TWO,steps=2)['activations'][0]['status'],'ACTIVE')
     for i in (1,2):r=self.lost(w.run,TWO);self.assertEqual((r['project']['head'],len(w.starts)),(w.status()['head'],i))
     self.refused('ALL_CASES_STARTED',w.run,TWO);w.check(self,'')
  refused=Rules.refused
