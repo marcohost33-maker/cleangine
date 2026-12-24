@@ -166,7 +166,8 @@ a synced file stays whole, and that the anchor behaves as specified.
    The first one arrived, so the second one is refused. The first version took this for the success of somebody else and deleted
    the state it had prepared, which was the anchored one: the project could not be used again. Now a refusal is followed by a
    look at the history of the branch. The own commit in it proves the win, also when others have moved on; a history that went on
-   from the expected predecessor without it proves the loss; anything else is no answer.
+   from the expected predecessor without it proves the loss; anything else is no answer. The model could not show this: there an
+   answer is right or missing, never wrong.
 7. **Readers.** `inspect` and `decide` lock a workspace while they read. The start of a case was recorded first and the lock asked for
    afterwards, so a reader could cost a case. Now the lock is asked for before the start is recorded, and after that the client waits.
 

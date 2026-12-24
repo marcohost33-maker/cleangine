@@ -11,8 +11,11 @@
    command works on a local repository only (exit code 128 for a URL).
 4. "After a lost answer the own head in the anchor proves nothing" (ADR-006, first reading). True for heads that two clients
    can share. With a random key per attempt it is a proof: 938 502 states of the model, restored copies included, without
-   a violation; without the key the model finds a case that begins twice.
+   a violation; without the key the model finds a case that begins twice. (Run for the first version, commit `5af873d`; the model
+   has not changed since. In it an answer is right or missing, never wrong, so it says nothing about claim 6.)
 5. "A confirmed start must never come back out of the ledger as a permission" (review R2). **Confirmed** and built that way.
+6. "If git reports that the push was refused, this attempt has lost" (first version of this stage). **Falsified**, see "Second look".
+7. "Whoever only reads a workspace does no harm" (never written down, but assumed). **Falsified**, see "Second look".
 
 ## Faults at every step of the real code
 
@@ -36,9 +39,37 @@ an end or an explicit refusal.
 Four real processes, all trying everything at once with all locks in place: every case began at most once in five rounds.
 
 The git anchor is tested over `file://` and over HTTP against git's own `http-backend`, where the connection is also cut
-before and after the push. A run from the command line with the git anchor and real cases replaces nothing.
+before and after the push, for good or once. A run from the command line with the git anchor and real cases replaces nothing.
+
+## Second look, before the merge
+
+An attack on the finished stage (commit `5af873d`) found four things that its tests had not. All are corrected.
+
+- **A lost answer could end the project for good.** Over a connection that is kept open (HTTP/1.1, what real servers use) curl
+  sends a request again by itself when the connection closes without an answer. So git pushed twice, the first push arrived, the
+  second one was refused, and git reported `[remote rejected]`. The client took that for the success of somebody else and
+  deleted the state it had prepared, which was the anchored one: `PROJECT_STALE` for every later call, one lost answer enough.
+  No case began twice. The tests did not see it because their server spoke HTTP/1.0, where the connection is never used again,
+  and `test_verdict_table` had fixed the wrong answer as the right one. Now a refusal is only a reason to look at the history of
+  the branch: the own commit in it is a win, also below the commits of others; a history that went on from the expected
+  predecessor without it is a loss; everything else is no answer, and the prepared state stays. The test server speaks
+  HTTP/1.1. It loses single answers at the creation, both steps of an activation and the start of cases.
+- **A reader could cost a case.** `inspect` and `decide` lock a workspace. `run_case` recorded the start and only then asked for
+  the lock. With a reader in an endless loop 11 of 12 starts were spent without work. Now it asks before, and waits afterwards.
+- **After an interruption the head needed for `forfeit-case` could not be had**, except by copying it out of the workspace, which
+  is what the head is there to check. `latest-head` derives the step from the last known head instead.
+- **A destination inside another workspace was accepted** and took the place of its next case. It is refused now, and so are a
+  project and a local anchor there, as far as the folders above show a `workspace.json` or `project.json`.
+
+One test drew its list of variables from the class it tests, so that a name removed there was removed from the test as well. The
+list is written out now. Compared with `git rev-parse --local-env-vars`, five names were missing in the class; with all of them
+set, the old code stopped with an error (nothing worse was seen).
+
+@@MUT@@
 
 ## Mutation sweep
+
+This section is about the first version (`5af873d`); the sweep was not repeated for the corrected one.
 
 88 variants of the three modules: every guard removed once (`need(...)`), and 34 faults put in by hand, such as no attempt key, the
 anchor before the file, work before the ledger, a fixed file name. **87 were caught, 1 survives**: git's

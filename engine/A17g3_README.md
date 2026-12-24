@@ -42,8 +42,7 @@ After an interruption `status` shows what is open. It also publishes a state tha
 | `status` shows | next |
 |---|---|
 | activation `INTENT` | `settle` finishes the same activation. If something else is at the destination: `forfeit`, the charge stays |
-| more cases `started` than the workspace records, or a case left `RESERVED` | `forfeit-case`; the case is not run again. For its `--dest-head` see below |
-| as many cases `started` as you expect, but the last call returned no head | `latest-head`, then go on with `run-case` |
+| a case `started` whose call returned no head | `latest-head` with the last head you have, see below. If it shows the case as `RESERVED`, or fewer cases than `started`: `forfeit-case`, the case is not run again. Otherwise the case is closed: go on with `run-case` |
 | `PROJECT_STALE` | the ledger is an earlier copy. Find the current one; nothing repairs it |
 | `ANCHOR_WENT_BACK`, `NOTHING_ANCHORED` | the anchor was reset. The project stays stopped; the way out is a new project |
 | `ANCHOR_ANSWER_LOST`, `ANCHOR_UNREACHABLE` | nothing began. Call `status` again when the anchor can be reached |
@@ -54,11 +53,11 @@ Stop a client that may still be working before you use `forfeit-case`: its resul
 is noticed. So keep the last head you were given, and do not copy one from `workspace.json`: a restored copy would then vouch for
 itself. `workspace_head` in `status` is the *first* head, for a workspace without a case. An interrupted call has moved the
 workspace on without telling you. `latest-head` takes the last head you have and returns the present one, but only if the
-workspace is still there or exactly one case further; this follows from the MACs, not from the file alone. An earlier copy
-gives `WORKSPACE_PIN`. If you want to go on with a restored copy, you decide that, by giving the head that belongs to it.
+workspace is still there or at most one case further; this follows from the MACs, not from the file alone. A copy from before the
+head you give is refused (`WORKSPACE_PIN`). If you want to go on with a restored copy, you decide that, by giving the head that belongs to it.
 
 `CHECKPOINT_BUSY`: somebody else works on the project or reads the workspace (`inspect`, `decide`). Nothing was spent, call again. If
-a reader comes after the start is recorded, `run-case` waits until it is gone.
+a reader comes after the start is recorded, `run-case` waits until it is gone. `PROJECT_MOVED_ON`: another client was faster, call again.
 
 ## The anchor
 
