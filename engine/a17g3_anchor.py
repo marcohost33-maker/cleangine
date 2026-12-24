@@ -4,7 +4,7 @@ An anchor holds the head of the current project ledger and nothing else.
   read()             the anchored head, or None if there is none yet
   advance(old,new)   True: this call moved the anchor from old to new. False: it did not, and will not.
   Unknown            no answer. The anchor may have moved, or may still move. Only read() can tell.
-Every other Invalid raised by advance means that the anchor was not moved by this call.
+Every other Invalid raised by advance means that this call had not moved the anchor when it was last looked at.
 """
 import os, re, secrets, signal, subprocess, tempfile
 from pathlib import Path
@@ -43,15 +43,18 @@ class GitAnchor:
     The push names the exact commit it replaces (--force-with-lease=ref:commit). A plain push would not do: it
     also succeeds when the branch stands at any earlier ancestor. The exit code would not do either: a push of a
     commit that is already there reports success ("up to date"), whatever predecessor was named. So every commit
-    is unique, and only the status of the ref in the porcelain output counts.
+    is unique, and only the status of the ref in the porcelain output counts. And that status proves a win only, never a
+    loss: over a connection that breaks, git sends the push again by itself, and the second one is refused because of
+    the first. After a refusal the history of the branch decides.
 
     The protection is that of the server. It must refuse forced updates and the deletion of the branch, and its
     storage must not be restored together with the ledger. This class cannot check either.
     """
     kind='GIT_BRANCH'; protection='AS_FAR_AS_THE_SERVER_KEEPS_ITS_HISTORY'
     FORMAT=re.compile(r'cg-a17g3-anchor-v1 ([0-9a-f]{64}) [0-9a-f]{32}\n')
-    # Variables that point git to another repository. The rest stays: proxies, certificates, ssh, credentials.
-    LOCATION=('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_COMMON_DIR','GIT_NAMESPACE')
+    # Variables that point git to another repository or to another history. The rest stays: proxies, certificates, ssh, credentials.
+    LOCATION=('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_COMMON_DIR','GIT_NAMESPACE',
+              'GIT_SHALLOW_FILE','GIT_GRAFT_FILE','GIT_REPLACE_REF_BASE','GIT_PREFIX','GIT_IMPLICIT_WORK_TREE')
 
     def __init__(self,url,branch,seconds=60):
         need(type(url) is str and 1<=len(url)<=500 and url.isprintable() and ' ' not in url and not url.startswith('-') and '::' not in url,'ANCHOR_URL')
@@ -80,12 +83,12 @@ class GitAnchor:
     def local(self,repo,*args):
         code,out=self.git(repo,*args);need(code==0,'GIT_LOCAL_STEP');return out
 
-    def fetch(self,repo):
+    def fetch(self,repo,depth=('--depth=1',)):
         """(commit, head) at the server, or (None, None). An unreachable server is Unknown, never "no branch"."""
         code,out=self.git(repo,'ls-remote','--exit-code','--refs',self.url,self.ref)
         if code==2:return None,None
         if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
-        code,_=self.git(repo,'fetch','--quiet','--no-tags','--depth=1',self.url,self.ref)
+        code,_=self.git(repo,'fetch','--quiet','--no-tags',*depth,self.url,self.ref)
         if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
         commit=self.local(repo,'rev-parse','--verify','FETCH_HEAD^{commit}').strip();m=self.FORMAT.fullmatch(self.local(repo,'cat-file','commit',commit).partition('\n\n')[2])
         need(m is not None,'ANCHOR_CONTENT');return commit,m.group(1)
@@ -103,17 +106,27 @@ class GitAnchor:
             if head!=old:return False
             tree=self.local(d,'hash-object','-t','tree','-w','/dev/null').strip()
             commit=self.local(d,'commit-tree',tree,*(('-p',before) if before else ()),'-m',f'cg-a17g3-anchor-v1 {new} {secrets.token_hex(16)}').strip()
-            return self.verdict(*self.push(d,commit,before),commit,old)
+            return self.verdict(*self.push(d,commit,before),commit) or self.arrived(d,commit,before)
 
     def push(self,repo,commit,before):return self.git(repo,'push','--porcelain',f'--force-with-lease={self.ref}:{before or ""}',self.url,f'{commit}:{self.ref}')
 
-    def verdict(self,code,out,commit,old):
-        """What the status line of the ref proves. Anything that is not understood is no answer."""
+    def verdict(self,code,out,commit):
+        """What the status line of the ref says. True: moved. False: refused, by this client or by the server, which is
+        not yet a proof (see arrived). Anything that is not understood is no answer."""
         rows=[x.split('\t') for x in out.splitlines() if '\t' in x];rows=[x for x in rows if len(x)==3 and x[1]==f'{commit}:{self.ref}']
         if len(rows)!=1:raise Unknown('ANCHOR_NO_ANSWER')
         flag,_,text=rows[0]
         if code==0 and flag in (' ','*'):return True
-        if flag=='!' and text.startswith('[rejected]'):return False
-        if flag=='!' and text.startswith('[remote rejected]'):             # another client was faster, or the server forbids it
-            need(self.read()!=old,'ANCHOR_REFUSED_BY_SERVER');return False
+        if flag=='!' and text.startswith(('[rejected]','[remote rejected]')):return False
         raise Unknown('ANCHOR_NO_ANSWER')
+
+    def arrived(self,repo,commit,before):
+        """After a refusal: did the branch take this commit all the same? No other call makes the same commit. If it is in
+        the history, this call moved the anchor, also if others have moved on since. If the history went on from before
+        without it, it never was there and never will be, because the push names before. Anything else proves nothing."""
+        try:tip,_=self.fetch(repo,());seen=self.local(repo,'rev-list',tip).split() if tip else []
+        except Invalid as e:raise Unknown('ANCHOR_NO_ANSWER') from e
+        if commit in seen:return True
+        need(tip!=before,'ANCHOR_REFUSED_BY_SERVER')                       # it still stands there: the server forbids it
+        if tip is None or before not in (None,*seen):raise Unknown('ANCHOR_NO_ANSWER')
+        return False

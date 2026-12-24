@@ -1,4 +1,4 @@
-import http.server,multiprocessing,os,queue,subprocess,tempfile,threading,time,unittest
+import contextlib,http.server,multiprocessing,os,queue,subprocess,tempfile,threading,time,unittest
 from pathlib import Path
 from unittest import mock
 import a17g3_anchor as A
@@ -62,7 +62,7 @@ class Git(Contract,unittest.TestCase):
     """The branch moves between reading and pushing. Also when it stands at an ancestor, a plain push would succeed."""
     self.repo=server(self.d,'open.git',strict=False);self.args=(self.url(self.repo),'anchor/main');a=self.make();a.advance(None,H[0]);first=self.tip();a.advance(H[0],H[1]);push=a.push
     def late(*x):git('-C',self.repo,'update-ref','refs/heads/anchor/main',first);return push(*x)
-    with mock.patch.object(a,'push',late):self.assertIs(a.advance(H[1],H[2]),False)
+    with mock.patch.object(a,'push',late):self.assertRaises(Unknown,a.advance,H[1],H[2])   # refused; but this server forgets, so what it has now proves nothing
     self.assertEqual(a.read(),H[0])
  def test_only_the_lease_refuses(self):
     """Races on a server that accepts everything. By default git also refuses because the
@@ -72,7 +72,7 @@ class Git(Contract,unittest.TestCase):
     with mock.patch.object(a,'push',late):self.assertIs(a.advance(None,H[0]),False)
     self.assertEqual(a.read(),H[1])
     def deleted(*x):git('-C',self.repo,'update-ref','-d','refs/heads/anchor/main');return push(*x)
-    with mock.patch.object(a,'push',deleted):self.assertIs(a.advance(H[1],H[2]),False)
+    with mock.patch.object(a,'push',deleted):self.assertRaises(Unknown,a.advance,H[1],H[2])
     self.assertIsNone(a.read())
  def test_failed_local_step(self):
     a=self.make();run=a.git
@@ -114,14 +114,52 @@ class Git(Contract,unittest.TestCase):
     a=self.make();a.advance(None,H[0]);hook=self.repo/'hooks'/'pre-receive';hook.parent.mkdir(exist_ok=True);hook.write_text('#!/bin/sh\nexit 1\n');hook.chmod(0o755)
     with self.assertRaisesRegex(Invalid,'ANCHOR_REFUSED_BY_SERVER') as e:a.advance(H[0],H[1])
     self.assertNotIsInstance(e.exception,Unknown);self.assertEqual(a.read(),H[0])
+ def test_server_refuses_the_first_head(self):
+    a=self.make();hook=self.repo/'hooks'/'pre-receive';hook.parent.mkdir(exist_ok=True);hook.write_text('#!/bin/sh\nexit 1\n');hook.chmod(0o755)
+    with self.assertRaisesRegex(Invalid,'ANCHOR_REFUSED_BY_SERVER'):a.advance(None,H[0])
+    self.assertIsNone(a.read())
+ REFUSALS=('[rejected] (stale info)','[remote rejected] (incorrect old value provided)')
+ def refusal(self,a,text,then=lambda:None,push=True):
+    """The push is carried out (or not), then something happens, and the client hears of a refusal only."""
+    real=a.push
+    def f(repo,commit,before):
+        if push:real(repo,commit,before)
+        then();return 1,f'To x\n!\t{commit}:{a.ref}\t{text}\nDone\n'
+    return mock.patch.object(a,'push',f)
+ def test_refusal_after_the_own_success(self):
+    """git may send a push twice. The second one is refused because the first one arrived."""
+    for text in self.REFUSALS:
+        self.fresh();a=self.make();b=self.make()
+        for old,new in ((None,H[0]),(H[0],H[1])):
+            with self.refusal(a,text):self.assertIs(a.advance(old,new),True)
+            self.assertEqual(a.read(),new)
+        with self.refusal(a,text,lambda:(b.advance(H[2],H[3]),b.advance(H[3],H[4]))):self.assertIs(a.advance(H[1],H[2]),True)
+        self.assertEqual(a.read(),H[4])
+ def test_refusal_and_somebody_else_has_moved_on(self):
+    for text in self.REFUSALS:
+        self.fresh();a=self.make();b=self.make()
+        with self.refusal(a,text,lambda:b.advance(None,H[1]),push=False):self.assertIs(a.advance(None,H[0]),False)
+        with self.refusal(a,text,lambda:(b.advance(H[1],H[2]),b.advance(H[2],H[3])),push=False):self.assertIs(a.advance(H[1],H[4]),False)
+        self.assertEqual(a.read(),H[3])
+ def test_refusal_that_cannot_be_checked(self):
+    """The history is out of reach, gone, or not ours: no answer, whatever the push had done."""
+    for text in self.REFUSALS:
+        for push in (True,False):
+            for harm in ('away','deleted','reset','foreign'):
+                with self.subTest(text=text,push=push,harm=harm):
+                    self.fresh();self.repo=server(self.d,f'{self.n}-open.git',strict=False);self.args=(self.url(self.repo),'anchor/main');a=self.make();a.advance(None,H[0]);first=self.tip();a.advance(H[0],H[1]);away=self.d/f'{self.n}-away'
+                    def then():
+                        if harm=='away':self.repo.rename(away)
+                        elif harm=='deleted':git('-C',self.repo,'update-ref','-d',a.ref)
+                        elif harm=='reset':git('-C',self.repo,'update-ref',a.ref,first)
+                        else:git('-C',self.repo,'update-ref',a.ref,git('-C',self.repo,'-c','user.name=x','-c','user.email=x@invalid','commit-tree',self.tip()+'^{tree}','-m','x').strip())
+                    with self.refusal(a,text,then,push):self.assertRaises(Unknown,a.advance,H[1],H[2])
  def test_time_limit(self):
     a=self.make(seconds=2);a.advance(None,H[0]);hook=self.repo/'hooks'/'pre-receive';hook.parent.mkdir(exist_ok=True);hook.write_text('#!/bin/sh\nsleep 30\n');hook.chmod(0o755);t=time.monotonic();self.assertRaises(Unknown,a.advance,H[0],H[1]);self.assertLess(time.monotonic()-t,20)
  def test_verdict_table(self):
     a=self.make();a.advance(None,H[0]);c='c'*40;row=lambda flag,text,ref=a.ref:f'To x\n{flag}\t{c}:{ref}\t{text}\nDone\n'
-    for code,out,want in ((0,row(' ','a..b'),True),(0,row('*','[new branch]'),True),(1,row('!','[rejected] (stale info)'),False)):self.assertIs(a.verdict(code,out,c,H[0]),want)
-    for code,out in ((1,row(' ','a..b')),(0,row('=','[up to date]')),(0,row('+','a...b (forced update)')),(1,row('!','[remote failure]')),(0,row(' ','a..b',a.ref+'x')),(0,row(' ','a..b')*2),(0,'')):self.assertRaises(Unknown,a.verdict,code,out,c,H[0])
-    self.assertIs(a.verdict(1,row('!','[remote rejected] (x)'),c,H[1]),False)
-    with self.assertRaisesRegex(Invalid,'ANCHOR_REFUSED_BY_SERVER'):a.verdict(1,row('!','[remote rejected] (x)'),c,H[0])
+    for code,out,want in ((0,row(' ','a..b'),True),(0,row('*','[new branch]'),True),(1,row('!','[rejected] (stale info)'),False),(1,row('!','[remote rejected] (x)'),False)):self.assertIs(a.verdict(code,out,c),want)
+    for code,out in ((1,row(' ','a..b')),(0,row('=','[up to date]')),(0,row('+','a...b (forced update)')),(1,row('!','[remote failure]')),(0,row(' ','a..b',a.ref+'x')),(0,row(' ','a..b')*2),(0,'')):self.assertRaises(Unknown,a.verdict,code,out,c)
  def test_foreign_branch(self):
     work=self.d/'work';git('init','--quiet',work);git('-C',work,'-c','user.name=x','-c','user.email=x@invalid','commit','--quiet','--allow-empty','-m','cg-a17g3-anchor-v1 '+H[0]);git('-C',work,'push','--quiet',self.args[0],'HEAD:refs/heads/anchor/main')
     with self.assertRaisesRegex(Invalid,'ANCHOR_CONTENT'):self.make().read()
@@ -131,10 +169,16 @@ class Git(Contract,unittest.TestCase):
     a=self.make();a.advance(None,H[0]);first=self.tip();a.advance(H[0],H[1])
     for spec in (f'+{first}:{a.ref}',f':{a.ref}'):self.assertNotEqual(subprocess.run(['git','-C',str(self.repo),'push',self.args[0],spec],capture_output=True).returncode,0)
     self.assertEqual(a.read(),H[1])
+ # What `git rev-parse --local-env-vars` (2.39, 2.54) calls local to a repository, without the four that carry settings
+ # (GIT_CONFIG, GIT_CONFIG_PARAMETERS, GIT_CONFIG_COUNT, GIT_NO_REPLACE_OBJECTS), and GIT_NAMESPACE. Written out here: a
+ # list taken from the class would lose a name together with it.
+ AROUND='GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_DIR GIT_GRAFT_FILE GIT_IMPLICIT_WORK_TREE GIT_INDEX_FILE GIT_NAMESPACE GIT_OBJECT_DIRECTORY GIT_PREFIX GIT_REPLACE_REF_BASE GIT_SHALLOW_FILE GIT_WORK_TREE'.split()
  def test_surrounding_repository_is_ignored(self):
-    other=server(self.d,'other.git')
-    with mock.patch.dict(os.environ,{k:str(other) for k in GitAnchor.LOCATION}):a=self.make();self.assertTrue(a.advance(None,H[0]));self.assertEqual(a.read(),H[0])
-    self.assertEqual(git('-C',other,'count-objects').split()[0],'0')
+    other=server(self.d,'other.git');popen=subprocess.Popen;seen=[]
+    def spy(a,**kw):seen.append(set(kw['env']));return popen(a,**kw)
+    with mock.patch.dict(os.environ,{k:str(other) for k in self.AROUND},GIT_SSH_COMMAND='kept'),mock.patch.object(A.subprocess,'Popen',spy):a=self.make();self.assertTrue(a.advance(None,H[0]));self.assertEqual(a.read(),H[0])
+    self.assertEqual(git('-C',other,'count-objects').split()[0],'0');self.assertGreater(len(seen),5)
+    for names in seen:self.assertEqual(names&set(self.AROUND),set());self.assertIn('GIT_SSH_COMMAND',names)
  def test_arguments(self):
     for url in ('','-x','--upload-pack=x','ext::sh -c x','a b','https://u:p@example.org/x','https://token@example.org/x','x\ny',None):self.assertRaises(Invalid,GitAnchor,url,'b')
     for branch in ('','-x','a..b','a b','a/','/a','a:b','+a','a.lock','a\n',None):self.assertRaises(Invalid,GitAnchor,'file:///x',branch)
@@ -147,41 +191,74 @@ class Threads:
  Barrier=threading.Barrier;Queue=queue.Queue;Process=threading.Thread
 
 class Backend(http.server.BaseHTTPRequestHandler):
- """git's own http-backend behind a small server. drop: the push is carried out, its answer is cut off."""
- protocol_version='HTTP/1.0'
+ """git's own http-backend behind a small server. The connection stays open between requests, as with real servers: only
+ then does the client send a request again by itself when the answer is missing. plan: for each push to come (cut, act).
+ cut 'before': closed without an answer, nothing done. 'after': carried out, act() called, closed without an answer.
+ '': act() called, then carried out and answered."""
+ protocol_version='HTTP/1.1'
  def log_message(self,*a):pass
  def do_GET(self):self.do_POST()
  def do_POST(self):
     path,_,query=self.path.partition('?');body=self.rfile.read(int(self.headers.get('Content-Length') or 0));push=path.endswith('/git-receive-pack')
-    if push and self.server.fail=='before':return
+    cut,act=self.server.plan.pop(0) if push and self.server.plan else ('',None)
+    if act and not cut:act()
+    if cut=='before':self.close_connection=True;return
     env=dict(os.environ,GIT_PROJECT_ROOT=str(self.server.root),GIT_HTTP_EXPORT_ALL='1',PATH_INFO=path,QUERY_STRING=query,REQUEST_METHOD=self.command,CONTENT_TYPE=self.headers.get('Content-Type',''),CONTENT_LENGTH=str(len(body)),REMOTE_USER='x',GIT_PROTOCOL=self.headers.get('Git-Protocol',''))
     if self.headers.get('Content-Encoding'):env['HTTP_CONTENT_ENCODING']=self.headers['Content-Encoding']
     out=subprocess.run(['git','http-backend'],input=body,env=env,capture_output=True).stdout;head,_,rest=out.partition(b'\r\n\r\n');rows=dict(x.split(': ',1) for x in head.decode().split('\r\n'))
-    if push and self.server.fail=='after':return
-    self.send_response(int(rows.pop('Status','200').split()[0]))
+    if cut:
+        if act:act()
+        self.close_connection=True;return
+    self.send_response(int(rows.pop('Status','200').split()[0]));self.send_header('Content-Length',str(len(rest)))
     for k,v in rows.items():self.send_header(k,v)
     self.end_headers();self.wfile.write(rest)
+
+@contextlib.contextmanager
+def web(d):
+    """A server for the repositories in d. Plain http is allowed for the anchors in here, and nowhere else."""
+    s=http.server.ThreadingHTTPServer(('127.0.0.1',0),Backend);s.plan=[];s.root=d;s.handle_error=lambda *a:None;popen=subprocess.Popen
+    def allow(a,**kw):
+        if kw.get('env',{}).get('GIT_ALLOW_PROTOCOL'):kw['env'].update(GIT_ALLOW_PROTOCOL='http',NO_PROXY='127.0.0.1',no_proxy='127.0.0.1')
+        return popen(a,**kw)
+    threading.Thread(target=s.serve_forever,daemon=True).start()
+    try:
+        with mock.patch.object(A.subprocess,'Popen',allow):yield s
+    finally:s.shutdown();s.server_close()
+def address(s,repo):git('-C',repo,'config','http.receivepack','true');return f'http://127.0.0.1:{s.server_port}/{repo.name}'
 
 class OverHttp(Git):
  """The same over the network protocol that a hosted repository uses. Plain http is allowed here only."""
  rounds=2;parallel=Threads
  def setUp(self):
-    self.web=http.server.ThreadingHTTPServer(('127.0.0.1',0),Backend);self.web.fail=None;threading.Thread(target=self.web.serve_forever,daemon=True).start();self.addCleanup(self.web.server_close);self.addCleanup(self.web.shutdown)
-    popen=subprocess.Popen
-    def allow(a,**kw):
-        if kw.get('env',{}).get('GIT_ALLOW_PROTOCOL'):kw['env'].update(GIT_ALLOW_PROTOCOL='http',NO_PROXY='127.0.0.1',no_proxy='127.0.0.1')
-        return popen(a,**kw)
-    self.popen=popen;self.enterContext(mock.patch.object(A.subprocess,'Popen',allow));super().setUp();self.web.root=self.d
- def url(self,repo):git('-C',repo,'config','http.receivepack','true');return f'http://127.0.0.1:{self.web.server_port}/{repo.name}'
+    self.popen=subprocess.Popen;self.web=self.enterContext(web(None));super().setUp();self.web.root=self.d
+ def url(self,repo):return address(self.web,repo)
  def test_plain_http_is_refused(self):
     """The server is there and answers; without the exception made for these tests the address is not used."""
     a=self.make();a.advance(None,H[0])
     with mock.patch.object(A.subprocess,'Popen',self.popen),mock.patch.dict(os.environ,NO_PROXY='127.0.0.1',no_proxy='127.0.0.1'):self.assertRaises(Unknown,a.read)
     self.assertEqual(a.read(),H[0])
  def test_connection_cut(self):
-    a=self.make();a.advance(None,H[0])
-    for fail,after in (('before',H[0]),('after',H[1])):
-        self.web.fail=fail;self.assertRaises(Unknown,a.advance,H[0],H[1]);self.web.fail=None;self.assertEqual(a.read(),after)
+    """However often the client tries, no answer comes. Also with a server that closes after every request."""
+    for version in ('HTTP/1.1','HTTP/1.0'):
+        self.fresh();a=self.make();a.advance(None,H[0])
+        for cut,after in (('before',H[0]),('after',H[1])):
+            with mock.patch.object(Backend,'protocol_version',version):
+                self.web.plan=[(cut,None)]*20;self.assertRaises(Unknown,a.advance,H[0],H[1]);self.assertLess(len(self.web.plan),20)
+            self.web.plan=[];self.assertEqual(a.read(),after)
+ def once(self,a,old,new,cut,act=None):
+    """One disturbed push. Returns what advance says, and the texts of the refusals that git reported."""
+    push=a.push;told=[]
+    def f(*x):r=push(*x);told.append(r[1]);return r
+    self.web.plan=[(cut,act)]
+    with mock.patch.object(a,'push',f):r=a.advance(old,new)
+    self.assertEqual((self.web.plan,len(told)),([],1));return r,'[remote rejected]' in told[0]
+ def test_one_answer_is_lost(self):
+    """The client sends the push again by itself and is refused, because the first one arrived. It has won all the same."""
+    a=self.make();b=self.make();self.assertEqual(self.once(a,None,H[0],'after'),(True,True));self.assertEqual(a.read(),H[0]);self.assertEqual(self.once(a,H[0],H[1],'after'),(True,True));self.assertEqual(a.read(),H[1])
+    self.assertEqual(self.once(a,H[1],H[2],'before'),(True,False));self.assertEqual(self.once(a,H[2],H[3],'after',lambda:b.advance(H[3],H[4])),(True,True));self.assertEqual(a.read(),H[4])
+ def test_another_client_is_faster(self):
+    """The other push arrives after this client has looked at the branch, so that the server refuses, not the client."""
+    a=self.make();b=self.make();self.assertEqual(self.once(a,None,H[0],'',lambda:b.advance(None,H[1])),(False,True));self.assertEqual(self.once(a,H[1],H[2],'',lambda:b.advance(H[1],H[3])),(False,True));self.assertEqual(a.read(),H[3])
  # These do not touch the network, or need an address without a server.
  test_surrounding_repository_is_ignored=test_arguments=test_verdict_table=None
 
