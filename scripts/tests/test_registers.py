@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import csv
 import itertools
+import json
 import random
 import re
 import sys
@@ -22,6 +23,7 @@ CONTROLS = REPO / "docs" / "registers" / "CG_CONTROLS_C13_C28.tsv"
 sys.path.append(str(ENGINE))  # at the end: nothing in engine/ may stand in for another module here
 
 import a14_checker as K  # noqa: E402
+import a17e_transfer as E  # noqa: E402
 import poly_cert as P  # noqa: E402
 
 NOTE = {"CORRECTION", "PRECISION"}  # remarks on an entry, not entries
@@ -191,6 +193,29 @@ class Formulas(unittest.TestCase):
                 else:
                     wrong += len(ib & oa) > d
         self.assertGreater(wrong, 0)
+
+    def test_f40_no_better_bound_exists(self):
+        """Both pairs of bounds are reached by sets that fit the same certificates."""
+        free: dict[tuple, list[int]] = {}
+        nested: dict[tuple, list[int]] = {}
+        for a, b in itertools.product(subsets(3), repeat=2):
+            for k in itertools.product(knowledge(a), knowledge(b)):
+                free.setdefault(k, []).append(len(b) - len(a))
+                if a <= b:
+                    nested.setdefault(k, []).append(len(b) - len(a))
+        for ((ia, oa), (ib, ob)), d in free.items():
+            self.assertEqual((min(d), max(d)), (len(ib) + len(oa) - 3, 3 - len(ob) - len(ia)))
+        for ((ia, oa), (ib, ob)), d in nested.items():
+            self.assertEqual((min(d), max(d)), (len(ib & oa), len(TILES - (ob | ia))))
+
+    def test_m41(self):
+        """The delivered sweep of nine cases records that deriving narrowed nothing, and both programs agree on it."""
+        example = json.loads((ENGINE / "A17c_example.json").read_text(encoding="utf-8"))
+        for table in (example["comparison"], E.evaluate(example["records"])):
+            self.assertEqual([r["gain"] for r in table["rows"]], ["0"] * 9)
+            for r in table["rows"]:
+                (low, high), (new_low, new_high) = (map(F, r[k]) for k in ("raw", "derived"))
+                self.assertEqual(F(r["gain"]), (high - low) - (new_high - new_low))
 
     def test_f49(self):
         for low, mid, high in itertools.product(subsets(3), repeat=3):
