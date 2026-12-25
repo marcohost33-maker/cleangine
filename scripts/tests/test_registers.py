@@ -18,6 +18,7 @@ REPO = Path(__file__).resolve().parents[2]
 ENGINE = REPO / "engine"
 REST = REPO / "docs" / "registers" / "CG_FORMULAS_METHODS_REST.tsv"
 TOPICS = REPO / "docs" / "registers" / "CG_CONTROL_TOPICS.tsv"
+CONTROLS = REPO / "docs" / "registers" / "CG_CONTROLS_C13_C28.tsv"
 sys.path.append(str(ENGINE))  # at the end: nothing in engine/ may stand in for another module here
 
 import a14_checker as K  # noqa: E402
@@ -99,8 +100,11 @@ class Registers(unittest.TestCase):
         self.assertEqual(len(table), 11)
         ids = [c for r in table for c in r[2].split()]
         self.assertEqual(sorted(ids), [f"C{i:02}" for i in range(1, 29)])
-        delivered = {r[0] for r in rows(ENGINE / "CG_COMPLIANCE.tsv")[1:]}
-        self.assertEqual(delivered, {f"CG-C{i:02}" for i in range(1, 13)})
+        # Every number has its text: twelve were delivered with the engine, the rest comes from the later reports.
+        first, rest = rows(ENGINE / "CG_COMPLIANCE.tsv"), rows(CONTROLS)
+        self.assertEqual(first[0], rest[0])
+        self.assertEqual([r[0] for r in first[1:] + rest[1:]], [f"CG-C{i:02}" for i in range(1, 29)])
+        self.assertTrue(all(len(r) == 6 and all(x.strip() for x in r) for r in rest))
 
 
 TILES = frozenset(range(3))
