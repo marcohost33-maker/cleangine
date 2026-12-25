@@ -73,6 +73,20 @@ jobs:
       - name: Run what needs them
         run: python -B scripts/run_references.py
 
+  consoles:
+    # The delivered smoke tests of the four Tk consoles, on a virtual screen. They need Tk and Pillow from the distribution.
+    name: Tk consoles on a virtual screen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Tk, Pillow and Xvfb
+        run: sudo apt-get update -q && sudo apt-get install -q -y xvfb python3-tk python3-pil python3-pil.imagetk
+      - name: Run the smoke tests
+        run: /usr/bin/python3 -B scripts/run_ui_smoke.py
+
   tests:
     name: tests (python ${{ matrix.python }}${{ matrix.optimize && ', -O' || '' }})
     runs-on: ubuntu-latest
