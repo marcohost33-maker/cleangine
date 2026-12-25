@@ -128,12 +128,10 @@ cell that stays open there is an exact proof that no constant vector certifies i
 is no gain, and CPU time rises by about 6 %. `a17g2h_run.py` searches, or upgrades an existing certificate.
 The new search is not connected to jobs or workspaces; the stage closes no gate above.
 
-**Stage A17g3b** (additive, opt-in, [`engine/A17g3b_README.md`](engine/A17g3b_README.md)) puts a project ledger above the
-workspaces ([`docs/ADR-006`](docs/ADR-006_single-use-activation.md), accepted): a decision becomes a workspace at
-most once, all activations together stay within limits fixed at creation, and each case begins at most once, also after a
-crash, a lost answer or a restored copy. The current state is anchored in a git branch on another machine, or in a local
-file that says that it does not protect against restored copies. This binds clients of the ledger only; `initialize` of
-A17g still allows forks. The gates above keep their state.
+**Stage A17g3b** ([candidate](engine/A17g3b_README.md), HOLD) tracks project limits and case starts.
+The Git reader validates the state chain before recovery. A single start after recovery remains a test
+objective. Use only for local evaluation with cooperating clients. A local anchor restored with the ledger
+provides no rollback protection. A17g initialization still permits forks.
 
 **Do not use A17g3**, its first version, which was merged before its corrections: there a case can begin twice after an ordinary push of an old
 head and a restored copy, and a late result can replace the work of another client. `engine/test_a17g3b_erratum.py` shows both. The files stay as they
@@ -283,7 +281,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2g | exact cell reference and closed-form area for overlapping disks, pre-registered engine study, decision whether any vector certifies a cell (analysis only) |
 | A17g2h | better vectors for the partition search with exact exclusions, upgrade of existing certificates, bounded runner, registered comparison with the delivered search |
 | A17g3 | project ledger, first version; superseded by A17g3b, do not use |
-| A17g3b | project ledger: single-use activation, fixed project limits, one start per case, anchor in a remote git branch; erratum for A17g3 |
+| A17g3b | project ledger: single-use activation, fixed project limits, Git state continuity under review (HOLD); erratum for A17g3 |
 
 ## Limits worth knowing
 

@@ -60,8 +60,65 @@ def read(path,root,k):
 def prepared(root,h):return root/'states'/f'{h}.json'
 def lock(root):need(root.is_dir(),'NO_PROJECT');return D.A9.lock(root/'project.json')
 
+def check_step(old,new):
+    """One step between individually validated entry lists. No mutable fields except status."""
+    if len(new)==len(old)+1:
+        added=new[-1]
+        need(new[:-1]==old and (added['kind']=='case' or
+             (added['kind']=='activation' and added['status']==INTENT)),'PROJECT_APPEND')
+        return
+    need(len(new)==len(old),'PROJECT_ENTRY_COUNT')
+    changed=False
+    for a,b in zip(old,new):
+        if a==b:
+            continue
+        need(not changed and a['kind']=='activation' and b['kind']=='activation'
+             and a['status']==INTENT and b['status'] in (ACTIVE,FORFEITED)
+             and b==dict(a,status=b['status']),'PROJECT_SETTLEMENT')
+        changed=True
+    need(changed,'PROJECT_NO_CHANGE')
+
+def checked_history(root,k,anchor,heads):
+    """Check the full Git snapshot before using even a matching published tip."""
+    need(heads,'NOTHING_ANCHORED')
+    previous=None
+    identity=anchor.identity()
+    for seq,head in enumerate(heads):
+        path=prepared(root,head)
+        need(os.path.lexists(path),'PROJECT_STALE')
+        state,actual=read(path,root,k)
+        need(actual==head,'PREPARED_NAME')
+        need(state['anchor']==identity,'ANOTHER_ANCHOR')
+        need(state['previous']==previous,'ANCHOR_PREDECESSOR')
+        need(state['seq']==seq,'ANCHOR_SEQUENCE')
+        if seq==0:
+            project,limits=state['project'],state['limits']
+        else:
+            need(state['project']==project,'ANOTHER_PROJECT')
+            need(state['limits']==limits,'PROJECT_LIMITS_CHANGED')
+        if seq:check_step(entries,state['entries'])
+        entries=state['entries']
+        previous=head
+    return state,head
+
+def git_current(root,k,anchor):
+    heads=anchor.history()
+    state,tip=checked_history(root,k,anchor,heads)
+    path=root/'project.json'
+    if os.path.lexists(path):
+        cached,h=read(path,root,k)
+        need(cached['anchor']==anchor.identity(),'ANOTHER_ANCHOR')
+        need(cached['project']==state['project'],'ANOTHER_PROJECT')
+        need(h in heads,'ANCHOR_WENT_BACK')
+        if h==tip:
+            return state,tip
+    D.A9.atomic(path,canonical(dict(state=state,head=tip)))
+    return state,tip
+
 def current(root,k,anchor):
     """The anchored state. Publishes a state that was anchored but not published; refuses everything else that differs."""
+    if isinstance(anchor,Anchor.GitAnchor):
+        return git_current(root,k,anchor)
     s=h=None;at=anchor.read()
     if os.path.lexists(root/'project.json'):
         s,h=read(root/'project.json',root,k);need(s['anchor']==anchor.identity(),'ANOTHER_ANCHOR')

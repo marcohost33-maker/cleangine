@@ -26,7 +26,8 @@ copy of a workspace ran its cases again. A project ledger now sits above the wor
 
 - a decision becomes a workspace **at most once**, whatever the destination;
 - all activations together stay within **limits fixed at creation**; charges are never returned;
-- each case **begins at most once**, also after a crash, a lost answer or a restored copy.
+- at most one start per case is the design target. The candidate is on HOLD pending independent verification.
+  Git recovery requires the complete authenticated history, including the state at sequence zero.
 
 The condition: an **anchor** that only moves forward and is not restored together with the ledger, and clients that use
 this module. Whoever holds the workspace key can still call `a17d_workspace` or `a17g_adaptive.initialize`
@@ -100,9 +101,13 @@ a reader comes after the start is recorded, `run-case` waits until it is gone. C
 
 The server must refuse forced updates and the deletion of the branch, for everybody:
 `receive.denyNonFastForwards` and `receive.denyDeletes` on a plain repository, a ruleset without bypass on a hosted
-one. The code cannot check this. **Only the clients of this project may push to the branch.** The right to push is
-enough, without force and without a key, to put an old head on top again. The client reads the whole history each time and refuses
-a head that occurs twice, so no restored copy counts again; but the project ends there. The branch holds HMAC values only, no
+one. The code cannot check this. **Only project clients may write.** Unique heads alone cannot establish continuity.
+Before using a Git snapshot the reader checks every prepared state in order, including the tip when it agrees
+with the cache. Missing history, a wrong predecessor or sequence, or a change in project, anchor or limits
+stops recovery. Each adjacent pair must either append one intent or case without changing its prefix,
+or resolve exactly one intent as active or forfeited without changing any other field of the entries.
+The complete history is still required. Preserve all confirmed state files. Do not reconstruct missing history from the cache.
+The branch holds HMAC values only, no
 plan and no name. Credentials come from git's own configuration; a URL with a user name and password, a query or a fragment is
 refused. A token inside the path is not recognized: do not put one there. git's error text is not shown; `git ls-remote URL` shows it.
 
@@ -135,8 +140,9 @@ refused. A token inside the path is not recognized: do not put one there. git's 
   must take the format over when it clones an empty repository (tried with 2.43 and later). The format of a project never changes.
 - The destination needs hard links; that is tried before the decision is spent. Two destinations that differ only in case are not
   recognized as one folder where the file system does not distinguish them.
-- The head of an attempt that lost was never on the branch. If somebody pushes it there, that is no repetition. Only the client of
-  that attempt knew it, and it published no ledger under it.
+- Prepared files alone prove no acceptance. Uncertain attempts must be retained until their outcome is known.
+  A history check reads all retained snapshots and can cost quadratic work in the number of entries.
+  The code profile changes with this revision. Older projects require separate migration review.
 - Every state of the workspace that `run-case` and `forfeit-case` write goes into the folder that was opened at the start, not to its path. A folder
   that is put in its place at any moment keeps its state, and the call ends with `WORKSPACE_REPLACED`. What is left:
   - Somebody replaces `workspace.json` *and* the lock file inside the same folder, and a client that takes the new lock writes in the short

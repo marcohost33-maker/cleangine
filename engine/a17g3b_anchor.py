@@ -125,9 +125,14 @@ class GitAnchor:
         if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
         form=self.local(clone,'rev-parse','--show-object-format').strip();shutil.rmtree(repo);self.make(repo,form)
 
-    def read(self):
+    def history(self):
+        """All heads, oldest first, from a single consistent fetch."""
         with self.scratch() as d:
-            rows=self.fetch(d);return rows[0][1] if rows else None
+            return tuple(head for _,head in reversed(self.fetch(d)))
+
+    def read(self):
+        heads=self.history()
+        return heads[-1] if heads else None
 
     def advance(self,old,new):
         D.S.B.pin(new)

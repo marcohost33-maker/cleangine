@@ -166,6 +166,25 @@ class Rules(unittest.TestCase):
     w.run(TWO);Net.plain_push(d,repo,'anchor',Net.says_head(old));self.refused('ANCHOR_REPEATS_A_HEAD',w.status)
     for x,y in copies:shutil.rmtree(x);y.rename(x)
     self.refused('ANCHOR_REPEATS_A_HEAD',w.run,TWO);self.assertEqual(len(w.starts),1)
+ def test_a_lost_attempt_pushed_by_hand_starts_no_case_again(self):
+    """The server refuses an attempt, its prepared state stays. Later somebody puts that head on top with an ordinary push. It occurs once
+    in the branch, so only its predecessor tells that it never followed the tip."""
+    for lost in ('activation','case'):
+        for left in ('copy','no project.json'):
+            with self.subTest(lost=lost,left=left):
+                d=Path(tempfile.mkdtemp(dir=BASE));repo=Net.server(d);w=self.world(anchor=GitAnchor('file://'+str(repo),'anchor'));w.activate(TWO);states=w.root/'states';before=set(states.iterdir())
+                hook=repo/'hooks'/'pre-receive';hook.parent.mkdir(exist_ok=True);hook.write_text('#!/bin/sh\nexit 1\n');hook.chmod(0o755)
+                self.refused('ANCHOR_REFUSED_BY_SERVER',*((w.activate,ONE) if lost=='activation' else (w.run,TWO)));hook.unlink();head,=set(states.iterdir())-before
+                copies=[(x,w.dir/('copy-'+x.name)) for x in (w.root,w.dest(TWO))]
+                for x,y in copies:shutil.copytree(x,y)
+                w.run(TWO);self.assertEqual(len(w.starts),1);Net.plain_push(d,repo,'anchor',Net.says_head(head.stem))
+                if left=='copy':
+                    shutil.copytree(states,w.dir/'copy-project'/'states',dirs_exist_ok=True)
+                    for x,y in copies:shutil.rmtree(x);y.rename(x)
+                else:(w.root/'project.json').unlink()
+                published=(w.root/'project.json').read_bytes() if left=='copy' else None
+                for call in ((w.status,),(w.run,TWO),(w.activate,ONE)):self.refused('ANCHOR_PREDECESSOR',*call)
+                self.assertEqual((len(w.starts),(w.root/'project.json').read_bytes() if left=='copy' else None),(1,published));self.assertEqual((w.root/'project.json').exists(),left=='copy')
  def test_destination_inside_another_record(self):
     """A folder in a workspace can take the place of its next case, and is restored together with it."""
     w=self.world();w.activate(TWO);v=self.world();h=v.status()['head']
@@ -673,6 +692,85 @@ def job(i,world,gate,out):
             try:world.finish([TWO,ONE]);break
             except (Invalid,OSError):pass
         out.put(world.starts)
+
+class HistoryContract(unittest.TestCase):
+    def setUp(self):
+        self.w=w=World()
+        w.anchor=GitAnchor(Net.server(w.dir).as_uri(),'anchor')
+        w.create()
+        self.initial=(w.root/'project.json').read_bytes()
+        w.activate(ONE)
+        self.heads=w.anchor.history()
+        self.assertEqual(len(self.heads),3)
+
+    def test_clean_recovery_over_two_steps(self):
+        w=self.w
+        (w.root/'project.json').write_bytes(self.initial)
+        self.assertEqual(w.status()['head'],self.heads[-1])
+        (w.root/'project.json').unlink()
+        self.assertEqual(w.status()['head'],self.heads[-1])
+
+    def test_continuity_before_publication(self):
+        w=self.w
+        path=w.root/'project.json'
+        published=path.read_bytes()
+        for cache in (published,self.initial,None):
+            if cache is None:path.unlink()
+            else:path.write_bytes(cache)
+            with mock.patch.object(w.anchor,'history',return_value=self.heads[::2]):
+                with self.assertRaisesRegex(Invalid,'ANCHOR_PREDECESSOR'):w.status()
+            self.assertEqual(path.read_bytes() if path.exists() else None,cache)
+
+    def test_missing_intermediate_stops(self):
+        w=self.w
+        P.prepared(w.root,self.heads[1]).unlink()
+        with self.assertRaisesRegex(Invalid,'PROJECT_STALE'):w.status()
+
+    def test_sequence_and_immutable_profile(self):
+        w=self.w
+        for field,value,reason in [('seq',9,'ANCHOR_SEQUENCE'),('limits',times(3),'PROJECT_LIMITS_CHANGED'),
+                                   ('project','other','ANOTHER_PROJECT'),('previous',None,'ANCHOR_PREDECESSOR')]:
+            def decoded(path,root,key,read=P.read):
+                state,h=read(path,root,key)
+                if h==self.heads[1]:state[field]=value
+                return state,h
+            with self.subTest(field=field),mock.patch.object(P,'read',decoded):
+                with self.assertRaisesRegex(Invalid,reason):w.status()
+
+class Transitions(unittest.TestCase):
+    def setUp(self):
+        self.a=dict(kind='activation',decision='A',status=P.INTENT)
+        self.b=dict(self.a,decision='B')
+        self.ready=dict(self.a,status=P.ACTIVE)
+        self.case=dict(kind='case',decision='A',index=0)
+
+    def test_append(self):
+        P.check_step([], [self.a])
+        P.check_step([self.ready],[self.ready,self.case])
+
+    def test_settle_nonlast_and_forfeit(self):
+        P.check_step([self.a,self.b],[self.ready,self.b])
+        P.check_step([self.a],[dict(self.a,status=P.FORFEITED)])
+
+    def test_exactly_one_operation(self):
+        for before,after in (([self.a],[]),([], [self.a,self.b]),([self.a],[self.a]),
+                             ([self.a,self.b],[self.ready,dict(self.b,status=P.ACTIVE)])):
+            with self.subTest(before=before,after=after),self.assertRaises(Invalid):
+                P.check_step(before,after)
+
+    def test_unchanged_metadata(self):
+        with self.assertRaisesRegex(Invalid,'PROJECT_SETTLEMENT'):
+            P.check_step([self.a],[dict(self.ready,decision='B')])
+
+    def test_terminal_state(self):
+        with self.assertRaisesRegex(Invalid,'PROJECT_SETTLEMENT'):
+            P.check_step([self.ready],[dict(self.a,status=P.FORFEITED)])
+
+    def test_append_keeps_prefix(self):
+        with self.assertRaisesRegex(Invalid,'PROJECT_APPEND'):
+            P.check_step([self.a],[self.b,self.a])
+        with self.assertRaisesRegex(Invalid,'PROJECT_APPEND'):
+            P.check_step([],[self.ready])
 
 class Whole(unittest.TestCase):
  def test_processes(self):
