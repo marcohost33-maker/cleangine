@@ -199,6 +199,8 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with the later A17g3b, still as A17g3, after the fourth look (`263ed8d`), cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 39 modules, 971 tests, 963 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | GitHub CI at `a44d5b5` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 971 tests, 962 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 | GitHub CI at `c389091`, with the held folder and SHA-256 servers (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 1004 tests, 995 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors**; FLINT, JSON schema and the proofs in Lean green in jobs of their own |
+| `run_suite.py` with stage A17g3b (`69f9e7c`), cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 42 modules, 1127 tests, 1119 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| GitHub CI at `69f9e7c` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 42 modules, 1127 tests, 1118 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors**; all other jobs green |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
