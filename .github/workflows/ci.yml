@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2 # HEAD^1 is main before the change, for a pull request to main and on main itself
+          fetch-depth: 0 # the step below compares with main before the change, however many commits a push has
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -33,7 +33,9 @@ jobs:
         run: python -I -B scripts/check_manifest.py
       - name: No stage that main has delivered was edited or removed
         if: github.event_name == 'push' || github.base_ref == 'main'
-        run: python -I -B scripts/check_manifest.py --delivered HEAD^1
+        env: # the merge commit of a pull request has main as its first parent; a push names what it replaced
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
+        run: python -I -B scripts/check_manifest.py --delivered "$BEFORE"
       - name: Test the repository tooling
         run: python -I -B -m unittest discover -s scripts/tests -v
 
