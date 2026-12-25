@@ -1,0 +1,21 @@
+{
+ "schema": "cg-a17g3-release-gates-v1",
+ "release": "HOLD",
+ "scoped": "PASS",
+ "inherits": "A17g_RELEASE_GATES.json and the A17g2 to A17g2h gate files (unchanged; every gate listed there keeps its state unless named below)",
+ "gates": {
+  "additive_stage_manifest": "PASS_SCOPED",
+  "single_use_decision": "PASS_SCOPED_CLIENTS_OF_THIS_LEDGER",
+  "cumulative_project_limits": "PASS_SCOPED_RESERVATIONS_NOT_CONSUMPTION",
+  "case_begins_at_most_once": "PASS_SCOPED_CLIENTS_OF_THIS_LEDGER",
+  "independent_monotonic_anchor": "PASS_SCOPED_GIT_BRANCH_SERVER_SETTINGS_ARE_THE_OPERATORS",
+  "local_anchor_against_restored_copies": "NOT_COVERED_SHOWN_BY_TEST",
+  "hosted_git_service": "NOT_RUN",
+  "holder_of_the_workspace_key": "NOT_COVERED_BY_DESIGN",
+  "physical_power_failure": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "second_host": "CI",
+  "adr_006_owner_decision": "ACCEPTED_2026-12-25",
+  "legal_production_qualification": "OPEN"
+ }
+}

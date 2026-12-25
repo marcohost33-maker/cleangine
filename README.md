@@ -118,6 +118,13 @@ cell that stays open there is an exact proof that no constant vector certifies i
 is no gain, and CPU time rises by about 6 %. `a17g2h_run.py` searches, or upgrades an existing certificate.
 The new search is not connected to jobs or workspaces; the stage closes no gate above.
 
+**Stage A17g3** (additive, opt-in, [`engine/A17g3_README.md`](engine/A17g3_README.md)) puts a project ledger above the
+workspaces ([`docs/ADR-006`](docs/ADR-006_single-use-activation.md), accepted): a decision becomes a workspace at
+most once, all activations together stay within limits fixed at creation, and each case begins at most once, also after a
+crash, a lost answer or a restored copy. The current state is anchored in a git branch on another machine, or in a local
+file that says that it does not protect against restored copies. This binds clients of the ledger only; `initialize` of
+A17g still allows forks. The gates above keep their state.
+
 ## Quickstart
 
 Linux x86-64 (the native libraries are ELF x86-64 and the audit worker reads `/proc`), Python 3.12+, no third-party packages:
@@ -153,6 +160,10 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g2f, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 31 modules, 661 tests, 653 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2g, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 35 modules, 785 tests, 777 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2h, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 37 modules, 839 tests, 831 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g3 at `5af873d` (before the corrections), cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 39 modules, 930 tests, 922 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with the corrected stage A17g3, Docker on a loaded laptop (Python 3.13), in three parts, `-O` | 39 modules, 950 tests: 940 pass, 7 host-bound, 2 skipped, **1 error** (`test_a17f`, load-sensitive, see below; run again alone, another test of the module was red) |
+| the same, normal | 950 tests: 936 pass, 7 host-bound, 2 skipped, **5 red** (one each in `test_a17d`, `test_a17g`, `test_a17g2`, `test_a17g2c`, `test_a17g3`; the first four modules pass alone). Two earlier runs of the A17g3 part stopped while the source record was being built (`STEP_NOT_ALLOWED`). |
+| GitHub CI at `9eca41b`, corrected stage A17g3 (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 950 tests, 941 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -175,7 +186,7 @@ python -B grid_verify.py   examples/companion-8.json cert.json
 
 Stage-specific workflows (workspace ledger, resume, transfer, adaptive design) are documented in the stage
 READMEs: [`A17d`](engine/A17d_README.md), [`A17e`](engine/A17e_README.md), [`A17f`](engine/A17f_README.md),
-[`A17g`](engine/A17g_README.md). Benchmark scripts regenerate measurement files: run them in a working copy.
+[`A17g`](engine/A17g_README.md), [`A17g3`](engine/A17g3_README.md). Benchmark scripts regenerate measurement files: run them in a working copy.
 
 ## Repository layout
 
@@ -190,6 +201,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A17g2f_SHA256SUMS  manifest of the additive stage A17g2f
   A17g2g_SHA256SUMS  manifest of the additive stage A17g2g
   A17g2h_SHA256SUMS  manifest of the additive stage A17g2h
+  A17g3_SHA256SUMS   manifest of the additive stage A17g3
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
@@ -199,7 +211,7 @@ docs/ADR-002_...     how a later stage adds files: its own pinned manifest
 docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
 docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
 docs/ADR-005_...     better vectors in a second search, accepted for the partition certificate
-docs/ADR-006_...     proposed: single-use activation and a project-wide resource contract (A17g3)
+docs/ADR-006_...     accepted: single-use activation and a project-wide resource contract (A17g3)
 docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
@@ -229,6 +241,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2f | area reference without shared transcendental code (second pi identity, exact alternating series, disk-in-rectangle closed form, pi-free strip quadrature); four rows without a verdict decided (analysis only) |
 | A17g2g | exact cell reference and closed-form area for overlapping disks, pre-registered engine study, decision whether any vector certifies a cell (analysis only) |
 | A17g2h | better vectors for the partition search with exact exclusions, upgrade of existing certificates, bounded runner, registered comparison with the delivered search |
+| A17g3 | project ledger: single-use activation, fixed project limits, one start per case, anchor in a remote git branch |
 
 ## Limits worth knowing
 

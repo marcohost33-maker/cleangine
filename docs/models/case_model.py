@@ -180,6 +180,8 @@ CASES = (
     ('lost answer, own head counts as won', dict(resume=True, rollback=False)),
     ('the same with one client', dict(resume=True, rollback=False, clients=1)),
     ('the same, the entry names the client', dict(resume=True, name_attempt=True, rollback=False)),
+    ('the same, three clients, two cases', dict(resume=True, name_attempt=True, rollback=False, clients=3, cases=2)),
+    ('the same, two clients, one case, rollback (40 s)', dict(resume=True, name_attempt=True, cap=1_500_000)),
 )
 
 if __name__ == '__main__':
