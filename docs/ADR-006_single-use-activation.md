@@ -1,7 +1,8 @@
 # ADR-006: Single-use activation and a project-wide resource contract (A17g3)
 
-Status: **accepted by the owner** (2026-12-25), see "Decision" at the end; a fourth question, asked later, is open there. Implemented by stage A17g3
-(`engine/A17g3_README.md`), additive and connected to nothing. The first version (2026-12-23) was a design only; where
+Status: **accepted by the owner** (2026-12-25), see "Decision" at the end; a fourth question, asked later, is open there. Implemented by stage A17g3b
+(`engine/A17g3b_README.md`), additive and connected to nothing. Stage A17g3 is its first version, without items 8 and 9 below; it was merged on
+2026-12-25 before these corrections, does not keep the promise of a single start, and is superseded. The first version (2026-12-23) was a design only; where
 building it showed that the text was wrong or left something open, see "Changes made while building".
 
 ## Context
@@ -222,5 +223,5 @@ The stage was built with the cautious answer to each open question. The owner ac
    A reviewer recommends the same (round R6, 2026-12-25): the reservation binds the budget, a separate verified completion shows that the work was done,
    and without that evidence the case stays to be clarified.
 
-The decision was recorded on top of version `9eca41b`. What came later (refusal of a step back into the own history, `WORKSPACE_REPLACED`, the held folder,
+The decision was recorded on top of version `9eca41b`, which is A17g3 as merged. What came later, in A17g3b (refusal of a step back into the own history, `WORKSPACE_REPLACED`, the held folder,
 SHA-256 servers, the account of `latest-head`) changes none of the three answers and is described in the readme of the stage.

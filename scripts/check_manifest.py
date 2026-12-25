@@ -27,12 +27,18 @@ enforce it (the main ruleset requires no code-owner review and no approval). Thi
 proves that files, manifests and pins agree; it cannot tell a legitimate pin change from a
 malicious one. That judgment is the owner's merge gate.
 
-Usage (repository root):  python scripts/check_manifest.py
+With --delivered REV it also has a history: every pin of the commit REV (main, before the change)
+must still be there with the same digest. Together with the checks above that means that no file of
+a stage that was merged has changed. CI does this for pull requests to main and for main itself.
+
+Usage (repository root):  python scripts/check_manifest.py [--delivered REV]
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -59,11 +65,13 @@ def sha256(path: Path) -> str:
 
 def read_stage_pins(stage_pins: Path) -> tuple[dict[str, str], list[str]]:
     """Return ({manifest name: pinned sha256}, problems). A missing file means: no stages."""
-    if not stage_pins.exists():
-        return {}, []
+    return parse_stage_pins(stage_pins.read_bytes()) if stage_pins.exists() else ({}, [])
+
+
+def parse_stage_pins(content: bytes) -> tuple[dict[str, str], list[str]]:
     pins: dict[str, str] = {}
     problems: list[str] = []
-    for n, raw in enumerate(stage_pins.read_bytes().split(b"\n"), 1):
+    for n, raw in enumerate(content.split(b"\n"), 1):
         text = raw.decode("utf-8", "replace").split("#", 1)[0].rstrip()
         if not text:
             continue
@@ -178,8 +186,32 @@ def check(engine: Path = ENGINE, manifest: Path = MANIFEST, pin: Path = PIN,
     return sorted(set(problems), key=problems.index)
 
 
-def main() -> int:
-    problems = check()
+def check_delivered(rev: str, repo: Path = REPO) -> list[str]:
+    """Pins of the commit rev that are gone or different here. No answer from git is a problem, not a pass."""
+    def old(name: str) -> bytes | None:
+        r = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:ci/{name}"], capture_output=True)
+        return r.stdout if r.returncode == 0 else None
+
+    base, stages = old(PIN.name), old(STAGE_PINS.name)
+    if base is None or stages is None:
+        return [f"DELIVERED_PINS_NOT_READABLE: {rev}"]
+    problems = [] if (repo / "ci" / PIN.name).read_bytes() == base else [f"DELIVERED_PIN_CHANGED: {PIN.name}"]
+    before, malformed = parse_stage_pins(stages)
+    now, _ = read_stage_pins(repo / "ci" / STAGE_PINS.name)
+    problems += [f"DELIVERED_{p}" for p in malformed]
+    for name, digest in before.items():
+        if name not in now:
+            problems.append(f"DELIVERED_STAGE_REMOVED: {name}")
+        elif now[name] != digest:
+            problems.append(f"DELIVERED_STAGE_CHANGED: {name} (a merged stage is not edited; docs/ADR-002, item 5)")
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Check engine/ against its delivery manifests.")
+    parser.add_argument("--delivered", metavar="REV", help="commit whose pins must all still be there, unchanged")
+    args = parser.parse_args(argv)
+    problems = check() + (check_delivered(args.delivered) if args.delivered else [])
     for p in problems:
         print(p)
     if problems:

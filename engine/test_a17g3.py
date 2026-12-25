@@ -17,9 +17,7 @@ G,W=P.G,P.W
 K,SK,DK=b'p'*32,b'g'*32,b'n'*32
 UNIT=G.S.budget(1,9)
 VERIFY=W.verify_case
-REPORT=dict(report_sha256='a'*64,records=[dict(register_pin='b'*64)])
 REFUSALS={'PROJECT_STALE','ANCHOR_WENT_BACK','NOTHING_ANCHORED','ANCHOR_IN_USE'}
-def done(folder):folder.mkdir();(folder/'report.json').write_bytes(canonical(REPORT))
 def times(n):return {f:v*n for f,v in UNIT.items()}
 class Crash(BaseException):pass
 
@@ -49,11 +47,11 @@ class World:
         if self.watch:
             e=[e for e in P.activations(s) if e['destination']==str(folder.parent)];i=int(folder.name[-2:])-1
             if len(e)!=1 or e[0]['status']!=P.ACTIVE or i>=P.starts(s,e[0]['decision']):self.bad.append(str(folder))
-        done(folder)
+        folder.mkdir()
     watch=True
     @contextlib.contextmanager
     def counting(self):
-        with mock.patch.object(W.S,'run',self.work),mock.patch.object(W,'verify_case',lambda root,*a:VERIFY(root,*a) if root==SOURCE else copy.deepcopy(REPORT)),mock.patch.object(os,'fsync',lambda fd:None):yield self
+        with mock.patch.object(W.S,'run',self.work),mock.patch.object(W,'verify_case',lambda root,*a:VERIFY(root,*a) if root==SOURCE else dict(report_sha256='a'*64,records=[dict(register_pin='b'*64)])),mock.patch.object(os,'fsync',lambda fd:None):yield self
     def begin(self,xs):
         """The ordinary run of one client, without looking at anything."""
         self.create()
@@ -85,7 +83,7 @@ class World:
 
 class Steps:
     """Calls act(number, place) before and after each step of the real code."""
-    TARGETS=((P.B,'publish_new'),(P.D.A9,'atomic'),(LocalAnchor,'advance'),(W,'init'),(P,'reserve'),(P,'perform'))
+    TARGETS=((P.B,'publish_new'),(P.D.A9,'atomic'),(LocalAnchor,'advance'),(W,'init'),(W,'reserve'),(W,'perform'))
     def __init__(self,act):self.act=act;self.n=0;self.busy=False
     def tick(self,place):
         if self.busy:return
@@ -97,9 +95,9 @@ class Steps:
             self.tick('before '+name);r=f(*a,**kw);self.tick('after '+name);return r
         return g
     @contextlib.contextmanager
-    def on(self,world,more=()):
+    def on(self,world):
         with contextlib.ExitStack() as stack:
-            for o,name in (*self.TARGETS,*more):stack.enter_context(mock.patch.object(o,name,self.wrap(name,getattr(o,name))))
+            for o,name in self.TARGETS:stack.enter_context(mock.patch.object(o,name,self.wrap(name,getattr(o,name))))
             stack.enter_context(mock.patch.object(W.S,'run',self.wrap('run',W.S.run)));yield self
 
 def crash_at(k):
@@ -119,10 +117,6 @@ def told(f,*a):
 class Rules(unittest.TestCase):
  def refused(self,name,f,*a):
     with self.assertRaisesRegex(Invalid,f'^{name}$'):f(*a)
- def name(self,f,*a):
-    """What the call ends with, also if it is an error of the system instead of a refusal."""
-    try:f(*a)
-    except (Invalid,OSError) as e:return str(e) if isinstance(e,Invalid) else type(e).__name__
  def world(self,**kw):
     w=World(**kw);self.enterContext(w.counting());w.create();return w
  def test_decision_is_used_once(self):
@@ -151,21 +145,6 @@ class Rules(unittest.TestCase):
     for d in (w.root/'inside',w.dir,SOURCE/'inside',SOURCE):self.refused('EXTERNAL_DESTINATION',w.activate,ONE,d)
     self.refused('DESTINATION_EXISTS',w.activate,ONE,w.dir/'there');self.refused('DESTINATION_EXISTS',w.activate,ONE,w.dir/'no'/'parent');self.assertEqual(w.status()['sequence'],0)
     w.activate(ONE,w.dir/'gone');shutil.rmtree(w.dir/'gone');self.refused('DESTINATION_TWICE',w.activate,TWO,w.dir/'gone')
- def test_destination_without_hard_links(self):
-    """The workspace could not be written there. Refused before the decision is spent."""
-    w=self.world();far=w.dir/'far';far.mkdir();link=os.link
-    def f(x,y,**kw):
-        if Path(y).is_relative_to(far):raise PermissionError('links')
-        return link(x,y,**kw)
-    with mock.patch.object(os,'link',f):self.assertEqual(self.name(w.activate,ONE,far/'ws'),'DESTINATION_WITHOUT_LINKS')
-    self.assertEqual((list(far.iterdir()),w.status()['sequence']),([],0));w.activate(ONE,far/'ws');self.assertEqual([x.name for x in far.iterdir()],['ws'])
- def test_an_old_head_pushed_again_revives_no_copy(self):
-    """Anybody who may push can put an old head on top of the anchor. A copy from that time must not count again."""
-    d=Path(tempfile.mkdtemp(dir=BASE));repo=Net.server(d);w=self.world(anchor=GitAnchor('file://'+str(repo),'anchor'));old=w.activate(TWO)['head'];copies=[(x,w.dir/('copy-'+x.name)) for x in (w.root,w.dest(TWO))]
-    for x,y in copies:shutil.copytree(x,y)
-    w.run(TWO);Net.plain_push(d,repo,'anchor',Net.says_head(old));self.refused('ANCHOR_REPEATS_A_HEAD',w.status)
-    for x,y in copies:shutil.rmtree(x);y.rename(x)
-    self.refused('ANCHOR_REPEATS_A_HEAD',w.run,TWO);self.assertEqual(len(w.starts),1)
  def test_destination_inside_another_record(self):
     """A folder in a workspace can take the place of its next case, and is restored together with it."""
     w=self.world();w.activate(TWO);v=self.world();h=v.status()['head']
@@ -206,7 +185,7 @@ class Rules(unittest.TestCase):
     w=self.world();w.activate(TWO);W.reserve(w.dest(TWO),DK,w.head(TWO));self.refused('CASE_OUTSIDE_LEDGER',w.run,TWO);self.refused('CASE_OUTSIDE_LEDGER',w.forfeit_case,TWO)
  def test_case_left_reserved(self):
     w=self.world();w.activate(TWO)
-    with mock.patch.object(P,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+    with mock.patch.object(W,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
     self.refused('CASE_ALREADY_STARTED',w.run,TWO);self.assertEqual(w.status()['activations'][0]['started'],1);self.assertEqual(w.starts,[]);w.forfeit_case(TWO);w.run(TWO)
  def test_workspace_with_another_plan(self):
     w=self.world();w.activate(TWO);shutil.rmtree(w.dest(TWO));W.init(w.dest(TWO),DK,ONE['selected']['plan']);self.refused('WORKSPACE_PLAN',w.run,TWO)
@@ -228,110 +207,28 @@ class Rules(unittest.TestCase):
     After that: the client waits."""
     w=self.world();w.activate(TWO);h=w.status()['head'];stop=P.threading.Event();stop.set()
     with P.D.A9.lock(w.dest(TWO)/'workspace.json'):self.refused('CHECKPOINT_BUSY',lambda:P.run_case(*w.base(),TWO['digest'],DK,w.head(TWO),stop))
-    self.refused('STOPPED_BEFORE_START',lambda:P.run_case(*w.base(),TWO['digest'],DK,w.head(TWO),stop))
     self.assertEqual((w.status()['head'],w.starts),(h,[]))
-    for i,(m,name) in enumerate(((P,'reserve'),(P,'perform'))):
-        f=self.reader(getattr(m,name),w,2)
-        with mock.patch.object(m,name,f):self.assertIsNone(told(w.run,TWO))
+    for i,name in enumerate(('reserve','perform')):
+        f=self.reader(getattr(W,name),w,2)
+        with mock.patch.object(W,name,f):self.assertIsNone(told(w.run,TWO))
         self.assertEqual((f.calls,len(w.starts),w.status()['activations'][0]['started']),(3,i+1,i+1))
     w.check(self,'')
  def test_a_case_is_not_closed_while_the_workspace_is_in_use(self):
     """forfeit_case is refused and changes nothing. It must not wait: perhaps for the end of the very case that it is to close."""
-    for m,name in ((P,'reserve'),(P,'perform')):
+    for name in ('reserve','perform'):
         w=self.world();w.activate(TWO)
-        with mock.patch.object(m,name,side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+        with mock.patch.object(W,name,side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
         h=w.head(TWO)
         with P.D.A9.lock(w.dest(TWO)/'workspace.json'):self.assertEqual((told(w.forfeit_case,TWO),w.head(TWO)),('CHECKPOINT_BUSY',h))
         self.assertIsNone(told(w.forfeit_case,TWO));self.assertEqual([e['status'] for e in W.read(w.dest(TWO),DK,w.head(TWO))[0]['events']],['ABANDONED']);self.assertIsNone(told(w.latest_head,TWO,h));w.run(TWO);self.assertEqual(len(w.starts),1)
  def test_what_ends_the_wait(self):
-    w=self.world();w.activate(TWO);stop=P.threading.Event();f=self.reader(P.perform,w,99);h=w.head(TWO)
+    w=self.world();w.activate(TWO);stop=P.threading.Event();f=self.reader(W.perform,w,99);h=w.head(TWO)
     def g(*a):
         if f.calls==2:stop.set()
         return f(*a)
-    with mock.patch.object(P,'perform',g):self.refused('STOPPED_AFTER_START',lambda:P.run_case(*w.base(),TWO['digest'],DK,h,stop))
-    self.assertEqual((f.calls,w.starts,w.status()['activations'][0]['started']),(3,[],1));w.forfeit_case(TWO)
-    with mock.patch.object(P,'reserve',side_effect=[Invalid('OTHER'),AssertionError('tried again')]):self.refused('OTHER',w.run,TWO)
- def meanwhile(self,change):
-    """Client A works on the first case. Before it ends, change(w,copy) happens; copy is the workspace from before the case."""
-    w=self.world();w.activate(TWO);w.watch=False;d=w.dest(TWO);copy_=w.dir/'copy';shutil.copytree(d,copy_);first=[1]
-    def work(plan,folder,stop):
-        w.work(plan,folder,stop)
-        if first:first.pop();change(w,copy_)
-    with mock.patch.object(W.S,'run',work):return w,told(w.run,TWO)
- def test_a_late_result_replaces_nothing(self):
-    """An older workspace came back while A worked, and B went on in it. What B did has to stay."""
-    seen=[]
-    def folder(w,old):w.dest(TWO).rename(w.dir/'gone');old.rename(w.dest(TWO))
-    def goes_on(w,old):folder(w,old);w.forfeit_case(TWO);w.run(TWO);seen.append(w.head(TWO))
-    w,r=self.meanwhile(goes_on);self.assertEqual((r,w.head(TWO)),('WORKSPACE_REPLACED',seen[0]));self.assertEqual([e['status'] for e in W.read(w.dest(TWO),DK,seen[0])[0]['events']],['ABANDONED','COMPLETE']);self.assertEqual(len(w.starts),2)
-    # nobody went on yet; only the file came back; the same state in another folder; another lock file; everything is gone
-    def file(w,old):shutil.copy(old/'workspace.json',w.dest(TWO)/'workspace.json')
-    def twin(w,old):shutil.copytree(w.dest(TWO),w.dir/'twin');w.dest(TWO).rename(w.dir/'gone');(w.dir/'twin').rename(w.dest(TWO))
-    def lock(w,old):f=w.dir/'new';f.touch();f.rename(w.dest(TWO)/'workspace.json.lock')
-    for f in (folder,file,twin,lock,lambda w,old:w.dest(TWO).rename(w.dir/'gone')):
-        w,r=self.meanwhile(f);self.assertEqual(r,'WORKSPACE_REPLACED')
-    w,r=self.meanwhile(twin);self.assertEqual(W.read(w.dest(TWO),DK,w.head(TWO))[0]['events'][0]['status'],'RESERVED')
-    def back(w,old):w.dest(TWO).rename(w.dir/'gone');(w.dir/'gone').rename(w.dest(TWO))
-    w,r=self.meanwhile(back);self.assertIsNone(r);w.run(TWO)
- def test_an_exchange_in_the_last_moment(self):
-    """Between the last look at the path and the write another folder comes to stand there. The result goes to the folder that
-    was worked in, the other one stays as it is, and no COMPLETE is reported for a path that does not hold it."""
-    def older(w,d):shutil.copytree(w.copy,w.dir/'other')
-    def linked(w,d):(w.dir/'other').mkdir();[os.link(d/n,w.dir/'other'/n) for n in ('workspace.json','workspace.json.lock')]
-    for other in (older,linked,None):
-        w=self.world();w.activate(TWO);w.watch=False;d=w.dest(TWO);w.copy=w.dir/'copy';shutil.copytree(d,w.copy);seen=[];real=P.D.A9.atomic
-        def atomic(path,data):
-            if b'"COMPLETE"' in data:
-                if other:other(w,d)
-                d.rename(w.dir/'gone')
-                if other:(w.dir/'other').rename(d);seen.append({x.name:x.read_bytes() for x in d.iterdir()})
-            return real(path,data)
-        with mock.patch.object(P.D.A9,'atomic',atomic):self.assertEqual(told(w.run,TWO),'WORKSPACE_REPLACED')
-        self.assertEqual([x['status'] for x in json.loads((w.dir/'gone'/'workspace.json').read_bytes())['state']['events']],['COMPLETE'])
-        if other:self.assertEqual([{x.name:x.read_bytes() for x in d.iterdir()}],seen)
-        else:self.assertFalse(d.exists())
- def test_the_folder_is_held_before_anything_is_booked(self):
-    """Where the way through /proc does not exist, a case is refused while it costs nothing."""
-    w=self.world();w.activate(TWO);d=w.dest(TWO);before=len(os.listdir('/proc/self/fd'));real=os.open
-    def closed(path,*a,**kw):
-        if str(path).startswith('/proc/'):raise FileNotFoundError(path)
-        return real(path,*a,**kw)
-    with mock.patch.object(os,'open',closed):self.assertRaises((Invalid,OSError),w.run,TWO)
-    self.assertEqual((w.status()['activations'][0]['started'],w.starts,len(os.listdir('/proc/self/fd'))),(0,[],before));w.run(TWO)
- def test_perform_writes_what_the_delivered_one_writes(self):
-    d=Path(tempfile.mkdtemp(dir=BASE))/'ws';heads=[]
-    for f in (W.perform,P.perform):
-        for work in (mock.Mock(side_effect=lambda plan,folder,stop:done(folder)),mock.Mock(side_effect=RuntimeError)):
-            w=World();stop=P.threading.Event();v=W.reserve(d,DK,W.init(d,DK,ONE['selected']['plan'])['head'])
-            with w.counting(),mock.patch.object(W.S,'run',work):heads.append(f(d,DK,v['head'],stop))
-            work.assert_called_once_with(ONE['selected']['plan'],d/'case-01',stop);self.refused('NOT_RESERVED',f,d,DK,heads[-1]['head'],None);shutil.rmtree(d)
-        v=W.reserve(d,DK,W.init(d,DK,ONE['selected']['plan'])['head']);(d/'case-01').mkdir();self.refused('UNCERTAIN_CASE_NO_RETRY',f,d,DK,v['head'],None);shutil.rmtree(d)
-    self.assertEqual(heads[:2],heads[2:]);self.assertEqual([x['events'][0]['status'] for x in heads[:2]],['COMPLETE','FAILED'])
- def test_reserve_writes_what_the_delivered_one_writes(self):
-    d=Path(tempfile.mkdtemp(dir=BASE))/'ws';seen=[]
-    for f in (W.reserve,P.reserve):
-        h=W.init(d,DK,TWO['selected']['plan'])['head'];(d/'case-01').mkdir();self.refused('CASE_PATH_EXISTS',f,d,DK,h);(d/'case-01').rmdir();v=f(d,DK,h);seen.append((v,(d/'workspace.json').read_bytes()))
-        self.refused('PENDING',f,d,DK,v['head']);self.refused('WORKSPACE_PIN',f,d,DK,h);h=f(d,DK,W.abandon(d,DK,v['head'])['head'])['head'];h=W.abandon(d,DK,h)['head'];self.refused('ALL_CASES_RESERVED',f,d,DK,h);shutil.rmtree(d)
-    self.assertEqual(*seen)
- def test_a_changed_state_under_its_old_head(self):
-    d=Path(tempfile.mkdtemp(dir=BASE))/'ws';h=W.init(d,DK,TWO['selected']['plan'])['head'];o=json.loads((d/'workspace.json').read_bytes());o['state']['events']=[1];(d/'workspace.json').write_bytes(canonical(o))
-    for f in (P.reserve,lambda *a:P.perform(*a,None)):self.refused('WORKSPACE_PIN',f,d,DK,h)
- def test_booked_is_not_worked_is_not_complete(self):
-    def rows(w,h):a=w.latest_head(TWO,h)['account'];return [tuple(r.values())[:4] for r in a['cases']],(a['booked'],a['work_seen'],a['complete'])
-    w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head'];none=('case-02',False,False,'NOT_STARTED');self.assertEqual(rows(w,h),([('case-01',False,False,'NOT_STARTED'),none],(0,0,0)))
-    for m,name,outcome in ((P,'reserve','NOT_RECORDED'),(P,'perform','RESERVED')):
-        w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head']
-        with mock.patch.object(m,name,side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
-        self.assertEqual(rows(w,h),([('case-01',True,False,outcome),none],(1,0,0)))
-    w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head']
-    with mock.patch.object(W,'verify_case',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
-    self.assertEqual(rows(w,h),([('case-01',True,True,'RESERVED'),none],(1,1,0)));w.forfeit_case(TWO);h=w.head(TWO);self.assertEqual(rows(w,h)[0][0],('case-01',True,True,'ABANDONED'));w.run(TWO);self.assertEqual(rows(w,h),([('case-01',True,True,'ABANDONED'),('case-02',True,True,'COMPLETE')],(2,2,1)))
-    shutil.rmtree(w.dest(TWO)/'case-02');self.assertEqual(rows(w,h)[0][1],('case-02',True,True,'COMPLETE'))
- def test_a_lost_case_is_asked_for_again_by_a_new_decision(self):
-    """At most once is not exactly once. The way to the missing result is another decision, booked and charged again."""
-    w=self.world();w.activate(ONE)
-    with mock.patch.object(P,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,ONE)
-    w.forfeit_case(ONE);self.refused('ALL_CASES_STARTED',w.run,ONE);self.assertEqual(ONE['selected']['plan'],OTHER['selected']['plan']);w.activate(OTHER);self.assertEqual(w.run(OTHER)['workspace']['events'][0]['status'],'COMPLETE');self.assertEqual((w.status()['charged'],len(w.starts)),(times(2),1))
+    with mock.patch.object(W,'perform',g):self.refused('CHECKPOINT_BUSY',lambda:P.run_case(*w.base(),TWO['digest'],DK,h,stop))
+    self.assertEqual((f.calls,w.starts),(3,[]));w.forfeit_case(TWO)
+    with mock.patch.object(W,'reserve',side_effect=[Invalid('OTHER'),AssertionError('tried again')]):self.refused('OTHER',w.run,TWO)
  def test_latest_head(self):
     """After an interruption the caller has the head from before the case. It leads to the present one, an earlier copy does not."""
     w=self.world();self.refused('DECISION_NOT_ACTIVATED',w.latest_head,TWO,'0'*64);v=w.activate(TWO);first=v['activations'][0]['workspace_head'];d=w.dest(TWO);old=w.dir/'old';shutil.copytree(d,old)
@@ -339,7 +236,7 @@ class Rules(unittest.TestCase):
         try:return w.latest_head(TWO,head)['workspace']['head']
         except Invalid as e:return str(e)
     self.assertEqual([now(x) for x in (first,None,'x',first+'\n','0'*64)],[first]+['EXTERNAL_PIN_REQUIRED']*3+['WORKSPACE_PIN'])
-    with mock.patch.object(P,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+    with mock.patch.object(W,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
     reserved=now(first);self.assertEqual((reserved,now(reserved)),(w.head(TWO),)*2);self.refused('WORKSPACE_PIN',lambda:P.forfeit_case(*w.base(),TWO['digest'],DK,first))
     v=P.forfeit_case(*w.base(),TWO['digest'],DK,reserved);second=v['workspace']['head'];self.assertEqual([now(x) for x in (first,reserved,second)],[second]*3)
     w.run(TWO);r=w.latest_head(TWO,second);last=w.head(TWO);self.assertEqual((r['workspace']['head'],[e['status'] for e in r['workspace']['events']],r['project']),(last,['ABANDONED','COMPLETE'],w.status()))
@@ -372,40 +269,23 @@ class Rules(unittest.TestCase):
         else:W.init(d,DK,ONE['selected']['plan'])
         with self.assertRaises((Invalid,OSError)):P.settle(*w.base(),TWO,DK)
         self.refused('ACTIVATION_NOT_ACTIVE',lambda:P.run_case(*w.base(),TWO['digest'],DK,'0'*64));v=P.forfeit(*w.base(),TWO['digest']);self.assertEqual(v['charged'],times(2));self.refused('DECISION_ALREADY_USED',w.activate,TWO,w.dir/'x');self.refused('ACTIVATION_FINAL',lambda:P.settle(*w.base(),TWO,DK));self.refused('ACTIVATION_FINAL',lambda:P.forfeit(*w.base(),TWO['digest']))
- def test_folder_without_a_workspace(self):
-    """The client stopped between the folder and the file in it. The folder is removed by hand; then the activation can be finished."""
-    w=self.world();publish=W.B.publish_new
-    def f(path,raw):
-        if Path(path).name=='workspace.json':raise Crash
-        return publish(path,raw)
-    with mock.patch.object(W.B,'publish_new',f):self.assertRaises(Crash,w.activate,ONE)
-    self.assertEqual(list(w.dest(ONE).iterdir()),[]);self.assertEqual(self.name(P.settle,*w.base(),ONE,DK),'DESTINATION_INCOMPLETE');w.dest(ONE).rmdir();self.assertEqual(P.settle(*w.base(),ONE,DK)['activations'][0]['status'],'ACTIVE')
  def test_settle_needs_the_same_key(self):
     w=self.world()
     with mock.patch.object(W,'init',side_effect=Crash):self.assertRaises(Crash,w.activate,ONE)
     self.refused('DESTINATION_KEY',lambda:P.settle(*w.base(),ONE,b'z'*32));x=copy.deepcopy(ONE);x['selected']['plan']['cases'][0]['label']='y';self.refused('DECISION_PIN',lambda:P.settle(*w.base(),x,DK));self.assertFalse(w.dest(ONE).exists());self.assertEqual(P.settle(*w.base(),ONE,DK)['activations'][0]['status'],'ACTIVE')
  def test_room_for_what_must_still_be_written(self):
-    """Once an activation is accepted, its cases and its end fit. Tightest cap that accepts it. The second time the
-    sequence number gets its second digit between the two steps of the activation."""
-    third=G.decide(SOURCE,SK,HEAD,budget(3),[dict(epochs=1,work=9)])
-    def nine(w):
-        for x in (ONE,OTHER):w.activate(x);w.run(x)
-        with mock.patch.object(W,'init',side_effect=Crash):self.assertRaises(Crash,w.activate,third)
-        self.assertEqual(P.forfeit(*w.base(),third['digest'])['sequence'],8)
-    for before in (lambda w:None,nine):
-        with self.subTest(before.__name__):self.tightest(before)
- def tightest(self,before):
+    """Once an activation is accepted, its cases and its end fit. Tightest cap that accepts it."""
     def accepted(cap):
-        w=self.world(limits=times(5));before(w);h=w.anchor.read()
+        w=self.world();h=w.anchor.read()
         with mock.patch.object(P,'CAP',cap):
             try:w.activate(TWO)
-            except Invalid as e:self.assertEqual((str(e).replace('INPUT_SIZE','PROJECT_FULL'),w.anchor.read(),w.dest(TWO).exists()),('PROJECT_FULL',h,False));return None
+            except Invalid as e:self.assertEqual((str(e),w.anchor.read(),w.dest(TWO).exists()),('PROJECT_FULL',h,False));return None
         return w
-    low,high=1000,8000;self.assertIsNone(accepted(low))
+    low,high=1000,4000;self.assertIsNone(accepted(low))
     while high-low>1:low,high=(low,mid) if accepted(mid:=(low+high)//2) else (mid,high)
     w=accepted(high)
     with mock.patch.object(P,'CAP',high):w.run(TWO);w.run(TWO)
-    w=self.world(limits=times(5));before(w)
+    w=self.world()
     with mock.patch.object(W,'init',side_effect=Crash),mock.patch.object(P,'CAP',high):self.assertRaises(Crash,w.activate,TWO);P.forfeit(*w.base(),TWO['digest'])
  def test_state_rules(self):
     w=self.world();w.activate(TWO);w.run(TWO);s,_=P.read(w.root/'project.json',w.root,K);P.validate(s,w.root)
@@ -509,22 +389,6 @@ class Faults(unittest.TestCase):
             else:self.assertEqual(w.starts,[],note)
         shutil.rmtree(w.dir)
     self.assertEqual(len(places),2*(len(Steps.TARGETS)+1),places)
- def test_process_ends_at_every_step(self):
-    """As above, but the process ends at once: nothing is cleaned up, no lock is given back by the code, no finally runs."""
-    total=count(self.XS)
-    for k in range(1,total+1):
-        w=World()
-        with w.counting():
-            pid=os.fork()
-            if pid==0:
-                try:
-                    def act(n,place):
-                        if n==k:(w.dir/'starts').write_text(json.dumps([w.starts,w.bad]));os._exit(73)
-                    with Steps(act).on(w):w.begin(self.XS)
-                finally:os._exit(1)
-            self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(pid,0)[1]),73,k);w.starts,w.bad=json.loads((w.dir/'starts').read_text());r=w.finish(self.XS);w.check(self,k)
-            if r!='DONE':self.assertEqual(w.starts,[],k)
-        shutil.rmtree(w.dir)
  def test_second_crash_during_recovery(self):
     total=count([ONE])
     for k in range(1,total+1):
@@ -539,73 +403,6 @@ class Faults(unittest.TestCase):
                 w.finish([ONE]);w.check(self,(k,j))
             shutil.rmtree(w.dir)
             if not crashed:break
- def exchanged(self,call,ready,goes_on):
-    """At every step of the call an older copy of the workspace takes the place of the first one, and at every later step, or never, the
-    first one comes back. goes_on(folder) is somebody else who works in the copy meanwhile. Returns the outcomes."""
-    more=((W,'verify_case'),(P.D.S.B,'regular_read'));outcomes=collections.Counter()
-    def world():
-        w=World();w.watch=False;w.create();w.activate(TWO);ready(w);shutil.copytree(w.dest(TWO),w.dir/'older');return w
-    with World().counting():
-        w=world();places={}
-        with w.counting(),Steps(places.__setitem__).on(w,more):call(w)
-        total=max(n for n,x in places.items() if x!='after perform')        # that is after the last look, and nobody can see it from here
-    for i in range(1,total+1):
-        for j in (None,*range(i+1,total+1)):
-            w=World()
-            with w.counting():w=world()
-            d=w.dest(TWO);theirs=[];note=(i,j)
-            def act(n,place):
-                if n==i:
-                    d.rename(w.dir/'first');(w.dir/'older').rename(d)
-                    if goes_on:goes_on(d);theirs.append((d/'workspace.json').read_bytes())
-                if n==j:d.rename(w.dir/'older');(w.dir/'first').rename(d)
-            with w.counting(),Steps(act).on(w,more):
-                try:v=call(w)['workspace'];r='RETURNED'
-                except Invalid as e:v=None;r=str(e)
-            outcomes[r]+=1;copy_=w.dir/'older' if (w.dir/'older').exists() else d
-            if theirs:self.assertEqual((copy_/'workspace.json').read_bytes(),theirs[0],note)
-            if v:
-                W.read(d,DK,v['head'])                                     # raises if the path does not hold what was reported
-                for e in v['events']:self.assertTrue(e['status']!='COMPLETE' or (d/e['id']/'report.json').exists(),(note,e))
-            shutil.rmtree(w.dir)
-    return outcomes
- def test_an_exchange_at_every_step_of_a_case(self):
-    def goes_on(d):v=W.reserve(d,DK,json.loads((d/'workspace.json').read_bytes())['head']);W.abandon(d,DK,v['head'])
-    for f in (None,goes_on):
-        o=self.exchanged(lambda w:w.run(TWO),lambda w:None,f)
-        self.assertLessEqual(set(o),{'RETURNED','WORKSPACE_REPLACED','WORKSPACE_PIN','CASE_PATH_EXISTS'});self.assertGreater(min(o['RETURNED'],o['WORKSPACE_REPLACED']),0)
- def test_an_exchange_at_every_step_of_giving_up(self):
-    def begun(w):
-        with mock.patch.object(P,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
-    def booked(w):
-        with mock.patch.object(P,'reserve',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
-    def closes(d):W.abandon(d,DK,json.loads((d/'workspace.json').read_bytes())['head'])
-    def takes(d):W.reserve(d,DK,json.loads((d/'workspace.json').read_bytes())['head'])
-    for ready,goes_on in ((begun,None),(begun,closes),(booked,None),(booked,takes)):
-        o=self.exchanged(lambda w:w.forfeit_case(TWO),ready,goes_on)
-        self.assertLessEqual(set(o),{'RETURNED','WORKSPACE_REPLACED','WORKSPACE_PIN'});self.assertGreater(min(o['RETURNED'],o['WORKSPACE_REPLACED']),0)
- def test_the_folder_goes_away_at_every_step(self):
-    """Deleted, moved away, or moved away with a link to it left behind. Until the start is booked nothing is lost; afterwards the refusal
-    has its name."""
-    def deleted(w,d):shutil.rmtree(d)
-    def moved(w,d):d.rename(w.dir/'away')
-    def linked(w,d):moved(w,d);d.symlink_to(w.dir/'away')
-    for away in (deleted,moved,linked):
-        outcomes=collections.Counter()
-        for i in itertools.count(1):
-            w=World();w.watch=False;done_=[]
-            def act(n,place):
-                if n==i and place!='after perform':done_.append(place);away(w,w.dest(TWO))
-            with w.counting():
-                w.create();h=w.activate(TWO)['activations'][0]['workspace_head']
-                with Steps(act).on(w,((W,'verify_case'),(P.D.S.B,'regular_read'))):
-                    try:P.run_case(*w.base(),TWO['digest'],DK,h);r='RETURNED'
-                    except (Invalid,OSError) as e:r=str(e) if type(e) is Invalid else type(e).__name__
-                if not done_:self.assertEqual(r,'RETURNED');break
-                outcomes[r]+=1
-                if w.status()['activations'][0]['started']:self.assertEqual(r,'WORKSPACE_REPLACED',(i,done_))
-            self.assertNotEqual(r,'RETURNED',(i,done_));shutil.rmtree(w.dir)
-        self.assertGreater(outcomes['WORKSPACE_REPLACED'],9)
  def restored(self,parts,anchor=False):
     """Copies taken after every step come back after every later step, then a client continues. Returns the outcomes.
     Before a step the disk is as after the previous one, so those points are left out. The exception is a directory
@@ -701,10 +498,6 @@ class Whole(unittest.TestCase):
     self.assertEqual([e['status'] for e in v['workspace']['events']],['COMPLETE']*2);self.assertEqual(v['workspace']['reserved'],times(2));s=cli('status');self.assertEqual((s['remaining'],s['activations'][0]['started']),(times(0),2));self.assertEqual(s['head'],GitAnchor('file://'+str(server),'anchor').read())
     self.assertEqual(int(subprocess.run(['git','-C',server,'rev-list','--count','anchor'],check=True,capture_output=True,text=True).stdout),s['sequence']+1);G.compare_rounds(SOURCE,SK,HEAD,d/'next',DK,h,TWO['candidates'])
     self.assertEqual(cli('latest-head',*pin,*dest,'--dest-head',v['workspace']['head'])['workspace'],v['workspace'])
-    def seen():a=cli('latest-head',*pin,*dest,'--dest-head',h)['account'];return [r['evidence'] for r in a['cases']],a['complete'],a['verified']
-    self.assertEqual(seen(),([True,True],2,2));report=d/'next'/'case-01'/'report.json';raw=report.read_bytes();other=(d/'next'/'case-02'/'report.json').read_bytes()
-    for change in (lambda:report.write_bytes(raw[:-9]),lambda:report.write_bytes(other),report.unlink):change();self.assertEqual(seen(),([False,True],2,1))
-    report.write_bytes(raw);report.chmod(0o600);self.assertEqual(seen(),([True,True],2,2))
     for a in (['forfeit',*pin],['settle','--decision',d/'decision.json',*dest],['forfeit-case',*pin,*dest,'--dest-head',h],['run-case',*pin,*dest,'--dest-head',h]):self.assertRaises(Invalid,cli,*a)
     with contextlib.redirect_stderr(io.StringIO()):self.assertRaises(SystemExit,cli,'activate')
     shutil.copy(d/'k',d/'project'/'k');common[2]=str(d/'project'/'k')

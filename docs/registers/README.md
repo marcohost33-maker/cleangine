@@ -12,7 +12,7 @@
 
 C13 to C22 are from the matrix of the stages A9 to A17d, C23 to C28 from the one of A17e to A17g. Another reviewer took them from the
 workbook of the project on 2026-12-25; both copies are identical byte for byte. They describe the state at the time they were
-written: C16, C25 and C28 name an anchor and a project budget as open, which A17g3 has built since then (not accepted yet), and C28 names Lean
+written: C16, C25 and C28 name an anchor and a project budget as open, which A17g3b has built since then, and C28 names Lean
 and FLINT, see `formal/README.md`. The texts are not changed; the present state is in the topics.
 
 ## Logging under the Swiss data protection ordinance (C03, C13, C27)

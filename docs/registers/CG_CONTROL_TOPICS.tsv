@@ -4,8 +4,8 @@ T02	Cloud and processing on behalf	C02	A cloud store is not offline operation. C
 T03	Logging under the Swiss DSV	C03 C13 C27	Art. 4(2) and the transitional rule of Art. 46(1) concern federal bodies and their processors. Private bodies fall under Art. 4(1): sensitive data on a large scale or high-risk profiling. Not decided here; see README.md
 T04	EU AI Act	C05 C20	A deterministic solver is not automatically an AI system; classify each use
 T05	Supply chain and licences	C06 C11 C19 C28	Manifests exist. Open: SBOM, licences, reproducible builds, platforms
-T06	Integrity, origin, freshness	C07 C16 C18 C23 C26	Hashes, HMAC, pins, provenance. Independent anchor: built in A17g3, not accepted yet. Open: signature
-T07	Resources and operation	C08 C22 C25	Reservations and worker limits. Project budget: built in A17g3, not accepted yet. Open: isolation of the process tree
+T06	Integrity, origin, freshness	C07 C16 C18 C23 C26	Hashes, HMAC, pins, provenance. Independent anchor: built in A17g3b, design accepted, no real use yet. Open: signature
+T07	Resources and operation	C08 C22 C25	Reservations and worker limits. Project budget: built in A17g3b, design accepted, no real use yet. Open: isolation of the process tree
 T08	Retention and rights	C09 C17	No automatic deletion. Define periods for each kind of artifact
 T09	Confidentiality and telemetry	C12 C15	No secrets in transfers. Open: separation of keys, encryption
 T10	Limits of scientific claims	C10	Separate states; no production release
