@@ -128,7 +128,7 @@ is no gain, and CPU time rises by about 6 %. `a17g2h_run.py` searches, or upgrad
 The new search is not connected to jobs or workspaces; the stage closes no gate above.
 
 **Stage A17g3** (additive, opt-in, [`engine/A17g3_README.md`](engine/A17g3_README.md)) puts a project ledger above the
-workspaces ([`docs/ADR-006`](docs/ADR-006_single-use-activation.md), owner decision open): a decision becomes a workspace at
+workspaces ([`docs/ADR-006`](docs/ADR-006_single-use-activation.md), accepted): a decision becomes a workspace at
 most once, all activations together stay within limits fixed at creation, and each case begins at most once, also after a
 crash, a lost answer or a restored copy. The current state is anchored in a git branch on another machine, or in a local
 file that says that it does not protect against restored copies. This binds clients of the ledger only; `initialize` of
@@ -239,7 +239,7 @@ docs/ADR-002_...     how a later stage adds files: its own pinned manifest
 docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
 docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
 docs/ADR-005_...     better vectors in a second search, accepted for the partition certificate
-docs/ADR-006_...     proposed, built for review: single-use activation and a project-wide resource contract (A17g3)
+docs/ADR-006_...     accepted: single-use activation and a project-wide resource contract (A17g3)
 docs/registers/      the rest of the formula and method register (F32-F54, M21-M41, M84), the 28 controls and their topics
 docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state

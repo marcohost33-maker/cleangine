@@ -1,9 +1,8 @@
 # ADR-006: Single-use activation and a project-wide resource contract (A17g3)
 
-Status: **proposed, built for review** (2026-12-23). The first version was a design only. Stage A17g3 now
-implements it (`engine/A17g3_README.md`), additive and connected to nothing. Accepting this ADR is the owner's
-decision; merging the stage is the way to do it. Where building it showed that the text was wrong or left something
-open, see "Changes made while building".
+Status: **accepted by the owner** (2026-12-25), see "Decision" at the end; a fourth question, asked later, is open there. Implemented by stage A17g3
+(`engine/A17g3_README.md`), additive and connected to nothing. The first version (2026-12-23) was a design only; where
+building it showed that the text was wrong or left something open, see "Changes made while building".
 
 ## Context
 
@@ -206,15 +205,22 @@ source moved on; limits reached exactly and exceeded by one; a partial workspace
 - `initialize` of A17g stays as it is (frozen). Code that wants single use must call the new function; the old
   one still allows forks, and the receipt of the new stage has to say so.
 
-## Questions for the owner
+## Decision
 
-The stage is built with the cautious answer to each. None of them is decided by that.
+The stage was built with the cautious answer to each open question. The owner accepted all three on 2026-12-25.
 
-1. Which anchor: only (a), or (a) and (b)? *Built: both; the caller names one, there is no default and no fallback.*
-2. Are the limits fixed for ever, or may the owner raise them by a separate, recorded act? *Built: fixed. An act that
-   raises them can be added later; one that exists cannot be taken away from old projects.*
-3. Should the search of A17g2h be offered in the same stage (roadmap, item 4)? *Built: no. It needs a job profile of its own.*
+1. **Both anchors are offered**, (a) and (b). The caller names one; there is no default and no fallback. Recommended for
+   real projects: (b), because (a) does not protect against restored copies.
+2. **The limits are final.** An act that raises them could be added later; one that exists could not be taken away from old
+   projects.
+3. **The search of A17g2h is not part of this stage.** It needs a job profile of its own (roadmap, item 4).
+
+**Still open, asked after that decision:**
+
 4. Is a booked attempt what a decision grants, or a finished result? *Built: the attempt. A case that was interrupted is lost under its
    decision; the same work needs a new decision and is charged again. `latest-head` shows which cases are booked but not complete.*
    A reviewer recommends the same (round R6, 2026-12-25): the reservation binds the budget, a separate verified completion shows that the work was done,
-   and without that evidence the case stays to be clarified. The decision is the owner's.
+   and without that evidence the case stays to be clarified.
+
+The decision was recorded on top of version `9eca41b`. What came later (refusal of a step back into the own history, `WORKSPACE_REPLACED`, the held folder,
+SHA-256 servers, the account of `latest-head`) changes none of the three answers and is described in the readme of the stage.
