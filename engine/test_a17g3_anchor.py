@@ -174,6 +174,18 @@ class Git(Contract,unittest.TestCase):
     work=self.d/'work';git('init','--quiet',work);git('-C',work,'-c','user.name=x','-c','user.email=x@invalid','commit','--quiet','--allow-empty','-m','cg-a17g3-anchor-v1 '+H[0]);git('-C',work,'push','--quiet',self.args[0],'HEAD:refs/heads/anchor/main')
     with self.assertRaisesRegex(Invalid,'ANCHOR_CONTENT'):self.make().read()
     self.assertRaises(Invalid,self.make().advance,H[0],H[1])
+ def test_local_duplicate_never_changes_history(self):
+    a=self.make()
+    self.assertTrue(a.advance(None,H[0]))
+    self.assertTrue(a.advance(H[0],H[1]))
+    before=self.tip()
+    for duplicate in (H[1],H[0]):
+        with self.assertRaisesRegex(Invalid,'^ANCHOR_REPEATS_A_HEAD$'):
+            a.advance(H[1],duplicate)
+        self.assertEqual(self.tip(),before)
+        self.assertEqual(a.read(),H[1])
+    self.assertFalse(a.advance(H[0],H[1]))
+    self.assertTrue(a.advance(H[1],H[2]))
  def test_an_old_head_pushed_again(self):
     """A strict server accepts it: it is a fast-forward. The head stands at the tip again, so the tip alone says nothing."""
     for more in ((),(H[3],)):

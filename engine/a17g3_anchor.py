@@ -112,8 +112,12 @@ class GitAnchor:
     def advance(self,old,new):
         D.S.B.pin(new)
         with self.scratch() as d:
-            before,head=(self.fetch(d) or [(None,None)])[0]
+            rows=self.fetch(d)
+            before,head=(rows or [(None,None)])[0]
             if head!=old:return False
+            # Preserve the stale-writer result before checking a new value.
+            # A successful write must never invalidate the next read.
+            need(all(previous!=new for _,previous in rows),'ANCHOR_REPEATS_A_HEAD')
             tree=self.local(d,'hash-object','-t','tree','-w','/dev/null').strip()
             commit=self.local(d,'commit-tree',tree,*(('-p',before) if before else ()),'-m',f'cg-a17g3-anchor-v1 {new} {secrets.token_hex(16)}').strip()
             return self.verdict(*self.push(d,commit,before),commit) or self.arrived(d,commit,before)
