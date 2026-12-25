@@ -6,7 +6,7 @@ An anchor holds the head of the current project ledger and nothing else.
   Unknown            no answer. The anchor may have moved, or may still move. Only read() can tell.
 Every other Invalid raised by advance means that this call had not moved the anchor when it was last looked at.
 """
-import contextlib, os, re, secrets, signal, subprocess, tempfile
+import contextlib, os, re, secrets, shutil, signal, subprocess, tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 import a17d_workspace as W
@@ -57,7 +57,8 @@ class GitAnchor:
     """
     kind='GIT_BRANCH'; protection='AS_FAR_AS_THE_SERVER_KEEPS_ITS_HISTORY'
     # One commit as rev-list shows it: its name, at most one parent, the message.
-    FORMAT=re.compile(r'\n?commit ([0-9a-f]{40})\n(?:[0-9a-f]{40})?\ncg-a17g3-anchor-v1 ([0-9a-f]{64}) [0-9a-f]{32}\n*')
+    FORMAT=re.compile(r'\n?commit ([0-9a-f]{40}|[0-9a-f]{64})\n(?:[0-9a-f]{40}|[0-9a-f]{64})?\ncg-a17g3-anchor-v1 ([0-9a-f]{64}) [0-9a-f]{32}\n*')
+    HASHES={40:'sha1',64:'sha256'}                                          # the length of a name tells the object format
     # Variables that point git to another repository or to another history. The rest stays: proxies, certificates, ssh, credentials.
     LOCATION=('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_COMMON_DIR','GIT_NAMESPACE',
               'GIT_SHALLOW_FILE','GIT_GRAFT_FILE','GIT_REPLACE_REF_BASE','GIT_PREFIX','GIT_IMPLICIT_WORK_TREE')
@@ -96,15 +97,33 @@ class GitAnchor:
         names=[x.split('\t')[-1] for x in out.splitlines()]                 # also those that only end like this one: git would push
         need(names in ([],[self.ref]),'ANCHOR_BRANCH_AMBIGUOUS')            # to such a branch, or to neither
         if not names:return []
-        code,_=self.git(repo,'fetch','--quiet','--no-tags',self.url,self.ref)
+        self.fit(repo,out);code,_=self.git(repo,'fetch','--quiet','--no-tags',self.url,self.ref)
         if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
         rows=[self.FORMAT.fullmatch(x) for x in self.local(repo,'rev-list','--encoding=UTF-8','--format=%P%n%B%x00','FETCH_HEAD').split('\0')[:-1]]
         need(rows and all(rows),'ANCHOR_CONTENT');rows=[m.groups() for m in rows];need(len({h for _,h in rows})==len(rows),'ANCHOR_REPEATS_A_HEAD');return rows
 
     @contextlib.contextmanager
     def scratch(self):
-        """An empty repository. SHA-1 by name: the default of git can be changed, and the server's objects have to fit."""
-        with tempfile.TemporaryDirectory(prefix='cg-anchor-',ignore_cleanup_errors=True) as d:self.local(d,'init','--quiet','--bare','--object-format=sha1');yield d
+        """An empty repository. SHA-1 by name, because the default of git can be changed; fit makes it anew if the server differs."""
+        with tempfile.TemporaryDirectory(prefix='cg-anchor-',ignore_cleanup_errors=True) as d:repo=os.path.join(d,'repo');self.make(repo,'sha1');yield repo
+
+    def make(self,repo,form):self.local(repo,'init','--quiet','--bare','--object-format='+form)
+
+    def fit(self,repo,listing):
+        """The scratch repository in the object format of the server, told from the first name it lists. git moves nothing
+        between SHA-1 and SHA-256."""
+        form=self.HASHES.get(len(listing.split('\t')[0]));need(form is not None,'ANCHOR_OBJECT_FORMAT')
+        if self.local(repo,'rev-parse','--show-object-format').strip()!=form:shutil.rmtree(repo);self.make(repo,form)
+
+    def fit_without_branch(self,repo):
+        """Before the first push there is no name to tell the format from. Another branch will do. An empty repository is
+        cloned: the clone takes over the format."""
+        code,out=self.git(repo,'ls-remote',self.url)
+        if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
+        if out:return self.fit(repo,out)
+        clone=repo+'-empty';code,_=self.git(repo,'clone','--quiet','--bare',self.url,clone)
+        if code!=0:raise Unknown('ANCHOR_UNREACHABLE')
+        form=self.local(clone,'rev-parse','--show-object-format').strip();shutil.rmtree(repo);self.make(repo,form)
 
     def read(self):
         with self.scratch() as d:
@@ -119,6 +138,7 @@ class GitAnchor:
             # Preserve the stale-writer result before checking a new value.
             # A successful write must never invalidate the next read.
             need(all(previous!=new for _,previous in rows),'ANCHOR_REPEATS_A_HEAD')
+            if not rows:self.fit_without_branch(d)
             tree=self.local(d,'hash-object','-t','tree','-w','/dev/null').strip()
             commit=self.local(d,'commit-tree',tree,*(('-p',before) if before else ()),'-m',f'cg-a17g3-anchor-v1 {new} {secrets.token_hex(16)}').strip()
             return self.verdict(*self.push(d,commit,before),commit) or self.arrived(d,commit,before)

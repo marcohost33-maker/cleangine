@@ -126,6 +126,25 @@ gap in the test; with the gap closed it is caught too. Both controls gave the ex
 Reading the whole history of the branch each time costs little: 0.02 s, 0.04 s and 0.08 s for 100, 1000 and 3300 commits, an advance
 0.04 s, 0.06 s and 0.13 s (local repository; over a network not measured).
 
+## Fifth look, two limits that need not be there
+
+Two entries under "Limits" described what the stage could not do. Both could be done.
+
+- **The short moment before the write.** The fence of the fourth look compared, then wrote to the *path*. A folder exchanged between
+  the two was overwritten, and the call reported `COMPLETE`. A check before a write never closes such a gap; the place that is
+  written to has to be fixed first. Now `run-case` opens the folder at the start, takes the lock through it and writes through it
+  (`/proc/self/fd/N/workspace.json`). Whatever stands at the path later is another folder and is not touched, and after the write the path is
+  compared once more before anything is reported. Tried with three exchanges at the last step before the write: an older copy,
+  a copy whose files are hard links to the same files, and no folder at all. The old code reported `COMPLETE` for a wrong folder.
+  What is left is in the README: both files replaced inside the folder itself, and a second writer in the same moment.
+- **A server with SHA-256 objects.** The third look had named the format of the scratch repository, SHA-1, because git plans to change its
+  default. That kept existing projects alive and shut out new servers. Now the length of the names tells the format, and for a
+  server without the branch another branch, or a clone of the empty repository, tells it. All tests against a git server run
+  with both formats.
+
+22 faults were put into the new places, one at a time, with a control run. 21 were caught at first. The one that was left cost only
+a needless clone; a test counts the clones now, and all 22 are caught.
+
 ## Mutation sweep
 
 This section is about the first version (`5af873d`). The sweep was not repeated for the corrected one; its script is not in the

@@ -10,7 +10,7 @@ anchor moved, not before and not after. Each attempt carries a random key, so no
 and finding the own head in the anchor proves that this attempt moved it. The permission to begin a case exists
 only in the running call of run_case. It is never read back from the ledger.
 """
-import copy, hashlib, hmac, os, re, secrets, tempfile, threading
+import contextlib, copy, hashlib, hmac, os, re, secrets, tempfile, threading
 from pathlib import Path
 import a17g_adaptive as G
 import a17g3_anchor as Anchor
@@ -162,19 +162,41 @@ def patiently(stop,f,*a):
             if str(e)!='CHECKPOINT_BUSY':raise
             if stop.wait(.05):raise Invalid('STOPPED_AFTER_START') from e
 
+@contextlib.contextmanager
+def held(dest):
+    """The lock of a workspace, and a way into the folder that has it. The way goes through the open folder, not through its name:
+    it leads there also when the folder has been renamed or another one stands in its place."""
+    fd=os.open(dest,os.O_RDONLY|os.O_DIRECTORY)
+    try:
+        inside=Path(f'/proc/self/fd/{fd}')
+        with D.A9.lock(inside/'workspace.json'):yield inside
+    finally:os.close(fd)
+
+def same(ours,dest):
+    """Does the path lead to the folder that is held, and is the lock file in it still the same?"""
+    return all(os.path.samestat(a,os.stat(b)) for a,b in zip(ours,(dest,dest/'workspace.json.lock')))
+
 def perform(dest,destkey,head,stop):
     """W.perform with a fence before the result is written. The work can take long, and meanwhile an older copy of the workspace
     can come back and somebody else can go on in it. The lock does not show that: it belongs to the folder that was there before.
-    So the result is written only if the lock file is still the one held here and the reservation is still the last state."""
-    f=dest/'workspace.json'
-    with D.A9.lock(f):
-        guard=Path(str(f)+'.lock');held=os.stat(guard);w,h=W.read(dest,destkey,head);need(w['events'] and w['events'][-1]['status']=='RESERVED','NOT_RESERVED')
+    So the result is written only if folder and lock file are still the ones held here and the reservation is still the last
+    state. It is written into the folder that is held, so one that comes in its place after that look is not touched either, and
+    the path is looked at once more before anything is reported."""
+    with held(dest) as inside:
+        ours=[os.stat(inside),os.stat(inside/'workspace.json.lock')];w,h=W.read(dest,destkey,head);need(w['events'] and w['events'][-1]['status']=='RESERVED','NOT_RESERVED')
         i=len(w['events'])-1;e=w['events'][i];folder=dest/e['id'];need(not folder.exists(),'UNCERTAIN_CASE_NO_RETRY')
         try:W.S.run(W.one_plan(w,i),folder,stop);r=W.verify_case(dest,w,i);e.update(status='COMPLETE',report_sha256=r['report_sha256'],register_pin=r['records'][0]['register_pin'])
         except Exception:e['status']='FAILED'
-        try:same=os.path.samestat(held,os.stat(guard)) and W.read(dest,destkey,h)[1]==h
-        except (Invalid,OSError):same=False
-        need(same,'WORKSPACE_REPLACED');return W.write(dest,destkey,w,h)
+        try:unchanged=same(ours,dest) and W.read(dest,destkey,h)[1]==h
+        except (Invalid,OSError):unchanged=False
+        need(unchanged,'WORKSPACE_REPLACED');v=put(inside,dest,destkey,w,h)
+        try:unchanged=same(ours,dest)
+        except OSError:unchanged=False
+        need(unchanged,'WORKSPACE_REPLACED');return v
+
+def put(inside,root,k,s,h):
+    """W.write, except that the file goes through the folder that is held."""
+    s['seq']+=1;s['previous']=h;W.validate(s,root);new=W.mac(k,s);raw=canonical(dict(state=s,head=new));need(len(raw)<=W.CAP,'WORKSPACE_CAP');D.A9.atomic(inside/'workspace.json',raw);return W.view(s,new)
 
 def run_case(root,k,anchor,digest,destkey,head,stop=None):
     """Begin the next case and run it. A start that is in the ledger already is never begun again, whoever wrote it."""
@@ -182,7 +204,7 @@ def run_case(root,k,anchor,digest,destkey,head,stop=None):
     with lock(root):
         s,h=current(root,k,anchor);e,w,n,m=usable(s,digest,destkey,head);dest=Path(e['destination']);need(n==m and not (n and w['events'][-1]['status']=='RESERVED'),'CASE_ALREADY_STARTED');need(n<e['cases'],'ALL_CASES_STARTED')
         need(not os.path.lexists(dest/w['plan']['cases'][n]['id']),'CASE_PATH_EXISTS')
-        with D.A9.lock(dest/'workspace.json'):pass                         # in use: refuse now, while it costs nothing
+        with held(dest):pass                                               # in use, or no way in: refuse now, while it costs nothing
         need(not stop.is_set(),'STOPPED_BEFORE_START');s['entries'].append(dict(kind='case',decision=digest,index=n));s,h=commit(root,k,anchor,s,h)
     v=patiently(stop,W.reserve,dest,destkey,head);return dict(project=view(s,h),workspace=patiently(stop,perform,dest,destkey,v['head'],stop))
 

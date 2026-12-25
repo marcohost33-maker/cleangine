@@ -262,14 +262,40 @@ class Rules(unittest.TestCase):
     def folder(w,old):w.dest(TWO).rename(w.dir/'gone');old.rename(w.dest(TWO))
     def goes_on(w,old):folder(w,old);w.forfeit_case(TWO);w.run(TWO);seen.append(w.head(TWO))
     w,r=self.meanwhile(goes_on);self.assertEqual((r,w.head(TWO)),('WORKSPACE_REPLACED',seen[0]));self.assertEqual([e['status'] for e in W.read(w.dest(TWO),DK,seen[0])[0]['events']],['ABANDONED','COMPLETE']);self.assertEqual(len(w.starts),2)
-    # nobody went on yet; only the file came back; the same state in another folder; everything is gone
+    # nobody went on yet; only the file came back; the same state in another folder; another lock file; everything is gone
     def file(w,old):shutil.copy(old/'workspace.json',w.dest(TWO)/'workspace.json')
     def twin(w,old):shutil.copytree(w.dest(TWO),w.dir/'twin');w.dest(TWO).rename(w.dir/'gone');(w.dir/'twin').rename(w.dest(TWO))
-    for f in (folder,file,twin,lambda w,old:w.dest(TWO).rename(w.dir/'gone')):
+    def lock(w,old):f=w.dir/'new';f.touch();f.rename(w.dest(TWO)/'workspace.json.lock')
+    for f in (folder,file,twin,lock,lambda w,old:w.dest(TWO).rename(w.dir/'gone')):
         w,r=self.meanwhile(f);self.assertEqual(r,'WORKSPACE_REPLACED')
     w,r=self.meanwhile(twin);self.assertEqual(W.read(w.dest(TWO),DK,w.head(TWO))[0]['events'][0]['status'],'RESERVED')
     def back(w,old):w.dest(TWO).rename(w.dir/'gone');(w.dir/'gone').rename(w.dest(TWO))
     w,r=self.meanwhile(back);self.assertIsNone(r);w.run(TWO)
+ def test_an_exchange_in_the_last_moment(self):
+    """Between the last look at the path and the write another folder comes to stand there. The result goes to the folder that
+    was worked in, the other one stays as it is, and no COMPLETE is reported for a path that does not hold it."""
+    def older(w,d):shutil.copytree(w.copy,w.dir/'other')
+    def linked(w,d):(w.dir/'other').mkdir();[os.link(d/n,w.dir/'other'/n) for n in ('workspace.json','workspace.json.lock')]
+    for other in (older,linked,None):
+        w=self.world();w.activate(TWO);w.watch=False;d=w.dest(TWO);w.copy=w.dir/'copy';shutil.copytree(d,w.copy);seen=[];real=P.D.A9.atomic
+        def atomic(path,data):
+            if b'"COMPLETE"' in data:
+                if other:other(w,d)
+                d.rename(w.dir/'gone')
+                if other:(w.dir/'other').rename(d);seen.append({x.name:x.read_bytes() for x in d.iterdir()})
+            return real(path,data)
+        with mock.patch.object(P.D.A9,'atomic',atomic):self.assertEqual(told(w.run,TWO),'WORKSPACE_REPLACED')
+        self.assertEqual([x['status'] for x in json.loads((w.dir/'gone'/'workspace.json').read_bytes())['state']['events']],['COMPLETE'])
+        if other:self.assertEqual([{x.name:x.read_bytes() for x in d.iterdir()}],seen)
+        else:self.assertFalse(d.exists())
+ def test_the_folder_is_held_before_anything_is_booked(self):
+    """Where the way through /proc does not exist, a case is refused while it costs nothing."""
+    w=self.world();w.activate(TWO);d=w.dest(TWO);before=len(os.listdir('/proc/self/fd'));real=os.open
+    def closed(path,*a,**kw):
+        if str(path).startswith('/proc/'):raise FileNotFoundError(path)
+        return real(path,*a,**kw)
+    with mock.patch.object(os,'open',closed):self.assertRaises((Invalid,OSError),w.run,TWO)
+    self.assertEqual((w.status()['activations'][0]['started'],w.starts,len(os.listdir('/proc/self/fd'))),(0,[],before));w.run(TWO)
  def test_perform_writes_what_the_delivered_one_writes(self):
     d=Path(tempfile.mkdtemp(dir=BASE))/'ws';heads=[]
     for f in (W.perform,P.perform):

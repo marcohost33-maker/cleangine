@@ -177,7 +177,8 @@ a synced file stays whole, and that the anchor behaves as specified.
 
 9. **The end of a case needs a check as well.** The text above guards the start. A client that works for long can end after an older
    workspace came back and others went on in it; its lock went away with the old folder. So the result is written only if the workspace is
-   still the one the work began in (`WORKSPACE_REPLACED` otherwise).
+   still the one the work began in (`WORKSPACE_REPLACED` otherwise), and it is written into the folder that was opened at the start, so a
+   folder put in its place between the look and the write is not touched.
 
 | case (`docs/models/case_model.py`, the entry names the attempt, a lost answer is resolved by reading) | states | result |
 |---|---|---|
