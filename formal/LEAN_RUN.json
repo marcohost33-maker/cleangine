@@ -1,0 +1,40 @@
+{
+ "schema": "cg-lean-run-v1",
+ "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, Release)",
+ "result": "PASS_SCOPED_THESE_STATEMENTS",
+ "files": [
+  {
+   "source": "engine/formal/Cleangine.lean",
+   "sha256": "d15975260f65c778df42f722b81f33a21fac2339c06b5df0a9d1e29992e717fd",
+   "theorems": 5,
+   "constants": 12,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kernel_replay": "PASS",
+   "problems": [],
+   "remarks": [
+    "linter.unreachableTactic: this tactic is never executed",
+    "linter.unusedTactic: Unused tactic linter: `<;>` can be removed.",
+    "linter.unusedTactic: Unused tactic linter: `ring` is never executed.",
+    "linter.unusedVariables: Variable name `hl` is not explicitly referenced."
+   ]
+  },
+  {
+   "source": "formal/CheckerLemmas.lean",
+   "sha256": "ec0d8bcbad76809cc889cfbbc241f2f0bdd0b0b5c04a8162492031ce304e6ba5",
+   "theorems": 21,
+   "constants": 136,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kernel_replay": "PASS",
+   "problems": [],
+   "remarks": []
+  }
+ ]
+}

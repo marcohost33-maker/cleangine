@@ -1,7 +1,8 @@
 # ADR-006: Single-use activation and a project-wide resource contract (A17g3)
 
-Status: **accepted by the owner** (2026-12-25), see "Decision" at the end. Implemented by stage A17g3
-(`engine/A17g3_README.md`), additive and connected to nothing. The first version (2026-12-23) was a design only; where
+Status: **accepted by the owner** (2026-12-25), see "Decision" at the end; a fourth question, asked later, is open there. Implemented by stage A17g3b
+(`engine/A17g3b_README.md`), additive and connected to nothing. Stage A17g3 is its first version, without items 8 and 9 below; it was merged on
+2026-12-25 before these corrections, does not keep the promise of a single start, and is superseded. The first version (2026-12-23) was a design only; where
 building it showed that the text was wrong or left something open, see "Changes made while building".
 
 ## Context
@@ -169,6 +170,15 @@ a synced file stays whole, and that the anchor behaves as specified.
    answer is right or missing, never wrong.
 7. **Readers.** `inspect` and `decide` lock a workspace while they read. The start of a case was recorded first and the lock asked for
    afterwards, so a reader could cost a case. Now the lock is asked for before the start is recorded, and after that the client waits.
+8. **Forward in history is not forward in content.** The text above asks the server to refuse forced updates and deletion. Whoever may
+   push can still put an ordinary commit with an *old* head on top, and a copy from that time matches the anchor again. So the client
+   reads the whole history and refuses it unless it is one chain of valid heads, none twice. Such a push ends the project, for
+   good; only the clients of the project should have the right to push. The models assume an anchor that only the clients move.
+
+9. **The end of a case needs a check as well.** The text above guards the start. A client that works for long can end after an older
+   workspace came back and others went on in it; its lock went away with the old folder. So the result is written only if the workspace is
+   still the one the work began in (`WORKSPACE_REPLACED` otherwise), and it is written into the folder that was opened at the start, so a
+   folder put in its place between the look and the write is not touched.
 
 | case (`docs/models/case_model.py`, the entry names the attempt, a lost answer is resolved by reading) | states | result |
 |---|---|---|
@@ -205,3 +215,13 @@ The stage was built with the cautious answer to each open question. The owner ac
 2. **The limits are final.** An act that raises them could be added later; one that exists could not be taken away from old
    projects.
 3. **The search of A17g2h is not part of this stage.** It needs a job profile of its own (roadmap, item 4).
+
+**Still open, asked after that decision:**
+
+4. Is a booked attempt what a decision grants, or a finished result? *Built: the attempt. A case that was interrupted is lost under its
+   decision; the same work needs a new decision and is charged again. `latest-head` shows which cases are booked but not complete.*
+   A reviewer recommends the same (round R6, 2026-12-25): the reservation binds the budget, a separate verified completion shows that the work was done,
+   and without that evidence the case stays to be clarified.
+
+The decision was recorded on top of version `9eca41b`, which is A17g3 as merged. What came later, in A17g3b (refusal of a step back into the own history, `WORKSPACE_REPLACED`, the held folder,
+SHA-256 servers, the account of `latest-head`) changes none of the three answers and is described in the readme of the stage.

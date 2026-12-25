@@ -1,0 +1,254 @@
+"""Check partition certificates again with FLINT ball arithmetic (needs python-flint; ci/optional_references.txt pins it).
+
+The engine proves a cell with a polynomial vector, a Bernstein form or a closed formula, in rational arithmetic. Here nothing
+of that is used. With M(z) = zI - A and H(z) = M(z)*M(z) - eps^2 I, and balls that hold the values for all z in a cell at once:
+
+  OUTSIDE   H is eliminated (LDL*, after a change of basis taken from the centre of the cell). If all pivots are positive,
+            H(z) is positive definite for every z in the cell, so sigma_min(zI-A) > eps.
+  INSIDE    v is close to the last singular vector at the centre. If |M(z)v|^2 - eps^2 |v|^2 is negative, then
+            sigma_min(zI-A) < eps for every z in the cell. Any v is allowed, so v itself needs no proof.
+
+If neither is seen, the cell is halved, down to a fixed depth. Balls prove "smaller" and "greater", never "equal". So where
+sigma_min equals eps exactly at a corner of an INSIDE cell, a small part at that corner stays without a proof here. For such a part
+the equality is shown in rational arithmetic, and the cell is counted as "touching", not as proven again. An OUTSIDE cell
+with such a corner would be wrong. That the paths tile the domain, the digest of the claim, and the bounds L and U are checked
+again too, with a reading of the paths written for this file.
+
+    python -B scripts/flint_replay.py        exit code 0: every decided cell was proven again or is a touching one
+                                             exit code 1: a contradiction, a gap, a cell that stays undecided, or another
+                                                          number of certificates in engine/ than expected
+                                             exit code 2: python-flint is missing, nothing was checked
+
+Limits: a second computation of the stated cells, no formal proof. It covers the partition certificates (cg-a9-partition-v1); the
+earlier formats in proofs_a7 and proofs_a8 and single cell proofs are not read. It says nothing about cells the certificate leaves
+UNKNOWN, and FLINT itself computes on GMP, as the native kernel of the engine does (another build).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from fractions import Fraction
+from pathlib import Path
+
+ENGINE = Path(__file__).resolve().parent.parent / "engine"
+DELIVERED = 399  # different certificates in engine/; a stage that adds some has to change this number
+DEPTH, PARTS = 24, 1024  # of the halving of one cell: how often, and how many parts may be open at a time
+FRESH = [("companion", 4), ("grcar", 4), ("kahan", 4), ("perturbed_jordan", 3), ("hatano_nelson", 3), ("householder", 3)]
+
+
+def cell(domain, path):
+    """Digits 0 and 1 take the lower and the upper half in x, 2 and 3 in y."""
+    b = list(domain)
+    for digit in map(int, path):
+        axis, upper = divmod(digit, 2)
+        b[2 * axis + 1 - upper] = (b[2 * axis] + b[2 * axis + 1]) / 2
+    return tuple(b)
+
+
+def tiles(paths):
+    """The cells of these paths fill the domain without overlap: each cell is a leaf, or is halved once and both halves are filled."""
+    if paths == [""]:
+        return True
+    first = {p[:1] for p in paths}
+    return first in ({"0", "1"}, {"2", "3"}) and all(tiles([p[1:] for p in paths if p[0] == d]) for d in first)
+
+
+def area(b):
+    return (b[1] - b[0]) * (b[3] - b[2])
+
+
+def claim_of(o):
+    a = [[tuple(map(Fraction, x)) for x in row] for row in o["matrix"]]
+    eps, b = Fraction(o["epsilon"]), tuple(map(Fraction, o["domain"]))
+    if not (a and all(len(row) == len(a) for row in a) and eps > 0 and len(b) == 4 and b[0] < b[1] and b[2] < b[3]):
+        raise ValueError("not a claim: a square matrix, eps > 0 and a domain with an area are needed")
+    return a, eps, b
+
+
+class Balls:
+    def __init__(self, a, eps):
+        import flint
+        flint.ctx.prec = 192
+        self.arb, self.acb, self.mat = flint.arb, flint.acb, flint.acb_mat
+        self.q = lambda x: flint.arb(flint.fmpq(x.numerator, x.denominator))
+        self.n = n = len(a)
+        self.exact = a, eps, lambda rows: flint.fmpq_mat([[flint.fmpq(x.numerator, x.denominator) for x in row] for row in rows])
+        self.a = self.mat([[self.acb(self.q(re), self.q(im)) for re, im in row] for row in a])
+        self.one = self.mat([[self.acb(int(i == j)) for j in range(n)] for i in range(n)])
+        self.e2 = self.acb(self.q(eps * eps))
+
+    def eliminate(self, h):
+        """LDL* of a hermitian matrix of balls: (True if all pivots are positive, L). L is lower triangular with ones."""
+        n = self.n
+        h = [[h[i, j] for j in range(n)] for i in range(n)]
+        low = [[self.acb(int(i == j)) for j in range(n)] for i in range(n)]
+        for k in range(n):
+            pivot = h[k][k].real
+            if not pivot > 0:
+                return False, low
+            for i in range(k + 1, n):
+                low[i][k] = h[i][k] / pivot
+                for j in range(k + 1, i + 1):
+                    h[i][j] -= low[i][k] * h[j][k].conjugate()
+        return True, low
+
+    def tag(self, b):
+        """INSIDE or OUTSIDE if that holds for every point of the closed cell, else None."""
+        star = lambda m: m.conjugate().transpose()
+        rx, ry = (b[1] - b[0]) / 2, (b[3] - b[2]) / 2
+        c = self.acb(self.q((b[0] + b[1]) / 2), self.q((b[2] + b[3]) / 2))
+        d = self.acb(self.arb(0, self.q(rx).upper()), self.arb(0, self.q(ry).upper()))  # z = c + d
+        m = self.one * c - self.a
+        centre = star(m) * m - self.one * self.e2
+        positive, low = self.eliminate(centre)
+        if not positive:
+            v = self.last_vector(centre)
+            if v is None:
+                return None
+            square = lambda x: x.real * x.real + x.imag * x.imag
+            w = m * v + v * d
+            value = sum((square(w[i, 0]) - self.e2.real * square(v[i, 0]) for i in range(self.n)), self.arb(0))
+            return "INSIDE" if value < 0 else None
+        # H(z) = M*M - eps^2 I + conj(d) M + d M* + |d|^2 I with M = M(c). Balls grow when they are combined often, so H(z) is
+        # first multiplied by P from the left and P* from the right, P close to the inverse of L. P is lower triangular with
+        # ones on the diagonal, whatever its other entries are, so it is regular, and it is exact: only d has a radius.
+        p = self.mat(low).mid().inv().mid()
+        p = self.mat([[p[i, j] if j < i else self.acb(int(i == j)) for j in range(self.n)] for i in range(self.n)])
+        half = self.q((rx * rx + ry * ry) / 2)  # |d|^2 lies between 0 and rx^2 + ry^2
+        slope = p * m * star(p) * d.conjugate()
+        h = p * centre * star(p) + slope + star(slope) + p * star(p) * self.acb(half + self.arb(0, half.upper()))
+        return "OUTSIDE" if self.eliminate(h)[0] else None
+
+    def last_vector(self, centre):
+        """An exact vector close to the eigenvector of the smallest eigenvalue. Not proven, and no proof is needed."""
+        try:
+            values, vectors = centre.mid().eig(right=True, algorithm="approx")
+        except (ValueError, ZeroDivisionError):
+            return None
+        k = min(range(self.n), key=lambda i: float(values[i].real.mid()))
+        return self.mat([[vectors[i, k].mid()] for i in range(self.n)])
+
+    def equal(self, z):
+        """Is sigma_min(zI-A) equal to eps? Exact: H(z) is singular and has no negative eigenvalue. All roots of its characteristic
+        polynomial are real, so none is negative exactly if the signs of the coefficients alternate."""
+        (a, eps, matrix), n = self.exact, self.n
+        m = [[((z[0] if i == j else 0) - a[i][j][0], (z[1] if i == j else 0) - a[i][j][1]) for j in range(n)] for i in range(n)]
+        re = [[sum(r[i][0] * r[j][0] + r[i][1] * r[j][1] for r in m) - (eps * eps if i == j else 0) for j in range(n)] for i in range(n)]
+        im = [[sum(r[i][0] * r[j][1] - r[i][1] * r[j][0] for r in m) for j in range(n)] for i in range(n)]
+        p = matrix([re[i] + [-x for x in im[i]] for i in range(n)] + [im[i] + re[i] for i in range(n)]).charpoly()
+        return p[0] == 0 and all((-1) ** k * p[k] >= 0 for k in range(2 * n + 1))
+
+    def replay(self, b, want, depth):
+        """"proven", "contradicted", "touching" or "undecided", for the claim that want holds on the whole closed cell b."""
+        parts = [b]
+        for level in range(depth + 1):
+            left = []
+            for part in parts:
+                got = self.tag(part)
+                if got is None:
+                    left.append(part)
+                elif got != want:
+                    return "contradicted"
+            if not left:
+                return "proven"
+            if level == depth or len(left) > PARTS:
+                break
+            parts = [cell(x, str(2 * int(x[1] - x[0] < x[3] - x[2]) + i)) for x in left for i in (0, 1)]
+        touching = [any(self.equal((x, y)) for x in part[:2] for y in part[2:]) for part in left]
+        if want == "OUTSIDE" and any(touching):
+            return "contradicted"
+        return "touching" if all(touching) else "undecided"
+
+
+def digest(o):
+    return hashlib.sha256(json.dumps(o, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def check(o, certificate, depth=DEPTH):
+    """The figures for a claim and its partition certificate. "good" needs that no decided cell is contradicted or undecided."""
+    a, eps, domain = claim_of(o)
+    balls = Balls(a, eps)
+    leaves = [(leaf["path"], leaf["proof"]["tag"], leaf["proof"]["method"]) for leaf in certificate["leaves"]]
+    sums, methods, found = Counter(), Counter(), dict(proven=[], touching=[], undecided=[], contradicted=[])
+    for path, tag, method in leaves:
+        b = cell(domain, path)
+        sums[tag] += area(b)
+        if tag != "UNKNOWN":
+            result = balls.replay(b, tag, depth)
+            found[result].append(path)
+            methods[method] += result == "proven"
+    bounds = [str(sums["INSIDE"] + Fraction(0)), str(sums["INSIDE"] + sums["UNKNOWN"] + Fraction(0))]
+    tiled = tiles([path for path, _, _ in leaves])
+    good = tiled and not found["contradicted"] and not found["undecided"] and bounds == certificate["interval"] and digest(o) == certificate["claim_sha256"]
+    proven = {k: v for k, v in methods.items() if v}
+    return dict(size=len(a), proven=proven, **{k: v for k, v in found.items() if k != "proven"}, tiles=tiled, bounds=bounds, good=good)
+
+
+def parts_of(x):
+    if isinstance(x, dict):
+        yield x
+    if isinstance(x, (dict, list)):
+        for y in x.values() if isinstance(x, dict) else x:
+            yield from parts_of(y)
+
+
+def delivered(engine=ENGINE):
+    """[(file, claim, certificate)]: every different partition certificate in any JSON file of the engine, with its claim, which may
+    be in another file: the digest in the certificate finds it."""
+    claims, found = {}, {}
+    for path in sorted(engine.rglob("*.json")) + sorted(engine.rglob("*.jsonl")):
+        text = path.read_text(encoding="utf-8")
+        for x in parts_of([json.loads(line) for line in text.splitlines() if line.strip()] if path.suffix == ".jsonl" else json.loads(text)):
+            if {"matrix", "epsilon", "domain"} <= x.keys():
+                claims.setdefault(digest(x), x)
+            elif x.get("schema") == "cg-a9-partition-v1" and "leaves" in x:
+                found.setdefault(digest(x), (str(path.relative_to(engine)), x))
+    return [(name, claims[c["claim_sha256"]], c) for name, c in found.values()]
+
+
+def fresh():
+    """New certificates from the engine that go deeper."""
+    if str(ENGINE) not in sys.path:
+        sys.path.append(str(ENGINE))
+    import a9_search
+    from families import make
+    for name, n in FRESH:
+        o = dict(make(name, n)["claim"], depth=5, budget=48)
+        yield f"new: {name} {n}", o, a9_search.generate(o, 65)[0]
+
+
+def run(x):
+    return x[0], check(*x[1:])
+
+
+def main():
+    try:
+        import flint
+    except ImportError:
+        print("python-flint is not installed; nothing was checked")
+        return 2
+    print(f"python-flint {flint.__version__}, FLINT {flint.__FLINT_VERSION__}")
+    old = delivered()
+    good, methods, files, touching = len(old) == DELIVERED, Counter(), Counter(), 0
+    if not good:
+        print(f"FAILED {len(old)} delivered certificates instead of {DELIVERED}")
+    with ProcessPoolExecutor() as pool:
+        for name, r in pool.map(run, [*old, *fresh()], chunksize=8):
+            good &= r["good"]
+            methods.update(r["proven"])
+            touching += len(r["touching"])
+            files[name] += 1
+            if not r["good"]:
+                print("FAILED", name, json.dumps(r))
+    print(*(f"{n:4} {name}" for name, n in files.items()), sep="\n")
+    print(f"{files.total()} certificates, {methods.total()} decided cells proven again, by method of the engine: {dict(methods)}")
+    print(f"{touching} INSIDE cells proven up to a part at a corner where sigma_min equals eps exactly")
+    print("PASS" if good else "FAILED")
+    return 0 if good else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

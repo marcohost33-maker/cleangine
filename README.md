@@ -23,7 +23,9 @@ independent exact verifier. Nothing uses floating point where a proof depends on
 - **Studio:** Tk desktop front ends (A17b/c/f) for workspace, plans and results.
 
 The formula register is in [`engine/CG_FORMULAS.tsv`](engine/CG_FORMULAS.tsv) (CG-F01 ... CG-F30), methods in
-[`engine/CG_METHODS.tsv`](engine/CG_METHODS.tsv).
+[`engine/CG_METHODS.tsv`](engine/CG_METHODS.tsv). Later stages have a register of their own
+(`engine/A17*_FORMULAS_METHODS.tsv`); the entries up to CG-F54 and CG-M44 that no stage holds are in
+[`docs/registers`](docs/registers/CG_FORMULAS_METHODS_REST.tsv), each with its code and its check.
 
 ## Status
 
@@ -36,10 +38,18 @@ Release gates from [`engine/A17g_RELEASE_GATES.json`](engine/A17g_RELEASE_GATES.
 | strict completed-source profile binding (A17g) | PASS (scoped, A17g only) |
 | adaptive Pareto planner | PASS (scoped, uniform profiles, opportunity proxy) |
 | original R30 source | BLOCKED (source unavailable) |
-| Lean / Lake / FLINT formal and native qualification | not run |
+| Lean / Lake / FLINT formal and native qualification | not run at A17g; since 2026-12-25 run in a limited scope, see below |
 | Windows, physical power-failure testing | not run |
 | independent monotonic anchor, global resource limits, key isolation/encryption | open |
 | licence/SBOM/build attestation, target integrations, unified GUI | open |
+
+**Lean and FLINT, run for the first time on 2026-12-25.** The five Lean lemmas of A14 are accepted as delivered, and 21 more theorems in
+[`formal/`](formal/README.md) cover the Bernstein bound, the integer root, the test by pivots, the step to real matrices and the
+cells. That is mathematics in the form the code uses, no proof of the code. FLINT agrees with the reference on the corpus of
+A11, and [`scripts/flint_replay.py`](scripts/flint_replay.py) computes the delivered partition certificates a second time with ball
+arithmetic and a different argument: of the 6014 decided cells of 405 certificates (all 399 delivered ones in the format of A9, and 6 new) 5996 are
+confirmed, 18 up to a corner where σmin equals ε exactly, which balls cannot decide, and none is
+contradicted. The gate file of A17g stays as it is.
 
 **No production release.** Results are mathematical statements about synthetic benchmark matrices.
 "PASS (scoped)" means: passed within the stated assumptions, nothing more.
@@ -118,12 +128,14 @@ cell that stays open there is an exact proof that no constant vector certifies i
 is no gain, and CPU time rises by about 6 %. `a17g2h_run.py` searches, or upgrades an existing certificate.
 The new search is not connected to jobs or workspaces; the stage closes no gate above.
 
-**Stage A17g3** (additive, opt-in, [`engine/A17g3_README.md`](engine/A17g3_README.md)) puts a project ledger above the
-workspaces ([`docs/ADR-006`](docs/ADR-006_single-use-activation.md), accepted): a decision becomes a workspace at
-most once, all activations together stay within limits fixed at creation, and each case begins at most once, also after a
-crash, a lost answer or a restored copy. The current state is anchored in a git branch on another machine, or in a local
-file that says that it does not protect against restored copies. This binds clients of the ledger only; `initialize` of
-A17g still allows forks. The gates above keep their state.
+**Stage A17g3b** ([candidate](engine/A17g3b_README.md), HOLD) tracks project limits and case starts.
+The Git reader validates the state chain before recovery. A single start after recovery remains a test
+objective. Use only for local evaluation with cooperating clients. A local anchor restored with the ledger
+provides no rollback protection. A17g initialization still permits forks.
+
+**Do not use A17g3**, its first version, which was merged before its corrections: there a case can begin twice after an ordinary push of an old
+head and a restored copy, and a late result can replace the work of another client. `engine/test_a17g3b_erratum.py` shows both. The files stay as they
+were merged (ADR-002).
 
 ## Quickstart
 
@@ -138,11 +150,29 @@ python -B scripts/run_suite.py -O                # same, with assertions strippe
 python -B scripts/run_suite.py -k a17            # only modules whose name contains "a17"
 ```
 
+Three checks need more than the standard library and are not part of the suite. FLINT and the JSON schema:
+
+```sh
+python -m pip install --require-hashes --no-deps --only-binary :all: -r ci/optional_references.txt   # Python 3.13
+python -B scripts/run_references.py              # FLINT and JSON schema; a skipped test fails here
+```
+
+The Tk consoles, with real widgets on a virtual screen (Tk and Pillow from the distribution):
+
+```sh
+sudo apt-get install xvfb python3-tk python3-pil python3-pil.imagetk
+/usr/bin/python3 -B scripts/run_ui_smoke.py
+```
+
+And the proofs in Lean, see [`formal/README.md`](formal/README.md). All three have a CI job of their own.
+
 ## Tests
 
 The stages were qualified one module (or one stage) at a time; the shipped logs never ran all modules in
 one process. [`scripts/run_suite.py`](scripts/run_suite.py) therefore starts a fresh interpreter per
-`engine/test_*.py` module and writes a per-test JSON report (`--report`).
+`engine/test_*.py` module and writes a per-test JSON report (`--report`). Every test that was loaded needs an outcome there. Until
+2026-12-25 a test that failed inside `subTest` was missing from the report instead of being red; the numbers of tests below are
+those of the tests that were loaded, so nothing was hidden in these runs (550 and 569 cannot be compared any more, their commits were squashed).
 
 Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a laptop (8 logical CPUs):
 
@@ -162,8 +192,13 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g2h, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 37 modules, 839 tests, 831 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g3 at `5af873d` (before the corrections), cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 39 modules, 930 tests, 922 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with the corrected stage A17g3, Docker on a loaded laptop (Python 3.13), in three parts, `-O` | 39 modules, 950 tests: 940 pass, 7 host-bound, 2 skipped, **1 error** (`test_a17f`, load-sensitive, see below; run again alone, another test of the module was red) |
-| the same, normal | 950 tests: 936 pass, 7 host-bound, 2 skipped, **5 red** (one each in `test_a17d`, `test_a17g`, `test_a17g2`, `test_a17g2c`, `test_a17g3`; the first four modules pass alone). Two earlier runs of the A17g3 part stopped while the source record was being built (`STEP_NOT_ALLOWED`). |
-| GitHub CI at `9eca41b`, corrected stage A17g3 (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 950 tests, 941 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
+| the same, normal | 950 tests: 936 pass, 7 host-bound, 2 skipped, **5 red** (one each in `test_a17d`, `test_a17g`, `test_a17g2`, `test_a17g2c`, `test_a17g3`; the first four modules pass alone). Two earlier runs of the A17g3 part stopped while the source record was being built (`STEP_NOT_ALLOWED`) |
+| GitHub CI at `9eca41b`, the corrected stage (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 950 tests, 941 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with the later A17g3b, still as A17g3, after the fourth look (`263ed8d`), cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 39 modules, 971 tests, 963 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| GitHub CI at `a44d5b5` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 971 tests, 962 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
+| GitHub CI at `c389091`, with the held folder and SHA-256 servers (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 1004 tests, 995 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors**; FLINT, JSON schema and the proofs in Lean green in jobs of their own |
+| `run_suite.py` with stage A17g3b (`69f9e7c`), cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 42 modules, 1127 tests, 1119 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| GitHub CI at `69f9e7c` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 42 modules, 1127 tests, 1118 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors**; all other jobs green |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -186,7 +221,7 @@ python -B grid_verify.py   examples/companion-8.json cert.json
 
 Stage-specific workflows (workspace ledger, resume, transfer, adaptive design) are documented in the stage
 READMEs: [`A17d`](engine/A17d_README.md), [`A17e`](engine/A17e_README.md), [`A17f`](engine/A17f_README.md),
-[`A17g`](engine/A17g_README.md), [`A17g3`](engine/A17g3_README.md). Benchmark scripts regenerate measurement files: run them in a working copy.
+[`A17g`](engine/A17g_README.md), [`A17g3b`](engine/A17g3b_README.md). Benchmark scripts regenerate measurement files: run them in a working copy.
 
 ## Repository layout
 
@@ -201,23 +236,27 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A17g2f_SHA256SUMS  manifest of the additive stage A17g2f
   A17g2g_SHA256SUMS  manifest of the additive stage A17g2g
   A17g2h_SHA256SUMS  manifest of the additive stage A17g2h
-  A17g3_SHA256SUMS   manifest of the additive stage A17g3
+  A17g3_SHA256SUMS   manifest of the additive stage A17g3 (superseded)
+  A17g3b_SHA256SUMS  manifest of the additive stage A17g3b
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
   CG_*.tsv           formula, method and compliance registers
+formal/              proofs in Lean, how to run them, the record of the last run
 docs/ADR-001_...     why the delivery is kept byte-identical
 docs/ADR-002_...     how a later stage adds files: its own pinned manifest
 docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
 docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
 docs/ADR-005_...     better vectors in a second search, accepted for the partition certificate
-docs/ADR-006_...     accepted: single-use activation and a project-wide resource contract (A17g3)
+docs/ADR-006_...     accepted: single-use activation and a project-wide resource contract (A17g3, A17g3b)
+docs/registers/      the rest of the formula and method register (F32-F54, M21-M41, M84, M86), the 28 controls and their topics
 docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
 ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifests.sha256,
                      native_rebuild.sh + native_buildinfo.txt
-.github/workflows/   CI: manifest check, byte-identical native rebuild, run_suite.py on Linux (3.12, 3.13, 3.13 -O)
+.github/workflows/   CI: manifest check, byte-identical native rebuild, run_suite.py on Linux (3.12, 3.13, 3.13 -O),
+                     FLINT and JSON schema, the Tk consoles, the proofs in Lean
 ```
 
 ## Lineage
@@ -241,7 +280,8 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2f | area reference without shared transcendental code (second pi identity, exact alternating series, disk-in-rectangle closed form, pi-free strip quadrature); four rows without a verdict decided (analysis only) |
 | A17g2g | exact cell reference and closed-form area for overlapping disks, pre-registered engine study, decision whether any vector certifies a cell (analysis only) |
 | A17g2h | better vectors for the partition search with exact exclusions, upgrade of existing certificates, bounded runner, registered comparison with the delivered search |
-| A17g3 | project ledger: single-use activation, fixed project limits, one start per case, anchor in a remote git branch |
+| A17g3 | project ledger, first version; superseded by A17g3b, do not use |
+| A17g3b | project ledger: single-use activation, fixed project limits, Git state continuity under review (HOLD); erratum for A17g3 |
 
 ## Limits worth knowing
 

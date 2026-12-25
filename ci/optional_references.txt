@@ -1,0 +1,9 @@
+# Packages for scripts/run_references.py only. The engine and its suite need none of them; nothing here is shipped.
+# Wheels for CPython 3.13 on x86-64 Linux, each fixed by its SHA-256 on PyPI. To update: change a version and its hash together.
+# python-flint (MIT and LGPL-3.0-or-later) brings its own FLINT 3.6.0; the others (MIT) are jsonschema and what it needs.
+python-flint==0.9.0 --hash=sha256:2a0d8db1fab69104afdc7a9763a690337a1cecafbf476b310f5bcd8ccc97b29b
+jsonschema==4.26.0 --hash=sha256:d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce
+jsonschema-specifications==2025.9.1 --hash=sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe
+referencing==0.37.0 --hash=sha256:381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231
+rpds-py==2026.12.2 --hash=sha256:ab65e50ee17fdc6bffc64aaf4b5c904b1f0b022f9f823fdfe01929f8e6c2752c
+attrs==26.1.0 --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309

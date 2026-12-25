@@ -1,0 +1,26 @@
+{
+ "schema": "cg-a17g3b-release-gates-v1",
+ "release": "HOLD",
+ "scoped": "HOLD",
+ "inherits": "A17g_RELEASE_GATES.json and the A17g2 to A17g3 gate files (unchanged; every gate listed there keeps its state unless named below)",
+ "gates": {
+  "additive_stage_manifest": "PASS_SCOPED",
+  "a17g3_as_merged": "SUPERSEDED_DEFECTS_SHOWN_BY_TEST",
+  "single_use_decision": "PASS_SCOPED_CLIENTS_OF_THIS_LEDGER",
+  "cumulative_project_limits": "PASS_SCOPED_RESERVATIONS_NOT_CONSUMPTION",
+  "case_begins_at_most_once": "HOLD_PENDING_INDEPENDENT_REVIEW",
+  "late_result_after_an_exchanged_workspace": "PASS_SCOPED_CLIENTS_OF_THIS_LEDGER",
+  "exchange_of_the_files_inside_the_folder_at_the_write": "NOT_COVERED",
+  "anchor_on_sha1_and_sha256_servers": "PASS_SCOPED_PLAIN_REPOSITORIES",
+  "independent_monotonic_anchor": "PASS_SCOPED_GIT_BRANCH_SERVER_SETTINGS_ARE_THE_OPERATORS",
+  "local_anchor_against_restored_copies": "NOT_COVERED_SHOWN_BY_TEST",
+  "hosted_git_service": "NOT_RUN",
+  "holder_of_the_workspace_key": "NOT_COVERED_BY_DESIGN",
+  "physical_power_failure": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "second_host": "CI",
+  "adr_006_owner_decision": "ACCEPTED_2026-12-25",
+  "adr_006_question_4_attempt_or_result": "OPEN",
+  "legal_production_qualification": "OPEN"
+ }
+}

@@ -57,12 +57,16 @@ a new stage has to live in `engine/` next to the code it builds on.
 
 ## Limits
 
-The checker compares the tree with itself. It has no history, so these are not detected and rest
-on the owner's merge review (point 3):
+Without `--delivered` the checker compares the tree with itself. It has no history then, so removing a
+delivered stage completely (its pin line, its manifest and its files together), or re-pinning it under a
+new hash, is not detected. Since 2026-12-25 CI also compares the pins with those of `main` before the
+change (`--delivered HEAD^1`), and both fail. The reason was a real case: A17g3 was merged while a second
+pull request was still editing it, and nothing but this convention stood against that edit.
 
-- Removing a delivered stage completely (its pin line, its manifest and its files together), or
-  re-pinning a delivered stage under a new hash. Point 5 is a convention. Detecting it needs the
-  pins of `main` at check time, which the shallow CI checkout does not have.
+These are not detected and rest on the owner's merge review (point 3):
+
+- A merge that ignores a red `manifest` job, and a push to `main` with several commits, of which only the
+  last one is compared with the one before.
 - A pull request that weakens `scripts/check_manifest.py` itself. The `manifest` job runs the
   checker from the pull request, so it certifies the rules that pull request brings.
 - The standard library names come from the interpreter that runs the check (CI: Python 3.12). A

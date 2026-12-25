@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -55,6 +56,68 @@ def _sha(b: bytes) -> str:
 def _entry(data: bytes, rel: str) -> bytes:
     """One manifest line for a file with content `data` at engine/<rel>."""
     return f"{_sha(data)}  ./{rel}\n".encode()
+
+
+MODULE = """
+import atexit, os, unittest
+class T(unittest.TestCase):
+    def test_good(self):
+        for k in range(3):
+            with self.subTest(k=k): self.assertLess(k, 3)
+    def test_part_fails(self):
+        for k in range(3):
+            with self.subTest(k=k): self.assertNotEqual(k, 1)
+    def test_part_errs(self):
+        with self.subTest(k=0): raise ValueError('RUNTIME_IDENTITY')
+        with self.subTest(k=1): self.fail('second')
+    def test_part_skipped(self):
+        with self.subTest(k=0): self.skipTest('not here')
+    def test_fails(self): self.fail('x')
+    def test_fails_twice(self):
+        self.addCleanup(self.fail, 'again'); self.fail('x')
+    def test_skipped(self): self.skipTest('not here')
+    @unittest.expectedFailure
+    def test_known(self): self.fail('x')
+    @unittest.expectedFailure
+    def test_known_no_more(self): pass
+"""
+
+
+class Runner(unittest.TestCase):
+    def run_text(self, text: str, flags: tuple[str, ...] = ("-I", "-B")) -> dict[str, dict]:
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "test_sample.py").write_text(text, encoding="utf-8")
+            with mock.patch.object(RS, "ENGINE", Path(tmp)):
+                records, _ = RS.run_module("test_sample", list(flags), 60)
+        self.assertEqual(len({r["id"] for r in records}), len(records))
+        return {r["id"].rsplit(".", 1)[-1]: r for r in records}
+
+    def test_each_test_has_one_record_with_its_worst_outcome(self):
+        for flags in (("-I", "-B"), ("-I", "-OB")):
+            records = self.run_text(MODULE, flags)
+            self.assertEqual({k: r["outcome"] for k, r in records.items()}, {
+                "test_good": "pass", "test_part_fails": "fail", "test_part_errs": "error", "test_part_skipped": "skip", "test_fails": "fail",
+                "test_fails_twice": "fail", "test_skipped": "skip", "test_known": "pass", "test_known_no_more": "fail"})
+            self.assertIn("(k=1)", records["test_part_fails"]["detail"])
+            self.assertIn("RUNTIME_IDENTITY", records["test_part_errs"]["detail"])
+            self.assertIn("second", records["test_part_errs"]["detail"])
+            self.assertTrue(records["test_fails_twice"]["detail"].endswith("=== 2 problems in this test"))
+
+    def test_more_than_one_problem_is_never_host_bound(self):
+        text = "import unittest\nclass Invalid(Exception): pass\nInvalid.__module__='cg_contract'\nclass T(unittest.TestCase):\n def test_a(self):\n"
+        one = "  with self.subTest(k=%d): raise Invalid('RUNTIME_IDENTITY')\n"
+        self.assertTrue(RS.is_binding_failure(self.run_text(text + one % 0)["test_a"]["detail"]))
+        self.assertFalse(RS.is_binding_failure(self.run_text(text + "  with self.subTest(k=9): self.fail('real')\n" + one % 0)["test_a"]["detail"]))
+
+    def test_a_test_that_did_not_run_is_an_error(self):
+        for broken in ("def setUpModule(): raise OSError('x')\n", "def setUpModule(): raise unittest.SkipTest('x')\n"):
+            records = self.run_text("import unittest\n" + broken + "class T(unittest.TestCase):\n def test_a(self): pass\n")
+            self.assertEqual(records["test_a"]["outcome"], "error")
+
+    def test_a_module_that_breaks_is_an_error(self):
+        for text in ("import nothing_of_this_name\n", "import os\nos._exit(0)\n",
+                     "import atexit, os, unittest\natexit.register(os._exit, 3)\nclass T(unittest.TestCase):\n def test_a(self): pass\n"):
+            self.assertIn("error", [r["outcome"] for r in self.run_text(text).values()])
 
 
 class Manifest(unittest.TestCase):
@@ -151,10 +214,48 @@ class Manifest(unittest.TestCase):
         out = io.StringIO()
         with mock.patch.object(CM, "check", return_value=["HASH_MISMATCH: a.py"]), \
                 contextlib.redirect_stdout(out):
-            self.assertEqual(CM.main(), 1)
+            self.assertEqual(CM.main([]), 1)
         self.assertIn("manifest check FAILED (1 problem(s))", out.getvalue())
         with mock.patch.object(CM, "check", return_value=[]), contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(CM.main(), 0)
+            self.assertEqual(CM.main([]), 0)
+
+
+class Delivered(unittest.TestCase):
+    """check_manifest --delivered: the pins of a commit are still there."""
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.repo = Path(t.name)
+        (self.repo / "ci").mkdir()
+        self.stages = self.repo / "ci" / "stage_manifests.sha256"
+        self.base = self.repo / "ci" / "engine_manifest.sha256"
+        self.base.write_text("0" * 64 + "  SHA256SUMS\n")
+        self.lines = [f"{n * 64}  A1{n}_SHA256SUMS\n" for n in "123"]
+        self.stages.write_text("# pins\n" + "".join(self.lines))
+        for a in (["init", "-q"], ["add", "-A"], ["-c", "user.name=x", "-c", "user.email=x@invalid", "commit", "-q", "-m", "x"]):
+            subprocess.run(["git", "-C", str(self.repo), *a], check=True, capture_output=True)
+
+    def problems(self, rev="HEAD"):
+        return [p.split(" (")[0] for p in CM.check_delivered(rev, self.repo)]
+
+    def test_nothing_changed_and_a_new_stage(self):
+        self.assertEqual(self.problems(), [])
+        self.stages.write_text("".join(self.lines[::-1]) + "4" * 64 + "  A14_SHA256SUMS\n")
+        self.assertEqual(self.problems(), [])
+
+    def test_a_delivered_stage_is_pinned_again_or_removed(self):
+        self.stages.write_text(self.lines[0] + self.lines[1].replace("2" * 64, "a" * 64))
+        self.assertEqual(self.problems(), ["DELIVERED_STAGE_CHANGED: A12_SHA256SUMS", "DELIVERED_STAGE_REMOVED: A13_SHA256SUMS"])
+        self.stages.unlink()
+        self.assertEqual(len(self.problems()), 3)
+
+    def test_the_base_pin(self):
+        self.base.write_text("1" * 64 + "  SHA256SUMS\n")
+        self.assertEqual(self.problems(), ["DELIVERED_PIN_CHANGED: engine_manifest.sha256"])
+
+    def test_no_answer_is_no_pass(self):
+        self.assertEqual(self.problems("HEAD^1"), ["DELIVERED_PINS_NOT_READABLE: HEAD^1"])
 
 
 class StageManifest(Manifest):
