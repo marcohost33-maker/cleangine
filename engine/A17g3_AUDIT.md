@@ -97,6 +97,32 @@ on the network, 1912 pairs of crashes and 1359 killed processes. It found the fo
 The new tests were run on the old code first and failed there. Then 16 faults were put into the new places, one at a time; each
 makes its test fail by an assertion.
 
+## Fourth look, late results and the account
+
+A review of `ae13c75` and a patch by another reviewer were the input. Each finding was tried on the code before it was changed.
+
+- **A late result replaced a newer one.** Reproduced: client A works on case 1; an older copy of the workspace comes back; case 1 is
+  forfeited there and client B completes case 2; then A ends. A's folder lock belongs to the folder that is gone, so A wrote its state
+  over that of B and reported `COMPLETE`; the head that B had been given was invalid. No case began twice, but a finished result
+  was lost from the record. So far this was only described in the README. Now `perform` checks before it writes
+  that the lock file is still the one it holds and that the reservation is still the last state, otherwise
+  `WORKSPACE_REPLACED` and nothing is written. This is the fence known from distributed locks: the place that is written to refuses the
+  late writer, because the lock cannot.
+- `perform` repeats the few lines of the delivered `a17d_workspace.perform`, which may not be changed. A test compares the bytes that the
+  two write, and the arguments they pass on.
+- **An anchor step to the same head** was accepted by both anchors, and `GitAnchor` then found the repetition in its own branch: the
+  project was at its end through its own call. The commands never do this, a caller of the module could. Both
+  refuse it before anything is written (`ANCHOR_REPEATS_A_HEAD`).
+- **"At most once" says nothing about "done".** `latest-head` now returns the `account`, which separates booked, seen and complete.
+- Processes ended with `os._exit` at each step of an activation and of a case: no case begins twice, and the way out in the README
+  leads to an end each time.
+
+18 faults were put into the new places, one at a time. 17 were caught at first. The one that was left, a `stop` event that is not passed on, showed a
+gap in the test; with the gap closed it is caught too. Both controls gave the expected result (CG-M78).
+
+Reading the whole history of the branch each time costs little: 0.02 s, 0.04 s and 0.08 s for 100, 1000 and 3300 commits, an advance
+0.04 s, 0.06 s and 0.13 s (local repository; over a network not measured).
+
 ## Mutation sweep
 
 This section is about the first version (`5af873d`). The sweep was not repeated for the corrected one; its script is not in the

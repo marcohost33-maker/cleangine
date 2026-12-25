@@ -45,13 +45,21 @@ After an interruption `status` shows what is open. It also publishes a state tha
 | a case `started` whose call returned no head | `latest-head` with the last head you have, see below. If it shows the case as `RESERVED`, or fewer cases than `started`: `forfeit-case`, the case is not run again. Otherwise the case is closed: go on with `run-case` |
 | `PROJECT_STALE` | the ledger is an earlier copy. Find the current one; nothing repairs it |
 | `ANCHOR_WENT_BACK`, `NOTHING_ANCHORED` | the anchor was reset, or `create` was interrupted before it moved the anchor. The project stays stopped; the way out is a new project |
+| `WORKSPACE_REPLACED` | from `run-case`: while the case was worked on, the workspace was exchanged for another copy or went on without this client. Nothing was written, the start is spent. Look at the workspace that is there now with `latest-head`, then go on as for a call without a head |
+| `EXTERNAL_PROJECT`, `EXTERNAL_DESTINATION` | a folder above holds a `project.json` or `workspace.json`, perhaps of another program. Use a folder of its own for the project |
 | `ANCHOR_REPEATS_A_HEAD`, `ANCHOR_CONTENT` | somebody else pushed to the branch. It stays unusable, also after another push; the way out is a new project with a new branch |
 | `ANCHOR_BRANCH_AMBIGUOUS` | the full name of another branch ends with the full name of this one. Rename the other |
 | `ANCHOR_REFUSED_BY_SERVER` | the server did not take the push, and nothing began. Look at the rules of the branch and the rights of the account |
 | `ANCHOR_ANSWER_LOST`, `ANCHOR_UNREACHABLE` | nothing began. Call `status` again when the anchor can be reached |
 
 Stop a client that may still be working before you use `forfeit-case`: its work would be lost. If an older workspace came
-back in the meantime, that client would at its end even replace what was done since.
+back in the meantime, that client ends with `WORKSPACE_REPLACED` and does not touch what was done since.
+
+**Booked is not worked, and worked is not complete.** The limits count starts. `latest-head` also returns an `account` with one row for each
+case: `booked` (the start is in the ledger), `work_seen` (there is a folder with work, or the case is complete) and `outcome` (`NOT_STARTED`,
+`NOT_RECORDED`, `RESERVED`, `COMPLETE`, `FAILED`, `ABANDONED`). `work_seen: false` is no proof that nobody worked: the workspace may be
+a copy from before the work. A case that was lost is not run again under this decision. Its result can be asked for by a new decision, which is charged
+again.
 
 **The head after an interruption.** `--dest-head` says which state of the workspace you mean; that is how an earlier copy
 is noticed. So keep the last head you were given, and do not copy one from `workspace.json`: a restored copy would then vouch for
@@ -111,5 +119,7 @@ refused. A token inside the path is not recognized: do not put one there. git's 
   recognized as one folder where the file system does not distinguish them.
 - The head of an attempt that lost was never on the branch. If somebody pushes it there, that is no repetition. Only the client of
   that attempt knew it, and it published no ledger under it.
+- Between the last look at the workspace and the write of the result there is a short moment in which a copy could still be put
+  in place unnoticed. Files offer no write that depends on the state; the next head shows it.
 - A changed module file stops an existing project (`PROJECT_PROFILE`), as with A17d workspaces.
 - The search of A17g2h is not offered here. Not tried: a hosted git service, Windows, a power failure.

@@ -33,6 +33,7 @@ class LocalAnchor:
         D.S.B.pin(new)
         with D.A9.lock(self.path):
             if self.read()!=old:return False
+            need(new!=old,'ANCHOR_REPEATS_A_HEAD')                          # that would be no move; the file knows no older heads
             try:D.A9.atomic(self.path,canonical(dict(schema='cg-a17g3-local-anchor-v1',head=new)))
             except Exception as e:raise Unknown('ANCHOR_NO_ANSWER') from e
             return True

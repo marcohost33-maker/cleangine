@@ -83,7 +83,7 @@ class World:
 
 class Steps:
     """Calls act(number, place) before and after each step of the real code."""
-    TARGETS=((P.B,'publish_new'),(P.D.A9,'atomic'),(LocalAnchor,'advance'),(W,'init'),(W,'reserve'),(W,'perform'))
+    TARGETS=((P.B,'publish_new'),(P.D.A9,'atomic'),(LocalAnchor,'advance'),(W,'init'),(W,'reserve'),(P,'perform'))
     def __init__(self,act):self.act=act;self.n=0;self.busy=False
     def tick(self,place):
         if self.busy:return
@@ -204,7 +204,7 @@ class Rules(unittest.TestCase):
     w=self.world();w.activate(TWO);W.reserve(w.dest(TWO),DK,w.head(TWO));self.refused('CASE_OUTSIDE_LEDGER',w.run,TWO);self.refused('CASE_OUTSIDE_LEDGER',w.forfeit_case,TWO)
  def test_case_left_reserved(self):
     w=self.world();w.activate(TWO)
-    with mock.patch.object(W,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+    with mock.patch.object(P,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
     self.refused('CASE_ALREADY_STARTED',w.run,TWO);self.assertEqual(w.status()['activations'][0]['started'],1);self.assertEqual(w.starts,[]);w.forfeit_case(TWO);w.run(TWO)
  def test_workspace_with_another_plan(self):
     w=self.world();w.activate(TWO);shutil.rmtree(w.dest(TWO));W.init(w.dest(TWO),DK,ONE['selected']['plan']);self.refused('WORKSPACE_PLAN',w.run,TWO)
@@ -228,27 +228,73 @@ class Rules(unittest.TestCase):
     with P.D.A9.lock(w.dest(TWO)/'workspace.json'):self.refused('CHECKPOINT_BUSY',lambda:P.run_case(*w.base(),TWO['digest'],DK,w.head(TWO),stop))
     self.refused('STOPPED_BEFORE_START',lambda:P.run_case(*w.base(),TWO['digest'],DK,w.head(TWO),stop))
     self.assertEqual((w.status()['head'],w.starts),(h,[]))
-    for i,name in enumerate(('reserve','perform')):
-        f=self.reader(getattr(W,name),w,2)
-        with mock.patch.object(W,name,f):self.assertIsNone(told(w.run,TWO))
+    for i,(m,name) in enumerate(((W,'reserve'),(P,'perform'))):
+        f=self.reader(getattr(m,name),w,2)
+        with mock.patch.object(m,name,f):self.assertIsNone(told(w.run,TWO))
         self.assertEqual((f.calls,len(w.starts),w.status()['activations'][0]['started']),(3,i+1,i+1))
     w.check(self,'')
  def test_a_case_is_not_closed_while_the_workspace_is_in_use(self):
     """forfeit_case is refused and changes nothing. It must not wait: perhaps for the end of the very case that it is to close."""
-    for name in ('reserve','perform'):
+    for m,name in ((W,'reserve'),(P,'perform')):
         w=self.world();w.activate(TWO)
-        with mock.patch.object(W,name,side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+        with mock.patch.object(m,name,side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
         h=w.head(TWO)
         with P.D.A9.lock(w.dest(TWO)/'workspace.json'):self.assertEqual((told(w.forfeit_case,TWO),w.head(TWO)),('CHECKPOINT_BUSY',h))
         self.assertIsNone(told(w.forfeit_case,TWO));self.assertEqual([e['status'] for e in W.read(w.dest(TWO),DK,w.head(TWO))[0]['events']],['ABANDONED']);self.assertIsNone(told(w.latest_head,TWO,h));w.run(TWO);self.assertEqual(len(w.starts),1)
  def test_what_ends_the_wait(self):
-    w=self.world();w.activate(TWO);stop=P.threading.Event();f=self.reader(W.perform,w,99);h=w.head(TWO)
+    w=self.world();w.activate(TWO);stop=P.threading.Event();f=self.reader(P.perform,w,99);h=w.head(TWO)
     def g(*a):
         if f.calls==2:stop.set()
         return f(*a)
-    with mock.patch.object(W,'perform',g):self.refused('STOPPED_AFTER_START',lambda:P.run_case(*w.base(),TWO['digest'],DK,h,stop))
+    with mock.patch.object(P,'perform',g):self.refused('STOPPED_AFTER_START',lambda:P.run_case(*w.base(),TWO['digest'],DK,h,stop))
     self.assertEqual((f.calls,w.starts,w.status()['activations'][0]['started']),(3,[],1));w.forfeit_case(TWO)
     with mock.patch.object(W,'reserve',side_effect=[Invalid('OTHER'),AssertionError('tried again')]):self.refused('OTHER',w.run,TWO)
+ def meanwhile(self,change):
+    """Client A works on the first case. Before it ends, change(w,copy) happens; copy is the workspace from before the case."""
+    w=self.world();w.activate(TWO);w.watch=False;d=w.dest(TWO);copy_=w.dir/'copy';shutil.copytree(d,copy_);first=[1]
+    def work(plan,folder,stop):
+        w.work(plan,folder,stop)
+        if first:first.pop();change(w,copy_)
+    with mock.patch.object(W.S,'run',work):return w,told(w.run,TWO)
+ def test_a_late_result_replaces_nothing(self):
+    """An older workspace came back while A worked, and B went on in it. What B did has to stay."""
+    seen=[]
+    def folder(w,old):w.dest(TWO).rename(w.dir/'gone');old.rename(w.dest(TWO))
+    def goes_on(w,old):folder(w,old);w.forfeit_case(TWO);w.run(TWO);seen.append(w.head(TWO))
+    w,r=self.meanwhile(goes_on);self.assertEqual((r,w.head(TWO)),('WORKSPACE_REPLACED',seen[0]));self.assertEqual([e['status'] for e in W.read(w.dest(TWO),DK,seen[0])[0]['events']],['ABANDONED','COMPLETE']);self.assertEqual(len(w.starts),2)
+    # nobody went on yet; only the file came back; the same state in another folder; everything is gone
+    def file(w,old):shutil.copy(old/'workspace.json',w.dest(TWO)/'workspace.json')
+    def twin(w,old):shutil.copytree(w.dest(TWO),w.dir/'twin');w.dest(TWO).rename(w.dir/'gone');(w.dir/'twin').rename(w.dest(TWO))
+    for f in (folder,file,twin,lambda w,old:w.dest(TWO).rename(w.dir/'gone')):
+        w,r=self.meanwhile(f);self.assertEqual(r,'WORKSPACE_REPLACED')
+    w,r=self.meanwhile(twin);self.assertEqual(W.read(w.dest(TWO),DK,w.head(TWO))[0]['events'][0]['status'],'RESERVED')
+    def back(w,old):w.dest(TWO).rename(w.dir/'gone');(w.dir/'gone').rename(w.dest(TWO))
+    w,r=self.meanwhile(back);self.assertIsNone(r);w.run(TWO)
+ def test_perform_writes_what_the_delivered_one_writes(self):
+    d=Path(tempfile.mkdtemp(dir=BASE))/'ws';heads=[]
+    for f in (W.perform,P.perform):
+        for work in (mock.Mock(side_effect=lambda plan,folder,stop:folder.mkdir()),mock.Mock(side_effect=RuntimeError)):
+            w=World();stop=P.threading.Event();v=W.reserve(d,DK,W.init(d,DK,ONE['selected']['plan'])['head'])
+            with w.counting(),mock.patch.object(W.S,'run',work):heads.append(f(d,DK,v['head'],stop))
+            work.assert_called_once_with(ONE['selected']['plan'],d/'case-01',stop);self.refused('NOT_RESERVED',f,d,DK,heads[-1]['head'],None);shutil.rmtree(d)
+        v=W.reserve(d,DK,W.init(d,DK,ONE['selected']['plan'])['head']);(d/'case-01').mkdir();self.refused('UNCERTAIN_CASE_NO_RETRY',f,d,DK,v['head'],None);shutil.rmtree(d)
+    self.assertEqual(heads[:2],heads[2:]);self.assertEqual([x['events'][0]['status'] for x in heads[:2]],['COMPLETE','FAILED'])
+ def test_booked_is_not_worked_is_not_complete(self):
+    def rows(w,h):a=w.latest_head(TWO,h)['account'];return [tuple(r.values()) for r in a['cases']],(a['booked'],a['work_seen'],a['complete'])
+    w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head'];none=('case-02',False,False,'NOT_STARTED');self.assertEqual(rows(w,h),([('case-01',False,False,'NOT_STARTED'),none],(0,0,0)))
+    for m,name,outcome in ((W,'reserve','NOT_RECORDED'),(P,'perform','RESERVED')):
+        w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head']
+        with mock.patch.object(m,name,side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+        self.assertEqual(rows(w,h),([('case-01',True,False,outcome),none],(1,0,0)))
+    w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head']
+    with mock.patch.object(W,'verify_case',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+    self.assertEqual(rows(w,h),([('case-01',True,True,'RESERVED'),none],(1,1,0)));w.forfeit_case(TWO);h=w.head(TWO);self.assertEqual(rows(w,h)[0][0],('case-01',True,True,'ABANDONED'));w.run(TWO);self.assertEqual(rows(w,h),([('case-01',True,True,'ABANDONED'),('case-02',True,True,'COMPLETE')],(2,2,1)))
+    shutil.rmtree(w.dest(TWO)/'case-02');self.assertEqual(rows(w,h)[0][1],('case-02',True,True,'COMPLETE'))
+ def test_a_lost_case_is_asked_for_again_by_a_new_decision(self):
+    """At most once is not exactly once. The way to the missing result is another decision, booked and charged again."""
+    w=self.world();w.activate(ONE)
+    with mock.patch.object(P,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,ONE)
+    w.forfeit_case(ONE);self.refused('ALL_CASES_STARTED',w.run,ONE);self.assertEqual(ONE['selected']['plan'],OTHER['selected']['plan']);w.activate(OTHER);self.assertEqual(w.run(OTHER)['workspace']['events'][0]['status'],'COMPLETE');self.assertEqual((w.status()['charged'],len(w.starts)),(times(2),1))
  def test_latest_head(self):
     """After an interruption the caller has the head from before the case. It leads to the present one, an earlier copy does not."""
     w=self.world();self.refused('DECISION_NOT_ACTIVATED',w.latest_head,TWO,'0'*64);v=w.activate(TWO);first=v['activations'][0]['workspace_head'];d=w.dest(TWO);old=w.dir/'old';shutil.copytree(d,old)
@@ -256,7 +302,7 @@ class Rules(unittest.TestCase):
         try:return w.latest_head(TWO,head)['workspace']['head']
         except Invalid as e:return str(e)
     self.assertEqual([now(x) for x in (first,None,'x',first+'\n','0'*64)],[first]+['EXTERNAL_PIN_REQUIRED']*3+['WORKSPACE_PIN'])
-    with mock.patch.object(W,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
+    with mock.patch.object(P,'perform',side_effect=Crash):self.assertRaises(Crash,w.run,TWO)
     reserved=now(first);self.assertEqual((reserved,now(reserved)),(w.head(TWO),)*2);self.refused('WORKSPACE_PIN',lambda:P.forfeit_case(*w.base(),TWO['digest'],DK,first))
     v=P.forfeit_case(*w.base(),TWO['digest'],DK,reserved);second=v['workspace']['head'];self.assertEqual([now(x) for x in (first,reserved,second)],[second]*3)
     w.run(TWO);r=w.latest_head(TWO,second);last=w.head(TWO);self.assertEqual((r['workspace']['head'],[e['status'] for e in r['workspace']['events']],r['project']),(last,['ABANDONED','COMPLETE'],w.status()))
@@ -426,6 +472,22 @@ class Faults(unittest.TestCase):
             else:self.assertEqual(w.starts,[],note)
         shutil.rmtree(w.dir)
     self.assertEqual(len(places),2*(len(Steps.TARGETS)+1),places)
+ def test_process_ends_at_every_step(self):
+    """As above, but the process ends at once: nothing is cleaned up, no lock is given back by the code, no finally runs."""
+    total=count(self.XS)
+    for k in range(1,total+1):
+        w=World()
+        with w.counting():
+            pid=os.fork()
+            if pid==0:
+                try:
+                    def act(n,place):
+                        if n==k:(w.dir/'starts').write_text(json.dumps([w.starts,w.bad]));os._exit(73)
+                    with Steps(act).on(w):w.begin(self.XS)
+                finally:os._exit(1)
+            self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(pid,0)[1]),73,k);w.starts,w.bad=json.loads((w.dir/'starts').read_text());r=w.finish(self.XS);w.check(self,k)
+            if r!='DONE':self.assertEqual(w.starts,[],k)
+        shutil.rmtree(w.dir)
  def test_second_crash_during_recovery(self):
     total=count([ONE])
     for k in range(1,total+1):

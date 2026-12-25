@@ -30,6 +30,10 @@ def says(a,old,new):
 class Contract:
  """What every anchor must do."""
  parallel=multiprocessing.get_context('fork')
+ def test_a_step_to_the_same_head_is_no_step(self):
+    a=self.make();a.advance(None,H[0])
+    with self.assertRaisesRegex(Invalid,'^ANCHOR_REPEATS_A_HEAD$'):a.advance(H[0],H[0])
+    self.assertEqual(a.read(),H[0]);self.assertFalse(a.advance(H[1],H[1]));self.assertTrue(a.advance(H[0],H[1]))
  def test_steps(self):
     a=self.make();self.assertIsNone(a.read());self.assertFalse(a.advance(H[0],H[1]));self.assertIsNone(a.read());self.assertIs(a.advance(None,H[0]),True);self.assertEqual(a.read(),H[0])
     self.assertIs(a.advance(None,H[1]),False);self.assertIs(a.advance(H[1],H[2]),False);self.assertEqual(a.read(),H[0]);self.assertIs(a.advance(H[0],H[1]),True);self.assertIs(a.advance(H[0],H[2]),False);self.assertEqual(self.make().read(),H[1])

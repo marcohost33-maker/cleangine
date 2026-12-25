@@ -175,6 +175,10 @@ a synced file stays whole, and that the anchor behaves as specified.
    reads the whole history and refuses it unless it is one chain of valid heads, none twice. Such a push ends the project, for
    good; only the clients of the project should have the right to push. The models assume an anchor that only the clients move.
 
+9. **The end of a case needs a check as well.** The text above guards the start. A client that works for long can end after an older
+   workspace came back and others went on in it; its lock went away with the old folder. So the result is written only if the workspace is
+   still the one the work began in (`WORKSPACE_REPLACED` otherwise).
+
 | case (`docs/models/case_model.py`, the entry names the attempt, a lost answer is resolved by reading) | states | result |
 |---|---|---|
 | two clients, one case, restored copies | 938 502 | no violation |
@@ -209,3 +213,5 @@ The stage is built with the cautious answer to each. None of them is decided by 
 2. Are the limits fixed for ever, or may the owner raise them by a separate, recorded act? *Built: fixed. An act that
    raises them can be added later; one that exists cannot be taken away from old projects.*
 3. Should the search of A17g2h be offered in the same stage (roadmap, item 4)? *Built: no. It needs a job profile of its own.*
+4. Is a booked attempt what a decision grants, or a finished result? *Built: the attempt. A case that was interrupted is lost under its
+   decision; the same work needs a new decision and is charged again. `latest-head` shows which cases are booked but not complete.*

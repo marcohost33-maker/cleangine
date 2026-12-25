@@ -162,6 +162,20 @@ def patiently(stop,f,*a):
             if str(e)!='CHECKPOINT_BUSY':raise
             if stop.wait(.05):raise Invalid('STOPPED_AFTER_START') from e
 
+def perform(dest,destkey,head,stop):
+    """W.perform with a fence before the result is written. The work can take long, and meanwhile an older copy of the workspace
+    can come back and somebody else can go on in it. The lock does not show that: it belongs to the folder that was there before.
+    So the result is written only if the lock file is still the one held here and the reservation is still the last state."""
+    f=dest/'workspace.json'
+    with D.A9.lock(f):
+        guard=Path(str(f)+'.lock');held=os.stat(guard);w,h=W.read(dest,destkey,head);need(w['events'] and w['events'][-1]['status']=='RESERVED','NOT_RESERVED')
+        i=len(w['events'])-1;e=w['events'][i];folder=dest/e['id'];need(not folder.exists(),'UNCERTAIN_CASE_NO_RETRY')
+        try:W.S.run(W.one_plan(w,i),folder,stop);r=W.verify_case(dest,w,i);e.update(status='COMPLETE',report_sha256=r['report_sha256'],register_pin=r['records'][0]['register_pin'])
+        except Exception:e['status']='FAILED'
+        try:same=os.path.samestat(held,os.stat(guard)) and W.read(dest,destkey,h)[1]==h
+        except (Invalid,OSError):same=False
+        need(same,'WORKSPACE_REPLACED');return W.write(dest,destkey,w,h)
+
 def run_case(root,k,anchor,digest,destkey,head,stop=None):
     """Begin the next case and run it. A start that is in the ledger already is never begun again, whoever wrote it."""
     root=W.path(root);stop=stop or threading.Event()
@@ -170,12 +184,11 @@ def run_case(root,k,anchor,digest,destkey,head,stop=None):
         need(not os.path.lexists(dest/w['plan']['cases'][n]['id']),'CASE_PATH_EXISTS')
         with D.A9.lock(dest/'workspace.json'):pass                         # in use: refuse now, while it costs nothing
         need(not stop.is_set(),'STOPPED_BEFORE_START');s['entries'].append(dict(kind='case',decision=digest,index=n));s,h=commit(root,k,anchor,s,h)
-    v=patiently(stop,W.reserve,dest,destkey,head);return dict(project=view(s,h),workspace=patiently(stop,W.perform,dest,destkey,v['head'],stop))
+    v=patiently(stop,W.reserve,dest,destkey,head);return dict(project=view(s,h),workspace=patiently(stop,perform,dest,destkey,v['head'],stop))
 
 def forfeit_case(root,k,anchor,digest,destkey,head):
     """Close a case that was started and has no outcome in this workspace: interrupted, or the workspace is a restored copy.
-    Stop the client that may still be working on it first. Its work would be lost; if an older workspace
-    came back meanwhile, its result would even replace what was done since."""
+    Stop the client that may still be working on it first: its work would be lost."""
     root=W.path(root)
     with lock(root):
         s,h=current(root,k,anchor);e,w,n,m=usable(s,digest,destkey,head);dest=Path(e['destination']);pending=bool(n) and w['events'][-1]['status']=='RESERVED';need(pending or n<m,'NO_INTERRUPTED_CASE')
@@ -193,6 +206,16 @@ def follows(w,at,head,destkey):
     for e in r['events'][-1:]:e.update(status='RESERVED',report_sha256=None,register_pin=None)
     return head in (at,w['previous']) or W.mac(destkey,r)==w['previous']
 
+def account(w,dest,started):
+    """Three things that are easily taken for one another, for each case of the plan: is its start booked in the ledger, was work
+    seen here, and what does the workspace record. A booked case may never have been worked on. No folder proves nothing: the
+    workspace may be a copy from before the work."""
+    rows=[]
+    for i,c in enumerate(w['plan']['cases']):
+        outcome=w['events'][i]['status'] if i<len(w['events']) else 'NOT_RECORDED' if i<started else 'NOT_STARTED'
+        rows.append(dict(id=c['id'],booked=i<started,work_seen=outcome=='COMPLETE' or os.path.lexists(dest/c['id']),outcome=outcome))
+    return dict(cases=rows,booked=started,work_seen=sum(r['work_seen'] for r in rows),complete=sum(r['outcome']=='COMPLETE' for r in rows))
+
 def latest_head(root,k,anchor,digest,destkey,head):
     """The head of the workspace now, for a caller whose last call was interrupted and returned none. head is the last one the
     caller has, not one read from the workspace: a copy from before that head does not follow from it and is refused."""
@@ -200,4 +223,4 @@ def latest_head(root,k,anchor,digest,destkey,head):
     with lock(root):
         s,h=current(root,k,anchor);f=Path(active(s,digest)['destination'])/'workspace.json'
         with D.A9.lock(f):                                                 # held as long as somebody works on a case
-            o=load(D.S.B.regular_read(f,W.CAP),W.CAP);keys(o,'state head');_,w,_,_=usable(s,digest,destkey,o['head']);need(follows(w,o['head'],head,destkey),'WORKSPACE_PIN');return dict(project=view(s,h),workspace=W.view(w,o['head']))
+            o=load(D.S.B.regular_read(f,W.CAP),W.CAP);keys(o,'state head');_,w,_,m=usable(s,digest,destkey,o['head']);need(follows(w,o['head'],head,destkey),'WORKSPACE_PIN');return dict(project=view(s,h),workspace=W.view(w,o['head']),account=account(w,f.parent,m))
