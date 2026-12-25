@@ -17,7 +17,7 @@ REPO = Path(__file__).resolve().parent.parent
 TESTS = [  # folder, name for unittest, number of tests
     ("engine", "test_a11.Native.test_flint_optional", 1),   # Sylvester's criterion with FLINT determinants
     ("engine", "test_a16.Consumer.test_schema", 1),         # requests and answers against the JSON schemas
-    ("scripts/tests", "test_flint_replay", 7),              # negative controls of flint_replay.py
+    ("scripts/tests", "test_flint_replay", 11),              # negative controls of flint_replay.py
 ]
 
 

@@ -6,12 +6,13 @@ Status: checked, for the statements in the two files. RELEASE HOLD. This is no p
 |---|---|
 | `../engine/formal/Cleangine.lean` | five lemmas, delivered with stage A14 as a candidate that had never been compiled. Unchanged |
 | `CheckerLemmas.lean` | 21 theorems for what the note of A14 names as open |
-| `LEAN_RUN.json` | the last run: digests of both files, Lean version, axioms, second pass of the kernel |
+| `LEAN_RUN.json` | the last run: digests of both files, Lean version, number of theorems and constants, axioms, second pass of the kernel |
 | `part/Mathlib.lean` | which modules of Mathlib are needed |
 
 First run on 2026-12-25 with Lean 4.37.1 and Mathlib 4.37.1. The five lemmas of A14 were accepted **as delivered**, without a correction. In
 `sqrt_enclosure` the assumption `0 ≤ l` turned out to be unnecessary. All theorems use the three standard axioms of Lean at most (`propext`,
-`Classical.choice`, `Quot.sound`), and `leanchecker` sent both modules through the kernel a second time.
+`Classical.choice`, `Quot.sound`); Lean itself lists that for every constant of the two modules, helpers included (12 and 136). `leanchecker` sent both
+modules through the kernel a second time.
 
 ## What is proven now
 
@@ -27,7 +28,8 @@ First run on 2026-12-25 with Lean 4.37.1 and Mathlib 4.37.1. The five lemmas of 
 
 ## What is not proven
 
-- That the Python functions compute what the theorems speak of. The definitions were written next to the code and compared by eye.
+- That the Python functions compute what the theorems speak of. `scripts/tests/test_lean_definitions.py` writes the definitions
+  again in Python and compares them with the functions of the code on random cases. That is agreement on these cases, no proof.
 - That the coefficients the code computes are the Bernstein coefficients of the margin (change of basis, scaled Horner beyond `horner_step`).
 - The kernel in C++ (Bareiss, Sylvester's criterion), the closed forms `AFFINE` and `JORDAN`, transfer, windows, planning, workspaces.
 - `L <= area <= U` as a statement of measure theory. The three theorems on cells are what it rests on.

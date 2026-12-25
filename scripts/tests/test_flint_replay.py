@@ -5,6 +5,7 @@ import json
 import random
 import sys
 import unittest
+from collections import Counter
 from fractions import Fraction as F
 from pathlib import Path
 from types import SimpleNamespace
@@ -36,6 +37,23 @@ class Paths(unittest.TestCase):
             self.assertFalse(R.tiles(bad), bad)
 
 
+class Delivered(unittest.TestCase):
+    def test_all_are_found_with_their_claims(self):
+        """One less, or one that nobody counted, is noticed."""
+        found = R.delivered()
+        self.assertEqual(len(found), R.DELIVERED)
+        self.assertEqual(sum(name.startswith("proofs_a9/") for name, _, _ in found), 21)
+        for _, o, c in found:
+            self.assertEqual(R.digest(o), c["claim_sha256"])
+
+    def test_what_is_no_claim(self):
+        o = json.loads((ENGINE / "a14_examples" / "claim.json").read_text(encoding="utf-8"))
+        R.claim_of(o)
+        for wrong in (dict(epsilon="-1/2"), dict(epsilon="0"), dict(domain=["1", "1", "0", "1"]), dict(domain=["0", "1", "1", "0"]),
+                      dict(domain=["0", "1"]), dict(matrix=[]), dict(matrix=o["matrix"][:1])):
+            self.assertRaises(ValueError, R.claim_of, o | wrong)
+
+
 @unittest.skipUnless(FLINT, "python-flint is not installed")
 class Replay(unittest.TestCase):
     @classmethod
@@ -51,7 +69,7 @@ class Replay(unittest.TestCase):
     def test_the_delivered_one_is_good(self):
         r = R.check(self.claim, self.certificate)
         self.assertTrue(r["good"], r)
-        self.assertEqual(set(r["decided"]), {"COUPLED_BERNSTEIN", "BERNSTEIN22"})
+        self.assertEqual(set(r["proven"]), {"COUPLED_BERNSTEIN", "BERNSTEIN22"})
 
     def test_every_wrong_tag_is_contradicted(self):
         """Each decided cell once with the opposite claim, in certificates of three families."""
@@ -81,6 +99,33 @@ class Replay(unittest.TestCase):
         self.assertFalse(self.changed(lambda c: c["leaves"].pop())["good"])
         self.assertFalse(self.changed(lambda c: c.update(interval=["9", "31"]))["good"])
         self.assertFalse(R.check(dict(self.claim, target_unknown="1/2"), self.certificate, depth=4)["good"])
+
+    def test_a_corner_on_the_boundary(self):
+        """[[0,1],[0,0]]: sigma_min(zI-A) is |z|^2 / s with s = (1+sqrt(1+4|z|^2))/2, so it is 1/2 at |z|^2 = 3/4, and 1 at |z|^2 = 2."""
+        one, a = F(1), [[(F(0), F(0)), (F(1), F(0))], [(F(0), F(0)), (F(0), F(0))]]
+        balls = R.Balls(a, one)
+        inside, across, beyond = (F(0), one, F(0), one), (F(0), one, F(0), one + F(1, 50)), (one, F(2), one, F(2))
+        self.assertEqual([balls.equal(z) for z in ((one, one), (one, -one), (F(0), F(0)), (one, F(0)), (F(3), F(0)))], [True, True, False, False, False])
+        self.assertEqual(balls.replay(inside, "INSIDE", R.DEPTH), "touching")
+        self.assertEqual(balls.replay(inside, "OUTSIDE", R.DEPTH), "contradicted")
+        self.assertEqual(balls.replay(beyond, "OUTSIDE", R.DEPTH), "contradicted")  # OUTSIDE says greater than eps on the closed cell
+        self.assertEqual(balls.replay(across, "INSIDE", R.DEPTH), "contradicted")
+        self.assertEqual(balls.replay((one, F(2), one + F(1, 50), F(2)), "OUTSIDE", R.DEPTH), "proven")
+        self.assertEqual(balls.replay(inside, "INSIDE", 0), "touching")
+        self.assertEqual(R.Balls(a, F(999, 1000)).replay(inside, "INSIDE", 3), "undecided")
+
+    def test_equal_against_the_exact_test_of_the_engine(self):
+        """sigma_min = eps: H is not positive definite for eps, but for every smaller one. Diagonal matrices give many such points."""
+        rng, seen = random.Random(11), Counter()
+        for _ in range(400):
+            n = rng.randint(1, 3)
+            a = [[(F(rng.randint(-1, 1)), F(rng.randint(-1, 1))) if i == j else (F(0), F(0)) for j in range(n)] for i in range(n)]
+            z, eps = (F(rng.randint(-2, 2)), F(rng.randint(-2, 2))), F(rng.randint(1, 2))
+            tests = [K.positive(K.gram(SimpleNamespace(n=n, a=a, eps=e), z, F(0))) for e in (eps, eps - F(1, 10 ** 6))]
+            got = R.Balls(a, eps).equal(z)
+            self.assertEqual(got, tests == [False, True])
+            seen[got] += 1
+        self.assertGreater(min(seen.values()), 40, seen)
 
     def test_a_tag_holds_at_every_point(self):
         """Random matrices and cells against the exact test of the engine at points of the cell, its corners among them."""

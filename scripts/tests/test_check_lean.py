@@ -9,7 +9,7 @@ REPO = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location("check_lean", REPO / "scripts" / "check_lean.py")
 L = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(L)
-NAMES = ["one", "two", "three"]
+NAMES = ["Cleangine.one", "Cleangine.two", "Cleangine.three"]
 
 
 def message(text, severity="information", kind="[anonymous]"):
@@ -17,7 +17,7 @@ def message(text, severity="information", kind="[anonymous]"):
 
 
 def reports(**changed):
-    used = {name: "propext, Classical.choice, Quot.sound" for name in NAMES} | changed
+    used = {name: "propext, Classical.choice, Quot.sound" for name in ("one", "two", "three")} | changed
     return [message(f"'Cleangine.{n}' depends on axioms: [{a}]" if a else f"'Cleangine.{n}' does not depend on any axioms") for n, a in used.items() if a is not None]
 
 
@@ -26,7 +26,7 @@ class Judge(unittest.TestCase):
         style = message("Variable name `hl` is not explicitly referenced.\n\nHint", "warning", "linter.unusedVariables")
         axioms, problems, remarks = L.judge(NAMES, 0, "\n".join(reports(one="", two="propext,\n Quot.sound") + [style]))
         self.assertEqual((problems, remarks), ([], ["linter.unusedVariables: Variable name `hl` is not explicitly referenced."]))
-        self.assertEqual((axioms["one"], axioms["two"]), ([], ["Quot.sound", "propext"]))
+        self.assertEqual((axioms["Cleangine.one"], axioms["Cleangine.two"]), ([], ["Quot.sound", "propext"]))
 
     def test_bad(self):
         good = reports()
@@ -47,9 +47,16 @@ class Judge(unittest.TestCase):
             with self.subTest(name):
                 self.assertNotEqual(L.judge(NAMES, code, "\n".join(lines))[1], [])
 
-    def test_theorems(self):
-        text = "/-- theorem no : x -/\ntheorem a (x) : y := by\n  -- theorem no\n  exact z\n@[simp] private theorem b : y := z\n  lemma c.d : y := z\n#print axioms a\n"
-        self.assertEqual(L.theorems(text), ["a", "b", "c.d"])
+    def test_constants(self):
+        line = lambda **c: message(json.dumps(dict(kind="theorem", written=True, name="Cleangine.one", axioms=["propext"]) | c))
+        rest = [line(name="Cleangine.one.match_1", written=False), line(kind="definition", name="Cleangine.d", axioms=[]), line(kind="type", name="Cleangine.T", axioms=[])]
+        self.assertEqual(L.constants(0, "\n".join([line(), *rest])), (["Cleangine.one"], 4, []))
+        for name, bad in (("axiom", line(kind="axiom", name="wish")), ("opaque", line(kind="opaque")), ("sorry", line(axioms=["sorryAx"])),
+                          ("hidden sorry", line(written=False, axioms=["sorryAx"])), ("rests on it", line(axioms=["propext", "wish"])),
+                          ("error", message("unknown module", "error")), ("noise", "Segmentation fault")):
+            with self.subTest(name):
+                self.assertNotEqual(L.constants(0, "\n".join([line(), bad]))[2], [])
+        self.assertNotEqual(L.constants(1, line())[2], [])
 
 
 class Record(unittest.TestCase):
@@ -62,15 +69,14 @@ class Record(unittest.TestCase):
         for f in record["files"]:
             raw = (REPO / f["source"]).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), f["sha256"])
-            self.assertEqual(len(L.theorems(raw.decode("utf-8"))), f["theorems"])
+            self.assertEqual(raw.decode("utf-8").count("\n#print axioms "), f["theorems"])
+            self.assertGreaterEqual(f["constants"], f["theorems"])
             self.assertEqual((f["kernel_replay"], f["problems"]), ("PASS", []))
             self.assertLessEqual(set(f["axioms"]), L.STANDARD)
 
     def test_the_delivered_file(self):
         name = "engine/formal/Cleangine.lean"
         self.assertEqual(json.loads((REPO / "engine" / "A14_toolchain.json").read_text(encoding="utf-8"))["lean_source_sha256"], L.DELIVERED[name])
-        self.assertEqual(L.theorems((REPO / name).read_text(encoding="utf-8")),
-                         ["horner_step", "sqrt_enclosure", "positive_margin", "weighted_lower", "partition_refinement"])
 
 
 if __name__ == "__main__":

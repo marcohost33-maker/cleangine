@@ -47,7 +47,8 @@ Release gates from [`engine/A17g_RELEASE_GATES.json`](engine/A17g_RELEASE_GATES.
 [`formal/`](formal/README.md) cover the Bernstein bound, the integer root, the test by pivots, the step to real matrices and the
 cells. That is mathematics in the form the code uses, no proof of the code. FLINT agrees with the reference on the corpus of
 A11, and [`scripts/flint_replay.py`](scripts/flint_replay.py) computes the delivered partition certificates a second time with ball
-arithmetic and a different argument: all 187 decided cells of 34 certificates (6 of them new) are confirmed, none is
+arithmetic and a different argument: of the 6014 decided cells of 405 certificates (all 399 delivered ones in the format of A9, and 6 new) 5996 are
+confirmed, 18 up to a corner where σmin equals ε exactly, which balls cannot decide, and none is
 contradicted. The gate file of A17g stays as it is.
 
 **No production release.** Results are mathematical statements about synthetic benchmark matrices.
@@ -167,7 +168,9 @@ And the proofs in Lean, see [`formal/README.md`](formal/README.md). All three ha
 
 The stages were qualified one module (or one stage) at a time; the shipped logs never ran all modules in
 one process. [`scripts/run_suite.py`](scripts/run_suite.py) therefore starts a fresh interpreter per
-`engine/test_*.py` module and writes a per-test JSON report (`--report`).
+`engine/test_*.py` module and writes a per-test JSON report (`--report`). Every test that was loaded needs an outcome there. Until
+2026-12-25 a test that failed inside `subTest` was missing from the report instead of being red; the numbers of tests below are
+those of the tests that were loaded, so nothing was hidden in these runs (550 and 569 cannot be compared any more, their commits were squashed).
 
 Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a laptop (8 logical CPUs):
 
@@ -191,6 +194,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | GitHub CI at `9eca41b`, the corrected stage (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 950 tests, 941 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g3 after the fourth look (`263ed8d`), cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 39 modules, 971 tests, 963 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | GitHub CI at `a44d5b5` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 971 tests, 962 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
+| GitHub CI at `c389091`, with the held folder and SHA-256 servers (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 1004 tests, 995 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors**; FLINT, JSON schema and the proofs in Lean green in jobs of their own |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -240,7 +244,7 @@ docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
 docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
 docs/ADR-005_...     better vectors in a second search, accepted for the partition certificate
 docs/ADR-006_...     accepted: single-use activation and a project-wide resource contract (A17g3)
-docs/registers/      the rest of the formula and method register (F32-F54, M21-M41, M84), the 28 controls and their topics
+docs/registers/      the rest of the formula and method register (F32-F54, M21-M41, M84, M86), the 28 controls and their topics
 docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification

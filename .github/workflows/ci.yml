@@ -55,7 +55,7 @@ jobs:
 
   references:
     # What the suite skips because it needs a package: the comparison with FLINT, the JSON schemas, and a second
-    # computation of every delivered partition certificate with ball arithmetic. A skipped test fails here.
+    # computation of every delivered partition certificate in the format of A9 with ball arithmetic. A skipped test fails here.
     name: optional references (FLINT, JSON schema)
     runs-on: ubuntu-latest
     timeout-minutes: 10
