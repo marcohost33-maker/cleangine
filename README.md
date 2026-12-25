@@ -23,7 +23,9 @@ independent exact verifier. Nothing uses floating point where a proof depends on
 - **Studio:** Tk desktop front ends (A17b/c/f) for workspace, plans and results.
 
 The formula register is in [`engine/CG_FORMULAS.tsv`](engine/CG_FORMULAS.tsv) (CG-F01 ... CG-F30), methods in
-[`engine/CG_METHODS.tsv`](engine/CG_METHODS.tsv).
+[`engine/CG_METHODS.tsv`](engine/CG_METHODS.tsv). Later stages have a register of their own
+(`engine/A17*_FORMULAS_METHODS.tsv`); the entries up to CG-F54 and CG-M44 that no stage holds are in
+[`docs/registers`](docs/registers/CG_FORMULAS_METHODS_REST.tsv), each with its code and its check.
 
 ## Status
 
@@ -211,6 +213,7 @@ docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
 docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
 docs/ADR-005_...     better vectors in a second search, accepted for the partition certificate
 docs/ADR-006_...     proposed, built for review: single-use activation and a project-wide resource contract (A17g3)
+docs/registers/      the rest of the formula and method register (F32-F54, M21-M41), controls by topic
 docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
