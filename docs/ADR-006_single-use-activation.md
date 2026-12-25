@@ -216,3 +216,5 @@ The stage is built with the cautious answer to each. None of them is decided by 
 3. Should the search of A17g2h be offered in the same stage (roadmap, item 4)? *Built: no. It needs a job profile of its own.*
 4. Is a booked attempt what a decision grants, or a finished result? *Built: the attempt. A case that was interrupted is lost under its
    decision; the same work needs a new decision and is charged again. `latest-head` shows which cases are booked but not complete.*
+   A reviewer recommends the same (round R6, 2026-12-25): the reservation binds the budget, a separate verified completion shows that the work was done,
+   and without that evidence the case stays to be clarified. The decision is the owner's.

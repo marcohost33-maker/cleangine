@@ -1,7 +1,7 @@
 topic	name	controls	state_and_next_step
 T01	Principles of data protection	C01 C04 C14 C24	Synthetic inputs. Before use: classify data, minimize, set access and periods
 T02	Cloud and processing on behalf	C02	A cloud store is not offline operation. Check terms and transfer
-T03	Logging under the Swiss DSV	C03 C13 C27	Transitional rule for federal bodies; probably not applicable to a private body
+T03	Logging under the Swiss DSV	C03 C13 C27	Art. 4(2) and the transitional rule of Art. 46(1) concern federal bodies and their processors. Private bodies fall under Art. 4(1): sensitive data on a large scale or high-risk profiling. Not decided here; see README.md
 T04	EU AI Act	C05 C20	A deterministic solver is not automatically an AI system; classify each use
 T05	Supply chain and licences	C06 C11 C19 C28	Manifests exist. Open: SBOM, licences, reproducible builds, platforms
 T06	Integrity, origin, freshness	C07 C16 C18 C23 C26	Hashes, HMAC, pins, provenance. Independent anchor: built in A17g3, not accepted yet. Open: signature

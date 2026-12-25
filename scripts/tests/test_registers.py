@@ -67,15 +67,19 @@ class Registers(unittest.TestCase):
         files = [ENGINE / "CG_FORMULAS.tsv", ENGINE / "CG_METHODS.tsv", REST, *sorted(ENGINE.glob("A*_FORMULAS_METHODS.tsv"))]
         for path in files:
             for r in rows(path)[1:]:
-                if re.fullmatch(r"CG-[FM]\d\d", r[0]) and r[1] not in NOTE:
+                self.assertRegex(r[0], r"^CG-[FM]\d\d$", path.name)
+                if r[1] not in NOTE:
                     found.setdefault(r[0], []).append(path.name)
         return found
 
     def test_every_id_has_one_entry(self):
         found = self.entries()
         self.assertEqual({k: v for k, v in found.items() if len(v) != 1}, {})
-        wanted = {f"CG-F{i:02}" for i in range(1, 55)} | {f"CG-M{i:02}" for i in range(1, 45)}
-        self.assertEqual(wanted - set(found), {"CG-F31"})  # a duplicate of CG-F22, retired
+        # All that there are, so that a new entry, a lost one and a wrong number are all noticed. F31 is a duplicate of F22 and
+        # retired; F73 to F80, M59 and M60 were reserved and never used.
+        formulas = set(range(1, 98)) - {31, *range(73, 81)}
+        methods = set(range(1, 85)) - {59, 60}
+        self.assertEqual(set(found), {f"CG-F{i:02}" for i in formulas} | {f"CG-M{i:02}" for i in methods})
 
     def test_code_and_checks_exist(self):
         table = rows(REST)
