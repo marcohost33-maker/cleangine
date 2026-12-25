@@ -38,10 +38,17 @@ Release gates from [`engine/A17g_RELEASE_GATES.json`](engine/A17g_RELEASE_GATES.
 | strict completed-source profile binding (A17g) | PASS (scoped, A17g only) |
 | adaptive Pareto planner | PASS (scoped, uniform profiles, opportunity proxy) |
 | original R30 source | BLOCKED (source unavailable) |
-| Lean / Lake / FLINT formal and native qualification | not run |
+| Lean / Lake / FLINT formal and native qualification | not run at A17g; since 2026-12-25 run in a limited scope, see below |
 | Windows, physical power-failure testing | not run |
 | independent monotonic anchor, global resource limits, key isolation/encryption | open |
 | licence/SBOM/build attestation, target integrations, unified GUI | open |
+
+**Lean and FLINT, run for the first time on 2026-12-25.** The five Lean lemmas of A14 are accepted as delivered, and 21 more theorems in
+[`formal/`](formal/README.md) cover the Bernstein bound, the integer root, the test by pivots, the step to real matrices and the
+cells. That is mathematics in the form the code uses, no proof of the code. FLINT agrees with the reference on the corpus of
+A11, and [`scripts/flint_replay.py`](scripts/flint_replay.py) computes the delivered partition certificates a second time with ball
+arithmetic and a different argument: all 187 decided cells of 34 certificates (6 of them new) are confirmed, none is
+contradicted. The gate file of A17g stays as it is.
 
 **No production release.** Results are mathematical statements about synthetic benchmark matrices.
 "PASS (scoped)" means: passed within the stated assumptions, nothing more.
@@ -140,6 +147,15 @@ python -B scripts/run_suite.py -O                # same, with assertions strippe
 python -B scripts/run_suite.py -k a17            # only modules whose name contains "a17"
 ```
 
+Two checks need more than the standard library and are not part of the suite:
+
+```sh
+python -m pip install --require-hashes --no-deps --only-binary :all: -r ci/optional_references.txt   # Python 3.13
+python -B scripts/run_references.py              # FLINT and JSON schema; a skipped test fails here
+```
+
+The other one is the run of the proofs in Lean, [`formal/README.md`](formal/README.md).
+
 ## Tests
 
 The stages were qualified one module (or one stage) at a time; the shipped logs never ran all modules in
@@ -164,8 +180,10 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g2h, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 37 modules, 839 tests, 831 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g3 at `5af873d` (before the corrections), cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 39 modules, 930 tests, 922 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with the corrected stage A17g3, Docker on a loaded laptop (Python 3.13), in three parts, `-O` | 39 modules, 950 tests: 940 pass, 7 host-bound, 2 skipped, **1 error** (`test_a17f`, load-sensitive, see below; run again alone, another test of the module was red) |
-| the same, normal | 950 tests: 936 pass, 7 host-bound, 2 skipped, **5 red** (one each in `test_a17d`, `test_a17g`, `test_a17g2`, `test_a17g2c`, `test_a17g3`; the first four modules pass alone). Two earlier runs of the A17g3 part stopped while the source record was being built (`STEP_NOT_ALLOWED`). A run of the corrected stage without a red test in CI is still to come |
+| the same, normal | 950 tests: 936 pass, 7 host-bound, 2 skipped, **5 red** (one each in `test_a17d`, `test_a17g`, `test_a17g2`, `test_a17g2c`, `test_a17g3`; the first four modules pass alone). Two earlier runs of the A17g3 part stopped while the source record was being built (`STEP_NOT_ALLOWED`) |
+| GitHub CI at `9eca41b`, the corrected stage (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 950 tests, 941 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g3 after the fourth look (`263ed8d`), cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 39 modules, 971 tests, 963 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| GitHub CI at `a44d5b5` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 971 tests, 962 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -208,6 +226,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
   CG_*.tsv           formula, method and compliance registers
+formal/              proofs in Lean, how to run them, the record of the last run
 docs/ADR-001_...     why the delivery is kept byte-identical
 docs/ADR-002_...     how a later stage adds files: its own pinned manifest
 docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
