@@ -15,7 +15,7 @@
   "physical_power_failure": "NOT_RUN",
   "windows": "NOT_RUN",
   "second_host": "CI",
-  "adr_006_owner_decision": "OPEN",
+  "adr_006_owner_decision": "ACCEPTED_2026-12-25",
   "legal_production_qualification": "OPEN"
  }
 }

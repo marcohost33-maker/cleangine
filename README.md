@@ -119,7 +119,7 @@ is no gain, and CPU time rises by about 6 %. `a17g2h_run.py` searches, or upgrad
 The new search is not connected to jobs or workspaces; the stage closes no gate above.
 
 **Stage A17g3** (additive, opt-in, [`engine/A17g3_README.md`](engine/A17g3_README.md)) puts a project ledger above the
-workspaces ([`docs/ADR-006`](docs/ADR-006_single-use-activation.md), owner decision open): a decision becomes a workspace at
+workspaces ([`docs/ADR-006`](docs/ADR-006_single-use-activation.md), accepted): a decision becomes a workspace at
 most once, all activations together stay within limits fixed at creation, and each case begins at most once, also after a
 crash, a lost answer or a restored copy. The current state is anchored in a git branch on another machine, or in a local
 file that says that it does not protect against restored copies. This binds clients of the ledger only; `initialize` of
@@ -162,7 +162,8 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g2h, cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 37 modules, 839 tests, 831 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g3 at `5af873d` (before the corrections), cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 39 modules, 930 tests, 922 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with the corrected stage A17g3, Docker on a loaded laptop (Python 3.13), in three parts, `-O` | 39 modules, 950 tests: 940 pass, 7 host-bound, 2 skipped, **1 error** (`test_a17f`, load-sensitive, see below; run again alone, another test of the module was red) |
-| the same, normal | 950 tests: 936 pass, 7 host-bound, 2 skipped, **5 red** (one each in `test_a17d`, `test_a17g`, `test_a17g2`, `test_a17g2c`, `test_a17g3`; the first four modules pass alone). Two earlier runs of the A17g3 part stopped while the source record was being built (`STEP_NOT_ALLOWED`). A run of the corrected stage without a red test in CI is still to come |
+| the same, normal | 950 tests: 936 pass, 7 host-bound, 2 skipped, **5 red** (one each in `test_a17d`, `test_a17g`, `test_a17g2`, `test_a17g2c`, `test_a17g3`; the first four modules pass alone). Two earlier runs of the A17g3 part stopped while the source record was being built (`STEP_NOT_ALLOWED`). |
+| GitHub CI at `9eca41b`, corrected stage A17g3 (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 950 tests, 941 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to
@@ -210,7 +211,7 @@ docs/ADR-002_...     how a later stage adds files: its own pinned manifest
 docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
 docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
 docs/ADR-005_...     better vectors in a second search, accepted for the partition certificate
-docs/ADR-006_...     proposed, built for review: single-use activation and a project-wide resource contract (A17g3)
+docs/ADR-006_...     accepted: single-use activation and a project-wide resource contract (A17g3)
 docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification

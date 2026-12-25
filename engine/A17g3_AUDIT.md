@@ -74,8 +74,12 @@ gave no clear result in the first run and was repeated). The numbers of the tabl
 
 ## Mutation sweep
 
-This section is about the first version (`5af873d`). The sweep was not repeated for the corrected one; its script is not in the
-repository.
+Repeated on 2026-12-25 for the corrected version (`9eca41b`): 111 variants, 56 of them with one guard removed and 55 with a
+fault put in by hand, among these the new places (a refusal taken for a loss, a history that is not looked at or not to its
+end, no waiting for readers, a wrong step in `latest-head`). **110 were caught.** The one that survives is the same as below. The
+unchanged modules passed and visibly broken ones failed in the same run. The script is not in the repository.
+
+The rest of this section is about the first version (`5af873d`).
 
 88 variants of the three modules: every guard removed once (`need(...)`), and 34 faults put in by hand, such as no attempt key, the
 anchor before the file, work before the ledger, a fixed file name. **87 were caught, 1 survives**: git's

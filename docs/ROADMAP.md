@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: 2026-12-23 · RELEASE HOLD
+Status: 2026-12-25 · RELEASE HOLD
 
 This file tracks the priorities of the project report *Cleangine Gesamtbericht Rev05*
 (2026-12-14) against what the repository actually contains. A line is "done" only if the
@@ -13,7 +13,7 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 | Item | Exit criterion (Rev05) | Status | Evidence / what is missing |
 | --- | --- | --- | --- |
 | Repository hardening | external manifest pin and additive check; strict failure classification; rebuild comparison of the native libraries; security settings before publication | **done** | pinned manifest and inventory (`scripts/check_manifest.py`, `ci/engine_manifest.sha256`); additive stage manifests (ADR-002, `ci/stage_manifests.sha256`); exact final-line classification of host-bound tests (`scripts/run_suite.py`); native rebuild job in CI; `SECURITY.md`. The rebuild toolchain comes from a pinned Debian snapshot (pull request #2). |
-| A17g3 project authority | persistent project-wide resource contract; atomic single-use activation; no refund of failed reservations; external freshness bound | **partial**, built, owner decision open | Stage A17g3 (`engine/A17g3_README.md`, `engine/A17g3_AUDIT.md`): project ledger with fixed limits, one workspace per decision, one start per case, no refund, a git branch on another machine as anchor. Checked by an exhaustive model and by faults at every step of the real code. Open: acceptance of `docs/ADR-006_single-use-activation.md`, a run against a hosted git service, a power failure. It binds the clients of the ledger only; `initialize` of A17g still forks. |
+| A17g3 project authority | persistent project-wide resource contract; atomic single-use activation; no refund of failed reservations; external freshness bound | **partial**, built and accepted | Stage A17g3 (`engine/A17g3_README.md`, `engine/A17g3_AUDIT.md`): project ledger with fixed limits, one workspace per decision, one start per case, no refund, a git branch on another machine as anchor. Checked by an exhaustive model and by faults at every step of the real code. `docs/ADR-006_single-use-activation.md` was accepted on 2026-12-25. Open: a run against a hosted git service, a power failure. It binds the clients of the ledger only; `initialize` of A17g still forks. |
 | Formal and runtime | Lean/Lake and FLINT installed and run; independent toolchain pin; process-tree cap; original R30; physical failure tests | **open** | Gates `lean`, `lake`, `flint`, `original_R30`, `physical_power_failure`, `global_resource_limits` in `engine/A17g_RELEASE_GATES.json` are unchanged. Needs infrastructure the CI runner does not have (toolchains, the R30 source, hardware). |
 
 ## P1 - science and usability
@@ -41,9 +41,8 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
 
 ## Proposed order of the next stages
 
-1. **A17g3: owner decision and first real use.** The stage is built with the cautious answer to each question
-   of `docs/ADR-006_single-use-activation.md` and connected to nothing. Next: the owner accepts or changes
-   those answers; then a repository for the anchor with a rule against forced updates and deletion, and one
+1. **A17g3: first real use.** The stage is built and accepted (`docs/ADR-006_single-use-activation.md`), but connected
+   to nothing. Next: a repository for the anchor with a rule against forced updates and deletion, and one
    small project run against it. After that, new workspaces should be created through the ledger only.
 2. **Planning decision on the capped single epoch** (after A17g2d). The calibrated model was safe,
    calibrated and (narrowly) useful on two rounds of unseen families: 84 admitted single epochs, 0
@@ -65,7 +64,7 @@ Legend: **done** (evidence in the repository), **partial**, **open**.
    byte before initialization, as A17g does for the width rule (after 1).
 4. **Offering the A17g2h search in jobs and workspaces** (owner decision). It needs a new job profile
    that binds the digests of the new generator files; the old profile and its archived jobs stay as they
-   are. Best decided together with 1, because both change what a workspace accepts.
+   are. Not part of A17g3 (ADR-006, decision 3).
 5. **Formal and runtime gates** as soon as the toolchains and the R30 source are available.
 6. **A17h**, then **A18**.
 
