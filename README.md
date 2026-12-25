@@ -147,14 +147,21 @@ python -B scripts/run_suite.py -O                # same, with assertions strippe
 python -B scripts/run_suite.py -k a17            # only modules whose name contains "a17"
 ```
 
-Two checks need more than the standard library and are not part of the suite:
+Three checks need more than the standard library and are not part of the suite. FLINT and the JSON schema:
 
 ```sh
 python -m pip install --require-hashes --no-deps --only-binary :all: -r ci/optional_references.txt   # Python 3.13
 python -B scripts/run_references.py              # FLINT and JSON schema; a skipped test fails here
 ```
 
-The other one is the run of the proofs in Lean, [`formal/README.md`](formal/README.md).
+The Tk consoles, with real widgets on a virtual screen (Tk and Pillow from the distribution):
+
+```sh
+sudo apt-get install xvfb python3-tk python3-pil python3-pil.imagetk
+/usr/bin/python3 -B scripts/run_ui_smoke.py
+```
+
+And the proofs in Lean, see [`formal/README.md`](formal/README.md). All three have a CI job of their own.
 
 ## Tests
 
@@ -233,13 +240,14 @@ docs/ADR-003_...     how a frozen, measured or pre-registered stage is corrected
 docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
 docs/ADR-005_...     better vectors in a second search, accepted for the partition certificate
 docs/ADR-006_...     proposed, built for review: single-use activation and a project-wide resource contract (A17g3)
-docs/registers/      the rest of the formula and method register (F32-F54, M21-M41), controls by topic
+docs/registers/      the rest of the formula and method register (F32-F54, M21-M41, M84), the 28 controls and their topics
 docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state
 scripts/run_suite.py one interpreter per test module, per-test report, host-bound classification
 ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifests.sha256,
                      native_rebuild.sh + native_buildinfo.txt
-.github/workflows/   CI: manifest check, byte-identical native rebuild, run_suite.py on Linux (3.12, 3.13, 3.13 -O)
+.github/workflows/   CI: manifest check, byte-identical native rebuild, run_suite.py on Linux (3.12, 3.13, 3.13 -O),
+                     FLINT and JSON schema, the Tk consoles, the proofs in Lean
 ```
 
 ## Lineage
