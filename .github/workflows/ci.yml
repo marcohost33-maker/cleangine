@@ -53,6 +53,26 @@ jobs:
             debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 \
             sh /ci/native_rebuild.sh
 
+  references:
+    # What the suite skips because it needs a package: the comparison with FLINT, the JSON schemas, and a second
+    # computation of every delivered partition certificate with ball arithmetic. A skipped test fails here.
+    name: optional references (FLINT, JSON schema)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      # Wheels only and by hash: nothing from a package runs during the installation.
+      - name: Install the pinned packages
+        run: |
+          python -m pip install --require-hashes --no-deps --only-binary :all: -r ci/optional_references.txt
+      - name: Run what needs them
+        run: python -B scripts/run_references.py
+
   tests:
     name: tests (python ${{ matrix.python }}${{ matrix.optimize && ', -O' || '' }})
     runs-on: ubuntu-latest
