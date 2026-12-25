@@ -82,6 +82,8 @@ def run_module(mod: str, flags: list[str], timeout: int) -> tuple[list[dict], st
     if not records:
         records = [{"id": mod, "outcome": "error",
                     "detail": f"runner produced no records (rc={proc.returncode})\n{proc.stderr[-3000:]}"}]
+    elif proc.returncode != 0:
+        records.append({"id": mod, "outcome": "error", "detail": f"the interpreter ended with {proc.returncode} after the tests\n{proc.stderr[-3000:]}"})
     return records, proc.stderr
 
 
