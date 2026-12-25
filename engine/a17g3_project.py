@@ -209,12 +209,18 @@ def follows(w,at,head,destkey):
 def account(w,dest,started):
     """Three things that are easily taken for one another, for each case of the plan: is its start booked in the ledger, was work
     seen here, and what does the workspace record. A booked case may never have been worked on. No folder proves nothing: the
-    workspace may be a copy from before the work."""
+    workspace may be a copy from before the work. The report of a complete case is checked again against its record; if it is lost or
+    changed, evidence is False and nothing is refused, because this is asked for when something went wrong."""
     rows=[]
     for i,c in enumerate(w['plan']['cases']):
         outcome=w['events'][i]['status'] if i<len(w['events']) else 'NOT_RECORDED' if i<started else 'NOT_STARTED'
-        rows.append(dict(id=c['id'],booked=i<started,work_seen=outcome=='COMPLETE' or os.path.lexists(dest/c['id']),outcome=outcome))
-    return dict(cases=rows,booked=started,work_seen=sum(r['work_seen'] for r in rows),complete=sum(r['outcome']=='COMPLETE' for r in rows))
+        evidence=None
+        if outcome=='COMPLETE':
+            e=w['events'][i]
+            try:W.verify_case(dest,w,i,e['report_sha256'],e['register_pin']);evidence=True
+            except Exception:evidence=False
+        rows.append(dict(id=c['id'],booked=i<started,work_seen=outcome=='COMPLETE' or os.path.lexists(dest/c['id']),outcome=outcome,evidence=evidence))
+    return dict(cases=rows,booked=started,work_seen=sum(r['work_seen'] for r in rows),complete=sum(r['outcome']=='COMPLETE' for r in rows),verified=sum(r['evidence'] is True for r in rows))
 
 def latest_head(root,k,anchor,digest,destkey,head):
     """The head of the workspace now, for a caller whose last call was interrupted and returned none. head is the last one the

@@ -113,7 +113,10 @@ A review of `ae13c75` and a patch by another reviewer were the input. Each findi
 - **An anchor step to the same head** was accepted by both anchors, and `GitAnchor` then found the repetition in its own branch: the
   project was at its end through its own call. The commands never do this, a caller of the module could. Both
   refuse it before anything is written (`ANCHOR_REPEATS_A_HEAD`).
-- **"At most once" says nothing about "done".** `latest-head` now returns the `account`, which separates booked, seen and complete.
+- **"At most once" says nothing about "done".** `latest-head` now returns the `account`, which separates booked, seen, complete and
+  verified. A parallel proposal of another reviewer (`case-status`) had the same aim and checked the report of each complete case
+  again; that check was taken over. It refuses the whole call if one report is missing. Here the row says `evidence: false`,
+  because the call is needed most when something is lost.
 - Processes ended with `os._exit` at each step of an activation and of a case: no case begins twice, and the way out in the README
   leads to an end each time.
 

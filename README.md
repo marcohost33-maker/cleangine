@@ -165,6 +165,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | `run_suite.py` with stage A17g3 at `5af873d` (before the corrections), cloud container (Python 3.13.18, 4 CPUs), normal and `-O` | each: 39 modules, 930 tests, 922 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with the corrected stage A17g3, Docker on a loaded laptop (Python 3.13), in three parts, `-O` | 39 modules, 950 tests: 940 pass, 7 host-bound, 2 skipped, **1 error** (`test_a17f`, load-sensitive, see below; run again alone, another test of the module was red) |
 | the same, normal | 950 tests: 936 pass, 7 host-bound, 2 skipped, **5 red** (one each in `test_a17d`, `test_a17g`, `test_a17g2`, `test_a17g2c`, `test_a17g3`; the first four modules pass alone). Two earlier runs of the A17g3 part stopped while the source record was being built (`STEP_NOT_ALLOWED`). A run of the corrected stage without a red test in CI is still to come |
+| `run_suite.py` with stage A17g3 after the fourth look (`263ed8d`), cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 39 modules, 971 tests, 963 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
 (Python version, machine, path and SHA-256 of the system `libgmp`, hashes of the native libraries) belongs to

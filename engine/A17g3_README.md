@@ -57,7 +57,8 @@ back in the meantime, that client ends with `WORKSPACE_REPLACED` and does not to
 
 **Booked is not worked, and worked is not complete.** The limits count starts. `latest-head` also returns an `account` with one row for each
 case: `booked` (the start is in the ledger), `work_seen` (there is a folder with work, or the case is complete) and `outcome` (`NOT_STARTED`,
-`NOT_RECORDED`, `RESERVED`, `COMPLETE`, `FAILED`, `ABANDONED`). `work_seen: false` is no proof that nobody worked: the workspace may be
+`NOT_RECORDED`, `RESERVED`, `COMPLETE`, `FAILED`, `ABANDONED`). For a complete case `evidence` says whether its report is still there and
+matches the record; it is checked again each time, and `false` refuses nothing. The totals are `booked`, `work_seen`, `complete`, `verified`. `work_seen: false` is no proof that nobody worked: the workspace may be
 a copy from before the work. A case that was lost is not run again under this decision. Its result can be asked for by a new decision, which is charged
 again.
 

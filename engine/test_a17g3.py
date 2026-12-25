@@ -280,7 +280,7 @@ class Rules(unittest.TestCase):
         v=W.reserve(d,DK,W.init(d,DK,ONE['selected']['plan'])['head']);(d/'case-01').mkdir();self.refused('UNCERTAIN_CASE_NO_RETRY',f,d,DK,v['head'],None);shutil.rmtree(d)
     self.assertEqual(heads[:2],heads[2:]);self.assertEqual([x['events'][0]['status'] for x in heads[:2]],['COMPLETE','FAILED'])
  def test_booked_is_not_worked_is_not_complete(self):
-    def rows(w,h):a=w.latest_head(TWO,h)['account'];return [tuple(r.values()) for r in a['cases']],(a['booked'],a['work_seen'],a['complete'])
+    def rows(w,h):a=w.latest_head(TWO,h)['account'];return [tuple(r.values())[:4] for r in a['cases']],(a['booked'],a['work_seen'],a['complete'])
     w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head'];none=('case-02',False,False,'NOT_STARTED');self.assertEqual(rows(w,h),([('case-01',False,False,'NOT_STARTED'),none],(0,0,0)))
     for m,name,outcome in ((W,'reserve','NOT_RECORDED'),(P,'perform','RESERVED')):
         w=self.world();h=w.activate(TWO)['activations'][0]['workspace_head']
@@ -597,6 +597,10 @@ class Whole(unittest.TestCase):
     self.assertEqual([e['status'] for e in v['workspace']['events']],['COMPLETE']*2);self.assertEqual(v['workspace']['reserved'],times(2));s=cli('status');self.assertEqual((s['remaining'],s['activations'][0]['started']),(times(0),2));self.assertEqual(s['head'],GitAnchor('file://'+str(server),'anchor').read())
     self.assertEqual(int(subprocess.run(['git','-C',server,'rev-list','--count','anchor'],check=True,capture_output=True,text=True).stdout),s['sequence']+1);G.compare_rounds(SOURCE,SK,HEAD,d/'next',DK,h,TWO['candidates'])
     self.assertEqual(cli('latest-head',*pin,*dest,'--dest-head',v['workspace']['head'])['workspace'],v['workspace'])
+    def seen():a=cli('latest-head',*pin,*dest,'--dest-head',h)['account'];return [r['evidence'] for r in a['cases']],a['complete'],a['verified']
+    self.assertEqual(seen(),([True,True],2,2));report=d/'next'/'case-01'/'report.json';raw=report.read_bytes();other=(d/'next'/'case-02'/'report.json').read_bytes()
+    for change in (lambda:report.write_bytes(raw[:-9]),lambda:report.write_bytes(other),report.unlink):change();self.assertEqual(seen(),([False,True],2,1))
+    report.write_bytes(raw);report.chmod(0o600);self.assertEqual(seen(),([True,True],2,2))
     for a in (['forfeit',*pin],['settle','--decision',d/'decision.json',*dest],['forfeit-case',*pin,*dest,'--dest-head',h],['run-case',*pin,*dest,'--dest-head',h]):self.assertRaises(Invalid,cli,*a)
     with contextlib.redirect_stderr(io.StringIO()):self.assertRaises(SystemExit,cli,'activate')
     shutil.copy(d/'k',d/'project'/'k');common[2]=str(d/'project'/'k')
