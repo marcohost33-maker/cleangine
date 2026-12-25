@@ -45,7 +45,7 @@ After an interruption `status` shows what is open. It also publishes a state tha
 | a case `started` whose call returned no head | `latest-head` with the last head you have, see below. If it shows the case as `RESERVED`, or fewer cases than `started`: `forfeit-case`, the case is not run again. Otherwise the case is closed: go on with `run-case` |
 | `PROJECT_STALE` | the ledger is an earlier copy. Find the current one; nothing repairs it |
 | `ANCHOR_WENT_BACK`, `NOTHING_ANCHORED` | the anchor was reset, or `create` was interrupted before it moved the anchor. The project stays stopped; the way out is a new project |
-| `WORKSPACE_REPLACED` | from `run-case`: while the case was worked on, the workspace was exchanged for another copy or went on without this client. The workspace that is there now was not touched, the start is spent. Look at the workspace that is there now with `latest-head`, then go on as for a call without a head |
+| `WORKSPACE_REPLACED` | from `run-case`: while the case was worked on, the workspace was exchanged for another copy or went on without this client. The state of the workspace that is there now was not changed (a folder with work of the lost case may have come into it), the start is spent. Look at the workspace that is there now with `latest-head`, then go on as for a call without a head |
 | `EXTERNAL_PROJECT`, `EXTERNAL_DESTINATION` | a folder above holds a `project.json` or `workspace.json`, perhaps of another program. Use a folder of its own for the project |
 | `ANCHOR_REPEATS_A_HEAD`, `ANCHOR_CONTENT` | somebody else pushed to the branch. It stays unusable, also after another push; the way out is a new project with a new branch |
 | `ANCHOR_BRANCH_AMBIGUOUS` | the full name of another branch ends with the full name of this one. Rename the other |
@@ -121,10 +121,13 @@ refused. A token inside the path is not recognized: do not put one there. git's 
   recognized as one folder where the file system does not distinguish them.
 - The head of an attempt that lost was never on the branch. If somebody pushes it there, that is no repetition. Only the client of
   that attempt knew it, and it published no ledger under it.
-- The result is written into the folder that was opened at the start, not to its path. A folder that is put in its place in the
-  last moment is not touched, and the call ends with `WORKSPACE_REPLACED`. What is left: somebody replaces `workspace.json` *and* the lock
-  file inside the same folder, and a client that takes the new lock writes in the short moment between the last look and the write.
-  Files offer no write that depends on the state; the next head shows it.
-- Holding the folder uses `/proc/self/fd`, so `run-case` needs Linux with `/proc`. Without it the case is refused before anything is booked.
+- Every state of the workspace that `run-case` and `forfeit-case` write goes into the folder that was opened at the start, not to its path. A folder
+  that is put in its place at any moment keeps its state, and the call ends with `WORKSPACE_REPLACED`. What is left:
+  - Somebody replaces `workspace.json` *and* the lock file inside the same folder, and a client that takes the new lock writes in the short
+    moment between the last look and the write. Files offer no write that depends on the state; the next head shows it.
+  - The work itself goes through the path, because its records name it. A folder that comes in its place can get the folder of the case, with work in
+    it. Its state does not change, and `forfeit-case` closes that case there.
+  - An exchange after the last look is after the call.
+- Holding the folder uses `/proc/self/fd`, so both actions need Linux with `/proc`. Without it a case is refused before anything is booked.
 - A changed module file stops an existing project (`PROJECT_PROFILE`), as with A17d workspaces.
 - The search of A17g2h is not offered here. Not tried: a hosted git service, Windows, a power failure.

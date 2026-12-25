@@ -139,11 +139,33 @@ Two entries under "Limits" described what the stage could not do. Both could be 
   What is left is in the README: both files replaced inside the folder itself, and a second writer in the same moment.
 - **A server with SHA-256 objects.** The third look had named the format of the scratch repository, SHA-1, because git plans to change its
   default. That kept existing projects alive and shut out new servers. Now the length of the names tells the format, and for a
-  server without the branch another branch, or a clone of the empty repository, tells it. All tests against a git server run
-  with both formats.
+  server without the branch another branch, or a clone of the empty repository, tells it. 30 tests run with both
+  formats, most of them over files. (Corrected: this sentence said that all tests against a git server do; over HTTP it is one of 34.)
 
 22 faults were put into the new places, one at a time, with a control run. 21 were caught at first. The one that was left cost only
-a needless clone; a test counts the clones now, and all 22 are caught.
+a needless clone; a test counts the clones now, and all 22 are caught. (By `unittest`. The program that runs the suite in CI would have
+missed that last one, see below.)
+
+## Sixth look, by a second reviewer
+
+The reviewer attacked the changes of the fifth look in a copy of the repository. The findings were reproduced before anything was changed.
+
+- **Only one of the writes was held.** `perform` wrote into the open folder; the reservation before it and `forfeit-case` still wrote to the path.
+  An exchange between their read and their write replaced the state of somebody else, and the head this client had was no longer valid.
+- **`COMPLETE` without the case.** The folder is exchanged before the work and put back after the report was checked. Both ends look right, but the
+  work is in the other folder. `run-case` reported `COMPLETE` for a workspace that did not have it.
+- **An error without a name.** A folder that is deleted or moved away after the start was booked ended in `FileNotFoundError`.
+- **The runner of the suite lost failures.** An assertion that fails inside `subTest` left no record: the test was missing from the
+  report instead of being red. The number of reported tests was compared with the number of loaded ones for six commits (497, 930, 950, 971,
+  1004, 1004 tests): equal each time, so no earlier result is affected. Now a test without an outcome is an error.
+
+One rule instead of three repairs: there is one place that reads, writes and looks (`Held`), and every change goes through it. The report that was checked
+also has to be in the held folder. The tests no longer pick the moment by hand: the folder is exchanged at every step of a call and comes back at every later
+step, or never, with and without somebody who goes on in the other one, 1834 courses in all; or it goes away at every step. In none is the state
+of another client changed, and nothing is reported that the path does not hold.
+
+17 faults were put into the new code, with a control run. 14 are caught. Three change no result: the state read by the path instead of the open folder
+(the head fixes its content), the way in without `O_NOFOLLOW` (the look after it refuses the link), the folder of the case looked for by the path.
 
 ## Mutation sweep
 
