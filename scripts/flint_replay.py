@@ -43,7 +43,7 @@ from fractions import Fraction
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent / "engine"
-DELIVERED = 2577  # different certificates in engine/; a stage that adds some has to change this number
+DELIVERED = 3690  # different certificates in engine/; a stage that adds some has to change this number
 DEPTH, PARTS = 24, 1024  # of the halving of one cell: how often, and how many parts may be open at a time
 CLOSER = 120  # how often the parts that are left of an OUTSIDE cell may be halved for the argument with the four corners
 FRESH = [("companion", 4), ("grcar", 4), ("kahan", 4), ("perturbed_jordan", 3), ("hatano_nelson", 3), ("householder", 3)]

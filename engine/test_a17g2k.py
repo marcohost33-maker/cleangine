@@ -91,6 +91,18 @@ class Choice(unittest.TestCase):
                 ties = [sorted(inst['ids'][i] for i in c) for c, v in every.items() if v == max(every.values())]; self.assertEqual(sorted(inst['ids'][i] for i in b), min(ties)); differ += len(ties) > 1
         self.assertGreater(differ, 5)
 
+    def test_loss_is_bounded_by_the_error_of_the_forecast(self):
+        """CG-F101 on every batch, for forecasts wrong in both directions, and for forecasts that only hope too much."""
+        rng = random.Random(5); tight = lost = 0
+        for k in range(120):
+            inst, real = self.random(rng); keep = [rng.getrandbits(128) for _ in range(8)]; told = [(x & keep[i], y & keep[i + 4]) for i, (x, y) in enumerate(real)] if k % 2 else self.random(rng)[1]
+            if k % 4 == 0: real, told = [(x & keep[i], y & keep[i + 4]) for i, (x, y) in enumerate(real)], real                           # hopes too much, never too little
+            for size in (1, 2, 3):
+                got = lambda b: C.realized(inst, real, b); hoped = lambda b: K.gain(inst, told, b); every = list(itertools.combinations(C.eligible(inst), size)); c = K.best(inst, size, hoped); b = max(every, key=got); loss = got(b) - got(c)
+                self.assertLessEqual(loss, (hoped(c) - got(c)) + (got(b) - hoped(b))); lost += loss > 0; tight += loss > 0 and loss == (hoped(c) - got(c)) + (got(b) - hoped(b))
+                if k % 4 == 0: self.assertTrue(all(hoped(x) >= got(x) for x in every)); self.assertLessEqual(loss, hoped(c) - got(c))
+        self.assertGreater(lost, 20); self.assertGreater(tight, 0)
+
     def test_transfer_between_epsilons_decides(self):
         """The widest candidate is not the best one if another decides area for all."""
         s, c = S.claims('lesp', 3, 'below'); s = [(o, J.generate(o, 9)[0]) for o in s]; inst, n = K.instance(s, c); f = [K.forecast(o, 33) for o in c]; b, g = K.choose(inst, n, f, 1)

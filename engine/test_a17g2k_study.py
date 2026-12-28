@@ -1,4 +1,5 @@
-import copy, itertools, json, random, tempfile, unittest
+import copy, io, itertools, json, random, tempfile, unittest
+from contextlib import redirect_stdout
 from fractions import Fraction as F
 from pathlib import Path
 from unittest import mock
@@ -81,7 +82,7 @@ class Study(unittest.TestCase):
                 x['run_cpu_us'], x['forecast_cpu_us'] = 1000, cpu
                 for s in x['sizes'].values(): s.update(best=str(best), mean='0', foretold=str(told)); s['rules'].update({r: dict(gain=str(g)) for r, g in dict(forecast=forecast, uniform=uniform, rates=rates, width=width).items()})
             return self.judge(f)
-        limit = dict(best=100, forecast=98, told=F(98) * F(103, 100), uniform=97, rates=98, width=97, cpu=200); self.assertEqual(set(flat(**limit).values()), {'NOT_FALSIFIED'}); e = F(1, 1000)
+        limit = dict(best=100, forecast=98, told=F(98) * F(103, 100), uniform=97, rates=98, width=97, cpu=200); e = F(1, 1000); self.assertEqual(set(flat(**limit).values()), {'NOT_FALSIFIED'}); self.assertEqual(set(flat(**{**limit, 'uniform': 98 - e, 'width': 98 - e}).values()), {'NOT_FALSIFIED'})
         for h, change in (('H3', dict(best=100 + e)), ('H4', dict(told=limit['told'] + e)), ('H4', dict(told=F(98) * F(97, 100) - e)), ('H5', dict(uniform=98, rates=99)), ('H5', dict(width=98)), ('H6', dict(rates=97)), ('H6', dict(rates=96)), ('H7', dict(cpu=201))):
             self.assertEqual({k for k, v in flat(**{**limit, **change}).items() if v == 'FALSIFIED'}, {h}, change)
 
@@ -137,7 +138,7 @@ class Study(unittest.TestCase):
         a, b = (copy.deepcopy(self.rows[S.label(x)]) for x in self.plan[:2]); other = copy.deepcopy(b); other['work'] += 1; third = copy.deepcopy(b); third['candidates'][0]['budget'] = 9
         for extra in ([a], [dict(b, label='x')], [dict(b, schema='x')], [other], [third]):
             with mock.patch.object(S, 'plan', lambda part: self.plan[:2]): e = S.evaluate([a, *extra], PART)
-            self.assertEqual(e['counted'], 0 if extra == [a] else 1); self.assertEqual(set(e['hypotheses'].values()), {'INCONCLUSIVE'})
+            self.assertEqual(e['counted'], 0 if extra == [a] else 1); self.assertEqual(e['missing'], [S.label(x) for x in self.plan[:2]][0 if extra == [a] else 1:]); self.assertEqual(set(e['hypotheses'].values()), {'INCONCLUSIVE'})
 
     def test_files(self):
         with tempfile.TemporaryDirectory() as d:
@@ -147,6 +148,39 @@ class Study(unittest.TestCase):
             head = dict(schema=S.HEADER, code_sha256=S.code()); f = d / 'rows'; f.write_bytes(canonical(head) + b'\n' + canonical(dict(label='a')) + b'\n'); self.assertEqual(S.load_rows([f])[1], [dict(label='a')])
             for bad in (canonical(head), canonical(dict(label='a')) + b'\n', canonical(dict(head, code_sha256={})) + b'\n'): f.write_bytes(bad); self.assertRaises(Invalid, S.load_rows, [f])
             self.assertRaises(Invalid, S.main, ['--part', 'heldout', '--out', str(d / 'o')]); self.assertFalse((d / 'o').exists()); self.assertRaises(Invalid, S.main, ['--part', 'evaluate', '--out', str(d / 'o')])
+            for bad in (['--part', 'preregister'], ['--part', 'exploration', '--shard', '0/2'], ['--part', 'exploration', '--shard', '3/2']): self.assertRaises(Invalid, S.main, [*bad, '--out', str(d / 'o')]); self.assertFalse((d / 'o').exists())
+            ran = []
+            with mock.patch.object(S, 'measure', side_effect=lambda x: ran.append(S.label(x)) or dict(label=S.label(x), source_runs=[], candidate_runs=[])), redirect_stdout(io.StringIO()):
+                for i in (1, 2, 3): S.main(['--part', 'exploration', '--shard', f'{i}/3', '--out', str(d / f's{i}')])
+            self.assertEqual(sorted(ran), sorted(S.label(x) for x in S.plan('exploration'))); self.assertEqual(ran[:2], [S.label(x) for x in S.plan('exploration')[0:4:3]])
+
+
+class Stored(unittest.TestCase):
+    """The held-out run as it was, with the falsified hypothesis."""
+    @classmethod
+    def setUpClass(cls): cls.e = json.loads((ROOT / 'A17g2k_EVALUATION.json').read_text()); cls.raw = rows('A17g2k_HELDOUT.jsonl.gz'); cls.facts = {x['label']: x for x in cls.e['facts']}; cls.plan = S.plan('heldout')
+    def decisions(self): return [(k, size, s) for k, x in self.facts.items() for size, s in x['sizes'].items()]
+
+    def test_files_belong_together(self):
+        reg = S.registered(ROOT / 'A17g2k_PREREGISTRATION.json'); heads = [x for x in self.raw if x['schema'] == S.HEADER]; self.assertEqual(self.e['headers'], heads); self.assertEqual([(h['part'], h['shard'], h['registration_sha256'], h['code_sha256']) for h in heads], [('heldout', f'{i}/4', reg, S.code()) for i in range(1, 5)])
+        self.assertEqual(self.e['files'], [dict(file='A17g2k_HELDOUT.jsonl.gz', content_sha256=sha(S.content(ROOT / 'A17g2k_HELDOUT.jsonl.gz')))]); self.assertEqual(self.e['code_sha256'], S.code()); self.assertEqual(sorted(r['label'] for r in self.raw if r['schema'] == S.ROW), sorted(map(S.label, self.plan)))
+        for x in json.loads((ROOT / 'A17g2k_PREREGISTRATION.json').read_text())['known']: self.assertEqual(sha((ROOT / x['file']).read_bytes()), x['sha256'])
+        self.assertEqual({x['schema'] for x in rows(ROWS)}, {S.HEADER, S.ROW}); self.assertTrue(all(x['part'] == PART and x['code_sha256'] == S.code() for x in rows(ROWS) if x['schema'] == S.HEADER))
+
+    def test_verdicts_follow_from_the_facts(self):
+        self.assertEqual((self.e['planned'], self.e['counted'], self.e['missing'], self.e['outside'], len(self.facts)), (128, 128, [], [], 128)); self.assertEqual(self.e['total'], S.totals(list(self.facts.values())))
+        self.assertEqual(self.e['hypotheses'], S.judge(self.facts, list(map(S.label, self.plan)), {S.label(x): x['family'] for x in self.plan})); self.assertEqual(self.e['hypotheses'], dict.fromkeys(ALL, 'NOT_FALSIFIED') | dict(H2='FALSIFIED'))
+        self.assertEqual([(k, size, s['rules']['forecast']['gain'], s['mean']) for k, size, s in self.decisions() if F(s['rules']['forecast']['gain']) < F(s['mean'])], [('lauchli-5-between', '3', '16', '161/10')])
+
+    def test_facts_follow_from_the_certificates(self):
+        """The falsified series and two others, from the stored rows."""
+        for r in self.raw:
+            if r.get('label') in ('lauchli-5-between', 'dense6-2-below', 'forsythe-3-spread'): self.assertEqual(json.loads(canonical(S.inspect(r))), self.facts[r['label']]); self.assertEqual(self.facts[r['label']]['same'], [True] * 5)
+
+    def test_loss_seen_after_the_runs(self):
+        """No batch brought more than was foretold for the chosen one, so foretold minus gained bounds the loss (CG-F101)."""
+        d = [(F(s['foretold']), F(s['rules']['forecast']['gain']), F(s['best'])) for _, _, s in self.decisions()]; self.assertEqual(len(d), 384); self.assertTrue(all(told >= best >= got for told, got, best in d))
+        true = [best == got for told, got, best in d if told == got]; self.assertEqual((len(true), all(true)), (274, True)); self.assertEqual((sum(b - g for _, g, b in d), sum(t - g for t, g, _ in d)), (F(323, 16), F(1291, 16)))
 
 
 if __name__ == '__main__': unittest.main()

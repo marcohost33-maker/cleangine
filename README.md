@@ -47,8 +47,8 @@ Release gates from [`engine/A17g_RELEASE_GATES.json`](engine/A17g_RELEASE_GATES.
 [`formal/`](formal/README.md) cover the Bernstein bound, the integer root, the test by pivots, the step to real matrices and the
 cells. That is mathematics in the form the code uses, no proof of the code. FLINT agrees with the reference on the corpus of
 A11, and [`scripts/flint_replay.py`](scripts/flint_replay.py) computes the delivered partition certificates a second time with ball
-arithmetic and a different argument: of the 28 385 decided cells of 2583 certificates (all 2577 delivered ones in the format of A9, and 6 new) 28 346 are
-confirmed, 39 up to a corner where σmin equals ε exactly, which balls cannot decide, and none is
+arithmetic and a different argument: of the 47 313 decided cells of 3696 certificates (all 3690 delivered ones in the format of A9, and 6 new) 47 270 are
+confirmed, 43 up to a corner where σmin equals ε exactly, which balls cannot decide, and none is
 contradicted. The gate file of A17g stays as it is.
 
 **No production release.** Results are mathematical statements about synthetic benchmark matrices.
@@ -135,6 +135,12 @@ never wider, with 23 % of its metered calls. Round 1 had falsified "never wider"
 descent of A17g2h need not end. A second program gives a proven lower bound for the width of every sound partition of a claim: at
 most 15.3 % of the rest can still be gained without more depth or more leaves. The stage closes no gate above.
 
+**Stage A17g2k** (additive, advice only, [`engine/A17g2k_README.md`](engine/A17g2k_README.md)) answers which epsilon of a series to compute
+next ([`docs/ADR-008`](docs/ADR-008_next-epsilon-by-forecast.md)). The planner of A17g2j foretells the cells of a run before
+anything is proved, and the batch that is expected to help all epsilons most is chosen. On 384 registered decisions with eight new matrix families
+it reaches 99.8 % of the best possible gain; the width rule in use reaches 88.7 %, an average batch 82.6 %. One of seven hypotheses,
+"never below the average batch", was falsified by one decision. The advice starts nothing; the stage closes no gate above.
+
 **Stage A17g3b** ([candidate](engine/A17g3b_README.md), HOLD) tracks project limits and case starts.
 The Git reader validates the state chain before recovery. A single start after recovery remains a test
 objective. Use only for local evaluation with cooperating clients. A local anchor restored with the ledger
@@ -206,6 +212,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | GitHub CI at `c389091`, with the held folder and SHA-256 servers (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 1004 tests, 995 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors**; FLINT, JSON schema and the proofs in Lean green in jobs of their own |
 | `run_suite.py` with stage A17g3b (`69f9e7c`), cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 42 modules, 1127 tests, 1119 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2j, cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 44 modules, 1188 tests, 1180 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2k, cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 46 modules, 1226 tests, 1218 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | GitHub CI at `69f9e7c` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 42 modules, 1127 tests, 1118 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors**; all other jobs green |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`
@@ -245,6 +252,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A17g2g_SHA256SUMS  manifest of the additive stage A17g2g
   A17g2h_SHA256SUMS  manifest of the additive stage A17g2h
   A17g2j_SHA256SUMS  manifest of the additive stage A17g2j
+  A17g2k_SHA256SUMS  manifest of the additive stage A17g2k
   A17g3_SHA256SUMS   manifest of the additive stage A17g3 (superseded)
   A17g3b_SHA256SUMS  manifest of the additive stage A17g3b
   A*_README.md       per-stage documentation
@@ -259,6 +267,7 @@ docs/ADR-004_...     proposed: capped single-epoch profile in the A17g planner
 docs/ADR-005_...     better vectors in a second search, accepted for the partition certificate
 docs/ADR-006_...     accepted: single-use activation and a project-wide resource contract (A17g3, A17g3b)
 docs/ADR-007_...     a planned search and a proven bound for the partition certificate (A17g2j)
+docs/ADR-008_...     which epsilon to compute next, chosen by forecast (A17g2k)
 docs/registers/      the rest of the formula and method register (F32-F54, M21-M41, M84, M86), the 28 controls and their topics
 docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state
@@ -291,6 +300,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2g | exact cell reference and closed-form area for overlapping disks, pre-registered engine study, decision whether any vector certifies a cell (analysis only) |
 | A17g2h | better vectors for the partition search with exact exclusions, upgrade of existing certificates, bounded runner, registered comparison with the delivered search |
 | A17g2j | planned partition search: a guess plans, only the plan is proved; proven lower bound for every sound partition; three registered rounds, one of them with a falsified hypothesis |
+| A17g2k | which epsilon next: a forecast of the cells of a run, every batch tried, advice with exact replay; registered comparison of four rules with one falsified hypothesis |
 | A17g3 | project ledger, first version; superseded by A17g3b, do not use |
 | A17g3b | project ledger: single-use activation, fixed project limits, Git state continuity under review (HOLD); erratum for A17g3 |
 
