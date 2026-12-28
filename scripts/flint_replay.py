@@ -11,7 +11,15 @@ of that is used. With M(z) = zI - A and H(z) = M(z)*M(z) - eps^2 I, and balls th
 If neither is seen, the cell is halved, down to a fixed depth. Balls prove "smaller" and "greater", never "equal". So where
 sigma_min equals eps exactly at a corner of an INSIDE cell, a small part at that corner stays without a proof here. For such a part
 the equality is shown in rational arithmetic, and the cell is counted as "touching", not as proven again. An OUTSIDE cell
-with such a corner would be wrong. That the paths tile the domain, the digest of the claim, and the bounds L and U are checked
+with such a corner would be wrong.
+
+An OUTSIDE cell can also come very close: at a corner of some delivered cells sigma_min^2 is only 3e-21 above eps^2. Halving with balls
+does not get there. The parts that are left get a sharper argument. On a part with half sides r and s, H(z) is at least the
+interpolation of its values at the four corners minus (r^2 + s^2) I, because |z|^2 is the only term that is not linear. So if
+H - (r^2 + s^2) I is positive definite at all four corners, H is positive definite on the part. That is the idea of the engine's test
+AFFINE, in another implementation and on smaller parts; the cells that need it are counted on their own.
+
+That the paths tile the domain, the digest of the claim, and the bounds L and U are checked
 again too, with a reading of the paths written for this file.
 
     python -B scripts/flint_replay.py        exit code 0: every decided cell was proven again or is a touching one
@@ -25,6 +33,7 @@ UNKNOWN, and FLINT itself computes on GMP, as the native kernel of the engine do
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import sys
@@ -34,8 +43,9 @@ from fractions import Fraction
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent / "engine"
-DELIVERED = 399  # different certificates in engine/; a stage that adds some has to change this number
+DELIVERED = 2577  # different certificates in engine/; a stage that adds some has to change this number
 DEPTH, PARTS = 24, 1024  # of the halving of one cell: how often, and how many parts may be open at a time
+CLOSER = 120  # how often the parts that are left of an OUTSIDE cell may be halved for the argument with the four corners
 FRESH = [("companion", 4), ("grcar", 4), ("kahan", 4), ("perturbed_jordan", 3), ("hatano_nelson", 3), ("householder", 3)]
 
 
@@ -54,6 +64,11 @@ def tiles(paths):
         return True
     first = {p[:1] for p in paths}
     return first in ({"0", "1"}, {"2", "3"}) and all(tiles([p[1:] for p in paths if p[0] == d]) for d in first)
+
+
+def halves(parts):
+    """Every part halved across its longer side."""
+    return [cell(x, str(2 * int(x[1] - x[0] < x[3] - x[2]) + i)) for x in parts for i in (0, 1)]
 
 
 def area(b):
@@ -122,6 +137,16 @@ class Balls:
         h = p * centre * star(p) + slope + star(slope) + p * star(p) * self.acb(half + self.arb(0, half.upper()))
         return "OUTSIDE" if self.eliminate(h)[0] else None
 
+    def corners(self, b):
+        """True if H is positive definite on the closed part b, by its values at the four corners (see the top of the file)."""
+        bend = self.acb(self.q((b[1] - b[0]) ** 2 / 4 + (b[3] - b[2]) ** 2 / 4))
+        for x in b[:2]:
+            for y in b[2:]:
+                m = self.one * self.acb(self.q(x), self.q(y)) - self.a
+                if not self.eliminate(m.conjugate().transpose() * m - self.one * (self.e2 + bend))[0]:
+                    return False
+        return True
+
     def last_vector(self, centre):
         """An exact vector close to the eigenvector of the smallest eigenvalue. Not proven, and no proof is needed."""
         try:
@@ -142,7 +167,8 @@ class Balls:
         return p[0] == 0 and all((-1) ** k * p[k] >= 0 for k in range(2 * n + 1))
 
     def replay(self, b, want, depth):
-        """"proven", "contradicted", "touching" or "undecided", for the claim that want holds on the whole closed cell b."""
+        """"proven", "close" (proven with the four corners), "contradicted", "touching" or "undecided", for the claim that want
+        holds on the whole closed cell b."""
         parts = [b]
         for level in range(depth + 1):
             left = []
@@ -156,11 +182,19 @@ class Balls:
                 return "proven"
             if level == depth or len(left) > PARTS:
                 break
-            parts = [cell(x, str(2 * int(x[1] - x[0] < x[3] - x[2]) + i)) for x in left for i in (0, 1)]
+            parts = halves(left)
         touching = [any(self.equal((x, y)) for x in part[:2] for y in part[2:]) for part in left]
         if want == "OUTSIDE" and any(touching):
             return "contradicted"
-        return "touching" if all(touching) else "undecided"
+        if want == "OUTSIDE":
+            for _ in range(CLOSER):
+                left = [part for part in left if not self.corners(part)]
+                if not left:
+                    return "close"
+                if len(left) > PARTS:
+                    break
+                left = halves(left)
+        return "touching" if all(touching) and want == "INSIDE" else "undecided"
 
 
 def digest(o):
@@ -172,14 +206,14 @@ def check(o, certificate, depth=DEPTH):
     a, eps, domain = claim_of(o)
     balls = Balls(a, eps)
     leaves = [(leaf["path"], leaf["proof"]["tag"], leaf["proof"]["method"]) for leaf in certificate["leaves"]]
-    sums, methods, found = Counter(), Counter(), dict(proven=[], touching=[], undecided=[], contradicted=[])
+    sums, methods, found = Counter(), Counter(), dict(proven=[], close=[], touching=[], undecided=[], contradicted=[])
     for path, tag, method in leaves:
         b = cell(domain, path)
         sums[tag] += area(b)
         if tag != "UNKNOWN":
             result = balls.replay(b, tag, depth)
             found[result].append(path)
-            methods[method] += result == "proven"
+            methods[method] += result in ("proven", "close")
     bounds = [str(sums["INSIDE"] + Fraction(0)), str(sums["INSIDE"] + sums["UNKNOWN"] + Fraction(0))]
     tiled = tiles([path for path, _, _ in leaves])
     good = tiled and not found["contradicted"] and not found["undecided"] and bounds == certificate["interval"] and digest(o) == certificate["claim_sha256"]
@@ -196,12 +230,12 @@ def parts_of(x):
 
 
 def delivered(engine=ENGINE):
-    """[(file, claim, certificate)]: every different partition certificate in any JSON file of the engine, with its claim, which may
-    be in another file: the digest in the certificate finds it."""
+    """[(file, claim, certificate)]: every different partition certificate in any JSON file of the engine, compressed or not, with
+    its claim, which may be in another file: the digest in the certificate finds it."""
     claims, found = {}, {}
-    for path in sorted(engine.rglob("*.json")) + sorted(engine.rglob("*.jsonl")):
-        text = path.read_text(encoding="utf-8")
-        for x in parts_of([json.loads(line) for line in text.splitlines() if line.strip()] if path.suffix == ".jsonl" else json.loads(text)):
+    for path in [p for kind in ("json", "jsonl", "jsonl.gz") for p in sorted(engine.rglob(f"*.{kind}"))]:
+        text = (gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()).decode()
+        for x in parts_of(json.loads(text) if path.suffix == ".json" else [json.loads(line) for line in text.splitlines() if line.strip()]):
             if {"matrix", "epsilon", "domain"} <= x.keys():
                 claims.setdefault(digest(x), x)
             elif x.get("schema") == "cg-a9-partition-v1" and "leaves" in x:
@@ -232,19 +266,21 @@ def main():
         return 2
     print(f"python-flint {flint.__version__}, FLINT {flint.__FLINT_VERSION__}")
     old = delivered()
-    good, methods, files, touching = len(old) == DELIVERED, Counter(), Counter(), 0
+    good, methods, files, close, touching = len(old) == DELIVERED, Counter(), Counter(), 0, 0
     if not good:
         print(f"FAILED {len(old)} delivered certificates instead of {DELIVERED}")
     with ProcessPoolExecutor() as pool:
         for name, r in pool.map(run, [*old, *fresh()], chunksize=8):
             good &= r["good"]
             methods.update(r["proven"])
+            close += len(r["close"])
             touching += len(r["touching"])
             files[name] += 1
             if not r["good"]:
                 print("FAILED", name, json.dumps(r))
     print(*(f"{n:4} {name}" for name, n in files.items()), sep="\n")
     print(f"{files.total()} certificates, {methods.total()} decided cells proven again, by method of the engine: {dict(methods)}")
+    print(f"{close} OUTSIDE cells of them come so close to eps that the values at the corners were needed")
     print(f"{touching} INSIDE cells proven up to a part at a corner where sigma_min equals eps exactly")
     print("PASS" if good else "FAILED")
     return 0 if good else 1
