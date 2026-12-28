@@ -1,0 +1,956 @@
+{
+ "code_sha256": {
+  "a17g2j_bound.py": "ca60ec4b781dc11559266736b749c3abe19cc07c2c7e896487340daa98fb04d8",
+  "a17g2j_plan.py": "c3e4164c03830ea8832270edab577061c67a6077d241f79d23e2971b158493ce",
+  "a17g2j_run.py": "5c19a5482406636039ec4bb10aaf236a9a6aadafd1291ec5f1e19ebff9ad5791",
+  "a17g2j_search.py": "224b72cccc99c6decfae625f35f940958b19ee5f3152dfb9952e3423e47e0068",
+  "a17g2j_study.py": "7f1b235089dd63b6993e21598f7cc73643d1c426ef05bfc572ebb119ccf5ed7a",
+  "a17g2j_worker.py": "d69d5bc2617c545188967dcfa448bc73da2053c3a81d579d319204a0654f2ccd"
+ },
+ "descriptive": [
+  "widths, probes, calls and gap per frame, family and size",
+  "claims proven optimal",
+  "families in which the planned search is narrower in total",
+  "CPU time per role",
+  "runs above the 2 000 000 calls per role of the delivered jobs"
+ ],
+ "design": {
+  "fine": 3,
+  "frames": {
+   "coarse": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "3",
+    "work": 129
+   },
+   "few": {
+    "budget": 24,
+    "epsilon": "1",
+    "offset": [
+     "1/9",
+     "1/11"
+    ],
+    "radius": "2",
+    "work": 129
+   },
+   "narrow": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "1",
+    "work": 129
+   },
+   "shifted": {
+    "budget": 128,
+    "epsilon": "3/4",
+    "offset": [
+     "1/5",
+     "-1/7"
+    ],
+    "radius": "3/2",
+    "work": 257
+   },
+   "wide": {
+    "budget": 128,
+    "epsilon": "1",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "2",
+    "work": 129
+   }
+  },
+  "limits": {
+   "bits": 8192,
+   "cpu": 120,
+   "memory": 512,
+   "ops": 20000000,
+   "seconds": 120
+  },
+  "modes": [
+   "greedy",
+   "plan",
+   "greedy_small",
+   "plan_small"
+  ],
+  "plan": [
+   {
+    "claim_sha256": "b9c79956fac4899b595587c47cde56dc96d5f80c8f6746eebc56a71d27f18140",
+    "label": "chow-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "69abc925b7ac036dbbcb137f4bf1686a113ec7bb7cf1a601454f765e9df9be3c",
+    "label": "leslie-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e16a01945111bc6aeeb65351ea0550822cb407c48917c2aaa3cd27096d69a8d3",
+    "label": "gfpp-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8dc6e2434c7474e2c30a7854ec50e8b20ea7aa39c817454ecd4b90deba1d488b",
+    "label": "twisted-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "da3315cdd44dba8ad36cde253e967a65d915f7e64d6cf1eed8a72f8805eb326e",
+    "label": "dramadah-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c97d555a2c50740d9e5998409d62472a798731179c9ce863601cbc46f56d8544",
+    "label": "invhess-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3946a6095975ed19b34e02efa9c56c8b2cb670e6b51a0f23b036820da132b7ea",
+    "label": "sparse-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "166f7f22517dc049917029050b5d1b5cb6da6aa835f68b06be6fcb238664f8a6",
+    "label": "dense3-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ce1acc026b7e7f0a8711f9a36ffc6ac348b1448abc22f2c08e9804a9480dd8b7",
+    "label": "chow-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e4ce316f36a876095996fde109ebce0e9a1ec79a9b0841f2dbd1f1d552f7ff9a",
+    "label": "leslie-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e993a4ff572bea80facd3ed6df783735a9410ac2e1c776ba3a8ba8194624b5ea",
+    "label": "gfpp-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f4e9fc9babd140b1e59160e0e77dcf8efbf0516dbbe849b00ee446be1a55bf20",
+    "label": "twisted-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "be13f4723b478c5ca81c61c64debbb2ae1309c03b7f2413463850e36ef3867ad",
+    "label": "dramadah-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3d1866284b21320c8707ee3cbc98c7b393b07e2ade73b98cad51c00ab21bdabd",
+    "label": "invhess-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6f09a767a6e41a56375aa4d4942c66b9297867795c6728d61cd38ca88912193b",
+    "label": "sparse-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7aca56896ed5047f0df873fa623b003d72a3072cbeb7c94d9f036a72da9b748e",
+    "label": "dense3-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "35c7588e2ff4f1e1af14babbde8f402efecd3f36f40024a686ae4daa3a918c0b",
+    "label": "chow-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "bc60b7b8b080de6b80686bcca0a5a876ff5a60afd9a329e18d56ad118559dbe1",
+    "label": "leslie-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "27bbbb1e135d2c08e2051267b36f190c644d26846b3464b01493b722558b15b6",
+    "label": "gfpp-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "46d0ccfe66d373fe1d61041fa05248604b626a39f93483f86cc322b8f22506bc",
+    "label": "twisted-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "7bf96e5e3264439c268de079f5b0ac136af94e663f9d380056385db76b213e2e",
+    "label": "dramadah-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "2607f564500368345b4607a5cc4c1a5de3e088a1a08f2df4a7709e5b69719073",
+    "label": "invhess-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "1c2346367444d239a7727c426ed52fd2642ba3f6972f01f62f9c7c65a08d4bbb",
+    "label": "sparse-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "b054a3849d79a188a8846235a182192bba65d0d138206faef449babd846e9d47",
+    "label": "dense3-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "39b0a5db6b275905f5058d839acd947a67d1cc9c2a0f440d91a9ec32bb68be48",
+    "label": "chow-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "015a09f8f6aa2b04e28e9659d066e7d4fb8d458c4c5c8fef4c4d52081c0eac55",
+    "label": "leslie-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "29a6d2cc8a7278fe2e67cc00531c80bed3b3721a57aa1cb09b14b14be2a313bf",
+    "label": "gfpp-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0144cb29bccd91ffa4e1cac7e6507738cc901bc5a22f9b4e2c5ffd36fcda7d7c",
+    "label": "twisted-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f4acf261be7f0d3c93cd8ed8ec8eceb56b21a49abec6d1fa39dd2f33dccff863",
+    "label": "dramadah-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8ac2fd562de6542304ef6bca4210f37fe266ec85b31b18c92fcd920543af8cf2",
+    "label": "invhess-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7a271a123b814ddd6d8c104c27d188cada9361e4f28a483fa254e83df21d1211",
+    "label": "sparse-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5f5ca6fc6b653f64d8d490bb3ff8559c3538caf83015eedca4ad0af58e6718ac",
+    "label": "dense3-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e4ec843c853808a360fba3018ac97d1a80e646cd11c1f8b185d5a93d282f50fb",
+    "label": "chow-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d36aea5ed18f4f6a7ad6e5b7104d239c0379a81d6a8058ff4421cc9fb2d6cd4f",
+    "label": "leslie-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ff81d76a9eee74be2b45463de73fbe48ef44169abfe7f320eab618a717d3e15f",
+    "label": "gfpp-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "db44316662e04b3f9ade7a9d63aabf4a2e704af19ee33b5785e4c97950deb286",
+    "label": "twisted-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "732569235eaaa2c4eaeb25749a77a4c77126d886fb17dc080bfaa81d9a0bc748",
+    "label": "dramadah-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "aae41bc45ab0ffb68cff0e3c0281be84f3419f49eace9ecaee3eee262b301882",
+    "label": "invhess-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "93a6e015fa5eeefdb9673971a935f615092bce5cfdbb95c62ae478dfd82b1e4c",
+    "label": "sparse-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c34e08061e226eab385591bbe92e86f39984ad4e018712403bb2c0f8886e8997",
+    "label": "dense3-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7ce8473a45d4742e51610082478fe3d1c235a79fe90db9da2798f2b0d598c3c4",
+    "label": "chow-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "54489fbc311220e2c374e43e2d5754a5cd43f7728123692465f6750fd1d2b9b1",
+    "label": "leslie-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "361b9094183744055bcd315751307ced2e1147aae852bed9be8c97854ebb841c",
+    "label": "gfpp-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "12bc3103ca09c3b7e9b0a79a460d0193a2bbc4a113e50bc61ee5ddf17925777b",
+    "label": "twisted-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b510936f0511cd92e232f85025de1e7f17ab0394afc7074c40d2b50329cf5b6e",
+    "label": "dramadah-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "98714c2fbacae39ffaade1f297b30262b0b4f8670a0ddf5e821d12318d4a2fa6",
+    "label": "invhess-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3e61ecd954e1415d21bff1b11aedba38e4f030c6de8d240230a3c0498457d013",
+    "label": "sparse-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "dc1f67f7c68a7ca22c120c46d8078786179f8bc8fbf87c5ea72f6a0893765f29",
+    "label": "dense3-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7402bf68898b0663f1284c95a3e73c32c9cece1d912e61e0226648fd17ec406a",
+    "label": "chow-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "773ba1e664513f0afb5fd85ca1d51a116c4ac092fac61fea2f421feeb5bf474a",
+    "label": "leslie-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c665552fb57585efc7ae335b7fb127c6bfd2a47e08cb61eb9fee7a0db5f2ea1d",
+    "label": "gfpp-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "77270a34cbfc2c09203427a6c607488dbd501fd2988b3c9108be16e91597d6f3",
+    "label": "twisted-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "402eb04eae4c602c55dea3000263943d64ef516db5a6f9f64eed142b3ddd7782",
+    "label": "dramadah-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "68e8668d5284b1275903775b68a231dea5da93c6b626b6b47a48e223ec2661c3",
+    "label": "invhess-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "16f0692a3d7eb8f2b40dfdc40fb7ee0efcd3acb56630b6f28f09446e75726090",
+    "label": "sparse-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "52d9960fc26aff2aa37bb16db62d4954c9eabd0eff17407df5ad7ede26c87f17",
+    "label": "dense3-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "adec518278149bd2184f1885e96b9f49afd89836a75580b2b2643c522cc31fe1",
+    "label": "chow-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "ffc3bf939cd1c8ca6cdfcc72ee27dd110974710c292cb44ba177bee0efcb29be",
+    "label": "leslie-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "53281ac7a5504973d3e03935985afb3642b9a1544d3a2e55ed84b6f24673ce97",
+    "label": "gfpp-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "7c336d069efa10b98bf124610431163aff177202c5fa32450b3d4d88e9f0f1ec",
+    "label": "twisted-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "309907d6712eecca16fd76e4543dd01863dfd408e4c224c0b8cd60713e33b8ca",
+    "label": "dramadah-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "bf85c9de9aa14e54223d31c634e99a4ee001d42aa6ec3df5a7367cf176b498b5",
+    "label": "invhess-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "23bdbc15fc122bc4337f223fe6ffb8e4eaec1bc0efd618f98a028d0020115519",
+    "label": "sparse-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "d04ddbd20a535c3897360f81d1fc4f48ae669c01a780658cfd0d48b88862bf73",
+    "label": "dense3-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "d61b662722fc7ac707758fd4aa7c4f522766281e7ce30d38757d6405992007c5",
+    "label": "chow-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "08a74fd3c384967a76f413cb7df65064e756b7f1a121c00047900bf3ba3994b8",
+    "label": "leslie-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "be736fac9d48cc3ef693c013c8b436cae2d92059674e2b89b67dbc7128b76aa7",
+    "label": "gfpp-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "255f793b8d215ef4f163f6ccf4b119c7d886ab0c01fcff434a2fcfe116534fb0",
+    "label": "twisted-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7fc3a526c7ea551d788f3f08b77dcc32834e77da7b6e51305a7bfd8ce3e22283",
+    "label": "dramadah-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c1bcf223ab44c87cea5b351ed877e465742875d2c4ff74c78c67dccee7e29bd7",
+    "label": "invhess-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0b1a5cf55a54fea087de29e3feff3f30da59bbd67b17137ae33055903c693ee6",
+    "label": "sparse-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c976f2bff05f1b6640cb8bf40b88bab5069f4cc3ff719f11069d1274e7bd74e9",
+    "label": "dense3-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0dba7f08f610d04e5702c4edef2555e034a3c7a37df52aa1e5564b49280908a7",
+    "label": "chow-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5d8bd8958ba4ceabc615c6914f2fb3be49ebefee6ead63db5ee68b0a23b82c83",
+    "label": "leslie-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7af1995ca33ec08f97fcca7598858ae5ce4f02899198355cb2b47bcb55cd4c61",
+    "label": "gfpp-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "16d56b1144903814acaa7018d42e60c9fd83db5450bae3643cb3735ea8caaff0",
+    "label": "twisted-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c43991d180a0f547e4285633b399144042d3c49de54fa91815d75c4bd056e939",
+    "label": "dramadah-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "90ff31b208cfa38c3f4cadfabd06a60138cdfbebf22c691a97eafd71f21497ba",
+    "label": "invhess-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5a676147fb4163bcbed0e36b7aa56cdb3fb5d7873c818b8070daa1c6309f27e0",
+    "label": "sparse-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1ce602db43d96c4bcca70d7cffb20de500f09f0b280e08c4a5fe1bee8907011a",
+    "label": "dense3-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8ac57f3e256a1d422d2a76370ed0e75792155ba15ba433084c128a2d32d741b3",
+    "label": "chow-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5d107dda657ba0812e38a41c49c84afbb5dc731d62185f74fe00d5490b0b7153",
+    "label": "leslie-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "672d13d1d643cbac6da9b46e7377edf7dc7bc15bec7660f2fddbbc62ce035003",
+    "label": "gfpp-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "de6687fe40d3e02782f7eeb4167da80d3225bfd3cd8b1e4dcf9c1b9b02a4be91",
+    "label": "twisted-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "37b1e6b3fbf9520bb615752a56cbd1d0b38546be704f26e978b861ea839f750f",
+    "label": "dramadah-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "77b7072292f4e7e2aeb43d769c67515fc7f45d96a206f7e0244ee5174685acca",
+    "label": "invhess-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "05477946a4352826b0f8b2ee2b85386ff50cab1bd552cab11353334ea3a74169",
+    "label": "sparse-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0a43a589f08b3544afc793dd12189b15fc437853eb85abe6684fcc6b434df852",
+    "label": "dense3-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "89891666dcad399078d3c85fada03444b2ef4f23984eef544ff8962f5677b64d",
+    "label": "chow-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "28c5c9bf57b0f097629b951893b60041928f9251934047382d26a089bb76c07e",
+    "label": "leslie-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "80896fd82bdcc0072404a5ca955bec766117f97052b0011895e5c4e0db87e90c",
+    "label": "gfpp-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a19c6f0a247357e3d9a2f9d76bd697e92832583474eee80bfe32b5d62a0d88d1",
+    "label": "twisted-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "95877dd748c7a0e0703b69b706ab3277a08104911eadc171168698d71887f87f",
+    "label": "dramadah-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1baeab77484c982175057593b6b1d6e24833c344a8f7ccebdfbee104704a1b19",
+    "label": "invhess-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "75a37b7666ff106bd609aed04b4fe770ae3b695173c641800bd1e1740ce07549",
+    "label": "sparse-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "75a19631f17ad45ba0ff73d77e3bde8c87ea5360d9fac8e7911be65eddf4de1c",
+    "label": "dense3-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0d42d539e34a61e1c47093b6a5411f4ab5aa4e432d3695600c3b9f99b8dcf542",
+    "label": "chow-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "9da495af79023a525a63e82e61a113926d2fa0bc6ea524dacc0c6da0c04d570b",
+    "label": "leslie-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "dfffd0aef2895584b8656ae598491c9c5364142c88596dd74ba7f7e3c71d4ea0",
+    "label": "gfpp-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "554a4192d9f2130316232bc670e65d85fbbefd47c07f313c6bf4b7131ab7536a",
+    "label": "twisted-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "0b374450ea049af0398c11c6d49602bc16e64fb37c99995ab26bb132057c106c",
+    "label": "dramadah-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "fb79f367d8fe0a596b7aaadbda65b6a068debf228cf1e6bf387e100113f3e48f",
+    "label": "invhess-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "a40be7b340e957d902365f13d73781a52e177288dd771ff2535b30852b8b172c",
+    "label": "sparse-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "a75a4ed1e58b14a3ccefa59e1a7f59aa3f631a1b24e9a628053afd013e4e2c4e",
+    "label": "dense3-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "7863780af35566a1d80e5c74bc81c2b47894629ddc8b6fb1c2231698f10b8a31",
+    "label": "chow-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "801b49bbadbeb2654ecb4d8f796ce664a325c5c63a362134f67963d30759b569",
+    "label": "leslie-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "78f1705800f53d59185a3be99f0ef585a3df34f33d4effec881f6c0724d13e84",
+    "label": "gfpp-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "bda900a006fbba6a47c6fb993471efd7ebb9a0839e626ce1366417e6f195610d",
+    "label": "twisted-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "910b96bc43cacc495a0d8933d8339f5b9acfa5f521a78edb4317b5610897c2be",
+    "label": "dramadah-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "baa93c6bc64d5ca471cb31c9205cb4329a40776db0006a83e46a92348520c38f",
+    "label": "invhess-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "17e0cdf50e7b721bc04a6d6d7bdf44fcf748688e202c5c7e2ab3229ccacb4cfe",
+    "label": "sparse-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2146b35049e4fb2b597c6e6e8c4dfe4a3fe77100457aff7cd504d61855363ba9",
+    "label": "dense3-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "75f719b4bfcee8e2423575c3e80327eaf68b2fcee2e5de0e32538f0a8c0df0f5",
+    "label": "chow-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e5a3333b555b0fd5b3a58a8641f869ad8737fe1964d020fb9945778765bf0927",
+    "label": "leslie-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "93c5e6ec32ebc88432467bc9bd995047189ac2b4bc97193deefb171f3844ab68",
+    "label": "gfpp-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0c4545477a9432c420e27fd69ad11e2f05b633f08fde6082327372b1e0cb8380",
+    "label": "twisted-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8ddcfe2d5ae44e4fc9d2fb39954b17c2d00679d9fc2d3ed098c284269b191193",
+    "label": "dramadah-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "22caa02f7a6431cb43f074f957cab01d12c8c3690f8fe591a9ce69afb63eef5e",
+    "label": "invhess-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "53b05245c7409676dff8878e8407b9c1b8f22631fec026a68f71470da6361a39",
+    "label": "sparse-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "4b6abda66203392b11c35b16bc551ee8c903d215c6a891c99bbd236b2cb7b2d9",
+    "label": "dense3-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3e032e43125c47aa0009a115a9d5db7415d0794606191066cdcc64b77b57c805",
+    "label": "chow-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cc7caaac25b3aeb740e32166d120c539243ce9123816b9112ac275d342016fe5",
+    "label": "leslie-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "825da9fd642472b7c33a67c1e5ab62792b58b291f7a1edb40df7edf147defc8d",
+    "label": "gfpp-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d23a051b8e8eb6e1e5767dd0d1257f2c2f78c65b8941f07dcc55a160d170a485",
+    "label": "twisted-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0535c44a84407dbd2ffce0f4634daff9ae2e9c1d2a5d52ae715cd7f2ddc38c3c",
+    "label": "dramadah-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "9dd3d5268608d9bcf0a630beffde4acaa70ca97d1097919551fd61b3ec56c86f",
+    "label": "invhess-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e21f4e0fdf6c960f667fd3e9ddd4c0e4057cf69c1fbeeafa88aeec21b23c1d08",
+    "label": "sparse-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b0c4538321262ddc5e25375cffc46f480cca4b2c6a4f659b199ad499827a4e6c",
+    "label": "dense3-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "989af53a0ccba6b4b0540443a4fe495b846d0a784204177ef7ca3dcb13f82b98",
+    "label": "chow-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "47f54af5a18421f6fe9a92b6aef88bcf0c296f9f05a4c6ba16fbd1719923412e",
+    "label": "leslie-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f4732d44b6d21fccfc7994a1b8820141275bf0ffbb1d0a7edfc602fe27be400a",
+    "label": "gfpp-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "648c3c5b21fc3063f4d4c16374c6a97384f9cc94e9b0a3af0d59e2241535add7",
+    "label": "twisted-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2f972e8741263e4696d7f847c58ad12259c14492d4d3ef3aa6e9ce6ec5c1dfbb",
+    "label": "dramadah-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e3407043333905d681ee8a14e055cf824dd0ddcd8b836f53f3aab035a3a4f727",
+    "label": "invhess-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "587d393a2f1ef1e1ff30bdfaa8b19f574d3dfca3b6ee94fe1f3f8b5375cd691c",
+    "label": "sparse-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "75b9ef772d580832ffe4e08a2987f8f159dbf662bcc06dbc04dff6ac2b033152",
+    "label": "dense3-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2d806600229688e62d503ced7c2ebe662bf6c0db8d62128853d1365afee90d3b",
+    "label": "chow-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "c9cc13981cf086a0e5c1848ffd6f5ec00b439bb46e4155ff6943d6c17e68250a",
+    "label": "leslie-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "28e5acd8219ce272dfb9cda85d43f42d1a537b2af786ebbdcf5d337288d1bc3d",
+    "label": "gfpp-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "7e8b33b52dee71669fc7c586860c3d6f257e6f4ed20986ea4ffe5bd701246d29",
+    "label": "twisted-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "a34b2e2dad25437af67df305ced7e8675be2313d0f475aaf90d73dcbdda86881",
+    "label": "dramadah-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "5fad6c113480109bb5db28901c0b73ef7534b2c56900b464227802c3f4819705",
+    "label": "invhess-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "9d2c42bb7074a6e47c5a5efffd32a8f7d11d934fd5947c2597d6e20a8a06a672",
+    "label": "sparse-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "cbea94034fe13277fe76e1d1e2004fab8b5e9dcbd5180df5121ecdd0f7e39543",
+    "label": "dense3-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "d8f9f9eacb66014120599257fde109116eadb9fed77e2d56138428219c32576b",
+    "label": "chow-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d8f3c26321de769ee748e5b7bce9138fb7fc17285ed96097b352b9e06d293e88",
+    "label": "leslie-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cef999976912ba751a363ffb75d3e0877b24014b8a834abfa458b13663e764de",
+    "label": "gfpp-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5034cb557f9ab698d8d58c613a70b919c9744da5fc9182ff72d03842c29e69a7",
+    "label": "twisted-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "70a3a33413bfa0f4b2ad1454fe256dacb690932d83c21b284315bea946eddc17",
+    "label": "dramadah-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "55e3649975b325a8218b98b9239b982b36963abb310841434670175600ba0172",
+    "label": "invhess-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0c9c0f96e398d3c2041f542afebdc28909cedd7f8a2b80657bfc40eedc14bb0c",
+    "label": "sparse-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "65b1d7c1a26d0497111529500e413d1e0d2e75e45ced51af6fe28dbf8c7e0d5f",
+    "label": "dense3-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b0b760535f60b1fd977981c0907ae4f9e618f1132db4c6351172872a34a60c92",
+    "label": "chow-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "aa827b483cf99a2617d586c92b09c1271c675e65bc32f3fdb77265622ef78d4a",
+    "label": "leslie-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2c3233cef5c47bc17b412cc3a83eb3f03a176e6435be665570ffcdc5b9841263",
+    "label": "gfpp-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6d7c25b97a3f74219cbdfab0d70706989a7614a63b7720f3093864bae8cf1266",
+    "label": "twisted-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c568dfc5d4c355c07b907c5d667c25aaecec824689492baf518557b228fa83dd",
+    "label": "dramadah-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b80e46a83f8fc276afa30a549b5407b011fc3a0c4dd876e78b2c493f34e1e2ad",
+    "label": "invhess-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "dc4ad5a73eb197290a7d875b5f1c5e05041598a9667cfc776a11edf5554b2c3e",
+    "label": "sparse-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1a9500639f90ab15b97f5fe32636578087aebdb2a26a63b3eaa5efb73dab41fe",
+    "label": "dense3-8-few",
+    "work": 129
+   }
+  ],
+  "seed": 20261228,
+  "small": 33
+ },
+ "design_sha256": "b12e8de339ec0a24762ab6b2a960b9d47c13168cf364210ca02cfddbc9a7e1a0",
+ "exploration": [
+  {
+   "file": "A17g2j_EXPLORATION.jsonl",
+   "sha256": "4452beece7baa21b1bd381ef8e4785d44860677658b604c1df54aebd62f11f4f"
+  }
+ ],
+ "hypotheses": [
+  {
+   "falsified_if": "one rejection, one such pair of cells, or one width below the bound",
+   "id": "H1",
+   "kind": "universal",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate or a bound, no cell certified INSIDE in one partition of a claim shares area with a cell certified OUTSIDE in another, and no certificate is narrower than the lower bound of its claim."
+  },
+  {
+   "falsified_if": "one claim with a wider interval in one of the two pairs",
+   "id": "H2",
+   "kind": "universal",
+   "name": "never wider",
+   "statement": "With the same limit of probes the interval of the planned search is at most as wide as that of the greedy search, with the full number of probes and with 33. Not a theorem."
+  },
+  {
+   "falsified_if": "total width of plan > 9/10 of the total width of greedy",
+   "id": "H3",
+   "kind": "total",
+   "name": "effect",
+   "statement": "Summed over all planned claims the planned search reduces the interval width of the greedy search by at least 10 % (full number of probes)."
+  },
+  {
+   "falsified_if": "total calls of plan > 1/2 of the total calls of greedy",
+   "id": "H4",
+   "kind": "total",
+   "name": "cost",
+   "statement": "Summed over all planned claims the planned search needs at most half of the metered calls of the generate role (full number of probes)."
+  },
+  {
+   "falsified_if": "total width of plan_small > total width of greedy",
+   "id": "H5",
+   "kind": "total",
+   "name": "few probes",
+   "statement": "Summed over all planned claims the planned search with 33 probes is at most as wide as the greedy search with the full number."
+  },
+  {
+   "falsified_if": "total width of plan - total bound > 1/4 of the total width of plan",
+   "id": "H6",
+   "kind": "total",
+   "name": "close to the best possible",
+   "statement": "Summed over all planned claims at most 25 % of the width of the planned search lies above the proven lower bound for every sound partition."
+  },
+  {
+   "falsified_if": "one family whose summed width is not smaller",
+   "id": "H7",
+   "kind": "universal",
+   "name": "effect in every family",
+   "statement": "The family is the independent unit: in each of the eight families the summed width of the planned search is below that of the greedy search. If neither search were better, each direction equally likely, all eight would agree by chance with probability 1/256."
+  }
+ ],
+ "release": "HOLD",
+ "rules": [
+  "No held-out claim was run through any search before this file was pushed.",
+  "Every row is reported; none is repeated.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g2j-preregistration-v1",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-28T13:43:30Z"
+}

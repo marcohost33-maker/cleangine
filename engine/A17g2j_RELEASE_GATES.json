@@ -1,0 +1,25 @@
+{
+  "schema": "cg-a17g2j-release-gates-v1",
+  "release": "HOLD",
+  "scoped": "PASS",
+  "inherits": "A17g_RELEASE_GATES.json and the later gate files (unchanged; every gate listed there keeps its state unless named below)",
+  "gates": {
+    "additive_stage_manifest": "PASS_SCOPED",
+    "registration_pushed_before_heldout": "PASS_ROUND_1_34777e0_ROUND_2_f3d2459_ROUND_3_6a4c73f",
+    "round_1": "H2_FALSIFIED_H1_H3_H4_H5_H6_H7_NOT_FALSIFIED",
+    "round_2": "ALL_INCONCLUSIVE_ONE_CLAIM_WITHOUT_ANSWER",
+    "round_3": "H1_H2_H3_H4_H5_H6_H7_NOT_FALSIFIED",
+    "heldout_claims_read": "160_OF_160",
+    "both_delivered_verifiers_on_every_certificate": "PASS_960_OF_960",
+    "second_computation_flint": "PASS_2577_DELIVERED_CERTIFICATES",
+    "planned_search": "PASS_SCOPED_NOT_DEFAULT",
+    "lower_bound_for_every_sound_partition": "PASS_SCOPED",
+    "never_wider": "OBSERVED_NOT_PROVEN",
+    "integration_into_jobs_ledger_workspaces": "OPEN_NEEDS_OWNER_DECISION",
+    "float_work_metered": "NO_BOUNDED_BY_CPU_AND_WALL_LIMITS",
+    "formal_proof": "NOT_RUN",
+    "second_host": "CI_REPRODUCES_CERTIFICATES_NO_TIMING",
+    "windows": "NOT_RUN",
+    "legal_production_qualification": "OPEN"
+  }
+}

@@ -1,5 +1,6 @@
 """scripts/flint_replay.py: its own reading of the paths, and (with python-flint) that it sees what is wrong."""
 import copy
+import gzip
 import importlib.util
 import json
 import random
@@ -144,6 +145,48 @@ class Replay(unittest.TestCase):
                     z = (b[0] + i * (b[1] - b[0]), b[2] + j * (b[3] - b[2]))
                     self.assertEqual(K.positive(K.gram(q, z, F(0))), tag == "OUTSIDE")
         self.assertGreater(min(seen.values()), 20, seen)
+
+    def test_corners_hold_at_every_point(self):
+        """What the four corners prove, against the exact test of the engine inside the part and on its edges."""
+        rng, seen = random.Random(5), Counter()
+        number = lambda: F(rng.randint(-6, 6), rng.randint(1, 4))
+        for _ in range(300):
+            n = rng.randint(1, 3)
+            a = [[(number(), number()) for _ in range(n)] for _ in range(n)]
+            eps, x, y = F(rng.randint(1, 6), 4), number(), number()
+            b, q = (x, x + F(1, rng.randint(1, 4)), y, y + F(1, rng.randint(1, 4))), SimpleNamespace(n=n, a=a, eps=eps)
+            got = R.Balls(a, eps).corners(b)
+            points = [(b[0] + F(i, 6) * (b[1] - b[0]), b[2] + F(j, 6) * (b[3] - b[2])) for i in range(7) for j in range(7)]
+            holds = all(K.positive(K.gram(q, z, F(0))) for z in points)
+            self.assertTrue(holds or not got)
+            seen[got] += 1
+        self.assertGreater(min(seen.values()), 40, seen)
+
+    def test_corners_need_the_bend(self):
+        """A disk inside a part touches no corner. And at the exact limit, r^2 + s^2 = |corner|^2 - eps^2, nothing is proven."""
+        zero, part = [[(F(0), F(0))]], (F(-1), F(1), F(-1), F(1))
+        self.assertFalse(R.Balls(zero, F(1, 2)).corners(part))
+        self.assertEqual(R.Balls(zero, F(1, 2)).replay(part, "OUTSIDE", 0), "undecided")
+        side = (F(1), F(2), F(0), F(1))  # nearest corner 1, r^2 + s^2 = 1/2
+        self.assertTrue(R.Balls(zero, F(7, 10)).corners(side))
+        self.assertFalse(R.Balls(zero, F(71, 100)).corners(side))
+
+    def test_corners_never_speak_for_inside(self):
+        """Balls alone leave this part open, the corners show OUTSIDE. The claim INSIDE must not profit from that."""
+        a = [[(F(5, 2), F(1, 3)), (F(-5), F(0))], [(F(-3, 2), F(0)), (F(1), F(1, 2))]]
+        balls, b = R.Balls(a, F(1)), (F(-3, 4), F(1, 4), F(-2), F(-1))
+        self.assertIsNone(balls.tag(b))
+        self.assertEqual([balls.replay(b, tag, 0) for tag in ("OUTSIDE", "INSIDE")], ["close", "undecided"])
+
+    def test_a_cell_very_close_to_eps(self):
+        """A delivered cell where sigma_min^2 - eps^2 is 3e-21 at a corner; for a slightly larger eps the claim is wrong and is not proven."""
+        rows = (json.loads(x) for x in gzip.decompress((ENGINE / "A17g2j_HELDOUT_2.jsonl.gz").read_bytes()).splitlines())
+        o = next(r for r in rows if r.get("label") == "hilbert-8-narrow")["claim"]
+        (a, eps, domain), path = R.claim_of(o), "013310"
+        b = R.cell(domain, path)
+        self.assertEqual(R.Balls(a, eps).replay(b, "OUTSIDE", R.DEPTH), "close")
+        self.assertEqual(R.Balls(a, eps + F(1, 10**20)).replay(b, "OUTSIDE", 6), "undecided")
+        self.assertNotIn(R.Balls(a, eps).replay(b, "INSIDE", 6), ("proven", "close", "touching"))
 
 
 if __name__ == "__main__":
