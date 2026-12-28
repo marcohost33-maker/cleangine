@@ -1,6 +1,5 @@
 import copy, io, itertools, json, random, tempfile, unittest
 from contextlib import redirect_stderr, redirect_stdout
-from dataclasses import replace
 from fractions import Fraction as F
 from pathlib import Path
 from unittest import mock
@@ -64,7 +63,7 @@ class Plan(unittest.TestCase):
             q = parse(claim(rnd(g, g.randint(2, 3)), eps=g.choice(('1', '3')), domain=('-5', '3', '-2', '4'), depth=4)); s = L.Shadow(q)
             for k in g.sample(L.every(4), 25):
                 b = L.box(q, k); x0, x1, y0, y1 = b; h = ((x1 - x0) ** 2 + (y1 - y0) ** 2) / 4; test = lambda q: all(G.schur(G.gram(q, c, h)) is None for c in itertools.product(b[:2], b[2:])) or G.bernstein_out(q, b)
-                exact = test(q); self.assertTrue(exact <= s.outside(k) <= test(replace(q, eps=q.eps * F(999999, 10 ** 6))))             # a tie goes to the hopeful side
+                exact = test(q); self.assertEqual(s.outside(k), exact)
                 l, hx, hy = X.local(q, b); no = lambda x: X.cut_off(l, q.eps ** 2 * x - hx * hx - hy * hy, F(0), F(0)); self.assertTrue(no(F(1000001, 10 ** 6)) <= (not s.vector(k)) <= no(F(1)))
                 for c in (('out', exact), ('vector', no(F(1)))): n[c] = n.get(c, 0) + 1
         self.assertTrue(len(n) == 4 and min(n.values()) > 10, n); q = parse(claim([[(0, 0)]], eps='5', domain=('-3', '3', '-4', '4'))); self.assertTrue(L.Shadow(q).vector(L.ROOT))       # equality is a certificate
@@ -102,10 +101,18 @@ class Plan(unittest.TestCase):
         decided = [k for k in L.every(4) if any(J.P.prove(q, L.box(q, k), v) or J.B.prove(q, L.box(q, k), v) for v in bank)]; self.assertGreater(len(decided), 3); self.assertTrue(all(s.polynomial(k) for k in decided))
         self.assertFalse(L.Shadow(q).polynomial(L.ROOT))
 
-    def test_closed_forms_are_not_called_open(self):
-        for a in ([[(0, 0), (0, 0)], [(0, 0), (3, 0)]], [[(0, 0), (2, 0)], [(0, 0), (0, 0)]]):
-            q = parse(claim(a, depth=5)); s = L.Shadow(q); self.assertTrue(s.closed); self.assertNotIn('OPEN', {s.tag(k) for k in L.every(5)})
+    def test_closed_forms(self):
+        """DIAGONAL and JORDAN settle OUTSIDE for every box; nine points can miss a small disk in a large box."""
+        for a in ([[(0, 0), (0, 0)], [(0, 0), (F(5, 4), 0)]], [[(0, 0), (F(1, 4), 0)], [(0, 0), (0, 0)]]):
+            o = claim(a, eps='1/4', domain=('-1', '9/4', '-5/3', '4/3'), depth=5); q = parse(o); s = L.Shadow(q); self.assertTrue(s.closed); missed = 0
+            for k in L.every(5):
+                hit = (G.diag(q, L.box(q, k)) or G.jordan(q, L.box(q, k)) or {}).get('tag'); g = s.tag(k); self.assertEqual(g == 'OUTSIDE', hit == 'OUTSIDE'); self.assertTrue(hit is None or g == hit); missed += g == 'OPEN' and {s.sign(*p) for p in s.lattice(k)} == {1}
+            self.assertGreater(missed, 3)
         for a in ([[(0, 0), (2, 0)], [(0, 0), (1, 0)]], [[(0, 0), (2, 0)], [(1, 0), (0, 0)]]): self.assertFalse(L.Shadow(parse(claim(a))).closed)
+
+    def test_a_tie_is_settled_exactly(self):
+        q = parse(claim([[(0, 0), (1, 0)], [(1, 0), (0, 0)]], eps='1/2')); s = L.Shadow(q); self.assertFalse(s.closed)                # normal, eigenvalues 1 and -1: distance 1/2 at 3/2
+        self.assertFalse(s.clear(F(3, 2), F(0), 0)); self.assertTrue(s.clear(F(3, 2) + F(1, 10 ** 12), F(0), 0)); self.assertFalse(s.clear(F(3, 2) - F(1, 10 ** 12), F(0), 0)); self.assertTrue(s.clear(F(2), F(0), F(3, 4) - F(1, 10 ** 13))); self.assertFalse(s.clear(F(2), F(0), F(3, 4)))
 
     def test_best_plan_against_all_trees(self):
         g = LCG(6); hit = set()

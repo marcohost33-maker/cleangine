@@ -1,0 +1,977 @@
+{
+ "code_sha256": {
+  "a17g2j_bound.py": "ca60ec4b781dc11559266736b749c3abe19cc07c2c7e896487340daa98fb04d8",
+  "a17g2j_plan.py": "eafc73efd0bb18ec8daf41eb0cfadaf418defd1aafec258101d48be4ebb44d3c",
+  "a17g2j_run.py": "5c19a5482406636039ec4bb10aaf236a9a6aadafd1291ec5f1e19ebff9ad5791",
+  "a17g2j_search.py": "224b72cccc99c6decfae625f35f940958b19ee5f3152dfb9952e3423e47e0068",
+  "a17g2j_study.py": "80999640ab1f06181710e73f6be54a8ad32e09da938fa82eefb5e8b2297e8aa4",
+  "a17g2j_worker.py": "d69d5bc2617c545188967dcfa448bc73da2053c3a81d579d319204a0654f2ccd"
+ },
+ "descriptive": [
+  "widths, probes, calls and gap per frame, family and size",
+  "claims proven optimal",
+  "families in which the planned search is narrower in total",
+  "CPU time per role",
+  "runs above the 2 000 000 calls per role of the delivered jobs"
+ ],
+ "design": {
+  "few": {
+   "small": 33,
+   "tiny": 17
+  },
+  "fine": 3,
+  "frames": {
+   "coarse": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "3",
+    "work": 129
+   },
+   "few": {
+    "budget": 24,
+    "epsilon": "1",
+    "offset": [
+     "1/9",
+     "1/11"
+    ],
+    "radius": "2",
+    "work": 129
+   },
+   "narrow": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "1",
+    "work": 129
+   },
+   "shifted": {
+    "budget": 128,
+    "epsilon": "3/4",
+    "offset": [
+     "1/5",
+     "-1/7"
+    ],
+    "radius": "3/2",
+    "work": 257
+   },
+   "wide": {
+    "budget": 128,
+    "epsilon": "1",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "2",
+    "work": 129
+   }
+  },
+  "limits": {
+   "bits": 8192,
+   "cpu": 120,
+   "memory": 512,
+   "ops": 20000000,
+   "seconds": 120
+  },
+  "modes": [
+   "greedy",
+   "plan",
+   "greedy_small",
+   "plan_small",
+   "greedy_tiny",
+   "plan_tiny"
+  ],
+  "plan": [
+   {
+    "claim_sha256": "29f7f849f49d9226b6b98bf477e5d59c6ef94e0a91f730c09b543ac0eb125e9d",
+    "label": "hanowa-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "fb5353beca969b2c76d8f3c039edeb8d8eb00f071702cfaee9fc0b2fcef26ceb",
+    "label": "kms_tri-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "74a7c6890c21d82b0a3011782746e4e8e5351f8bda47cca50b9397726ab0f629",
+    "label": "hilbert-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c40ec3bd70ff16c20339bff61568fec6b9dd65ef8cf02d93232595392d5c1005",
+    "label": "pascal_alt-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d4026913bec41975247251981e6f5024eeca44b1e577aaeb4b0ce1d2df5204be",
+    "label": "arrow-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "800ae6372d66c671b648527ebd22eb12dc4117de7020dc84e47d3375770b6b69",
+    "label": "bidiag-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "575390aa51ba9c11207e080a3cf23be93ef58820b4d09ff5bcf2c655a06d0b51",
+    "label": "scattered-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e8230527664b2b8671f8bd75e7e7caabdcf724750a644338b7a0a6c77a166f6f",
+    "label": "dense4-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "59471e928d332f067253b68eeef505b3edfabac2795ea0c28fec298d49f1aab3",
+    "label": "hanowa-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "552671d888439c625fb1630f11cbbc9e1642388711acf154f7552b9a4fdb1a25",
+    "label": "kms_tri-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1ae5de8a23f51c97ad3c473f8c35b18fade40fdff69761cbde4595cf2bf168a5",
+    "label": "hilbert-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "be0bda4fa5f0ec52754987cdb15203ee273ce9dd80351e92a2a8192df1d828c3",
+    "label": "pascal_alt-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "02a30813db70760d530bfa3c9a5c2d3de6b85e5c31be79651845785dec3c5e0c",
+    "label": "arrow-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8269d33a113fca0b3f28d5fdf929bc24b4b8348dbc55e8cca727d8466308fcab",
+    "label": "bidiag-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8dfe1ed37b522c3db3d38abf6120b4051fd9ccdf8e0232673ad076f3eabd5979",
+    "label": "scattered-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3a1c8878f4dc69922d542cfb0ed42dd11b98f4d53c5a24444fbebc62b3ea17c7",
+    "label": "dense4-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5f1b4997df0a1aeb72f56fd8468ae67bee9b4574d34a596fce3f04054fcd2db8",
+    "label": "hanowa-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "3c8a292933dc87666b8f62e82f998728a1d3c11a4ef809d6372df62388d7b201",
+    "label": "kms_tri-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "1fa5f0da4baf7799225ce01f50164f3bbe29a59b8ae4af8a33ef1ae17160a8d4",
+    "label": "hilbert-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "ff6e43e413e2ebfcc5a5ee534723c9d6e2b6fccb03a82eed100b06ed6ffa689c",
+    "label": "pascal_alt-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "e561b66dc673c5ca0466794e904562e3e80cb316712cd186e692ef6174bccc97",
+    "label": "arrow-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "b17eb732d3bc61fc2fc598a19c01d0c9e2bea19dee433b27f41469bf98918990",
+    "label": "bidiag-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "76b647237cfd582c6a9e8a05283bf779b103d0cfd16dc1f9ee1697271af8ddfe",
+    "label": "scattered-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "10da68b0a05171448289c89e8142600b764e94675416a0aa64619438ff84c595",
+    "label": "dense4-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "4c67556c3b308f38c4fe40c11f7384e156c527202159fda767c8e523c55cc02a",
+    "label": "hanowa-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a5307243e4a081ec4e48e54bf3fe421877244af4aa50a87b62b9ba40021fba0d",
+    "label": "kms_tri-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e61d5caa6061dde311a18e83deb1b86a84bb957b32ddd46057d43c998846ce64",
+    "label": "hilbert-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "98a83faf973d1a1a4c2575455f5435351fdb9d57691c154e94bd7acbebe631a5",
+    "label": "pascal_alt-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d208670c8d29143808d17cc17b0ca757990f14228409f70e3d4da3769af024c6",
+    "label": "arrow-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8059335620fbf906d55b001f1d834a87e8a613da52a5db87ce5b9cdc09056813",
+    "label": "bidiag-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "73aad65909d064cfe4b9ee8683406af672c39eeaf1a11dd7ae307f0774952245",
+    "label": "scattered-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7d8e92ab29f40195d11f33c97e34e067ad2fd7b228d63e149245c40154781554",
+    "label": "dense4-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e28c36e20c084cf8a56f7415a41194e6ac801e2b291f907625c0c805935f5b9b",
+    "label": "hanowa-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6cc6b25f7972875b995830d4f659aa40416d9ef7dc644cc8095fea674f7bcf7e",
+    "label": "kms_tri-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "97b0990f40809370adc2c975594e9c34e333af9260aec5942a24b83fb51b4678",
+    "label": "hilbert-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "28f236fc59c1c501e53be0edb83020d9ce1b465fab34c2c5b61076a12eaccb68",
+    "label": "pascal_alt-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cb3f982edf0c86671acd5677e16c1c92b1ec2a404d6f59882528e212cae77e51",
+    "label": "arrow-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cace3c6c78046852b44d0fb97fc776d5cad38b411f007d3a86f1cfe95e45bc84",
+    "label": "bidiag-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "4b9f5848c5e74228f986a824eefba8b98b9c972bc0a0d131e2a1f3f63e66ed8e",
+    "label": "scattered-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a00ba3ee2c7db8dd90b152a852288abd87600879bdc49d7c6e72b1fe0c7130d6",
+    "label": "dense4-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c078b08b4882432cfb4fac152af3ea5a14fd141fe0f71c3e8f69268d6d744bcc",
+    "label": "hanowa-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "baed0e12ba7f2c75e93e36554fb60f4054a9ffc12c8877681b2060988cfc570a",
+    "label": "kms_tri-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "adbb2c4500588c3151c2df13123900a0676120fadbe339510c9720c7d834008c",
+    "label": "hilbert-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6a7916762eed68e0185ced71e8b091ee4cb24a6e51ac841bafbc014e3d05bca7",
+    "label": "pascal_alt-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "4f960d4b3ca337c039d7bd7ed3c0ed22361c00b91309dd5cd20309d488fcd189",
+    "label": "arrow-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "bfee5ba8b7648eab88a757f2f83831fff14938dcfa2d624529fc3b6f4d65ab99",
+    "label": "bidiag-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5df6eb0352d114af6654a24ec19fd2c6f20b2458b562a097c004c8cc637990c5",
+    "label": "scattered-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2dadb487d7f7aa98ae50b7734601272a7c851deaeb30644d7ea6deb10e96a46f",
+    "label": "dense4-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6210f0b83944660a9d563b3d4ff1e1912accc8986bf673508587ed91a04880bf",
+    "label": "hanowa-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "da514d1ef8e8969cdaa830a833b4cbc23d278ea49a5be56b523f9dbc3f99d946",
+    "label": "kms_tri-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7e181f15ee32e26357376dc979ad1cef84549b524562ec774cab057d6b35c963",
+    "label": "hilbert-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "071c6d8806f234f4a93564b13851da3d3567398113ef356ae1a68899fe5936da",
+    "label": "pascal_alt-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "89d7ff110bc2301f7db8b4686ae477992f7d3ab21d67079be1252db964aa034b",
+    "label": "arrow-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a14c3950380b7c4cee04f50f7b8eee9227335f3a1f680e4f70791e6d78e00359",
+    "label": "bidiag-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7a4e58225a5dfe9d1f9aeaf892d291b125ff8e11f2c1a7b98adb49ccb29a87ac",
+    "label": "scattered-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "98200b754a51be8f37b9add9fe370f1f458b70eff10d2df5e74e465d6a3fd116",
+    "label": "dense4-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c134841884b0da02b487a6540afffec5dfa125851f8bf0556fb057c2c5653b77",
+    "label": "hanowa-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "2d4586cf5bb15237b4258aacab42a7677d402a721fda06e1af5c3240cbad550c",
+    "label": "kms_tri-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "fbd4e8054bb7063eb19fcb5b2fc27ba5356800255a6a7c47ae607aa1c2e712d5",
+    "label": "hilbert-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "044412a7a706debef2a3ba4cdc31b9edb93c6a321d12ea487c6af401af7abdd7",
+    "label": "pascal_alt-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "e92f2393060fc973391f25897d63c216c178392dc0bf6a5e79defbba84468046",
+    "label": "arrow-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "430c94f7723472d0a35d0cd09dac70a07bc89de453d050c2c301780d3ec2efda",
+    "label": "bidiag-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "78404c4b59deaa994355632b4734c009e8bbe1e4cdf6aad433dd26002428a6db",
+    "label": "scattered-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "3619afe804414be4db6e50bd3f6a80a88e3d38e7b7c214d0a74711f7b75addf7",
+    "label": "dense4-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "dfa20f052fccdc8001b1a478a141e088d23154c619ab6a7a60b99e1215623433",
+    "label": "hanowa-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "dcd07dc8688f5acc00bffcb6a30d976cf6243bf6f25ddffdeec2475b19c277f6",
+    "label": "kms_tri-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0e15734d9488d96c24bde27611bea1e9c2ecb1de80220781008c22f8ac414483",
+    "label": "hilbert-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2b76485d523c066614bb8d23889471823a8ac61505e96e6bd90f053c0179a404",
+    "label": "pascal_alt-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "219c73a59bdd71c353c3d818f0696b2a2692ef89ebff034ac9800b3ebe5c9bc7",
+    "label": "arrow-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cd3d2cb5220ae3f64c5ba7a58b86abedb7893b1c8fd896527a99e052bcd9f18a",
+    "label": "bidiag-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "dddcc4ac7441f1df8a3c6f35bf95fbe5cae3d11e813e1a21d18e69bac87c9bbc",
+    "label": "scattered-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "4559d98515925aea6049eec13bfaacc22f95c997d62a55298463d81dbee210d7",
+    "label": "dense4-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2e6ed03d4fb9a5f746ce9c33daad48c80e0cac3c4ae6943552b834478ddf3575",
+    "label": "hanowa-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1f12c80d555c3e50a8cfdc38123ff5f3feb6dee77b721d2b98c628dac747a156",
+    "label": "kms_tri-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "91df80c8d648b6acb24a42d022269e32101e4af48649edc0f5b7b1db1d9deecf",
+    "label": "hilbert-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "08e9ef21f66e541556cf5319c017cffb9a9ff26281091a8ebbc6dd65e9571475",
+    "label": "pascal_alt-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cfa63729969b5c0f57178e1834cd86cc2672c7c3d7b94668424b00d922a457d7",
+    "label": "arrow-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b81d1b5b24198e304efb29499e18906295863862a855fb737b89333a58f07f2e",
+    "label": "bidiag-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a8db27b7557acfe90ee4adf63a556acfba52f1fc5655e1a522c9e0024006fda2",
+    "label": "scattered-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a835ca2f3fdebc9eab408e8f7eb6f4eae9b7f4031a0d7f506cff5eff3e9975bf",
+    "label": "dense4-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8c26978073edf294ccdfd420888490140732ee70f2fb90af7101f509ed452034",
+    "label": "hanowa-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ebaec9ee50da03394e8f56b92d6cb7db0fbb6c3de7afe0b4a1a44dce781bb472",
+    "label": "kms_tri-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "719c6de3db213802c8803e19beed89a7bbad5ca64d75f14b9d2b9ec678628fce",
+    "label": "hilbert-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "53c62f713ea9a7f0212c520112713d86e99ea9b1e7a731eb4dc69a4f11a5ec19",
+    "label": "pascal_alt-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2efb6d8916fe5c78c1cab68f7e0110697aacbd2d96a68e20e76d5ceb61995449",
+    "label": "arrow-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e6545665f03e6de3552156f0ff42802ab53883079b8b8811ec19b14c7fb131ce",
+    "label": "bidiag-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d7d2ccaa172e5be1beff2d8b42c9273292082d7759dad1ff75ed0322258a6d9a",
+    "label": "scattered-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ddf89b138c2d9c95caaec57222eaa00d46ea920587d6e9f20e571fe7ef28070e",
+    "label": "dense4-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b5c147767a7cd10e66032f39b4f5c33715bedc25b0f00673c1347bfae715faad",
+    "label": "hanowa-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "28f58d7a003de713b15acbe31b20baaa45df62b4ad3efe17fb579d485b9e7c57",
+    "label": "kms_tri-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "69e50a8cdf164325784fd18d06090bb8fd225537220e04db89007cbad578e698",
+    "label": "hilbert-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5eea7ba8de2ce980716ebbdd36fc9826578349895411e4b173ac0d86d5a7c572",
+    "label": "pascal_alt-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "acfb913cf15e04fa6a344d657c9836f3c158ed4c30263120556d8427ab5e78f5",
+    "label": "arrow-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "47f92d3e382fbecf95239c9bd8d1a84b81e022994b43e35358a532277add8011",
+    "label": "bidiag-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e68a9e0bde4d1764050ba3854e46fd8e34bfe3d1cb4c2e323a66f23e3adb2ff3",
+    "label": "scattered-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "808b52dcb4425c659ec1aeac62553962cf64c5e111ef1b2bd23aabb543dfbb20",
+    "label": "dense4-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a21bfc23e606dfc7d3aab3ea6c0ab22a35a116d33f2d8355c247e86fa1d09290",
+    "label": "hanowa-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "37bbe9329732052fd83f5abaf026f80a5ac1ee28a2076a8cae6404d75a9deda1",
+    "label": "kms_tri-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "8e958afc25027ea0327ee076f9215aa00edb11ba341e8538a1646ceeb4f2ded2",
+    "label": "hilbert-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "01e1f7d0e9111448d0aadaa52aae51be7e693819003bac6067879a1873f5a8b4",
+    "label": "pascal_alt-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "1c52ec717b2f7c4753c486d8de627d8cf63c9b3e3638a80d0aec589954d5433d",
+    "label": "arrow-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "71260c52dcedbc8ef9de147c3ebcb90b06d1ab6bd4916862883f5902c0df784b",
+    "label": "bidiag-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "bd1b428d2b451b1a3fa12a91fbfd8371884fe8c76e1a3c7f1727128c9325b35b",
+    "label": "scattered-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "599afec66d6114fb6d26a1e98bfca6a99763ecd4bd75fa7f0f9a061cca265883",
+    "label": "dense4-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "266db331f8bca3f5e582916721723e2f99ce4374b53000f0a08c4c7ba72d907b",
+    "label": "hanowa-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8f74299c4293a1fb1bfa145acd17eeae556268ef7407bca9f85ca23ab7f16834",
+    "label": "kms_tri-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f8fee4dbd25f1aef822976e2087eb25c660485223aca54ed14a80228fb889fb4",
+    "label": "hilbert-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1d8446a653f7b0818823b3766a4b0b2d74bad5142dc36b3aac42198dd4b6b5a0",
+    "label": "pascal_alt-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2c253a9d774b15ad3b2f095776ae99e3e23ad4b3f0c0586f079241ed1810ca24",
+    "label": "arrow-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "89a7b3e880f3a7ceec0241ea5b86c7ec20f8dfe5c5d2be0bd2b5d15f673db5bb",
+    "label": "bidiag-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d3e0ad94a8b30ae47a77e8020f7f8ea49ff1e9d2c7cda89966408c8066cb969a",
+    "label": "scattered-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "383ec7e0bd3cf533f37f7cd57f59dc4ecc8c8c0193858647c8b2ed52b3012392",
+    "label": "dense4-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "57b6b608948049d8925b8318865579ba3807366e8ef9fd852547df892314e341",
+    "label": "hanowa-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "4083a07495311630f2a032ef9293f60b67d9e46334d5abf9f3e1fcf818d5bfa9",
+    "label": "kms_tri-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3043fe411ae234219d310b8f965c34f41d76bee5be914e0f2582c3aa8d8d32d3",
+    "label": "hilbert-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "9ab1f96e9083687d062b6ad8dc09b002ea839e403b1789802698a9acdbdcc3f6",
+    "label": "pascal_alt-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a42eadcccfb71d1df4e2774850cb15af9d3cc7e3487c5486802172af4921a936",
+    "label": "arrow-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1d1180b8be90faeccd946c7cbc9ab5b709b334ec53d2939d94dc782e432bdc5c",
+    "label": "bidiag-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e9ad517c239bcec93bdde74e69fba0186e5b26ba0d3803118603384613d9e573",
+    "label": "scattered-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6f284fb2199fb9361c9658d5193a44212d978e3e19e414fd2acf7f24f4d444ba",
+    "label": "dense4-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "84e1b9552a804fc7118730b7f670db064958fe57a900d330853617312b6b389f",
+    "label": "hanowa-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d09e482492a719e722d03676bacc402b1e5db9c726fb1ebe8eb933148307f08f",
+    "label": "kms_tri-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ad0a5611ec6027a9c6ba2bab447be8f7eb4944b30fda0198b3c697791ace7739",
+    "label": "hilbert-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "477abebd5065ce277d42d59b18d5a8563d38f8c178e353ac38ecbb50d78cc473",
+    "label": "pascal_alt-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5cd0fcfa928ce821e95abb26764055b44b8c56edb610b349e153aaa29a7f0e27",
+    "label": "arrow-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "edd961c255da476bfec442877fe8c85521b384d31b8b9886b7e739d93ec4ce44",
+    "label": "bidiag-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "28828b107c28fe1dfca87c619b1cc799b5bda5ef1330d79432733dca9a8e6323",
+    "label": "scattered-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e12047237210d5b55db273db4f742774ac1a9e9ee31373f15ec6ea05cff58a0c",
+    "label": "dense4-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "86ddbfd5fad5391daa9f98ba6e090dd6d84c69fc14c07cc2d306d9566d99c76e",
+    "label": "hanowa-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "89a2a8a754b36973b7334ec499b85329eff3e1812122314c05f80dae81841d0b",
+    "label": "kms_tri-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e36a33fcd38a8a7400e6bb161d83c46ff0bfa6153c513779756bb32cebb5d291",
+    "label": "hilbert-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ba5ce3f1b5cc545ad9de6fa0b50b2580be2569430bb2fcf1a03d3bf5de567dba",
+    "label": "pascal_alt-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "df799b173f3724dca55f8ee5b9d156ba2aacbe3e768eccca6873198145c70ff1",
+    "label": "arrow-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d9ac02784587a72a191416ece124540e983864e7f3d8fffdc69562a14698f492",
+    "label": "bidiag-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "35ace85eb8a35f8b6fa797b2d7f8baa36cd31a4aa120452a5da836a2d9a07f4d",
+    "label": "scattered-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6add8477d07e4dfd757f70523a2a74beac17bab9938d239cc5092557d0547e14",
+    "label": "dense4-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "376b9d105be5987ba9e32a84f5744c3bfac5116e8dc2164b7c2d98af271ecfa2",
+    "label": "hanowa-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "5290c43ee31d9a76cc62dcd0c950a3a0ae0c0419abc95aa25d90dd037a36dfb5",
+    "label": "kms_tri-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "67f063c87da18a9cd9ace0543d2dcce265b18c0d60488eb8a8b857a4db222945",
+    "label": "hilbert-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "460e207b9e3ec85c6ef4ada48d28e7356cbe3feea368e42ef1cfc6cd0737efe2",
+    "label": "pascal_alt-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "00b6e9b2a260ed9eb1f50fe063f2fef1d43d7abf059e8cc5b7aca4a872197be1",
+    "label": "arrow-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "215218fe59eb3d9d3c6337894f0122d507768bdd0fbfcc70b92696df67cecd2d",
+    "label": "bidiag-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "1877f116b94e98dd179cd8365eacdd64c2c662956e439e3ffe61279b4b6c2432",
+    "label": "scattered-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "8dd78228bec781fd97daa33e125d9e6734c75c45eb7525b084ddbb41dbc3a4d1",
+    "label": "dense4-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "3d130393c96a292504c4f6a4bc0ac007f0bd7ab9ac3748d2c466286e1897dc6c",
+    "label": "hanowa-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "dd686d559aa88756a54a4ba7a8159d892db5835023f8485aa16bfc342aaa17f1",
+    "label": "kms_tri-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "79672132e30cd039fc6eb44701231f7a0bab5f86f3478c74c811c3b9d316e047",
+    "label": "hilbert-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "97d8b98f93e8c121a0ec7168a7660a7789dfb976079185c52bbbd81b797fd5cd",
+    "label": "pascal_alt-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "31753512d85d360ebb2d317543fc50cf177f6724466322165fa17ddd1bdb43d7",
+    "label": "arrow-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "9d91626779466b4211b751cfba3dbb626adf65b812f6d1e7a453924fc4a49aad",
+    "label": "bidiag-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ed90221817e8ff45ccd8732c0c3987aa2ac021c966338c9d7286fef382892bbe",
+    "label": "scattered-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c519541cf45fd241af8babbbf34b69d9489661321504a3dc78a01b4ad7ea24a1",
+    "label": "dense4-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "41905a250b09554835cd852bf06b694b901ccd4b9c741cd3e5fa504c3ae9ada6",
+    "label": "hanowa-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "359c9eefab3bcb465b392fee6ed47a78fb3ede2af7fb1b68a4ba1cfcd5bf1115",
+    "label": "kms_tri-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b0baa7b15b21bfa233d52146e0bd17d7514486b4e0a9e4b4763170f9d0357212",
+    "label": "hilbert-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "64ae59b7ff529cb03a241088471896ae72c0a0c214850018799e6f775bc3d317",
+    "label": "pascal_alt-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "12cea79ec60734e301bd233d047ea2631ef649baa5e7c078d1556b3e28d0d87a",
+    "label": "arrow-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "9797306d6e9924fe73cb37420c6af5feb98b0d0c4007977c1770a5988574295c",
+    "label": "bidiag-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7566349f5e02036dd3f657fb77991679cae331f716830922b693f858b8784330",
+    "label": "scattered-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "77e2ef4c220246a3c28c960b2729c53e27018a04ad22e77b6b6d77237e00eb8f",
+    "label": "dense4-8-few",
+    "work": 129
+   }
+  ],
+  "seed": 20261228
+ },
+ "design_sha256": "220d1e89f91421f89adf19ff393636c0c6224edce6348107fe6d2546508c09f6",
+ "hypotheses": [
+  {
+   "falsified_if": "one rejection, one such pair of cells, or one width below the bound",
+   "id": "H1",
+   "kind": "universal",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate or a bound, no cell certified INSIDE in one partition of a claim shares area with a cell certified OUTSIDE in another, and no certificate is narrower than the lower bound of its claim."
+  },
+  {
+   "falsified_if": "one claim with a wider interval in one of the three pairs",
+   "id": "H2",
+   "kind": "universal",
+   "name": "never wider",
+   "statement": "With the same limit of probes the interval of the planned search is at most as wide as that of the greedy search, with the full number of probes, with 33 and with 17. Not a theorem."
+  },
+  {
+   "falsified_if": "total width of plan > 9/10 of the total width of greedy",
+   "id": "H3",
+   "kind": "total",
+   "name": "effect",
+   "statement": "Summed over all planned claims the planned search reduces the interval width of the greedy search by at least 10 % (full number of probes)."
+  },
+  {
+   "falsified_if": "total calls of plan > 1/2 of the total calls of greedy",
+   "id": "H4",
+   "kind": "total",
+   "name": "cost",
+   "statement": "Summed over all planned claims the planned search needs at most half of the metered calls of the generate role (full number of probes)."
+  },
+  {
+   "falsified_if": "total width of plan_small > total width of greedy",
+   "id": "H5",
+   "kind": "total",
+   "name": "few probes",
+   "statement": "Summed over all planned claims the planned search with 33 probes is at most as wide as the greedy search with the full number."
+  },
+  {
+   "falsified_if": "total width of plan - total bound > 1/4 of the total width of plan",
+   "id": "H6",
+   "kind": "total",
+   "name": "close to the best possible",
+   "statement": "Summed over all planned claims at most 25 % of the width of the planned search lies above the proven lower bound for every sound partition."
+  },
+  {
+   "falsified_if": "one family whose summed width is not smaller",
+   "id": "H7",
+   "kind": "universal",
+   "name": "effect in every family",
+   "statement": "The family is the independent unit: in each of the eight families the summed width of the planned search is below that of the greedy search. If neither search were better, each direction equally likely, all eight would agree by chance with probability 1/256."
+  }
+ ],
+ "known": [
+  {
+   "file": "A17g2j_EXPLORATION_1.jsonl",
+   "sha256": "4452beece7baa21b1bd381ef8e4785d44860677658b604c1df54aebd62f11f4f"
+  },
+  {
+   "file": "A17g2j_PREREGISTRATION_1.json",
+   "sha256": "99bc9aabc183ed48a8a508d795db36933f0c34719e59728982ac6c78fb379e22"
+  },
+  {
+   "file": "A17g2j_HELDOUT_1.jsonl",
+   "sha256": "5dc343cedc447dc8d5c38aeb852063033a0868e3e7b54f10e309dcf4d32a93f8"
+  },
+  {
+   "file": "A17g2j_EVALUATION_1.json",
+   "sha256": "9c891cb45559c5196eb2e98c39373a2ba2808479868abac8a6c9c6e2b30aaeca"
+  },
+  {
+   "file": "A17g2j_REVISIT.json",
+   "sha256": "1963de060243fdc6bf42d6cc7158d93ade471e074eede58fdc1f24f5a4235131"
+  }
+ ],
+ "release": "HOLD",
+ "rules": [
+  "No held-out claim was run through any search before this file was pushed.",
+  "Every row is reported; none is repeated.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g2j-preregistration-v2",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-28T14:01:29Z"
+}

@@ -6,7 +6,7 @@ module makes the plan without it:
 
   Shadow   guesses from floating-point values which boxes the exact classifier can decide. It looks for
            reasons why NO certificate is possible: points on both sides of the boundary (CG-F98), the
-           floating-point image of the OUTSIDE tests, the obstruction CG-F92 for a constant vector at the
+           image of the OUTSIDE tests, the obstruction CG-F92 for a constant vector at the
            centre, and for each vector of the bank a point where it fails. What is left counts as decided.
   Planner  the partition with the smallest open area among all partitions of the claim (depth, number of
            leaves), and among these one with the fewest leaves.
@@ -53,7 +53,7 @@ class Shadow:
         g = G.base_gram(q.a); self.gr = [[float(z.r) for z in r] for r in g]; self.gi = [[float(z.i) for z in r] for r in g]; self.size = max(self.gr[i][i] for i in range(n))
         x0, x1, y0, y1 = q.domain; s = 2 << self.D; self.x0, self.y0, self.dx, self.dy = x0, y0, (x1 - x0) / s, (y1 - y0) / s; self.xs = {}; self.ys = {}
         off = [q.a[i][j] for i in range(n) for j in range(n) if i != j and q.a[i][j] != (0, 0)]
-        self.closed = not off or n == 2 and len(off) == 1 and q.a[0][0] == q.a[1][1]   # DIAGONAL or JORDAN decides every box without a crossing
+        self.closed = not off or n == 2 and len(off) == 1 and q.a[0][0] == q.a[1][1]   # DIAGONAL and JORDAN find every OUTSIDE box, with a few operations
         self.bank = [tuple([[(float(a), float(b)) for a, b in c] for c in p] for p in P._prepared(q, canonical(w))[:2]) for w in bank]
 
     def positive(self, x, y, shift):
@@ -93,10 +93,16 @@ class Shadow:
         return [((2 * i + s) * u, (2 * j + t) * v) for s, t in ORDER]
 
     def outside(self, k):
-        """Floating-point image of the two OUTSIDE tests of the classifier, AFFINE and BERNSTEIN22."""
-        x0, x1, y0, y1 = map(float, box(self.q, k)); s, t = (x1 - x0) * (x1 - x0) / 4, (y1 - y0) * (y1 - y0) / 4; p = self.positive; e = self.e2 * (1 - TIGHT)
-        return (all(p(x, y, e + s + t) for x in (x0, x1) for y in (y0, y1))
-                or all(p(x, y, e + (s if i == 1 else 0.0) + (t if j == 1 else 0.0)) for i, x in enumerate((x0, (x0 + x1) / 2, x1)) for j, y in enumerate((y0, (y0 + y1) / 2, y1))))
+        """Image of the two OUTSIDE tests of the classifier, AFFINE and BERNSTEIN22."""
+        x0, x1, y0, y1 = b = box(self.q, k); s, t = (x1 - x0) ** 2 / 4, (y1 - y0) ** 2 / 4
+        return (all(self.clear(x, y, s + t) for x in b[:2] for y in b[2:])
+                or all(self.clear(x, y, (s if i == 1 else 0) + (t if j == 1 else 0)) for i, x in enumerate((x0, (x0 + x1) / 2, x1)) for j, y in enumerate((y0, (y0 + y1) / 2, y1))))
+
+    def clear(self, x, y, shift):
+        """(zI - A)*(zI - A) - (eps^2 + shift) I positive definite? Floating point, and exact arithmetic for a tie:
+        there the answer is often a clear no, and hoping would cost one probe for every box that touches the boundary."""
+        u, w, h = float(x), float(y), self.e2 + float(shift); e = TIGHT * (h + u * u + w * w + self.size)
+        return self.positive(u, w, h - e) and (self.positive(u, w, h + e) or G.schur(G.gram(self.q, (x, y), shift)) is None)
 
     def vector(self, k):
         """Can a constant vector certify the box? No, if CG-F92 excludes it at the centre."""
@@ -130,9 +136,10 @@ class Shadow:
                 seen.add(self.sign(s, t))
                 if 1 in seen and -1 in seen: out = 'CROSSING'; break
             if out is None:
-                if -1 not in seen and (self.closed or self.outside(k)): out = 'OUTSIDE'
-                elif 1 in seen: out = 'OPEN'
-                else: out = 'INSIDE' if self.closed or self.vector(k) or self.polynomial(k) else 'OPEN'
+                b = box(self.q, k); hit = (G.diag(self.q, b) or G.jordan(self.q, b)) if self.closed else None
+                if hit: out = hit['tag']
+                elif not self.closed and -1 not in seen and self.outside(k): out = 'OUTSIDE'
+                else: out = 'INSIDE' if 1 not in seen and (self.vector(k) or self.polynomial(k)) else 'OPEN'
             self.guess[k] = out
         return self.guess[k]
 
