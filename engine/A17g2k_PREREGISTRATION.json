@@ -1,0 +1,699 @@
+{
+ "code_sha256": {
+  "a17g2_coverage.py": "15064cc72b274b7fed98ab60c3df86ed8b2c46a8d291b00e6f3ba1fd248ed099",
+  "a17g2j_bound.py": "ca60ec4b781dc11559266736b749c3abe19cc07c2c7e896487340daa98fb04d8",
+  "a17g2j_plan.py": "eafc73efd0bb18ec8daf41eb0cfadaf418defd1aafec258101d48be4ebb44d3c",
+  "a17g2j_run.py": "5c19a5482406636039ec4bb10aaf236a9a6aadafd1291ec5f1e19ebff9ad5791",
+  "a17g2j_search.py": "6ea24e37619893d6c463c8a2198c7335956ece411e4ac6103b50082d6d2223f8",
+  "a17g2j_study.py": "4fb4482177a89d2677e61cffd00143bfe51b6ecc3a22333517ea87dba5f967f2",
+  "a17g2j_vector.py": "efb6cb9cc79b4af5a1524eef2bd5c0c0e95c842c17a259466ff16185ba36f037",
+  "a17g2j_worker.py": "d69d5bc2617c545188967dcfa448bc73da2053c3a81d579d319204a0654f2ccd",
+  "a17g2k_forecast.py": "cf40a827a28cdcabe17e22ae6ddaaa89bc7819009e0d0d18c4e854c73030d4ec",
+  "a17g2k_study.py": "6ff84437de6d03b16db633b8680cd7893ba60ccd7b033454200753281aaab5d9"
+ },
+ "descriptive": [
+  "gains per kind, family, dimension and batch size",
+  "decisions below the average and equal to the best batch per rule",
+  "tiles foretold, decided and both",
+  "forecasts that change when they are made again",
+  "estimated rates"
+ ],
+ "design": {
+  "kinds": {
+   "above": {
+    "candidates": [
+     "1/4",
+     "3/4",
+     "1",
+     "5/4",
+     "3/2"
+    ],
+    "offset": [
+     "1/5",
+     "-1/7"
+    ],
+    "source_work": 9,
+    "sources": [
+     "1/2"
+    ],
+    "work": 65
+   },
+   "below": {
+    "candidates": [
+     "1/4",
+     "3/8",
+     "1/2",
+     "5/8",
+     "3/4"
+    ],
+    "offset": [
+     "0",
+     "0"
+    ],
+    "source_work": 17,
+    "sources": [
+     "1"
+    ],
+    "work": 17
+   },
+   "between": {
+    "candidates": [
+     "5/16",
+     "3/8",
+     "1/2",
+     "5/8",
+     "11/16"
+    ],
+    "offset": [
+     "0",
+     "0"
+    ],
+    "source_work": 17,
+    "sources": [
+     "1/4",
+     "3/4"
+    ],
+    "work": 33
+   },
+   "spread": {
+    "candidates": [
+     "1/4",
+     "3/8",
+     "3/4",
+     "5/4",
+     "3/2"
+    ],
+    "offset": [
+     "1/9",
+     "1/11"
+    ],
+    "source_work": 9,
+    "sources": [
+     "1/2",
+     "1"
+    ],
+    "work": 33
+   }
+  },
+  "limits": {
+   "bits": 8192,
+   "cpu": 120,
+   "memory": 512,
+   "ops": 20000000,
+   "seconds": 120
+  },
+  "plan": [
+   {
+    "claims_sha256": "506e6b9984a0a35034529c23307ebc2e01111f8e53dcff52eeb51419f1e9fe16",
+    "label": "forsythe-2-between"
+   },
+   {
+    "claims_sha256": "645840052f645c6c5a68d9b010e33c18a32acebda1dbc1b5200713882c32cfbd",
+    "label": "staircase-2-between"
+   },
+   {
+    "claims_sha256": "57ce4232668668cb4c1449b522ed3ec28bc3d01d116d5dab73dc0f101c6dfce4",
+    "label": "cyclic_w-2-between"
+   },
+   {
+    "claims_sha256": "4c1bf92e75eece5abbdc70923bf56a375ebca32fcd912d7bf385dab22cb90f24",
+    "label": "absdist-2-between"
+   },
+   {
+    "claims_sha256": "d7e0fd42e0eb1c09fda4c0be959938ef9dbedb454ceb2eb39aa8200fc76cd9b3",
+    "label": "triones-2-between"
+   },
+   {
+    "claims_sha256": "69227df8a9e32e45fd22c27ff211b99eb32d7694e74743face2dd5896861f32f",
+    "label": "lauchli-2-between"
+   },
+   {
+    "claims_sha256": "4d275639b7afbdccdefe7b50492074d3ce2ac40acffdbc5a4c4999c8b64c1e26",
+    "label": "hess6-2-between"
+   },
+   {
+    "claims_sha256": "8d6c4436b24d89143e04852fbba94ebd0bc51c5276767e1197f8965609355ec6",
+    "label": "dense6-2-between"
+   },
+   {
+    "claims_sha256": "a1e1e7a356ceb7600fac27adee4788655f90802cae4219ae00df852b8599d142",
+    "label": "forsythe-2-spread"
+   },
+   {
+    "claims_sha256": "61890899897506696977ce8949ed563b6f6039ec293e245bb5c31e5192bbec9f",
+    "label": "staircase-2-spread"
+   },
+   {
+    "claims_sha256": "fb1cca3740b5a5eec1b7a2b6c25716540eb46a61166b4fa1971fedd3cfda96c2",
+    "label": "cyclic_w-2-spread"
+   },
+   {
+    "claims_sha256": "a733d7d694061b2e935fd2ecc6e7d8ffe16ba9efecc69cb15cc94e3f6aba8169",
+    "label": "absdist-2-spread"
+   },
+   {
+    "claims_sha256": "9ce528d8ccacd4217ee1794f30352d9b7b868ad35da2644a721e36dd98f849df",
+    "label": "triones-2-spread"
+   },
+   {
+    "claims_sha256": "46f608bf97336116adbd9541579c7cca80c730880fcff6d4c0fb928b5815d76d",
+    "label": "lauchli-2-spread"
+   },
+   {
+    "claims_sha256": "da3d41ed167491c96950f771a850fa5814b76aec64c03876344510f9deda9243",
+    "label": "hess6-2-spread"
+   },
+   {
+    "claims_sha256": "1ca80283c2d4f1f58d8399668c76fe36614b5fadab55f4395e4610c082b51a60",
+    "label": "dense6-2-spread"
+   },
+   {
+    "claims_sha256": "7a723dbae9933a8912b2014a132c692bb97e192f67f6814b88597a155fdaa883",
+    "label": "forsythe-2-below"
+   },
+   {
+    "claims_sha256": "ba7fd60b68ab21b0f8f240bcea6d413526aed5e920d8d01896f905c7c9377c43",
+    "label": "staircase-2-below"
+   },
+   {
+    "claims_sha256": "fb95d2f03b48bb91e4a9bb6357e94726a8018924bbabc041b388fe424f9bfb37",
+    "label": "cyclic_w-2-below"
+   },
+   {
+    "claims_sha256": "b0dbf70c359474a52a52e2a0d142e43de1823b4cdb00fa66c4917f7ce539397f",
+    "label": "absdist-2-below"
+   },
+   {
+    "claims_sha256": "e57fda116778e107715b35ebb8c8f0231ecbfa3637e9254d33be44ae52e1be0e",
+    "label": "triones-2-below"
+   },
+   {
+    "claims_sha256": "da3eafde15e23dedbb7695968d3db58e3024746bd325f573d160e716b05025f3",
+    "label": "lauchli-2-below"
+   },
+   {
+    "claims_sha256": "781d1ff16e5b63920bc7063be31a2af9591c78bd787a597a61803a3cb2843736",
+    "label": "hess6-2-below"
+   },
+   {
+    "claims_sha256": "6d97b68d52c42d571e3f70b81d42681a80d8241e49c669b9ec87b0c665ebbcd2",
+    "label": "dense6-2-below"
+   },
+   {
+    "claims_sha256": "54db9cf6bc988de022b34802916a43d1e702e437a7f56070d73a381a790e9ba0",
+    "label": "forsythe-2-above"
+   },
+   {
+    "claims_sha256": "ea0db95eb1175a29a3797d6b5ff95a828a4d6824d23274d0506088fb3f8387b3",
+    "label": "staircase-2-above"
+   },
+   {
+    "claims_sha256": "bd6f07fa2d8268824ddbb774bb676910cfc8163327ab3a2c7961cf0e8c224706",
+    "label": "cyclic_w-2-above"
+   },
+   {
+    "claims_sha256": "b430c2f631d8c6d78e90a36deec208ac154d5346f6197c8ca11edbea9f6f878f",
+    "label": "absdist-2-above"
+   },
+   {
+    "claims_sha256": "a5c5abeb451639165b94cbd3a5cde64c830065073dcb23cd21c6de85dac962f0",
+    "label": "triones-2-above"
+   },
+   {
+    "claims_sha256": "64b028333cddc367941ab9d5b2440df2a72f8a1998179317a16151326f902dc6",
+    "label": "lauchli-2-above"
+   },
+   {
+    "claims_sha256": "17382abfc3b1b1d8252dd4e483b9348384bd93bc49b2564798b222c26d567462",
+    "label": "hess6-2-above"
+   },
+   {
+    "claims_sha256": "73b56c575ed3d83199b68bb057c257d85fb616781a8a0c2374018f9a9bd56f04",
+    "label": "dense6-2-above"
+   },
+   {
+    "claims_sha256": "0526f74a804f8329553eff8c14eaa3d0c0a64f6f7185a540615831be9a3e3bd3",
+    "label": "forsythe-3-between"
+   },
+   {
+    "claims_sha256": "940dfe0bc50130835b5c25ce995ae1f7ca0e84f31ffac736d0d663a2d2aa6260",
+    "label": "staircase-3-between"
+   },
+   {
+    "claims_sha256": "7f5371c9d11eb5f836d691b17d866020b84e59e6de4ea8177c4458b328e16c4d",
+    "label": "cyclic_w-3-between"
+   },
+   {
+    "claims_sha256": "29779b3f8643963b50d108ef9c7d131a19b0aef86e4cd0bdfd966a5dede23219",
+    "label": "absdist-3-between"
+   },
+   {
+    "claims_sha256": "f3f7b55d4788ad1f1d2a418a56f3e0f17bdbfbd082d73a01481be872850de84b",
+    "label": "triones-3-between"
+   },
+   {
+    "claims_sha256": "2a6d7cfaa3d8d93468180c6d219aca05aec8db8445b0aa9234357463343eccca",
+    "label": "lauchli-3-between"
+   },
+   {
+    "claims_sha256": "726ced7ea93cd54ef860745d50c719a2c7430ab3cb08adc56ef8d1938602cc3c",
+    "label": "hess6-3-between"
+   },
+   {
+    "claims_sha256": "861de7af1c940361dd0bd4abdca8f8a534b4c49811ebf0296ab653473f1b9f89",
+    "label": "dense6-3-between"
+   },
+   {
+    "claims_sha256": "91afe3a7d889ce8a6d02d5dc726a2e359e50fbfa989b7f942c5207cb0a646c42",
+    "label": "forsythe-3-spread"
+   },
+   {
+    "claims_sha256": "0f01740d5f200e107bebf0259a981b9484d547e37ae9bf12dce0c8c8adb01f89",
+    "label": "staircase-3-spread"
+   },
+   {
+    "claims_sha256": "4699afd7af1aeb9d17c757862d00099b4ce1c133b3a412a14ad61df33a83977c",
+    "label": "cyclic_w-3-spread"
+   },
+   {
+    "claims_sha256": "2520fa3487461cf24a335994d5d6e0903dd207b04dfdcfcff39a4719dac0ea2c",
+    "label": "absdist-3-spread"
+   },
+   {
+    "claims_sha256": "0b4e6f37738c9bf70e10c7e68ecb13311da0c7d2281bd522d87f4976c4e85111",
+    "label": "triones-3-spread"
+   },
+   {
+    "claims_sha256": "6889f594a4c84b9a780a041c4f434b25c63524b9647d3f2e7f584af9ed77cfe7",
+    "label": "lauchli-3-spread"
+   },
+   {
+    "claims_sha256": "83c47766df4f7d5379eb8dd6d7b2fb1501ea27a6e8ffb323f9a7f45a4f3f6b3f",
+    "label": "hess6-3-spread"
+   },
+   {
+    "claims_sha256": "fb6cd2ec1c3f7f7d7d63cb2f5cd5c90bd60c6f56d78d86410323f7789813689b",
+    "label": "dense6-3-spread"
+   },
+   {
+    "claims_sha256": "242be6cf357708b8374eab71cbff77672400062cee25aac96357f53927e9e60f",
+    "label": "forsythe-3-below"
+   },
+   {
+    "claims_sha256": "a654a789933b5880f76b1631319d5f7bc81d8641565dd586ac92531240886bfa",
+    "label": "staircase-3-below"
+   },
+   {
+    "claims_sha256": "048d04ec8d89314e09b3c2ababc30ca2448d20e9fe70bef2f695cb278dd04a40",
+    "label": "cyclic_w-3-below"
+   },
+   {
+    "claims_sha256": "635ce32de34603ed4953024c0423d8906103f54454f0b4fb4dc92b9dbfccabe2",
+    "label": "absdist-3-below"
+   },
+   {
+    "claims_sha256": "7336e94187af9c2344270f7b73bd648ad9e452aa16993dd22cd1ccfd6f21c998",
+    "label": "triones-3-below"
+   },
+   {
+    "claims_sha256": "6cad020cd5277576b7bdd9bd98e803bb5b9bbed924b14b4b2b9885682fe9e97f",
+    "label": "lauchli-3-below"
+   },
+   {
+    "claims_sha256": "04275f35cc1d7d43dd54fb81827e5ff1d94596efae94b99974d4372ed35e9def",
+    "label": "hess6-3-below"
+   },
+   {
+    "claims_sha256": "5f82640513b7f0d62e0f2416259a37ab62967d5471b212d3409e3e0cb8097564",
+    "label": "dense6-3-below"
+   },
+   {
+    "claims_sha256": "d6d2200798f976631908dd0973bf2c3c68689d4b309688842099b09c48032796",
+    "label": "forsythe-3-above"
+   },
+   {
+    "claims_sha256": "a82c5cb115d4a77d7be625edfb8de424747ec22fdfad12e2f50165ec67285c74",
+    "label": "staircase-3-above"
+   },
+   {
+    "claims_sha256": "dc68e2ad5160068fe665cf8f058e9e61aa98d44e0f337ac316d171fd31e7d133",
+    "label": "cyclic_w-3-above"
+   },
+   {
+    "claims_sha256": "cc9fe2c1fa8179597d3a63f92f2f2207897ab04da9edaefc8d065e8c167d5fa4",
+    "label": "absdist-3-above"
+   },
+   {
+    "claims_sha256": "99acd571f0e2bde77fedee3b4f865eb03fb93223dd1a63d07f71599278ebeb2a",
+    "label": "triones-3-above"
+   },
+   {
+    "claims_sha256": "d3289ecef064531175a99554dc149121ca09d732b6fc619f21d40c8a1ced214a",
+    "label": "lauchli-3-above"
+   },
+   {
+    "claims_sha256": "5193122b7d6de4cc3b888a6e9aa7d0ff0dafc9aeb993157023d3513f207a0c58",
+    "label": "hess6-3-above"
+   },
+   {
+    "claims_sha256": "4c84cc684d522fddefa14ea4979b4f825f15b43007fafefa54f7c285d55e09e1",
+    "label": "dense6-3-above"
+   },
+   {
+    "claims_sha256": "d5ef6eaee715cf69317bdfab9d9503a5338838f16efd943fd13c633a8e95c276",
+    "label": "forsythe-5-between"
+   },
+   {
+    "claims_sha256": "e68eaa293f3051be65b09cccce556dae604fd432b928c3fce86d226e6fa1e64d",
+    "label": "staircase-5-between"
+   },
+   {
+    "claims_sha256": "6e06bd1e978b241cb8d7629acc9a9273f1dc1ad78cd3e2d4792683a8bd9360c5",
+    "label": "cyclic_w-5-between"
+   },
+   {
+    "claims_sha256": "84111cc21936547340df03c031d5b9b7024f78012fa77539b8ef56dd136747bc",
+    "label": "absdist-5-between"
+   },
+   {
+    "claims_sha256": "e80f4cd7042f6d6cb76cbe2302dc8bc852119d5ee7b00a059312d97b555da8ce",
+    "label": "triones-5-between"
+   },
+   {
+    "claims_sha256": "df5acbf1827f15ddbd5d6b136363dad06fd5144d8e422d7e34f22138d8c17af0",
+    "label": "lauchli-5-between"
+   },
+   {
+    "claims_sha256": "cc0a55431ce9db54e68ba5611a63db8aeaf0a0ac66f7fcf3396d563a0ff6eee2",
+    "label": "hess6-5-between"
+   },
+   {
+    "claims_sha256": "9aad92bc6e55599f9fc76abc0c7bb277f209f8e9e5709cb8b4416a59d24e305d",
+    "label": "dense6-5-between"
+   },
+   {
+    "claims_sha256": "96b83e81c88629ca31d33246158502082944b680a9c83a6f617bf80bce4dea51",
+    "label": "forsythe-5-spread"
+   },
+   {
+    "claims_sha256": "a7e1f0aafadbc4f927cb980982f546a2190b97421dd84096882d7cece96f718e",
+    "label": "staircase-5-spread"
+   },
+   {
+    "claims_sha256": "87713cc7c14575bcf7d9e1306984c053ff0b331db812b356f82ae401d8cd8646",
+    "label": "cyclic_w-5-spread"
+   },
+   {
+    "claims_sha256": "205beb610459fb05b3d76c3ab0e8a27b0c2fafb6d6e1e84cdb9807f6a3e4004a",
+    "label": "absdist-5-spread"
+   },
+   {
+    "claims_sha256": "6f160015e87b69468ca9d80eea90d6f17c7c8b3f3c33769a3b1ed93f6f6a7d64",
+    "label": "triones-5-spread"
+   },
+   {
+    "claims_sha256": "3a29434d256d1bb6a61055c77d00c1f07f7d8f3f28085ff62e052fa57413f840",
+    "label": "lauchli-5-spread"
+   },
+   {
+    "claims_sha256": "e6a6b313bffeb3dde5558496a57035d34c17fae0d7b46f6effe7625d06d1b598",
+    "label": "hess6-5-spread"
+   },
+   {
+    "claims_sha256": "ff9e932993f3177a3f8e41adf06a3f8f85a60b020838b041be73c31a8505fea4",
+    "label": "dense6-5-spread"
+   },
+   {
+    "claims_sha256": "08fe0a356df9e2bbf705fda746037defc2ab2d55fa3d14320da1bee2f889b322",
+    "label": "forsythe-5-below"
+   },
+   {
+    "claims_sha256": "0ae7095da09b164a6bedb8336e09f65aa2dd0c65bde816f347c0e1ed0b09f6c1",
+    "label": "staircase-5-below"
+   },
+   {
+    "claims_sha256": "b9f3eb2fb34253d5df9f286e143403e290afde3fd0824eb22ed2cb6832882b22",
+    "label": "cyclic_w-5-below"
+   },
+   {
+    "claims_sha256": "0fc32bde8740f6394a79991e3d784f449f2a3986e54a8d2770a21cc35cd1adc5",
+    "label": "absdist-5-below"
+   },
+   {
+    "claims_sha256": "18c08606495351a25fed07b5e10553235feb0ec0efd062af6efd925ff2c6769f",
+    "label": "triones-5-below"
+   },
+   {
+    "claims_sha256": "8f967e195ac85c150dfd2ada84afdba18d5831ce65e8b9227cd4803020191a65",
+    "label": "lauchli-5-below"
+   },
+   {
+    "claims_sha256": "458f0d6104a03eebb90e07f9cb61c6661d26e4cb9039763df185c5a36fee9e56",
+    "label": "hess6-5-below"
+   },
+   {
+    "claims_sha256": "99fe587072f171eb894e303f41b1cd9c687fe6a84abc724b18891d3411202ef9",
+    "label": "dense6-5-below"
+   },
+   {
+    "claims_sha256": "b0a8fad591d5cc09275cc96e4ddb381122f1e60adcf73dfa6a8d5020d41d780b",
+    "label": "forsythe-5-above"
+   },
+   {
+    "claims_sha256": "d6fde9ebe70a7c7584dd467edbe567b54b4ff268f19b115d13bbc17d0c9206ac",
+    "label": "staircase-5-above"
+   },
+   {
+    "claims_sha256": "65f49ccd6265b819ae9f862c30ea5c73d55d91958360b2c10ba1436c948a1eb6",
+    "label": "cyclic_w-5-above"
+   },
+   {
+    "claims_sha256": "5cea685fce3e39ac410ffe38b5f855a03655a8d5d1273037529048fa98e25993",
+    "label": "absdist-5-above"
+   },
+   {
+    "claims_sha256": "102b06f8583040c730be5a8ed75bf88d186586f203aecaec4419367d0210a996",
+    "label": "triones-5-above"
+   },
+   {
+    "claims_sha256": "04e6be3f977bd0b2988e56fabebd7d98453799f1c89b368ec6883662855e3d85",
+    "label": "lauchli-5-above"
+   },
+   {
+    "claims_sha256": "50695632ce9cefab319deeb6d00b8a5ea718df4accb40a112dac78c1f3b76cfd",
+    "label": "hess6-5-above"
+   },
+   {
+    "claims_sha256": "e5ab06721b2086803fd32a207d363d26f501f91ad248195fc167b8100210651e",
+    "label": "dense6-5-above"
+   },
+   {
+    "claims_sha256": "357b53faab1e3525c55867eda4976b58e7e6128690c8296ec856002e1d61899e",
+    "label": "forsythe-8-between"
+   },
+   {
+    "claims_sha256": "70b978512925197b5027d57af605e97832bcc924434be9994ada4123b51cec25",
+    "label": "staircase-8-between"
+   },
+   {
+    "claims_sha256": "0dd91b4e85efe844e8c4509ae2d875adedbd784cf251d661d1fb987de6d4210d",
+    "label": "cyclic_w-8-between"
+   },
+   {
+    "claims_sha256": "031f6f04d1fb6bc417e1ee00be4c710ddcddefb4590a473537bb3935e2347e58",
+    "label": "absdist-8-between"
+   },
+   {
+    "claims_sha256": "eb4385f20ce7b30e8f95f59b3e82f23dd901d22385f56828bcee2accc95f210d",
+    "label": "triones-8-between"
+   },
+   {
+    "claims_sha256": "db5884ca7293a6d5b82d377f2827fa60367b4012ba03b316883c34052ab80c48",
+    "label": "lauchli-8-between"
+   },
+   {
+    "claims_sha256": "5f72db62dc9193075d62fc0038ed0f9044ee50128d0358d9f8cabe630afafeca",
+    "label": "hess6-8-between"
+   },
+   {
+    "claims_sha256": "17dd7cf9c72433669e29b2129005d7bc9c08158cecc0b1ad8ccfd74827154b56",
+    "label": "dense6-8-between"
+   },
+   {
+    "claims_sha256": "4304e1960a70ef38586a0fae37ac51b6fa29683698d74f1b341bf51aed5591db",
+    "label": "forsythe-8-spread"
+   },
+   {
+    "claims_sha256": "dea41301b48b9e6d507e8cc51012ea1533ba83e70f666a0ad593bd45c7a3959b",
+    "label": "staircase-8-spread"
+   },
+   {
+    "claims_sha256": "9a546aa43aaf40736736c4a797c710f22ee8cb8f55e0b2999ad325d81635ec54",
+    "label": "cyclic_w-8-spread"
+   },
+   {
+    "claims_sha256": "b13de0ead189d280964d7c9ad8602d7e7d89ce9e3af280e67a685203e816efca",
+    "label": "absdist-8-spread"
+   },
+   {
+    "claims_sha256": "af83d23a326254aa175234d28f2ebf85feae8af308dd736914edcd644bce31a5",
+    "label": "triones-8-spread"
+   },
+   {
+    "claims_sha256": "73c0f9dbb665a8c1d5eb740e04e54cff88b456370bd86da5a05107b4cad4f9eb",
+    "label": "lauchli-8-spread"
+   },
+   {
+    "claims_sha256": "42e9b6af756d3f89c2daa0978052c4c6762870d45b15428f3ab32a48beddf8b1",
+    "label": "hess6-8-spread"
+   },
+   {
+    "claims_sha256": "2748e4450a0f5507159693b50f1876a40d0ecc8243f1d62c26c4cfc3b766f400",
+    "label": "dense6-8-spread"
+   },
+   {
+    "claims_sha256": "1c789293a004249db837d064c4b26375607fc795a459b250a3d37273848344c0",
+    "label": "forsythe-8-below"
+   },
+   {
+    "claims_sha256": "1cfa2058f943f308f74ce57a5f39eafe423b77cb48a17209445be5bc63646d72",
+    "label": "staircase-8-below"
+   },
+   {
+    "claims_sha256": "7d39e7ac1e46855d94cdb049b1adcff57e1e179d08c5bb54e4028c2e7d0f7d6e",
+    "label": "cyclic_w-8-below"
+   },
+   {
+    "claims_sha256": "a3137a4882c9d8c949b05be1f9f719224fec7f5dde74306b7f43c3723c6e4271",
+    "label": "absdist-8-below"
+   },
+   {
+    "claims_sha256": "3abb3b06eede5f97a952da9b633839b7ef071f931d5cb9145896a25bf667f399",
+    "label": "triones-8-below"
+   },
+   {
+    "claims_sha256": "8121bd17cbdeef94aed47806cfbfb6f1202fc038ba5386bddc04a39ca18320af",
+    "label": "lauchli-8-below"
+   },
+   {
+    "claims_sha256": "8dff5d1ffc144e9b70d01f121df4805e2a085a45d09c664a27594999b221002e",
+    "label": "hess6-8-below"
+   },
+   {
+    "claims_sha256": "f59a4f86effaadb2ce21fec284c98ccf561d90b689a9e7870e490e770a561476",
+    "label": "dense6-8-below"
+   },
+   {
+    "claims_sha256": "68d6d4c5710c4ecde2ea5d71bece230be31cbdcde47708d96404ce2d912fb90b",
+    "label": "forsythe-8-above"
+   },
+   {
+    "claims_sha256": "c4648e7366cca62eee67656a3994adca12ca16f3309cf67dc87b6612c98a573b",
+    "label": "staircase-8-above"
+   },
+   {
+    "claims_sha256": "28acd39b72bbe721111f1767bd69e67ce0fc6e6ba0fbd8578221654c36250208",
+    "label": "cyclic_w-8-above"
+   },
+   {
+    "claims_sha256": "59b278ccc12e7086f1ee868c6c4e708eb587db5bf9b91dc82d031dade3226542",
+    "label": "absdist-8-above"
+   },
+   {
+    "claims_sha256": "0ea8e1b7b9af1381e818778c70dda6cc63dcc5bdda1f38f30330f83a5eb4b0df",
+    "label": "triones-8-above"
+   },
+   {
+    "claims_sha256": "e5238f88eaae1a3d0554ddd46b2c0431c5f4bb8a875ff0ac0d727f3e0975ad11",
+    "label": "lauchli-8-above"
+   },
+   {
+    "claims_sha256": "84bad5a0cc5c7ed84a5378fd0f511fa48ce055efd90bd2fbc127b1d5b023fc06",
+    "label": "hess6-8-above"
+   },
+   {
+    "claims_sha256": "94913b8cef8deb2b1157efffbbe7f0899aab37dc3ebe68f5c2e6874cb3a5e70b",
+    "label": "dense6-8-above"
+   }
+  ],
+  "rules": [
+   "width",
+   "uniform",
+   "rates",
+   "forecast"
+  ],
+  "seed": 20261229,
+  "sizes": [
+   1,
+   2,
+   3
+  ]
+ },
+ "design_sha256": "684a588534a82a333049d816036772e9b72a8d8a87a14db256d67dd03ec21840",
+ "hypotheses": [
+  {
+   "falsified_if": "one rejected certificate or one contradiction",
+   "id": "H1",
+   "kind": "universal",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate, and no certificates of a series contradict each other when their cells are transferred between the epsilons."
+  },
+  {
+   "falsified_if": "one decision with a smaller gain than the mean over all batches of that size",
+   "id": "H2",
+   "kind": "universal",
+   "name": "never below the average",
+   "statement": "In every series and for every batch size the batch of the forecast gains at least as much as the average batch of that size. The objective of A17g2 failed this in 22 of 60 cases. Not a theorem."
+  },
+  {
+   "falsified_if": "total gain of forecast < 98/100 of the total gain of the best batches",
+   "id": "H3",
+   "kind": "total",
+   "name": "close to the best batch",
+   "statement": "Summed over all planned decisions the forecast reaches at least 98 % of the gain of the best batches, which are known only afterwards."
+  },
+  {
+   "falsified_if": "sum of the absolute differences > 3/100 of the total gain of forecast",
+   "id": "H4",
+   "kind": "total",
+   "name": "accuracy",
+   "statement": "Summed over all planned decisions the foretold and the real gain of the chosen batch differ by at most 3 % of the real gain."
+  },
+  {
+   "falsified_if": "one family in which the summed gain is not larger than that of one of the two rules",
+   "id": "H5",
+   "kind": "universal",
+   "name": "better in every family",
+   "statement": "The family is the independent unit: in each of the eight families the summed gain of the forecast is larger than that of the width rule and than that of the uniform prior. For one of the two rules all eight would agree by chance with probability 1/256."
+  },
+  {
+   "falsified_if": "total gain of rates <= total gain of uniform",
+   "id": "H6",
+   "kind": "total",
+   "name": "proposal of the roadmap",
+   "statement": "Summed over all planned decisions separate rates for INSIDE and OUTSIDE gain more than the uniform prior of A17g2."
+  },
+  {
+   "falsified_if": "total CPU time of the forecasts > 1/5 of the total CPU time of the candidate runs",
+   "id": "H7",
+   "kind": "total",
+   "name": "cost",
+   "statement": "Summed over all planned series the forecasts for all candidates take at most a fifth of the CPU time that the runs of these candidates take in their three roles."
+  }
+ ],
+ "known": [
+  {
+   "file": "A17g2k_EXPLORATION.jsonl.gz",
+   "sha256": "5c992032a47b7ff8ae96b90b9d70470c4fc6d70a99ce440d82a65934402a29e3"
+  }
+ ],
+ "release": "HOLD",
+ "rules": [
+  "No held-out matrix was run through any search or forecast before this file was pushed.",
+  "Every row is reported; none is repeated.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g2k-preregistration-v1",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-28T15:58:16Z"
+}
