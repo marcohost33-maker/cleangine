@@ -3,7 +3,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from fractions import Fraction as F
 from pathlib import Path
 from unittest import mock
-import a14_checker as I, a17g2h_search as S, a17g2h_study as T, a17g2h_vector as X, a17g2j_bound as B, a17g2j_plan as L, a17g2j_run as R, a17g2j_search as J
+import a14_checker as I, a17g2h_search as S, a17g2h_study as T, a17g2h_vector as X, a17g2j_bound as B, a17g2j_plan as L, a17g2j_run as R, a17g2j_search as J, a17g2j_study as D, a17g2j_vector as W
 import a9_partition as V, cg_generate as G
 from cg_contract import Invalid, area, canonical, parse, sha
 
@@ -220,6 +220,43 @@ def steps(k, q, decided, memo):
             l, r = (steps(c, q, decided, memo) for c in L.children(k, x))
             for n in range(1, q.budget): row[n] = min(row[n], row[n - 1], *(l[i] + r[n - 1 - i] for i in range(n)))
     memo[k] = row; return row
+
+
+class Vector(unittest.TestCase):
+    def descents(self, o, work):
+        """Arguments of every descent of one search."""
+        seen = []; real = W.polish
+        def spy(g, best, others): others = list(others); seen.append((g, best, others)); return real(g, best, others)
+        with mock.patch.dict(W.propose.__globals__, polish=spy): J.generate(o, work)
+        return seen
+
+    def test_same_descent_where_the_old_one_ends(self):
+        n = 0
+        for o in (D.claim('lesp', 3, 'few'), D.claim('dense', 3, 'narrow')):
+            for x in self.descents(o, 17): self.assertEqual(W.polish(*x), X.polish(*x)); n += 1
+        self.assertGreater(n, 5)
+
+    def test_the_old_descent_does_not_end(self):
+        """hanowa-8-wide of round 2: past ten times the allowed rounds the old loop still runs; the new search ends."""
+        class Long(Exception): pass
+        class Counted:
+            def __init__(self, g, cap): self.g, self.e2, self.left = g, g.e2, cap
+            def worst(self, w):
+                self.left -= 1
+                if self.left < 0: raise Long
+                return self.g.worst(w)
+        late = 0
+        for g, best, others in self.descents(D.claim('hanowa', 8, 'wide'), 17):
+            cap = 1 + 4 * len(others) * W.ROUNDS; W.polish(Counted(g, cap), best, others)
+            try: X.polish(Counted(g, cap), best, others)
+            except Long:
+                late += 1
+                if late == 1: self.assertRaises(Long, X.polish, Counted(g, 10 * cap), best, others)
+        self.assertGreater(late, 0)
+
+    def test_only_the_descent_differs(self):
+        self.assertIs(W.propose.__code__, X.propose.__code__); self.assertIs(W.propose.__globals__['polish'], W.polish); self.assertIs(J.X, W); self.assertIsNot(X.polish, W.polish)
+        self.assertEqual({k for k, v in W.propose.__globals__.items() if k in vars(X) and vars(X)[k] is not v}, {'polish'})
 
 
 class Bound(unittest.TestCase):

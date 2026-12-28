@@ -1,21 +1,26 @@
 {
- "claims": 240,
+ "claims": 400,
  "code_sha256": {
   "a17g2j_bound.py": "ca60ec4b781dc11559266736b749c3abe19cc07c2c7e896487340daa98fb04d8",
   "a17g2j_plan.py": "eafc73efd0bb18ec8daf41eb0cfadaf418defd1aafec258101d48be4ebb44d3c",
   "a17g2j_run.py": "5c19a5482406636039ec4bb10aaf236a9a6aadafd1291ec5f1e19ebff9ad5791",
-  "a17g2j_search.py": "224b72cccc99c6decfae625f35f940958b19ee5f3152dfb9952e3423e47e0068",
-  "a17g2j_study.py": "80999640ab1f06181710e73f6be54a8ad32e09da938fa82eefb5e8b2297e8aa4",
+  "a17g2j_search.py": "6ea24e37619893d6c463c8a2198c7335956ece411e4ac6103b50082d6d2223f8",
+  "a17g2j_study.py": "4fb4482177a89d2677e61cffd00143bfe51b6ecc3a22333517ea87dba5f967f2",
+  "a17g2j_vector.py": "efb6cb9cc79b4af5a1524eef2bd5c0c0e95c842c17a259466ff16185ba36f037",
   "a17g2j_worker.py": "d69d5bc2617c545188967dcfa448bc73da2053c3a81d579d319204a0654f2ccd"
  },
  "files": [
   {
-   "file": "A17g2j_EXPLORATION_1.jsonl",
-   "sha256": "4452beece7baa21b1bd381ef8e4785d44860677658b604c1df54aebd62f11f4f"
+   "file": "A17g2j_EXPLORATION_1.jsonl.gz",
+   "sha256": "2b89a13a1836537f8297bbb5de8fd6b3ed57c207f9001f2279d35952c7a707e1"
   },
   {
-   "file": "A17g2j_HELDOUT_1.jsonl",
-   "sha256": "5dc343cedc447dc8d5c38aeb852063033a0868e3e7b54f10e309dcf4d32a93f8"
+   "file": "A17g2j_HELDOUT_1.jsonl.gz",
+   "sha256": "a008769cc5ccc5dcc8f1f72e08bd01fee1c5fca4d30ada48d5c4969e2a6dfc69"
+  },
+  {
+   "file": "A17g2j_HELDOUT_2.jsonl.gz",
+   "sha256": "cdf37431a46705e667a4fd26ff5f038fd4c01dfbf9c0c178dd8b7126dfbce947"
   }
  ],
  "release": "HOLD",
@@ -37,7 +42,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "5",
     "probes": 17,
@@ -61,7 +66,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -85,7 +90,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "27/4",
+    "greedy": null,
     "late": 0,
     "plan": "27/16",
     "probes": 17,
@@ -109,7 +114,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "243/16",
     "probes": 17,
@@ -133,7 +138,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "14",
+    "greedy": null,
     "late": 0,
     "plan": "11/2",
     "probes": 15,
@@ -157,7 +162,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "6",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 10,
@@ -181,7 +186,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -205,7 +210,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -229,7 +234,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "315/16",
     "probes": 17,
@@ -253,7 +258,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "6",
+    "greedy": null,
     "late": 0,
     "plan": "1/4",
     "probes": 10,
@@ -277,7 +282,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -301,7 +306,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -325,7 +330,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -349,7 +354,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "63/4",
     "probes": 16,
@@ -373,7 +378,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -397,7 +402,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -421,7 +426,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -445,7 +450,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -469,7 +474,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "207/16",
     "probes": 17,
@@ -493,7 +498,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "0",
+    "greedy": null,
     "late": 0,
     "plan": "0",
     "probes": 1,
@@ -517,7 +522,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "31/4",
     "probes": 17,
@@ -541,7 +546,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "2",
+    "greedy": null,
     "late": 0,
     "plan": "11/16",
     "probes": 17,
@@ -565,7 +570,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "27/8",
     "probes": 17,
@@ -589,7 +594,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "117/16",
     "probes": 17,
@@ -613,7 +618,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "7",
     "probes": 16,
@@ -637,7 +642,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "31/4",
     "probes": 17,
@@ -661,7 +666,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "17/16",
     "probes": 17,
@@ -685,7 +690,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "27/8",
     "probes": 17,
@@ -709,7 +714,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -733,7 +738,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "7",
     "probes": 17,
@@ -757,7 +762,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 17,
@@ -781,7 +786,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "21/16",
     "probes": 17,
@@ -805,7 +810,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "117/32",
     "probes": 17,
@@ -829,7 +834,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "81/16",
     "probes": 17,
@@ -853,7 +858,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 15,
@@ -877,7 +882,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "23/4",
     "probes": 17,
@@ -901,7 +906,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "25/16",
     "probes": 17,
@@ -925,7 +930,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "279/64",
     "probes": 17,
@@ -949,7 +954,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "117/16",
     "probes": 17,
@@ -973,7 +978,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 16,
@@ -997,7 +1002,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "19/2",
     "probes": 17,
@@ -1021,7 +1026,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "25/16",
     "probes": 17,
@@ -1045,7 +1050,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "27/8",
     "probes": 17,
@@ -1069,7 +1074,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "9/2",
     "probes": 16,
@@ -1093,7 +1098,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 15,
@@ -1117,7 +1122,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -1141,7 +1146,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "7/2",
+    "greedy": null,
     "late": 0,
     "plan": "23/16",
     "probes": 17,
@@ -1165,7 +1170,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "207/64",
     "probes": 17,
@@ -1189,7 +1194,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "171/16",
     "probes": 17,
@@ -1213,7 +1218,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "14",
+    "greedy": null,
     "late": 0,
     "plan": "6",
     "probes": 17,
@@ -1237,7 +1242,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -1261,7 +1266,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "7/2",
+    "greedy": null,
     "late": 0,
     "plan": "11/8",
     "probes": 17,
@@ -1285,7 +1290,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/8",
+    "greedy": null,
     "late": 0,
     "plan": "207/64",
     "probes": 17,
@@ -1309,7 +1314,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "189/16",
     "probes": 17,
@@ -1333,7 +1338,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "14",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 15,
@@ -1357,7 +1362,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "33/4",
     "probes": 17,
@@ -1381,7 +1386,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "7/2",
+    "greedy": null,
     "late": 0,
     "plan": "15/16",
     "probes": 17,
@@ -1405,7 +1410,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "207/64",
     "probes": 17,
@@ -1429,7 +1434,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "171/16",
     "probes": 17,
@@ -1453,7 +1458,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 15,
@@ -1477,7 +1482,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 17,
@@ -1501,7 +1506,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "7/2",
+    "greedy": null,
     "late": 0,
     "plan": "25/16",
     "probes": 17,
@@ -1525,7 +1530,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "225/64",
     "probes": 17,
@@ -1549,7 +1554,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "45/8",
     "probes": 14,
@@ -1573,7 +1578,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "15/2",
     "probes": 15,
@@ -1597,7 +1602,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 17,
@@ -1621,7 +1626,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "29/16",
     "probes": 17,
@@ -1645,7 +1650,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "279/64",
     "probes": 17,
@@ -1669,7 +1674,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 15,
@@ -1693,7 +1698,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "15/2",
     "probes": 15,
@@ -1717,7 +1722,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 17,
@@ -1741,7 +1746,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "7/4",
     "probes": 17,
@@ -1765,7 +1770,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "117/32",
     "probes": 17,
@@ -1789,7 +1794,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "117/16",
     "probes": 12,
@@ -1813,7 +1818,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 14,
@@ -1837,7 +1842,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "23/4",
     "probes": 17,
@@ -1861,7 +1866,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "31/16",
     "probes": 17,
@@ -1885,7 +1890,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "243/64",
     "probes": 17,
@@ -1909,7 +1914,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 14,
@@ -1933,7 +1938,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "7",
     "probes": 15,
@@ -1957,7 +1962,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "31/4",
     "probes": 17,
@@ -1981,7 +1986,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "5",
     "probes": 14,
@@ -2005,7 +2010,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "21/16",
     "probes": 17,
@@ -2029,7 +2034,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "29/16",
     "probes": 17,
@@ -2053,7 +2058,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "99/32",
     "probes": 17,
@@ -2077,7 +2082,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "27/8",
     "probes": 17,
@@ -2101,7 +2106,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "117/16",
     "probes": 17,
@@ -2125,7 +2130,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "18",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 10,
@@ -2149,7 +2154,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 17,
@@ -2173,7 +2178,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 14,
@@ -2197,7 +2202,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -2221,7 +2226,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "35/4",
     "probes": 17,
@@ -2245,7 +2250,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "15/16",
     "probes": 17,
@@ -2269,7 +2274,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "31/16",
     "probes": 17,
@@ -2293,7 +2298,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "225/64",
     "probes": 17,
@@ -2317,7 +2322,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "351/64",
     "probes": 17,
@@ -2341,7 +2346,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "153/16",
     "probes": 17,
@@ -2365,7 +2370,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "9",
     "probes": 16,
@@ -2389,7 +2394,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "13/2",
     "probes": 17,
@@ -2413,7 +2418,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "41/4",
     "probes": 17,
@@ -2437,7 +2442,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -2461,7 +2466,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 17,
@@ -2485,7 +2490,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "13/8",
     "probes": 17,
@@ -2509,7 +2514,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "3/2",
     "probes": 17,
@@ -2533,7 +2538,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "117/32",
     "probes": 17,
@@ -2557,7 +2562,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "63/16",
     "probes": 17,
@@ -2581,7 +2586,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "9",
     "probes": 14,
@@ -2605,7 +2610,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "63/8",
     "probes": 14,
@@ -2629,7 +2634,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -2653,7 +2658,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "33/4",
     "probes": 15,
@@ -2677,7 +2682,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 17,
@@ -2701,7 +2706,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -2725,7 +2730,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "23/16",
     "probes": 17,
@@ -2749,7 +2754,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "19/16",
     "probes": 17,
@@ -2773,7 +2778,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "135/32",
     "probes": 17,
@@ -2797,7 +2802,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "243/64",
     "probes": 17,
@@ -2821,7 +2826,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "63/8",
     "probes": 16,
@@ -2845,7 +2850,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "81/8",
     "probes": 16,
@@ -2869,7 +2874,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 15,
@@ -2893,7 +2898,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "8",
     "probes": 13,
@@ -2917,7 +2922,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -2941,7 +2946,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "23/4",
     "probes": 17,
@@ -2965,7 +2970,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "27/16",
     "probes": 17,
@@ -2989,7 +2994,7 @@
     "status": "WORK_LIMIT"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "11/4",
     "probes": 17,
@@ -3013,7 +3018,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "135/32",
     "probes": 17,
@@ -3037,7 +3042,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "27/8",
     "probes": 17,
@@ -3061,7 +3066,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "9/2",
     "probes": 12,
@@ -3085,7 +3090,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "9/2",
     "probes": 16,
@@ -3109,7 +3114,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "13/2",
     "probes": 17,
@@ -3133,7 +3138,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 15,
@@ -3157,7 +3162,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 17,
@@ -3181,7 +3186,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "17/2",
     "probes": 17,
@@ -3205,7 +3210,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "15/8",
     "probes": 17,
@@ -3229,7 +3234,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "27/16",
     "probes": 17,
@@ -3253,7 +3258,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "243/64",
     "probes": 17,
@@ -3277,7 +3282,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "117/32",
     "probes": 17,
@@ -3301,7 +3306,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "45/8",
     "probes": 14,
@@ -3325,7 +3330,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "45/8",
     "probes": 14,
@@ -3349,7 +3354,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "7",
     "probes": 17,
@@ -3373,7 +3378,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -3397,7 +3402,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "6",
     "probes": 17,
@@ -3421,7 +3426,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -3445,7 +3450,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "21/16",
     "probes": 17,
@@ -3469,7 +3474,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "19/16",
     "probes": 17,
@@ -3493,7 +3498,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "63/16",
     "probes": 17,
@@ -3517,7 +3522,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "225/64",
     "probes": 17,
@@ -3541,7 +3546,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "27",
+    "greedy": null,
     "late": 0,
     "plan": "9/2",
     "probes": 15,
@@ -3565,7 +3570,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "45/8",
     "probes": 16,
@@ -3589,7 +3594,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 14,
@@ -3613,7 +3618,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "31/4",
     "probes": 17,
@@ -3637,7 +3642,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "23/4",
     "probes": 17,
@@ -3661,7 +3666,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 17,
@@ -3685,7 +3690,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "3/2",
     "probes": 17,
@@ -3709,7 +3714,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "23/16",
     "probes": 17,
@@ -3733,7 +3738,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "207/64",
     "probes": 17,
@@ -3757,7 +3762,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "99/32",
     "probes": 17,
@@ -3781,7 +3786,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "27",
+    "greedy": null,
     "late": 0,
     "plan": "27/8",
     "probes": 15,
@@ -3805,7 +3810,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "9/2",
     "probes": 16,
@@ -3829,7 +3834,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 14,
@@ -3853,7 +3858,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "23/4",
     "probes": 17,
@@ -3877,7 +3882,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "31/4",
     "probes": 17,
@@ -3901,7 +3906,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "23/4",
     "probes": 17,
@@ -3925,7 +3930,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "21/16",
     "probes": 17,
@@ -3949,7 +3954,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "3/2",
     "probes": 17,
@@ -3973,7 +3978,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "207/64",
     "probes": 17,
@@ -3997,7 +4002,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "189/64",
     "probes": 17,
@@ -4021,7 +4026,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "117/16",
     "probes": 17,
@@ -4045,7 +4050,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "18",
+    "greedy": null,
     "late": 0,
     "plan": "9/2",
     "probes": 13,
@@ -4069,7 +4074,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 17,
@@ -4093,7 +4098,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "6",
     "probes": 15,
@@ -4117,7 +4122,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -4141,7 +4146,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "13/2",
     "probes": 17,
@@ -4165,7 +4170,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "7/2",
+    "greedy": null,
     "late": 0,
     "plan": "27/16",
     "probes": 17,
@@ -4189,7 +4194,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "13/8",
     "probes": 17,
@@ -4213,7 +4218,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "81/16",
     "probes": 17,
@@ -4237,7 +4242,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "63/16",
     "probes": 17,
@@ -4261,7 +4266,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "153/16",
     "probes": 17,
@@ -4285,7 +4290,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "99/16",
     "probes": 14,
@@ -4309,7 +4314,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "8",
     "probes": 17,
@@ -4333,7 +4338,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "8",
     "probes": 13,
@@ -4357,7 +4362,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 17,
@@ -4381,7 +4386,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "23/4",
     "probes": 17,
@@ -4405,7 +4410,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "17/8",
     "probes": 17,
@@ -4429,7 +4434,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "15/8",
     "probes": 17,
@@ -4453,7 +4458,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "243/64",
     "probes": 17,
@@ -4477,7 +4482,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "63/16",
     "probes": 17,
@@ -4501,7 +4506,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "9",
     "probes": 16,
@@ -4525,7 +4530,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "99/16",
     "probes": 13,
@@ -4549,7 +4554,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "7",
     "probes": 17,
@@ -4573,7 +4578,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "15/2",
     "probes": 14,
@@ -4597,7 +4602,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -4621,7 +4626,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 17,
@@ -4645,7 +4650,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "23/16",
     "probes": 17,
@@ -4669,7 +4674,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "29/16",
     "probes": 17,
@@ -4693,7 +4698,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "117/32",
     "probes": 17,
@@ -4717,7 +4722,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "225/64",
     "probes": 17,
@@ -4741,7 +4746,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 16,
@@ -4765,7 +4770,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 14,
@@ -4789,7 +4794,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "31/4",
     "probes": 15,
@@ -4813,7 +4818,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 15,
@@ -4837,7 +4842,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "31/4",
     "probes": 17,
@@ -4861,7 +4866,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "11/2",
     "probes": 17,
@@ -4885,7 +4890,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "13/8",
     "probes": 17,
@@ -4909,7 +4914,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "7/4",
     "probes": 17,
@@ -4933,7 +4938,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "243/64",
     "probes": 17,
@@ -4957,7 +4962,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "99/32",
     "probes": 17,
@@ -4981,7 +4986,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "99/16",
     "probes": 14,
@@ -5005,7 +5010,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "81/16",
     "probes": 15,
@@ -5029,7 +5034,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 14,
@@ -5053,7 +5058,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 14,
@@ -5077,7 +5082,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "6",
     "probes": 17,
@@ -5101,7 +5106,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 17,
@@ -5125,7 +5130,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "7/4",
     "probes": 17,
@@ -5149,7 +5154,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "13/8",
     "probes": 17,
@@ -5173,7 +5178,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "225/64",
     "probes": 17,
@@ -5197,7 +5202,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "63/16",
     "probes": 17,
@@ -5221,7 +5226,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "99/16",
     "probes": 12,
@@ -5245,7 +5250,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "45/8",
     "probes": 15,
@@ -5269,7 +5274,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "7",
     "probes": 16,
@@ -5293,7 +5298,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "15/2",
     "probes": 16,
@@ -5317,7 +5322,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "7",
     "probes": 17,
@@ -5341,7 +5346,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "25/4",
     "probes": 17,
@@ -5365,7 +5370,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "7/4",
     "probes": 17,
@@ -5389,7 +5394,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "15/8",
     "probes": 17,
@@ -5413,7 +5418,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "27/8",
     "probes": 17,
@@ -5437,7 +5442,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "225/64",
     "probes": 17,
@@ -5461,7 +5466,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "99/16",
     "probes": 13,
@@ -5485,7 +5490,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 12,
@@ -5509,7 +5514,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "15/2",
     "probes": 15,
@@ -5533,7 +5538,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "29/4",
     "probes": 14,
@@ -5557,7 +5562,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "7",
     "probes": 17,
@@ -5581,7 +5586,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "23/4",
     "probes": 17,
@@ -5605,7 +5610,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "29/16",
     "probes": 17,
@@ -5629,7 +5634,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "4",
+    "greedy": null,
     "late": 0,
     "plan": "2",
     "probes": 17,
@@ -5653,7 +5658,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "261/64",
     "probes": 17,
@@ -5677,7 +5682,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "9",
+    "greedy": null,
     "late": 0,
     "plan": "243/64",
     "probes": 17,
@@ -5701,7 +5706,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "36",
+    "greedy": null,
     "late": 0,
     "plan": "117/16",
     "probes": 12,
@@ -5725,7 +5730,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "63/2",
+    "greedy": null,
     "late": 0,
     "plan": "27/4",
     "probes": 16,
@@ -5749,7 +5754,7 @@
     "status": "CONFIRMED"
    },
    "tiny": {
-    "greedy": "16",
+    "greedy": null,
     "late": 0,
     "plan": "15/2",
     "probes": 14,
@@ -5773,6 +5778,3846 @@
     "status": "CONFIRMED"
    },
    "tiny": {
+    "greedy": null,
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "37/4",
+    "late": 0,
+    "plan": "7",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-2-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "7",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "31/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "15/2",
+    "late": 0,
+    "plan": "5",
+    "probes": 38,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-2-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "21/4",
+    "probes": 33,
+    "status": "WORK_LIMIT"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "19/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7/4",
+    "late": 0,
+    "plan": "9/8",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-2-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "9/8",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "21/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "29/16",
+    "late": 0,
+    "plan": "9/8",
+    "probes": 42,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-2-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "25/16",
+    "probes": 33,
+    "status": "WORK_LIMIT"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "11/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "207/64",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 17,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-2-shifted",
+   "small": {
+    "greedy": "117/16",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 17,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 17,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "45/16",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 25,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-2-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 25,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "225/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-2-coarse",
+   "small": {
+    "greedy": "18",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "117/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "9/2",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-2-coarse",
+   "small": {
+    "greedy": "63/4",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 16,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "8",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-2-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-2-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "37/4",
+    "late": 0,
+    "plan": "7",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-3-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "7",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7",
+    "late": 0,
+    "plan": "6",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-3-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "6",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "37/16",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 38,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-3-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "31/16",
+    "probes": 33,
+    "status": "WORK_LIMIT"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "39/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7/4",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-3-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "31/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/8",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 27,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-3-shifted",
+   "small": {
+    "greedy": "63/8",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 27,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "261/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "189/64",
+    "late": 0,
+    "plan": "189/64",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-3-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "189/64",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "243/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-3-coarse",
+   "small": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "117/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-3-coarse",
+   "small": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "135/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/2",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-3-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "7",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-3-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 16,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7",
+    "late": 0,
+    "plan": "5",
+    "probes": 30,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-5-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "5",
+    "probes": 30,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "11/2",
+    "late": 0,
+    "plan": "5",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-5-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "5",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "37/16",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-5-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "31/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "2",
+    "late": 0,
+    "plan": "3/2",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-5-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "3/2",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "31/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "81/32",
+    "late": 0,
+    "plan": "153/64",
+    "probes": 37,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-5-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "81/32",
+    "probes": 33,
+    "status": "WORK_LIMIT"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "63/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "99/32",
+    "late": 0,
+    "plan": "189/64",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-5-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "189/64",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "63/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-5-coarse",
+   "small": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "153/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-5-coarse",
+   "small": {
+    "greedy": "63/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 16,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/2",
+    "late": 0,
+    "plan": "5",
+    "probes": 32,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-5-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "5",
+    "probes": 32,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "19/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/2",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-5-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": null,
+    "late": 0,
+    "plan": "4",
+    "probes": 38,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-8-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "19/4",
+    "probes": 33,
+    "status": "WORK_LIMIT"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "17/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "5",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-8-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "5",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "37/16",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-8-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "33/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "35/16",
+    "late": 0,
+    "plan": "13/8",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-8-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "13/8",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "31/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "153/64",
+    "late": 0,
+    "plan": "153/64",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-8-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "153/64",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "153/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/8",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-8-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "63/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/2",
+    "late": 0,
+    "plan": "9",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-8-coarse",
+   "small": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "9",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "207/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-8-coarse",
+   "small": {
+    "greedy": "45/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/2",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 31,
+    "status": "CONFIRMED"
+   },
+   "label": "hanowa-8-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 31,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "23/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "arrow-8-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "11/2",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-2-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "15/2",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 25,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-2-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 25,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "37/16",
+    "late": 0,
+    "plan": "13/8",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-2-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "13/8",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "27/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "2",
+    "late": 0,
+    "plan": "3/2",
+    "probes": 50,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-2-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 33,
+    "status": "WORK_LIMIT"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "5/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "189/64",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-2-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "225/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "99/32",
+    "late": 0,
+    "plan": "99/32",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-2-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "99/32",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "63/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-2-coarse",
+   "small": {
+    "greedy": "45/4",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "18",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 12,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "99/16",
+    "late": 0,
+    "plan": "99/16",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-2-coarse",
+   "small": {
+    "greedy": "81/4",
+    "late": 0,
+    "plan": "99/16",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "99/16",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "15/2",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-2-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-2-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 40,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-3-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 33,
+    "status": "WORK_LIMIT"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "10",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "31/4",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-3-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "33/16",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-3-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "29/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7/4",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-3-narrow",
+   "small": {
+    "greedy": "7/2",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "7/2",
+    "late": 0,
+    "plan": "3/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "207/64",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-3-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "63/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "189/64",
+    "late": 0,
+    "plan": "171/64",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-3-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "171/64",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "117/32",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-3-coarse",
+   "small": {
+    "greedy": "99/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "117/16",
+    "late": 0,
+    "plan": "117/16",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-3-coarse",
+   "small": {
+    "greedy": "99/4",
+    "late": 0,
+    "plan": "117/16",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "117/16",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-3-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 16,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-3-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "6",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-5-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "37/4",
+    "late": 0,
+    "plan": "6",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-5-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "6",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "31/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "15/8",
+    "late": 0,
+    "plan": "3/2",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-5-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "3/2",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "27/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/16",
+    "late": 0,
+    "plan": "1",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-5-narrow",
+   "small": {
+    "greedy": "13/4",
+    "late": 0,
+    "plan": "1",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "9/8",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "207/64",
+    "late": 0,
+    "plan": "99/32",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-5-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "99/32",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "243/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "225/64",
+    "late": 0,
+    "plan": "99/32",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-5-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "99/32",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "117/32",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-5-coarse",
+   "small": {
+    "greedy": "63/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "9",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-5-coarse",
+   "small": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "9",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "9",
+    "probes": 13,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/2",
+    "late": 0,
+    "plan": "7",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-5-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "7",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "21/2",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-5-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-8-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "35/4",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-8-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "25/16",
+    "late": 0,
+    "plan": "5/4",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-8-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "5/4",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "23/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "5/8",
+    "late": 0,
+    "plan": "5/8",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-8-narrow",
+   "small": {
+    "greedy": "11/4",
+    "late": 0,
+    "plan": "5/8",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "11/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/8",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-8-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "135/32",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/8",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-8-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "117/32",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "63/8",
+    "late": 0,
+    "plan": "63/8",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-8-coarse",
+   "small": {
+    "greedy": "99/4",
+    "late": 0,
+    "plan": "63/8",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "63/8",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "135/16",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-8-coarse",
+   "small": {
+    "greedy": "135/4",
+    "late": 0,
+    "plan": "135/16",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "135/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "kms_tri-8-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "label": "bidiag-8-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 13,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "33/4",
+    "late": 0,
+    "plan": "6",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-2-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "6",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "6",
+    "late": 0,
+    "plan": "21/4",
+    "probes": 17,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-2-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "21/4",
+    "probes": 17,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "21/4",
+    "probes": 17,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "5/8",
+    "late": 0,
+    "plan": "9/16",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-2-narrow",
+   "small": {
+    "greedy": "1",
+    "late": 0,
+    "plan": "9/16",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "2",
+    "late": 0,
+    "plan": "9/16",
+    "probes": 13,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "2",
+    "late": 0,
+    "plan": "27/16",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-2-narrow",
+   "small": {
+    "greedy": "7/2",
+    "late": 0,
+    "plan": "27/16",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "81/32",
+    "late": 0,
+    "plan": "81/32",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-2-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "81/32",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "99/32",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "189/64",
+    "late": 0,
+    "plan": "189/64",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-2-shifted",
+   "small": {
+    "greedy": "63/8",
+    "late": 0,
+    "plan": "189/64",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "189/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "45/8",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-2-coarse",
+   "small": {
+    "greedy": "18",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "81/16",
+    "late": 0,
+    "plan": "81/16",
+    "probes": 11,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-2-coarse",
+   "small": {
+    "greedy": "45/4",
+    "late": 0,
+    "plan": "81/16",
+    "probes": 11,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "18",
+    "late": 0,
+    "plan": "81/16",
+    "probes": 11,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 17,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-2-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 17,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 17,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-2-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 13,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "25/4",
+    "late": 0,
+    "plan": "5",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-3-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "5",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "15/2",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-3-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "15/8",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-3-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "27/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "29/16",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-3-narrow",
+   "small": {
+    "greedy": "7/2",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "13/8",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "207/64",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-3-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "225/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "207/64",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-3-shifted",
+   "small": {
+    "greedy": "63/8",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "9/2",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-3-coarse",
+   "small": {
+    "greedy": "27/2",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "27",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "99/16",
+    "late": 0,
+    "plan": "99/16",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-3-coarse",
+   "small": {
+    "greedy": "45/4",
+    "late": 0,
+    "plan": "99/16",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "18",
+    "late": 0,
+    "plan": "99/16",
+    "probes": 13,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-3-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-3-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-5-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "33/4",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 25,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-5-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 25,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "21/16",
+    "late": 0,
+    "plan": "9/8",
+    "probes": 27,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-5-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "9/8",
+    "probes": 27,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7/4",
+    "late": 0,
+    "plan": "23/16",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-5-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "23/16",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "171/64",
+    "late": 0,
+    "plan": "171/64",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-5-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "171/64",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "189/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "243/64",
+    "late": 0,
+    "plan": "117/32",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-5-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "117/32",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "153/32",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/8",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-5-coarse",
+   "small": {
+    "greedy": "45/4",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "45/2",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "45/8",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 10,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-5-coarse",
+   "small": {
+    "greedy": "45/4",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 10,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "18",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 10,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "15/2",
+    "late": 0,
+    "plan": "6",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-5-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "6",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "6",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "10",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-5-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "33/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-8-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 28,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "35/4",
+    "late": 0,
+    "plan": "6",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-8-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "6",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "31/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "13/8",
+    "late": 0,
+    "plan": "9/8",
+    "probes": 27,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-8-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "9/8",
+    "probes": 27,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "11/8",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/8",
+    "late": 0,
+    "plan": "23/16",
+    "probes": 59,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-8-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "33/16",
+    "probes": 33,
+    "status": "WORK_LIMIT"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "11/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "45/16",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-8-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/8",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-8-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "63/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/8",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-8-coarse",
+   "small": {
+    "greedy": "45/4",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "45/2",
+    "late": 0,
+    "plan": "27/8",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "63/8",
+    "late": 0,
+    "plan": "117/16",
+    "probes": 9,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-8-coarse",
+   "small": {
+    "greedy": "45/4",
+    "late": 0,
+    "plan": "117/16",
+    "probes": 9,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "18",
+    "late": 0,
+    "plan": "117/16",
+    "probes": 9,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "8",
+    "late": 0,
+    "plan": "6",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "hilbert-8-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "6",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 17,
+    "status": "CONFIRMED"
+   },
+   "label": "scattered-8-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 17,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 17,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "39/4",
+    "late": 0,
+    "plan": "6",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-2-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "6",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "31/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "21/4",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-2-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "21/4",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "13/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "7/4",
+    "late": 0,
+    "plan": "5/4",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-2-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "5/4",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "27/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "31/16",
+    "late": 0,
+    "plan": "13/8",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-2-narrow",
+   "small": {
+    "greedy": "7/2",
+    "late": 0,
+    "plan": "13/8",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "45/16",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 33,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-2-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 33,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "135/32",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "189/64",
+    "late": 0,
+    "plan": "81/32",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-2-shifted",
+   "small": {
+    "greedy": "63/8",
+    "late": 0,
+    "plan": "81/32",
+    "probes": 26,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "225/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "9/2",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-2-coarse",
+   "small": {
+    "greedy": "63/4",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "9/2",
+    "probes": 16,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "45/8",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-2-coarse",
+   "small": {
+    "greedy": "63/4",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 12,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "10",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-2-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 19,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/2",
+    "late": 0,
+    "plan": "7",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-2-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "15/2",
+    "late": 0,
+    "plan": "6",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-3-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "6",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "29/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "37/4",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-3-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "25/4",
+    "probes": 23,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "31/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "3/2",
+    "late": 0,
+    "plan": "1",
+    "probes": 33,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-3-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "1",
+    "probes": 33,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "17/8",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "13/8",
+    "late": 0,
+    "plan": "5/4",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-3-narrow",
+   "small": {
+    "greedy": "15/4",
+    "late": 0,
+    "plan": "5/4",
+    "probes": 24,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "13/8",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "45/16",
+    "late": 0,
+    "plan": "81/32",
+    "probes": 29,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-3-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "81/32",
+    "probes": 29,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "261/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "207/64",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-3-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "243/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "45/8",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-3-coarse",
+   "small": {
+    "greedy": "45/2",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 16,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "45/8",
+    "probes": 16,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "63/8",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-3-coarse",
+   "small": {
+    "greedy": "117/4",
+    "late": 0,
+    "plan": "63/8",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "36",
+    "late": 0,
+    "plan": "63/8",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/2",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-3-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "19/2",
+    "late": 0,
+    "plan": "31/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-3-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "31/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "31/4",
+    "probes": 15,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-5-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "11/2",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "11/2",
+    "late": 0,
+    "plan": "5",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-5-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "5",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "33/16",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-5-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 18,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "29/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "35/16",
+    "late": 0,
+    "plan": "27/16",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-5-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "27/16",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "15/8",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/8",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-5-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "243/64",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "207/64",
+    "late": 0,
+    "plan": "99/32",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-5-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "99/32",
+    "probes": 22,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "117/32",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-5-coarse",
+   "small": {
+    "greedy": "63/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 12,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-5-coarse",
+   "small": {
+    "greedy": "63/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 12,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "10",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-5-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "17/2",
+    "late": 0,
+    "plan": "7",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-5-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "7",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "7",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "11/2",
+    "late": 0,
+    "plan": "5",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-8-wide",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "5",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "11/2",
+    "late": 0,
+    "plan": "19/4",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-8-wide",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "19/4",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "23/4",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "37/16",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-8-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "7/4",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "31/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "2",
+    "late": 0,
+    "plan": "25/16",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-8-narrow",
+   "small": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "25/16",
+    "probes": 21,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "4",
+    "late": 0,
+    "plan": "29/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/8",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-8-shifted",
+   "small": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "207/64",
+    "probes": 20,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "117/32",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "189/64",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 25,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-8-shifted",
+   "small": {
+    "greedy": "135/16",
+    "late": 0,
+    "plan": "45/16",
+    "probes": 25,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "9",
+    "late": 0,
+    "plan": "63/16",
+    "probes": 17,
+    "status": "WORK_LIMIT"
+   }
+  },
+  {
+   "full": {
+    "greedy": "27/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-8-coarse",
+   "small": {
+    "greedy": "63/4",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 12,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "27/4",
+    "probes": 12,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "99/16",
+    "late": 0,
+    "plan": "99/16",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-8-coarse",
+   "small": {
+    "greedy": "63/4",
+    "late": 0,
+    "plan": "99/16",
+    "probes": 13,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "63/2",
+    "late": 0,
+    "plan": "99/16",
+    "probes": 13,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "10",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "label": "pascal_alt-8-few",
+   "small": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
+    "greedy": "16",
+    "late": 0,
+    "plan": "15/2",
+    "probes": 14,
+    "status": "CONFIRMED"
+   }
+  },
+  {
+   "full": {
+    "greedy": "8",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "label": "dense4-8-few",
+   "small": {
+    "greedy": "15",
+    "late": 0,
+    "plan": "7",
+    "probes": 15,
+    "status": "CONFIRMED"
+   },
+   "tiny": {
     "greedy": "16",
     "late": 0,
     "plan": "7",
@@ -5784,24 +9629,27 @@
  "schema": "cg-a17g2j-revisit-v1",
  "total": {
   "full": {
-   "confirmed": 240,
-   "greedy": "41821/32",
-   "plan": "17347/16",
-   "probes": 4655,
+   "compared": 399,
+   "confirmed": 400,
+   "greedy": "140425/64",
+   "plan": "58173/32",
+   "probes": 8023,
    "wider": []
   },
   "small": {
-   "confirmed": 239,
-   "greedy": "3024",
-   "plan": "4337/4",
-   "probes": 4650,
+   "compared": 400,
+   "confirmed": 391,
+   "greedy": "40357/8",
+   "plan": "116887/64",
+   "probes": 7940,
    "wider": []
   },
   "tiny": {
-   "confirmed": 83,
-   "greedy": "28573/8",
-   "plan": "39069/32",
-   "probes": 3724,
+   "compared": 160,
+   "confirmed": 136,
+   "greedy": "4801/2",
+   "plan": "27067/32",
+   "probes": 6292,
    "wider": []
   }
  }

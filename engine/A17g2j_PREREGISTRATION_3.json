@@ -1,0 +1,990 @@
+{
+ "code_sha256": {
+  "a17g2j_bound.py": "ca60ec4b781dc11559266736b749c3abe19cc07c2c7e896487340daa98fb04d8",
+  "a17g2j_plan.py": "eafc73efd0bb18ec8daf41eb0cfadaf418defd1aafec258101d48be4ebb44d3c",
+  "a17g2j_run.py": "5c19a5482406636039ec4bb10aaf236a9a6aadafd1291ec5f1e19ebff9ad5791",
+  "a17g2j_search.py": "6ea24e37619893d6c463c8a2198c7335956ece411e4ac6103b50082d6d2223f8",
+  "a17g2j_study.py": "4fb4482177a89d2677e61cffd00143bfe51b6ecc3a22333517ea87dba5f967f2",
+  "a17g2j_vector.py": "efb6cb9cc79b4af5a1524eef2bd5c0c0e95c842c17a259466ff16185ba36f037",
+  "a17g2j_worker.py": "d69d5bc2617c545188967dcfa448bc73da2053c3a81d579d319204a0654f2ccd"
+ },
+ "descriptive": [
+  "widths, probes, calls and gap per frame, family and size",
+  "claims proven optimal",
+  "families in which the planned search is narrower in total",
+  "CPU time per role",
+  "runs above the 2 000 000 calls per role of the delivered jobs"
+ ],
+ "design": {
+  "few": {
+   "small": 33,
+   "tiny": 17
+  },
+  "fine": 3,
+  "frames": {
+   "coarse": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "3",
+    "work": 129
+   },
+   "few": {
+    "budget": 24,
+    "epsilon": "1",
+    "offset": [
+     "1/9",
+     "1/11"
+    ],
+    "radius": "2",
+    "work": 129
+   },
+   "narrow": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "1",
+    "work": 129
+   },
+   "shifted": {
+    "budget": 128,
+    "epsilon": "3/4",
+    "offset": [
+     "1/5",
+     "-1/7"
+    ],
+    "radius": "3/2",
+    "work": 257
+   },
+   "wide": {
+    "budget": 128,
+    "epsilon": "1",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "2",
+    "work": 129
+   }
+  },
+  "limits": {
+   "bits": 8192,
+   "cpu": 120,
+   "memory": 512,
+   "ops": 20000000,
+   "seconds": 120
+  },
+  "modes": [
+   "greedy",
+   "plan",
+   "greedy_small",
+   "plan_small",
+   "greedy_tiny",
+   "plan_tiny"
+  ],
+  "plan": [
+   {
+    "claim_sha256": "d807ea49e692031eec5adeda24aa6d2f373c5e915dddecf7dd26feafeee1b5be",
+    "label": "unitshift-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "089aa926d40c72f4bd518be55b38bbad66f95696eaf7d35182af2e32133206b8",
+    "label": "cauchy_shift-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "00a95221ae52e3dbdbce0bb156fed22a400f9e012c8b3fd1d47bf48f9e17bbb8",
+    "label": "companion_c-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "25a68a15a5dc76c0bc6db7bf573d761c52f59570e5b99c135eb922c508132809",
+    "label": "minmax-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2b3a8ba1408bb63489399f3bac71b5352c4e9b69077c57889ecf7b16d0941454",
+    "label": "block2-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cbdea2a787f160016d5d6612a495ace74005349a0a9e19a72ce810524e6b4d96",
+    "label": "checker-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f9a6a6811b7bed31f1420cfc547bb561a21b3213b180ec32a1cca0586c430aa9",
+    "label": "wide_band-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b484083bc2ea0c62676df38e7d7d291ca36f4b3acd2541805b0dadcca0cc4a58",
+    "label": "dense5-2-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "183a6d3b49f7484718d1351f9e41fe52d3ddae0856aa537cecbdd32ef37dcf0c",
+    "label": "unitshift-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a0393931c91dd5ea09e04626943a947e37423cd749b641309b3aa184fb6068f8",
+    "label": "cauchy_shift-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d3ffcf803d3f4287b8d5a51df7a79c4ba159da213c2b3150a447b7f3a3e8d4af",
+    "label": "companion_c-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "63e18ef5386f00b59973d691c21081bb7a3da70081b103aafdb99e78b188ceb3",
+    "label": "minmax-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "aee36a7b5e508a16e8b88ab222a5f0b3c3559d28305c39034994c35ba3790345",
+    "label": "block2-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d9dc4d0fd690915d02ec8559a4a4b204062e1fa291244240c9cf5d24020c8a6c",
+    "label": "checker-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cfef3eb4b10ef4370bc32cec67f6536c093f30e3a2072a1d7109c04688f2ca9b",
+    "label": "wide_band-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "13e3a020e381aabdbb1b1918070ad2556f8c7493cae3a9459256ebb12ba68345",
+    "label": "dense5-2-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5cac9ed118fdf69cff3cceded73a805a2d732a45cae4be35ab7e68eee9c20e4b",
+    "label": "unitshift-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "32630d2121a96e0e7f907ad8ae092bed9dddfe6f6bd2ce07e441665ce0a72cc4",
+    "label": "cauchy_shift-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "4788a5921402faf78a2137cb2a646945bd889bf91fe38a73bd775113bd3534ce",
+    "label": "companion_c-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "7fb7e9e4aafdd2e6db8f3143f87d2fcbf2a53d78826fc9fae146c3ee6ddb9d0f",
+    "label": "minmax-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "58acfe79fb1f094db8fa2f6f84ae847d52a24fd59da2f45a1a24591d4f9c4929",
+    "label": "block2-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "1103316e9c60d147db4329668f47d2044e116c4f04246c474265187a77be2c75",
+    "label": "checker-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "9db9c988e43f16356d709eadd1011756c3b09e935d67d446daed0af4d86b7d59",
+    "label": "wide_band-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "6393a28746048cf30ddc3d4c146002512725411e6a88e51ab6c134a9b3133172",
+    "label": "dense5-2-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "533d63e3c933601b374e39445dfaad91ed5e6003d51288d3a64ed6932fc1d168",
+    "label": "unitshift-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1cff5176bd964030440d0283000012ea6b0a27c9c5b76761f5848d58f3026da6",
+    "label": "cauchy_shift-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f82b3f046c4922d3e999a631100db2477395a844977fd93044de45191f3033d3",
+    "label": "companion_c-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8804e0e9f34c85e411dc95b0db5cc2e4adbe83edd4abf9d0dcf483c1825eb847",
+    "label": "minmax-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "65ebb692d45e4977d8d121bc76241668afb305073c00caf61984010bfcea0544",
+    "label": "block2-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a8ce8638dec569e85e9cd249ba402841078a32cb7cbea944c3c4c0927d3ed8ab",
+    "label": "checker-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "bd985f609cf7ccec65e0a7187f9c8213715e6be6b70d9aedde43491710a5aa76",
+    "label": "wide_band-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7a17c813e272a9aab7a59271dec314ab21632ad69035be109952ed6b1ad79230",
+    "label": "dense5-2-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "d593c373257715df70f7d752e487ca79e2560d32a38d73f29756dbbea3df4ee9",
+    "label": "unitshift-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "32c5b825dfa9587ac7c63d9d8588221107b6d9b5fe7c00569f527f47abcd6a22",
+    "label": "cauchy_shift-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "9297e9eb88468eddcaa41d3d1d5512444f4fbb5bcc28322740c84117f435e798",
+    "label": "companion_c-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cbc67da303c76355bef46045633f0aa240068947d16045d0044428c941b0fb6a",
+    "label": "minmax-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "abad4291d19c0aa72d807f94b503f68995207a9d7fe57da64b3acd362ced7dca",
+    "label": "block2-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c4e58d5f3a7c8135e704e4a7996b60c1b4a9ef100dd3689bb954eeadcbb79436",
+    "label": "checker-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ead87841dc335e548c04c65c3dc6e9b31c98023b3b4a8c547f3b9f5f6f5dc9c5",
+    "label": "wide_band-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0f5c60c09e5f2a0503841c803df50d97ae37345d14356449ba050099bceaabb2",
+    "label": "dense5-2-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e725b67fa8b7819da94663a48de7eaef57b8b99501e0f15312252363a8376f46",
+    "label": "unitshift-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "89ebf52e83829827f90126df718c20d528e2569052b6dd44b0668d151bc911e2",
+    "label": "cauchy_shift-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "167a5be72825ac1462fc71d15420c3b64ac8e6d111dedc8d9c021b4e962e7949",
+    "label": "companion_c-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "190b79b9b57b77d38627ee1e59934918b2e740b4be7058ccb29ae3e677bf1cf6",
+    "label": "minmax-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "fce17b1445f6b8cd579d3adad4d00747862e3fe876dcf0debc53eb7e56232bbd",
+    "label": "block2-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ede5190f035f77c932aaba731cdcc129ee44a7a1367e9e73435a7f02eb54bf9e",
+    "label": "checker-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c61455c7ea28fafa89e1e0594ea2ef37e3f0ec55a011f3b35db5220d56b56629",
+    "label": "wide_band-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "05e43e66c838a71740ead48b2039602a8c0bc31f1a363ec8c3b6190e8362b5e0",
+    "label": "dense5-3-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3c15440f93cb53595bd9df60b6deb2505421914ba3e492d5ec2c60f1195ccbaf",
+    "label": "unitshift-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "bb4adb71c6fee46fd809aebc4f92ef9f9a50a791f33e5a0150556f2406fed4a5",
+    "label": "cauchy_shift-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0e725187197c1844f581ae0c0b92d1663df5c157fcf47235e230648f0220c24c",
+    "label": "companion_c-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3594f69f693320ce9d0447889ece6e0e572e0365efbaa0b5d12a949590275609",
+    "label": "minmax-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "941296593a6ff8e9df82fe8adfa3edb202e7eddd7d24e4a85859dfa65316c32a",
+    "label": "block2-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1e7f80b1f8460453e695dbdf966abb0bc33d170c083a062da9af3f87b033eb94",
+    "label": "checker-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e0646f5540dab7bee24f3b3add83cfc87a3a49a4605bff949de6658df6c459c6",
+    "label": "wide_band-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "dc55486d71172264452eda09bccb4d36789bdb5110f87c21862e4cf91f663a77",
+    "label": "dense5-3-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "05a4054afc168cca9405aa6f18290ab42bb1d499ab14a477f4e0abf8bbdc1f91",
+    "label": "unitshift-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "9a7f70beae2156ffe359eba2591b177b1cbb923c0daca477cf006a62d7f10d51",
+    "label": "cauchy_shift-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "80e64f5fdc76785b9664c0ce46ac41cd7ce1db330c7a801fde0a4e649e3e1baf",
+    "label": "companion_c-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "4979cd36c438ef181559494656453bace65e0dfae3ba9159d71bbb717b595d32",
+    "label": "minmax-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "42c18e3324ccb962dcd8e982261be68395326947216cfe002348e96fd66b19f2",
+    "label": "block2-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "0b7370a60c78aefefd105dcad6dab7a2262dee0e85a91491f318507e407eda38",
+    "label": "checker-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "3311f086d5a2e2ead46f3524131b312d1724cbb83f0adbd1440bdba673ac16b3",
+    "label": "wide_band-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "359308cd68b735ef8569b5cb44d7ac9b6755f43271fb94abc9933272c59a0005",
+    "label": "dense5-3-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "b28d2b854ff60432721eef1952dc57321ae8481c371e456ddd436e9a0dd3887f",
+    "label": "unitshift-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "badd23ff8808172e472fd09d33177b41a9a36b3fc1e75439441ca2dd39f2df60",
+    "label": "cauchy_shift-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "18785c6f97f2067a485413f893a9ec748b679f737cc355c28a07c35fc0a15acc",
+    "label": "companion_c-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "fdf6161725790e9493cb3f6b30e437fa5d1eee9e6332f302745ecd11dbe8c5b8",
+    "label": "minmax-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "34faad7dadbf02023db2518d374c0ff2bec0bb077fb0aebe0c0734842a645bb6",
+    "label": "block2-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3ddccfc272631e56f0928e043630851ed8849bc8a31ecd666ff94e56d977467a",
+    "label": "checker-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6204fef5e3372a00bdfbe57226b55190420d63737c6974409f4c6b6ecda5aa91",
+    "label": "wide_band-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6cbd376faeb76d0ac542474938b30f28ba04d143b36dd39058e72263aa8895f2",
+    "label": "dense5-3-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8e8c3877bea9c2902381d513a28299f09ccc04065c19b82dfe9f35cb8f235ae7",
+    "label": "unitshift-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "01588ef543817c7d0882797a552a419ec4abe1b5d5ff72607f98cd4c76620baa",
+    "label": "cauchy_shift-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "535331520d8f820fc5f1eb91684cd797b61a41846f55921eab35603cf7da1bb4",
+    "label": "companion_c-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0c0555b6016f029d214f165ea786d9884b955cb3d194fca4030c1f39904084d5",
+    "label": "minmax-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "81a4c9c45e999f90b68c9e37df088d682a4cb34b510d36eb09005d21d7da74cd",
+    "label": "block2-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "47c656d533bb29c2df68a89bf485741a640d80dbdd19b50421a4ce433230ad48",
+    "label": "checker-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e6e5199ddc71d7f5dbca017195996c31fa87f5dd10b27feaf62b193e1cc16c25",
+    "label": "wide_band-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ec73678a54240bcb2434c27ccf20f47557af85acf1e5aa97b498953bd200d825",
+    "label": "dense5-3-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "534ead12c3d8e590824368902ee885959ec9fdc17936a0aae665737938e00f26",
+    "label": "unitshift-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "052b90621605279e30f145df1fafaed443045db8eecb5650c369a9fac79acf80",
+    "label": "cauchy_shift-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "688dc850bb3b654d6395ef7661a2312ef02bb0ecc5b1f5b1e5bc83e5049c626f",
+    "label": "companion_c-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5d6b86bd88024cb52b1747ef5213d36fc84a49edf6fb580b39c31f196b2e8f78",
+    "label": "minmax-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "51c7b4c487a00eac28075ce2218968b4776e3daa5ce214831d4440f6b3714bc1",
+    "label": "block2-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f6d9fa1ce1b7ec4c5b0c96bdb540d08269b92b36d05b2e928ef3f2d9a09251b2",
+    "label": "checker-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6b883642b7a8d30a4db160ff180eab077963e3ddf82838992007a9e295bef727",
+    "label": "wide_band-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e1a87f8d90d0fa31fd4805b596aaa12a811dde1ba65172c21bbf65d0d82bd646",
+    "label": "dense5-5-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ea02c616e4c481bcf94cf38b498705071a1b3ddc3f81b1df13c738ae725787f0",
+    "label": "unitshift-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "fc44505ff5c580bd3d6a20aa2a9a43120925c377f70f392a04a0b184c113b94d",
+    "label": "cauchy_shift-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "429012791d315ff8a34c194f1f1bc2a7feb84ef0ee228894fda7b8a173d2f032",
+    "label": "companion_c-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "332414275295869b54e041c6d27194c6e5491a9583b6bb0deb9206990fd42086",
+    "label": "minmax-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "613929ce2ecb015f4b379e31c50ca3929bf098f21ec8b9745e2dd18b320123e7",
+    "label": "block2-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1af59526cb00d8609a384f3a2f43c6e89380bed05fa73f24bf74237cebd69e2c",
+    "label": "checker-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0bb9867b9b4c5266d92db609a28dc6eafbc925bb332efc6aa550665c9ab632f5",
+    "label": "wide_band-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1528d8064867d68a067958aed05c7207e50db0f646c219ff9338c17542d22ab2",
+    "label": "dense5-5-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ff0c26e5a2e99ad3950e082b0ca7a8c6971b3b154f646dc13b261ac82590500c",
+    "label": "unitshift-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "13c2a80c6f43718adadf15c55f45044a26fc298637c5b0cf9853f6bbd794929e",
+    "label": "cauchy_shift-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "fdb44f70f72141891a9579d652e70471165c52d809f5d3c991614c9d456978cb",
+    "label": "companion_c-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "9fe5051bfbe3a4539742b26ea78f6da1c4822e86651be432ce473328c2dd76e9",
+    "label": "minmax-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "fda9e42be65e1fa1e08bcb79145d9015852e28e5b60b03065c716275222fc9cf",
+    "label": "block2-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "85b0acbf472a539d6862c61ab835b8adc4ed2901456ff028c4e165d67a119a1c",
+    "label": "checker-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "edc190000932a919c7cbd6408fc04595d38abbc3e8715e40e25295ce8a255f85",
+    "label": "wide_band-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "9a229e08276ed9f0b322cb51691d03872894ade6d223b1f47fa78fdbad695584",
+    "label": "dense5-5-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "01df073cf54dd4754309ef84dfa43b521b092004d6c162ce3f16c1ab6f0ec4f2",
+    "label": "unitshift-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7e29e7df0d89edb5146eed43f91952d8bb0bff7d12cfc3c057f18a5c673792a0",
+    "label": "cauchy_shift-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "73bc2bbb6df867c54162e8f2465f4198fafaac7ec0e14905b9483fd8227a1237",
+    "label": "companion_c-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "384212529009d2284199c74af431c747264475e4615ac7158bd0f4b811c84d06",
+    "label": "minmax-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "9bd20de4da4b30904172ebd0b329d3a295cffa32afa7937cd3aa8c59b89c52ad",
+    "label": "block2-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2ad8f6328fd1774f268b815177e3411fa6ea54cae85eec4d283f595990a1b53c",
+    "label": "checker-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6a422bdd9ad2e984d00fcb12d39522b6698c390419b1e08686024d2f1c63d57e",
+    "label": "wide_band-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "6a80a5f5983cc564db6378f8e32241150c3fe8447581570fa42581eb76ce758a",
+    "label": "dense5-5-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "4330788af20184ea360db107b936742ddd735e3241d719b4e5ca347b0e6b3d86",
+    "label": "unitshift-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "e9f085c33f24bed58601629bd07394ae3c50bb8d8bdab5591ba2102f7e99d9cc",
+    "label": "cauchy_shift-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8a6b49ead8bf57a06af699ba3724a57091f9b1fa670b3f8fd1bb7009af10bc21",
+    "label": "companion_c-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "f3eeab4eb1f6e3c607305e8532879f8d29f64167a0c04784748d6727cf4b7e9d",
+    "label": "minmax-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5386e8784cb79496c2e9b025cb38102e1eee5ab37c2cfe2cfcd8f0566ccd0682",
+    "label": "block2-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2859504b2cc02d8e5b11b2b53bacabb29a284a372aa5a03f3b3bfee7f5a83d27",
+    "label": "checker-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "3f87fb38a90d9f1b14b4611fd9f4ac71057268f574f60d366c0e3f79630cc59b",
+    "label": "wide_band-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "79c1134f056553168fcaa7758d2d512ad08d7f4597f007c379dec6877bc96042",
+    "label": "dense5-5-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a1c31ae542f7afc912c7f49284b6e197332ae0014937ccbf14f13db31f8ecfea",
+    "label": "unitshift-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "961c8626253705e36e06c7af331226bff90dfc55099f191932862506673b9f32",
+    "label": "cauchy_shift-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "bd1142e640571d51461f6c9de350c3ec3ebf37c6d27092956d3aa96ff8799bb5",
+    "label": "companion_c-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "b15d568b9362ea63fbb596e850a050225e82af5509c6a5097dc5210875387ee2",
+    "label": "minmax-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "373dc7b1b9b56c78bf8d67275b6361ca474a2a33efa19ecc48da128ead870d88",
+    "label": "block2-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "0021911a0824a8e7994bd335f5f809ec379e4693f94441a8a13a62409d6b5690",
+    "label": "checker-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2db63481a25d3560be77da4490423bb78f3be30f9962a454bfba959f98cb86d0",
+    "label": "wide_band-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "8adaa90099cff45202e0aa3ef2cdc2907340bc7cc30dbe0672b81477948d0b6b",
+    "label": "dense5-8-wide",
+    "work": 129
+   },
+   {
+    "claim_sha256": "579849705b03cffc7ae82f61f94c53f9036efb17417088ed76233d4d8847d370",
+    "label": "unitshift-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "ac0f4c979eec41483888bee5f761770555c282895cbaad2c85a573e9c00634fb",
+    "label": "cauchy_shift-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7806f247eef08267f02d32bc7ed8ad66f3eb287a7dd73f019068d719b67fa64f",
+    "label": "companion_c-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7598a99f1df6242668d9fd1da3638e931ef6815663dbb29f586dd24618365255",
+    "label": "minmax-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "cc0df3c7f686fd6d1e2a6e9b9cbfb8ce42b1de7997c08590ab1d4850761c7533",
+    "label": "block2-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "5f28a44d5f3dedb13146833130bcd1092731cd089cc8f9753b868c6156f99603",
+    "label": "checker-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "4fb1438c867fa8cf7a77d7f069bc2e7baba969e2adb67d54234cbdde59eb5f71",
+    "label": "wide_band-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "a65bdbfbdd34d2b62357e03c0eda6c6e8e17f2b2ef24712fea480d9ae3adae28",
+    "label": "dense5-8-narrow",
+    "work": 129
+   },
+   {
+    "claim_sha256": "1d6b919d829f6c74c70ccc26de38b4f4585f279503eacd51092789cff1b84b52",
+    "label": "unitshift-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "f4b156944bc480095b6f9517642615897bbcac18522ac9305a549671b03833f5",
+    "label": "cauchy_shift-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "bbae21998daf503ce2c0bce3eb8f8a0b2f9719580441a06a0b07becdc58f0d31",
+    "label": "companion_c-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "f380f37155cb4a15b18efda96d49ac8f34496bd386654e5f43df04b316676a87",
+    "label": "minmax-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "f52586d16fdcfa6958f65c5cbbfb89acf6490155093d775803549372f5947011",
+    "label": "block2-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "2ae8c3476604c33a98a24bfe0c67e4378f93169d3fab8aa6cc3e6d67b3210b85",
+    "label": "checker-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "9686f0de5ec072d75e8870fb262d33ed14661bf18fa92f5a1c0b82ee77bd478a",
+    "label": "wide_band-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "79ab28144b95ef593aaace59fc9fae0c1568d1646ea9b361477b92106b1d67dd",
+    "label": "dense5-8-shifted",
+    "work": 257
+   },
+   {
+    "claim_sha256": "ee2746019fc81853654046280aa72093e3464aca42adb2b6454f618cf1d44c65",
+    "label": "unitshift-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "c87934f57be32dc758148d442373d19e5c914c617194071b0c70632a358170c0",
+    "label": "cauchy_shift-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "bb78bcf2b420bf5ba9bacef9f51dab430d2cb987743e6570c13cf3b16f5fd9fb",
+    "label": "companion_c-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "397d0030d858e030561fa2ae16bbdfb54dbcf2c015db8db78f263b78e2747bed",
+    "label": "minmax-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "bb050c1e005715052dcb22d478e3ffd06757c24f0800399db926cffae5474c8f",
+    "label": "block2-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "135874ea38f48d3c9d4e1ae8deb9b678983e07a7785dc445e334bfcea1f2ad8c",
+    "label": "checker-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "2b58768a1481300c6007780821b4bc982e5bb8e5386d684b13be7d5a215bd221",
+    "label": "wide_band-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "92a816b0720c5eac190b8f2e6a335bdd1da455066775c3278cbfb450b466b719",
+    "label": "dense5-8-coarse",
+    "work": 129
+   },
+   {
+    "claim_sha256": "10015707c6b164bf958372171a6c1f6dc0642efec8a422ada6d71e1fa24c27de",
+    "label": "unitshift-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "fe5deb093b957eb08c62936997e64fa493990f10e9f67d19948f08a122ac89ff",
+    "label": "cauchy_shift-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "154e2af7b95bfdfaf1c56012c2424f5c39b412c6664c089fcf958b3aca0200f5",
+    "label": "companion_c-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "7bf3b417a94fba9bab64d77b97e293a9763b6ae7187d3dfb3037829dec2c16e5",
+    "label": "minmax-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "243a1babe4c015a3dbc5fd6ebe4c0964f6dabfa9bd4d21dba0dbd96af27c307e",
+    "label": "block2-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "59088828d84cfcab31346748c83bc825e9573f12a26d8e826c60cc6d63ca62ee",
+    "label": "checker-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "532047911d1e15840ac5809c8ee6e03b22ad7ad6fb34c3cc67528e080c55858d",
+    "label": "wide_band-8-few",
+    "work": 129
+   },
+   {
+    "claim_sha256": "33a2e6d2d76e0f8d56c12e881733524a231d031115a232a677823d8753454c8e",
+    "label": "dense5-8-few",
+    "work": 129
+   }
+  ],
+  "seed": 20261228
+ },
+ "design_sha256": "0cad36a6e8b1eb1c0025e3a275d34c0b3ff69a37b95ca5f8af0312282ca255dd",
+ "hypotheses": [
+  {
+   "falsified_if": "one rejection, one such pair of cells, or one width below the bound",
+   "id": "H1",
+   "kind": "universal",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate or a bound, no cell certified INSIDE in one partition of a claim shares area with a cell certified OUTSIDE in another, and no certificate is narrower than the lower bound of its claim."
+  },
+  {
+   "falsified_if": "one claim with a wider interval in one of the three pairs",
+   "id": "H2",
+   "kind": "universal",
+   "name": "never wider",
+   "statement": "With the same limit of probes the interval of the planned search is at most as wide as that of the greedy search, with the full number of probes, with 33 and with 17. Not a theorem."
+  },
+  {
+   "falsified_if": "total width of plan > 9/10 of the total width of greedy",
+   "id": "H3",
+   "kind": "total",
+   "name": "effect",
+   "statement": "Summed over all planned claims the planned search reduces the interval width of the greedy search by at least 10 % (full number of probes)."
+  },
+  {
+   "falsified_if": "total calls of plan > 1/2 of the total calls of greedy",
+   "id": "H4",
+   "kind": "total",
+   "name": "cost",
+   "statement": "Summed over all planned claims the planned search needs at most half of the metered calls of the generate role (full number of probes)."
+  },
+  {
+   "falsified_if": "total width of plan_small > total width of greedy",
+   "id": "H5",
+   "kind": "total",
+   "name": "few probes",
+   "statement": "Summed over all planned claims the planned search with 33 probes is at most as wide as the greedy search with the full number."
+  },
+  {
+   "falsified_if": "total width of plan - total bound > 1/4 of the total width of plan",
+   "id": "H6",
+   "kind": "total",
+   "name": "close to the best possible",
+   "statement": "Summed over all planned claims at most 25 % of the width of the planned search lies above the proven lower bound for every sound partition."
+  },
+  {
+   "falsified_if": "one family whose summed width is not smaller",
+   "id": "H7",
+   "kind": "universal",
+   "name": "effect in every family",
+   "statement": "The family is the independent unit: in each of the eight families the summed width of the planned search is below that of the greedy search. If neither search were better, each direction equally likely, all eight would agree by chance with probability 1/256."
+  }
+ ],
+ "known": [
+  {
+   "file": "A17g2j_EXPLORATION_1.jsonl.gz",
+   "sha256": "2b89a13a1836537f8297bbb5de8fd6b3ed57c207f9001f2279d35952c7a707e1"
+  },
+  {
+   "file": "A17g2j_PREREGISTRATION_1.json",
+   "sha256": "99bc9aabc183ed48a8a508d795db36933f0c34719e59728982ac6c78fb379e22"
+  },
+  {
+   "file": "A17g2j_HELDOUT_1.jsonl.gz",
+   "sha256": "a008769cc5ccc5dcc8f1f72e08bd01fee1c5fca4d30ada48d5c4969e2a6dfc69"
+  },
+  {
+   "file": "A17g2j_EVALUATION_1.json",
+   "sha256": "9c891cb45559c5196eb2e98c39373a2ba2808479868abac8a6c9c6e2b30aaeca"
+  },
+  {
+   "file": "A17g2j_PREREGISTRATION_2.json",
+   "sha256": "37e5698fe61bece2250ff7970de20f6a6667ab6f89bbcd228867422d7fa60c50"
+  },
+  {
+   "file": "A17g2j_HELDOUT_2.jsonl.gz",
+   "sha256": "cdf37431a46705e667a4fd26ff5f038fd4c01dfbf9c0c178dd8b7126dfbce947"
+  },
+  {
+   "file": "A17g2j_EVALUATION_2.json",
+   "sha256": "7baf5a454aa150e7a37dd497094208483120abca34a1e2b7bc9c668b9a80f9ee"
+  },
+  {
+   "file": "A17g2j_REVISIT.json",
+   "sha256": "6268fdd11b1ed371ec60e7e6513eba78f3b94e6457f1ff9303d142953c76db9d"
+  }
+ ],
+ "release": "HOLD",
+ "rules": [
+  "No held-out claim was run through any search before this file was pushed.",
+  "Every row is reported; none is repeated.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g2j-preregistration-v3",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-28T14:27:52Z"
+}

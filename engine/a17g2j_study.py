@@ -6,11 +6,13 @@ For every planned claim six bounded runs, each checked by both delivered verifie
   greedy_tiny, plan_tiny     17 probes
   bound                      a17g2j_bound for the claim, checked by a17g2j_bound.check
 
-This is round 2. Round 1 (files *_1, code and registration of commit 34777e0) falsified H2 with one claim at 33
-probes. The search was corrected after that, so round 1 is no evidence for the present code and its claims are
-known claims now. Round 2 repeats the test on eight other families.
+This is round 3, with the hypotheses of round 2 word for word. The files of the earlier rounds end in _1 and _2.
+  Round 1 (code and registration of commit 34777e0): H2 falsified by one claim at 33 probes; the search was corrected.
+  Round 2 (commit f3d2459): inconclusive. For one of 160 claims no search with the vectors of A17g2h came to an end
+           (a17g2j_vector); by the rules a missing answer decides nothing. The descent is bounded now.
+Neither round is evidence for the present code, and their claims are known claims now.
 
-  --part revisit       the 240 known claims of round 1 with the present code, in this process. Not evidence.
+  --part revisit       the 400 known claims of both rounds with the present code, in this process. Not evidence.
   --part preregister   design, hypotheses, decision rules and code digests. Pushed before the first held-out run.
   --part heldout       refuses to start unless design and code equal the registration.
   --part evaluate      reads rows, verifies every certificate and every bound again and applies the decision rules.
@@ -20,8 +22,9 @@ failed run is a row with its reason and is not repeated, missing evidence never 
 tags come from certificates verified during the evaluation. Only calls, probes and times are taken from the row.
 """
 from math import comb
+from multiprocessing import Pool
 from pathlib import Path
-import argparse, json, os, platform, time
+import argparse, gzip, json, os, platform, time
 import a14_checker as I
 import a17g2h_run as H
 import a17g2h_study as T
@@ -32,8 +35,8 @@ import a9_partition as V
 from cg_contract import F, Invalid, canonical, need, parse, sha
 
 ROOT = Path(__file__).resolve().parent
-HEADER = 'cg-a17g2j-header-v2'; ROW = 'cg-a17g2j-row-v2'; REGISTRATION = 'cg-a17g2j-preregistration-v2'; EVALUATION = 'cg-a17g2j-evaluation-v2'; REVISIT = 'cg-a17g2j-revisit-v1'
-MODULES = ('a17g2j_plan.py', 'a17g2j_search.py', 'a17g2j_worker.py', 'a17g2j_run.py', 'a17g2j_bound.py', 'a17g2j_study.py')
+HEADER = 'cg-a17g2j-header-v3'; ROW = 'cg-a17g2j-row-v3'; REGISTRATION = 'cg-a17g2j-preregistration-v3'; EVALUATION = 'cg-a17g2j-evaluation-v3'; REVISIT = 'cg-a17g2j-revisit-v1'
+MODULES = ('a17g2j_plan.py', 'a17g2j_vector.py', 'a17g2j_search.py', 'a17g2j_worker.py', 'a17g2j_run.py', 'a17g2j_bound.py', 'a17g2j_study.py')
 MODES = ('greedy', 'plan', 'greedy_small', 'plan_small', 'greedy_tiny', 'plan_tiny'); PAIRS = tuple(zip(MODES[::2], MODES[1::2])); FEW = dict(small=33, tiny=17)
 LIMITS = T.LIMITS
 FRAMES = dict(wide=dict(radius='2', epsilon='1', offset=('0', '0'), work=129, budget=128), narrow=dict(radius='1', epsilon='1/2', offset=('0', '0'), work=129, budget=64),
@@ -41,7 +44,8 @@ FRAMES = dict(wide=dict(radius='2', epsilon='1', offset=('0', '0'), work=129, bu
               coarse=dict(radius='3', epsilon='1/2', offset=('0', '0'), work=129, budget=64), few=dict(radius='2', epsilon='1', offset=('1/9', '1/11'), work=129, budget=24))
 EXPLORATION = dict(families=('perturbed_jordan', 'frank', 'lesp', 'dense'), sizes=(2, 3, 5, 8))
 ROUND1 = dict(families=('chow', 'leslie', 'gfpp', 'twisted', 'dramadah', 'invhess', 'sparse', 'dense3'), sizes=(2, 3, 5, 8))
-HELDOUT = dict(families=('hanowa', 'kms_tri', 'hilbert', 'pascal_alt', 'arrow', 'bidiag', 'scattered', 'dense4'), sizes=(2, 3, 5, 8))
+ROUND2 = dict(families=('hanowa', 'kms_tri', 'hilbert', 'pascal_alt', 'arrow', 'bidiag', 'scattered', 'dense4'), sizes=(2, 3, 5, 8))
+HELDOUT = dict(families=('unitshift', 'cauchy_shift', 'companion_c', 'minmax', 'block2', 'checker', 'wide_band', 'dense5'), sizes=(2, 3, 5, 8))
 SEED = 20261228
 MAX_WIDTH = F(9, 10); MAX_CALLS = F(1, 2); MAX_GAP = F(1, 4)
 
@@ -89,7 +93,15 @@ def raw(family, n):
     if family == 'arrow': return fill(lambda i, j: (F(i, 2) if i == j else 0, 1 if i == 0 < j else F(1, 2) if j == 0 < i else 0))
     if family == 'bidiag': return fill(lambda i, j: ((-1) ** i if i == j else F(3, 2) if j == i + 1 else 0, F(i, n) if i == j else 0))
     if family == 'scattered': return [[(F(next(g) % 13 - 6, 4), F(next(g) % 13 - 6, 4)) if i == j else (F(0), F(0)) for j in range(n)] for i in range(n)]                # diagonal: small disks
-    need(family == 'dense4', 'STUDY_FAMILY'); return [[(F(next(g) % 7 - 3), F(next(g) % 7 - 3)) for _ in range(n)] for _ in range(n)]
+    if family == 'dense4': return [[(F(next(g) % 7 - 3), F(next(g) % 7 - 3)) for _ in range(n)] for _ in range(n)]
+    if family == 'unitshift': return fill(lambda i, j: ((1 - i * i) / F(1 + i * i), 2 * i / F(1 + i * i)) if i == j else (1 if j == (i + 1) % n else 0, 0))      # round 3: rational points of the unit circle, cyclic shift
+    if family == 'cauchy_shift': return fill(lambda i, j: (1 / (i - j + F(1, 3)), 0))
+    if family == 'companion_c': return fill(lambda i, j: (1 if i == j + 1 else 0, 0) if j < n - 1 else (F(i % 3 - 1), F(1, i + 1) if i else F(1, 2)) if i < n - 1 or n < 3 else (1, 1))
+    if family == 'minmax': return fill(lambda i, j: (F(min(i, j) + 1, max(i, j) + 1) if i <= j else F(-(j + 1), i + 1), 0))
+    if family == 'block2': return fill(lambda i, j: (F(i // 2, 2) if i == j else 1 if i // 2 == j // 2 and j > i else F(1, 2) if j == i + 2 else 0, F(-1, 2) if i // 2 == j // 2 and i > j else 0))
+    if family == 'checker': return fill(lambda i, j: (1 if (i + j) % 2 else 0, 1 if (i + j) % 2 == 0 and i < j else 0) if i != j else (F(i, 4), 0))
+    if family == 'wide_band': return fill(lambda i, j: (F(3 - abs(i - j), 2 if i < j else 4) if 0 < abs(i - j) < 3 else 0, F(i % 2) if i == j else 0))
+    need(family == 'dense5', 'STUDY_FAMILY'); return [[(F(next(g) % 21 - 10, 5), F(next(g) % 21 - 10, 5)) for _ in range(n)] for _ in range(n)]
 
 
 def matrix(family, n):
@@ -105,7 +117,7 @@ def claim(family, n, frame):
 
 def plan(part):
     """Planned claims in a fixed order that spreads the sizes over the shards."""
-    p = dict(exploration=EXPLORATION, round1=ROUND1, heldout=HELDOUT)[part]
+    p = dict(exploration=EXPLORATION, round1=ROUND1, round2=ROUND2, heldout=HELDOUT)[part]
     return [dict(family=f, n=n, frame=k, work=FRAMES[k]['work'], claim=claim(f, n, k)) for n in p['sizes'] for k in FRAMES for f in p['families']]
 
 
@@ -203,18 +215,23 @@ def evaluate(rows, part):
 
 # ---- files ----------------------------------------------------------------------------------
 
+def lines(path):
+    """The lines of a stored file; the files of the earlier rounds are compressed."""
+    raw = Path(path).read_bytes(); return (gzip.decompress(raw) if Path(path).suffix == '.gz' else raw).decode().splitlines()
+
+
+def again(r):
+    o = r['claim']; x = dict(label=r['label'])
+    for m, w, k in (('full', r['work'], 'greedy'), ('small', 33, 'greedy_small'), ('tiny', 17, 'greedy_tiny')):
+        c, t = P.generate(o, w); V.verify(o, c); g = r['runs'].get(k, {}); i, j = ([F(v) for v in y['interval']] for y in (c, g.get('certificate', c)))
+        x[m] = dict(plan=str(i[1] - i[0]), greedy=str(j[1] - j[0]) if 'certificate' in g else None, probes=t['epoch_probes_reported'], status=t['plan']['status'], late=t['plan']['late'])
+    return x
+
+
 def revisit(files):
-    """Known claims, present code: widths and probes next to the stored greedy certificates of round 1."""
-    out = []
-    for f in files:
-        for r in map(json.loads, f.read_text().splitlines()):
-            if 'runs' not in r: continue
-            o = r['claim']; x = dict(label=r['label'])
-            for m, w in (('full', r['work']), ('small', 33), ('tiny', 17)):
-                c, t = P.generate(o, w); V.verify(o, c); g = P.S.generate(o, w)[0] if m == 'tiny' else r['runs']['greedy' if m == 'full' else 'greedy_small']['certificate']; i, j = ([F(v) for v in y['interval']] for y in (c, g))
-                x[m] = dict(plan=str(i[1] - i[0]), greedy=str(j[1] - j[0]), probes=t['epoch_probes_reported'], status=t['plan']['status'], late=t['plan']['late'])
-            out.append(x)
-    s = {m: dict(plan=str(sum(F(x[m]['plan']) for x in out)), greedy=str(sum(F(x[m]['greedy']) for x in out)), probes=sum(x[m]['probes'] for x in out), wider=[x['label'] for x in out if F(x[m]['plan']) > F(x[m]['greedy'])], confirmed=sum(x[m]['status'] == 'CONFIRMED' for x in out)) for m in ('full', 'small', 'tiny')}
+    """Known claims, present code: widths and probes next to the stored greedy certificates, where there is one."""
+    with Pool() as p: out = p.map(again, [r for f in files for r in map(json.loads, lines(f)) if 'runs' in r], chunksize=1)
+    s = {m: dict(compared=sum(x[m]['greedy'] is not None for x in out), plan=str(sum(F(x[m]['plan']) for x in out if x[m]['greedy'])), greedy=str(sum(F(x[m]['greedy']) for x in out if x[m]['greedy'])), probes=sum(x[m]['probes'] for x in out), wider=[x['label'] for x in out if x[m]['greedy'] and F(x[m]['plan']) > F(x[m]['greedy'])], confirmed=sum(x[m]['status'] == 'CONFIRMED' for x in out)) for m in ('full', 'small', 'tiny')}
     return dict(schema=REVISIT, release='HOLD', code_sha256=code(), files=[dict(file=f.name, sha256=sha(f.read_bytes())) for f in files], claims=len(out), total=s, rows=out)
 
 
@@ -243,7 +260,7 @@ def load_rows(files):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--part', required=True, choices=('revisit', 'preregister', 'heldout', 'evaluate')); p.add_argument('--out', required=True, type=Path)
-    p.add_argument('--registration', type=Path); p.add_argument('--shard', default='1/1'); p.add_argument('--rows', nargs='*', type=Path, default=[]); p.add_argument('--of', choices=('exploration', 'round1', 'heldout'), default='heldout')
+    p.add_argument('--registration', type=Path); p.add_argument('--shard', default='1/1'); p.add_argument('--rows', nargs='*', type=Path, default=[]); p.add_argument('--of', choices=('exploration', 'round1', 'round2', 'heldout'), default='heldout')
     a = p.parse_args(argv); i, k = map(int, a.shard.split('/')); need(1 <= i <= k, 'STUDY_SHARD')
     if a.part == 'preregister': need(a.rows, 'STUDY_KNOWN'); body = registration(a.rows)
     elif a.part == 'revisit': need(a.rows, 'STUDY_ROWS'); body = revisit(a.rows)

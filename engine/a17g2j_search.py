@@ -17,6 +17,7 @@ certificate says NOT_PROVEN_OPTIMAL as before. a17g2j_bound gives a proof for th
 """
 import a17g2h_search as S
 import a17g2j_plan as L
+import a17g2j_vector as X
 import a8_basis, cg_generate as G, coupled_bernstein as B, poly_cert as P, poly_generate as PG
 from a9_partition import verify
 from cg_contract import canonical, integer, need, parse
@@ -31,7 +32,13 @@ def classify(q, bank, b, counts):
     for i, v in enumerate(bank):
         if P.prove(q, b, v): return {'tag': 'INSIDE', 'method': 'POLY_VECTOR', 'proof': i}
         if B.prove(q, b, v): return {'tag': 'INSIDE', 'method': 'COUPLED_BERNSTEIN', 'proof': i}
-    return S.offer(q, b, counts) or p
+    return offer(q, b, counts) or p
+
+
+def offer(q, b, counts):
+    """a17g2h_search.offer with the descent of a17g2j_vector."""
+    t = {}; p = X.propose(q, b, t); counts['offered'] += 1; counts['eigenproblems'] += t['eigenproblems']; counts['results'][t['result']] = counts['results'].get(t['result'], 0) + 1
+    return p
 
 
 def generate(o, work=17, previous=None):
