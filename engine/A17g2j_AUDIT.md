@@ -3,7 +3,8 @@
 ## Claims under test
 
 1. "Choosing where to split is the only lever left for the interval width" (roadmap, after A17g2h). **Confirmed in part.** Planning the
-   splits takes 16.9 % off the width. Of the rest at most 15.3 % can still be gained inside the present contract, by any means.
+   splits takes 16.9 % off the width. Of the rest at most 15.3 % can still be gained inside the present contract, by any means, summed over
+   these claims; for a single claim the bound leaves up to 50 % open.
 2. "The planned search is never wider than the greedy one." **Falsified in round 1**, by one of 160 claims at 33 probes. After the
    correction not falsified on 160 new claims. It stays an observation.
 3. "Every search of this repository ends." **Falsified in round 2.** See the correction to A17g2h below.
@@ -86,6 +87,16 @@ Operator, boundary, constant and guard mutants, run with the tests of the module
 | `a17g2j_search.py`, `a17g2j_vector.py` | 56 | 9 | counters of the telemetry, the number 400, equal-value ties, a self-check behind the plan |
 | `a17g2j_bound.py` | 177 | 27 | size limits, choice of the points that are tried, telemetry; **none in the soundness part of `check`** |
 | `a17g2j_run.py` | 41 | 24 | timing fields, limits, messages |
+
+**Correction after an independent review (2026-12-28).** The table was read too kindly. In `bound.check` the call of the independent checker had no test that failed
+without it: a certificate with its interval shrunk to the bound would then have passed as `optimal`. The code was right, the test was missing; now
+`test_the_certificate_is_verified`. In `run` the survivors were not only timing fields and messages, but also the binding of both receipts and the check of the
+transition, and in the worker the limits of the operating system; now `test_every_guard_of_a_run` and `test_the_worker_limits_itself_first`. Each of the six guards was removed once, and its
+test failed.
+
+The same review computed 16 bounds of round 3 again with its own elimination and its own program (all equal) and ran 400 random claims through search, verifiers
+and bound without a rejection. A known limit: `bound --check` accepts a point more than once, so a file with the allowed 4096 points per side can take about
+a minute.
 
 `plan`, `search` and `vector` were swept in their final form, `bound` and `run` once, before some tests were added (they have not changed since).
 

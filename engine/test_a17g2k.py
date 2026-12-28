@@ -20,7 +20,7 @@ def series(a=NILPOTENT, sources=('1',), candidates=('1/4', '1/2', '3/2'), work=9
 
 class Forecast(unittest.TestCase):
     def test_foretold_is_what_the_search_decides(self):
-        """On these claims exactly, also where the limit of probes binds."""
+        """Nearly: the areas differ by at most 1/32 of the domain and no cell lies on the other side, also where the limit of probes binds."""
         bound = 0
         for family, n in (('lesp', 2), ('dense', 3), ('frank', 3)):
             for kind, work in (('below', 9), ('spread', 65)):

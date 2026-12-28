@@ -18,6 +18,8 @@
     "formal_proof": "NOT_RUN",
     "second_host": "CI_ONLY_NO_TIMING",
     "windows": "NOT_RUN",
-    "legal_production_qualification": "OPEN"
+    "legal_production_qualification": "OPEN",
+    "proven_bound_for_every_other_batch": "PASS_SCOPED",
+    "independent_review": "DONE_FINDINGS_CORRECTED_2026_12_28"
   }
 }

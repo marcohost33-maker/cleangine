@@ -103,7 +103,7 @@ claims is 18 %; 46 claims gain no width.
 
 ## What is left
 
-At most 15.3 % of the planned width, for any search and any sharper test in the present contract (depth at most 6, at most 128 leaves,
+Summed over the 160 claims of round 3 at most 15.3 % of the planned width (median of the claims 12.5 %, 23 claims above 25 %, largest 50 %), for any search and any sharper test in the present contract (depth at most 6, at most 128 leaves,
 halved boxes). More is only possible with a larger depth, more leaves or other shapes of cells. That is a change of
 `cg_contract` and a decision of its own.
 

@@ -298,6 +298,12 @@ class Bound(unittest.TestCase):
         with self.assertRaises(Invalid): B.check(self.o, bad, self.sealed(certificate_digest=bad['digest']))
         with mock.patch.object(B, 'lower', lambda q, b: F(9)), self.assertRaisesRegex(Invalid, 'BOUND_ABOVE_WIDTH'): B.check(self.o, self.c, self.sealed(lower='9'))
 
+    def test_the_certificate_is_verified(self):
+        """A certificate whose interval is shrunk to the bound would be `optimal`. Only the independent checker stands against that."""
+        lo, hi = map(F, self.c['interval']); low = F(self.b['lower']); self.assertLess(low, hi - lo); bad = copy.deepcopy(self.c); bad['interval'] = [str(lo), str(lo + low)]; bad['digest'] = V.identity(bad); b = self.sealed(certificate_digest=bad['digest'])
+        with self.assertRaisesRegex(Invalid, '^A14_'): B.check(self.o, bad, b)
+        with mock.patch.object(B.I, 'verify', lambda o, c, p: dict(claim_sha256=sha(canonical(o)))): self.assertTrue(B.check(self.o, bad, b)['optimal'])                 # what the guard prevents
+
     def test_boundary_point_is_inside(self):
         o = claim([[(0, 0)]], depth=2); q = parse(o); w = B.Points(q, 0); self.assertEqual([w.side(p) for p in ((6, 4), (7, 4), (4, 4))], [False, True, False]); c, _ = J.generate(o, 9); b = B.bound(o, c, 0)
         x = dict(b, inside=[[6, 4]], outside=[]); x['lower'] = '0'; x['digest'] = B.identity(x); B.check(o, c, x); x = dict(b, inside=[], outside=[[6, 4]], lower='0'); x['digest'] = B.identity(x); self.assertRaisesRegex(Invalid, 'BOUND_SIDE', B.check, o, c, x)
@@ -342,6 +348,27 @@ class Run(unittest.TestCase):
         with mock.patch.object(R, 'propose', lambda *a: (dict(certificate=c, telemetry=t), role)), self.assertRaisesRegex(Invalid, '^VERIFY:'): R.run(o, 9)
         with mock.patch.object(R, 'propose', lambda *a: (dict(certificate=good, telemetry=t), role)): self.assertEqual(R.run(o, 9)['certificate'], good)
         with mock.patch.object(R, 'propose', lambda *a: (dict(certificate=good, telemetry=t), role)), self.assertRaises(Invalid): R.run(o, 9, S.generate(o, 5)[0])
+
+
+    def test_every_guard_of_a_run(self):
+        """The parts of `run` behind the two verifiers, one at a time. Each case ends well with the guard removed."""
+        o = T.claim('dense', 2, 'narrow'); role = dict(arithmetic=dict(method_calls=0), child_cpu_us=0); good, t = J.generate(o, 9); real = R.J.child
+        with mock.patch.object(R, 'propose', lambda *a: (dict(certificate=good, telemetry=t), role)):
+            def child(change): return lambda mode, *a: (lambda z: (change(mode, dict(z[0])), z[1]))(real(mode, *a))
+            def alter(at, **k): return child(lambda mode, x: {**x, **k} if mode == at else x)
+            with mock.patch.object(R.J, 'child', alter('none')): self.assertEqual(R.run(o, 9)['certificate'], good)
+            for reason, f in (('RECEIPT_BINDING', alter('verify', digest='0' * 64)), ('INDEPENDENT', alter('independent', math='FAIL')), ('INDEPENDENT', alter('independent', digest='0' * 64))):
+                with self.subTest(reason), mock.patch.object(R.J, 'child', f), self.assertRaisesRegex(Invalid, reason): R.run(o, 9)
+            with mock.patch.object(R.J, 'child', alter('verify', digest='0' * 64)), mock.patch.object(R.J, 'bind_independent', lambda *a: None), self.assertRaisesRegex(Invalid, 'RECEIPT_BINDING'): R.run(o, 9)
+            with mock.patch.object(R.J, 'child', child(lambda mode, x: {**x, 'transition': 'VERIFIED_REFINEMENT'})), mock.patch.object(R.J, 'bind_independent', lambda *a: None), self.assertRaisesRegex(Invalid, 'TRANSITION'): R.run(o, 9)
+        with mock.patch.object(R, 'propose', side_effect=AssertionError('started')), self.assertRaises(Invalid): R.run(dict(o, depth=99), 9)          # refused before a process starts
+
+    def test_the_worker_limits_itself_first(self):
+        """CPU, memory, file size and core dumps, before the engine is loaded."""
+        import a17g2j_worker as K
+        seen = {}; stop = RuntimeError('engine')
+        with mock.patch.object(K.resource, 'setrlimit', lambda k, v: seen.__setitem__(k, v)), mock.patch.object(K.sys, 'argv', ['w', '256', '7', '1000', '0', '64', 'c', '-', '9']), mock.patch('a10_arithmetic.Meter', side_effect=stop), self.assertRaisesRegex(RuntimeError, 'engine'): K.main()
+        r = K.resource; self.assertEqual(seen, {r.RLIMIT_AS: (256 << 20,) * 2, r.RLIMIT_CPU: (7, 7), r.RLIMIT_FSIZE: (1000, 1000), r.RLIMIT_CORE: (0, 0)})
 
 
 if __name__ == '__main__': unittest.main()

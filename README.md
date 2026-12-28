@@ -132,13 +132,14 @@ The new search is not connected to jobs or workspaces; the stage closes no gate 
 with a cheap guess and proves only the cells of the plan ([`docs/ADR-007`](docs/ADR-007_planned-search-for-partitions.md)). In the third
 registered round, on 160 claims of eight new matrix families, the interval is 16.9 % narrower than with the search of A17g2h and
 never wider, with 23 % of its metered calls. Round 1 had falsified "never wider"; round 2 was inconclusive and showed that the vector
-descent of A17g2h need not end. A second program gives a proven lower bound for the width of every sound partition of a claim: at
-most 15.3 % of the rest can still be gained without more depth or more leaves. The stage closes no gate above.
+descent of A17g2h need not end. A second program gives a proven lower bound for the width of every sound partition of a claim: summed
+over these claims at most 15.3 % of the rest can still be gained without more depth or more leaves. The stage closes no gate above.
 
 **Stage A17g2k** (additive, advice only, [`engine/A17g2k_README.md`](engine/A17g2k_README.md)) answers which epsilon of a series to compute
 next ([`docs/ADR-008`](docs/ADR-008_next-epsilon-by-forecast.md)). The planner of A17g2j foretells the cells of a run before
-anything is proved, and the batch that is expected to help all epsilons most is chosen. On 384 registered decisions with eight new matrix families
-it reaches 99.8 % of the best possible gain; the width rule in use reaches 88.7 %, an average batch 82.6 %. One of seven hypotheses,
+anything is proved, and the batch that is expected to help all epsilons most is chosen. On 384 registered decisions with matrices never run before
+it reaches 99.8 % of the best possible gain; the width rule in use reaches 88.7 %, an average batch 82.6 %. After the runs a second program
+proves, without trusting the forecast, how much any other batch could have brought at most: on these decisions the choice has at least 88 % of that. One of seven hypotheses,
 "never below the average batch", was falsified by one decision. The advice starts nothing; the stage closes no gate above.
 
 **Stage A17g3b** ([candidate](engine/A17g3b_README.md), HOLD) tracks project limits and case starts.
@@ -212,7 +213,7 @@ Measured on 2026-12-14 at commit `99120e7`, Docker `python:3.12-slim` on a lapto
 | GitHub CI at `c389091`, with the held folder and SHA-256 servers (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 39 modules, 1004 tests, 995 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors**; FLINT, JSON schema and the proofs in Lean green in jobs of their own |
 | `run_suite.py` with stage A17g3b (`69f9e7c`), cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 42 modules, 1127 tests, 1119 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | `run_suite.py` with stage A17g2j, cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 44 modules, 1188 tests, 1180 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
-| `run_suite.py` with stage A17g2k, cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 46 modules, 1226 tests, 1218 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
+| `run_suite.py` with stage A17g2k, cloud container (Python 3.13, 4 CPUs), in three parts side by side, normal and `-O` | each: 48 modules, 1251 tests, 1243 pass, 7 host-bound, 1 skipped, **0 failures, 0 errors** |
 | GitHub CI at `69f9e7c` (ubuntu, 3.12 / 3.13 / 3.13 -O) | each: 42 modules, 1127 tests, 1118 pass, 7 host-bound, 2 skipped, **0 failures, 0 errors**; all other jobs green |
 
 **Host-bound tests.** Seven `test_a15b` replays check archived jobs whose recorded `runtime_identity()`

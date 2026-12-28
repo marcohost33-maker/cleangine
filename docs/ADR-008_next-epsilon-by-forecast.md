@@ -16,7 +16,7 @@ Since A17g2j there is a planner that lays out the whole partition before the fir
 
 | option | for | against |
 |---|---|---|
-| separate rates | small change of the A17g2 objective | knows how much is decided, not where; +1.1 % over the uniform prior in the registered test |
+| separate rates | small change of the A17g2 objective | knows how much is decided, not where; +0.1 to 0.2 % over the uniform prior if both are searched alike (the +1.1 % of the registered test came mostly from the search) |
 | statistical model of the boundary (stepwise uncertainty reduction) | established for expensive simulations | needs a model of the matrix, many settings, and here the exact function is cheap to evaluate |
 | **forecast by the planner, every batch tried** | says where; 99.8 % of the best gain; 4.8 % of the CPU time | floating point; not proved; tied to one search |
 | run all candidates | no choice needed | about 20 times the CPU time of the forecasts |
@@ -26,9 +26,10 @@ Since A17g2j there is a planner that lays out the whole partition before the fir
 1. The third option, as a separate program that writes an advice with `authorization: NONE`.
 2. The forecast is stored in the advice. The check repeats the choice with exact arithmetic and does not repeat the forecast. So the check does not
    depend on the floating point of a machine (CG-M91).
-3. Certificates win over forecasts, contradicting forecasts count as open, all batches of at most 12 candidates are tried, ties go by the digest of the
-   claims.
-4. No promise "never worse than average": the registered test falsified it. The advice can be judged after the runs with CG-F101.
+3. The advice is made and checked by `a17g2k_advice.py`. Its check also refuses forecasts that no run with the stated limits could produce. Certificates win over forecasts, contradicting forecasts count as open, all batches of at most 12 candidates are tried, among equal gains the smallest batch is taken, then the first by the digests of
+   the claims.
+4. No promise "never worse than average": the registered test falsified it. After the runs `a17g2k_review.py` proves an upper
+   bound for the gain of every other batch (CG-F102). It needs no condition on the forecast.
 
 ## Consequences
 
