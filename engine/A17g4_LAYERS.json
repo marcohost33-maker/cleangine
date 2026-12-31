@@ -1,0 +1,159 @@
+{
+ "modules": [
+  {
+   "module": "test_a15",
+   "not_passed": {
+    "test_a15.TestA15.test_same_certificate_as_a13": "AssertionError: b'{\"b[1272 chars]st\":\"bbd18d08a1681ce3727da4823de0a87cf287e0132[1918 chars]v1\"}' != b'{\"b[1272 chars]st\":\"45b60ceb058cab8b1b439bab6efdfa71e36dcc"
+   },
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 19
+  },
+  {
+   "module": "test_a15b",
+   "not_passed": {
+    "test_a15b.TestA15b.test_archived_dual_replay": "cg_contract.Invalid: AUDIT_WORKER_ERROR:2:Invalid: RUNTIME_IDENTITY",
+    "test_a15b.TestA15b.test_claim_mismatch": "AssertionError: \"JOB_BINDING\" does not match \"AUDIT_WORKER_ERROR:2:Invalid: RUNTIME_IDENTITY\"",
+    "test_a15b.TestA15b.test_empty_observations_red_green": "cg_contract.Invalid: RUNTIME_IDENTITY",
+    "test_a15b.TestA15b.test_false_probe_scope": "AssertionError: \"OBS_PROBE_SCOPE\" does not match \"AUDIT_WORKER_ERROR:2:Invalid: RUNTIME_IDENTITY\"",
+    "test_a15b.TestA15b.test_invalid_cache_red_green": "cg_contract.Invalid: RUNTIME_IDENTITY",
+    "test_a15b.TestA15b.test_invalid_meter_red_green": "cg_contract.Invalid: RUNTIME_IDENTITY",
+    "test_a15b.TestA15b.test_resume_compare_and_swap": "AssertionError: \"EXPECTED_JOB\" does not match \"AUDIT_WORKER_ERROR:2:Invalid: RUNTIME_IDENTITY\""
+   },
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 20
+  },
+  {
+   "module": "test_a15c",
+   "not_passed": {
+    "test_a15c.Store.test_two_epochs_and_view": "AssertionError: Lists differ: ['63/4', '207/8'] != ['45/4', '36']"
+   },
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 22
+  },
+  {
+   "module": "test_a16",
+   "not_passed": {
+    "test_a16.Consumer.test_area": "AssertionError: Lists differ: ['63/4', '207/8'] != ['45/4', '36']",
+    "test_a16.Consumer.test_previous_commit_after_abandon": "AssertionError: Lists differ: ['63/4', '207/8'] != ['45/4', '36']"
+   },
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 20
+  },
+  {
+   "module": "test_a16b",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 26
+  },
+  {
+   "module": "test_a16c",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 32
+  },
+  {
+   "module": "test_a16d",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 20
+  },
+  {
+   "module": "test_a17",
+   "not_passed": {
+    "test_a17.Core.test_actual_interval": "AssertionError: Lists differ: ['63/4', '459/16'] != ['9/2', '36']",
+    "test_a17.Core.test_html": "AssertionError: '[9/2; 36]' not found in '<!doctype html><html lang=\"de\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale="
+   },
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 18
+  },
+  {
+   "module": "test_a17b",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 12
+  },
+  {
+   "module": "test_a17c",
+   "not_passed": {
+    "test_a17c.Tests.test_demo": "cg_contract.Invalid: REPORT_SCOPE",
+    "test_a17c.Tests.test_html": "cg_contract.Invalid: REPORT_SCOPE",
+    "test_a17c.Tests.test_real_transfer": "cg_contract.Invalid: REPORT_SCOPE"
+   },
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 17
+  },
+  {
+   "module": "test_a17d",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 12
+  },
+  {
+   "module": "test_a17e",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 20
+  },
+  {
+   "module": "test_a17f",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 18
+  },
+  {
+   "module": "test_a17g",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 12
+  },
+  {
+   "module": "test_a17g3b",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 77
+  },
+  {
+   "module": "test_a17g3b_anchor",
+   "not_passed": {},
+   "profile_unchanged": true,
+   "skipped": 0,
+   "tests": 104
+  }
+ ],
+ "profile_sha256": "eb5dc0864872d37d69c3ed00036f804ad116188cd170af099f9ddd9d81f811d3",
+ "release": "HOLD",
+ "schema": "cg-a17g4-layers-v1",
+ "tests_sha256": {
+  "test_a15": "bba0bc390c3663645e992a4f40b45c6c45507935be37252ea900968588c4f57e",
+  "test_a15b": "4a0f5f90631f901cdaf889bff1c793664d2be1dec4bc9df59b8d295c6844e3c6",
+  "test_a15c": "a4c7b7d6c25fb040aa92141c130a7453e2b7739624d2b74d265e38b905c63fe2",
+  "test_a16": "ed77b02357bd78e1850916e75905eb500033d52d5be6c46c3e8236b0b8cb096d",
+  "test_a16b": "e8677476424c86e6f3a893fb9aaac4b0a93cabd96adfa6d26abf4127d3a26218",
+  "test_a16c": "a0ec943a844a845a923cac921165f8a2307e23da872fd2e262398ecc434f2635",
+  "test_a16d": "9577a21b1eb8d6b6dde4ec8fcd0a2ac4ca838aca0e9cb58ca798e60075e22526",
+  "test_a17": "d561b963c684f5f5646a415bf0417a8268a606e99657b25973691065456ed7ad",
+  "test_a17b": "9e0b9f567bc5b05742b62f78d0443daf536cdc443fc8a15d92b147a354e03b46",
+  "test_a17c": "e415b1eb30f8a4e8306b8b516f28e2fe91c5f1c8a987afa6da78ca8710b4f12c",
+  "test_a17d": "daaaf2ef4e630e94391925052120774957606b7c009bc24dc90332b76a27acbb",
+  "test_a17e": "9a5e4eb480d610cc2b3d4abdd8c5bb269cd1751bec5273f4ea7e815b782acd32",
+  "test_a17f": "8a614ee01938ffc30bf614495a9602d698bc8e54c7b0277fb737f9c805355185",
+  "test_a17g": "5468035408de529c6a399bc51cfa0eb19389ed75363f90f512073230f4de7ca6",
+  "test_a17g3b": "47cc955b37a1524cb10da1dcf821007cb9a0c39ca8265a1f35d33c65447a796b",
+  "test_a17g3b_anchor": "d8e976c03bf0636e82c7f2efa42d63d92a16d30f4e8fe1ca662489ce264f3c07"
+ }
+}

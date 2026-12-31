@@ -1,0 +1,814 @@
+{
+ "code_sha256": {
+  "A17g4_PROFILE.json": "19664edec5da7b0b6e4fb281ab5bb59273e84dc4850d5ef891163b795e94ca57",
+  "a17g4_profile.py": "68bcd819a8fba35cdda4b975c0e28b1cb1cffc900fba87202391c3ef7501216a",
+  "a17g4_study.py": "f53dd107340de34a544298d404f433a86458c9b7c61459153c516385e52e6068",
+  "delivered_job": "e899ac15f8de71862019ed1742be6c6f93fdcf3216c14d2acfa80202e7ded432"
+ },
+ "consequence": "If H1 to H4 are not falsified, the stage recommends the planned profile for new projects; H5 decides whether one epoch of 33 probes is recommended instead of several. Any other outcome is reported and the recommendation is withheld.",
+ "descriptive": [
+  "widths, probes, metered calls and CPU time per mode, frame, family and size",
+  "plans that do not complete, with their reasons",
+  "reservation per plan"
+ ],
+ "design": {
+  "frames": {
+   "coarse": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "3"
+   },
+   "few": {
+    "budget": 24,
+    "epsilon": "1",
+    "offset": [
+     "1/9",
+     "1/11"
+    ],
+    "radius": "2"
+   },
+   "narrow": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "1"
+   },
+   "shifted": {
+    "budget": 128,
+    "epsilon": "3/4",
+    "offset": [
+     "1/5",
+     "-1/7"
+    ],
+    "radius": "3/2"
+   },
+   "wide": {
+    "budget": 128,
+    "epsilon": "1",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "2"
+   }
+  },
+  "limits": {
+   "audit": {
+    "bits": 8192,
+    "cpu": 10,
+    "memory": 256,
+    "ops": 4000000,
+    "seconds": 20
+   },
+   "compute": {
+    "bits": 8192,
+    "cpu": 4,
+    "memory": 256,
+    "ops": 2000000,
+    "seconds": 15,
+    "work": 17
+   }
+  },
+  "modes": {
+   "delivered": {
+    "epochs": 1,
+    "planned": false,
+    "work": 33
+   },
+   "delivered_long": {
+    "epochs": 3,
+    "planned": false,
+    "work": 33
+   },
+   "planned": {
+    "epochs": 1,
+    "planned": true,
+    "work": 33
+   }
+  },
+  "plan": [
+   {
+    "claim_sha256": "b765be357f0b8956b93271fecc093ab6e33655f6eefa3cbc0d6fd1260089eb89",
+    "label": "redheffer-2-wide"
+   },
+   {
+    "claim_sha256": "d7e3153dac88fd661c97d975cfe7cc124f85103fa2f1e1653988127ff4550f20",
+    "label": "cubic_osc-2-wide"
+   },
+   {
+    "claim_sha256": "3530d37c0290a68d9e7fb866c0ab17b398858452820f78935d7216621dfe13be",
+    "label": "birthdeath-2-wide"
+   },
+   {
+    "claim_sha256": "189fcb5d488a19a748282088f2995e529338162fbd0d98165c593bb1d6ec3cfe",
+    "label": "tournament-2-wide"
+   },
+   {
+    "claim_sha256": "2c39e0e4ff180af7ddff6f21626f3d61d36c23d9d792cf9d97503d5e3fae29d0",
+    "label": "vandermonde-2-wide"
+   },
+   {
+    "claim_sha256": "b8026735d08d47f64904229f234e1d9b4130ce371a5dde345594be4ff7272348",
+    "label": "rankone-2-wide"
+   },
+   {
+    "claim_sha256": "d2ef73c1d2e8c7f3d3a179f669ad678e0b601a2f1d5cae5ebee0beef177da4bf",
+    "label": "delay_loop-2-wide"
+   },
+   {
+    "claim_sha256": "ace44e3c084429e93b109fa1aa1a2d1330be80e2e9bb156a139ef2035fb76162",
+    "label": "dense7-2-wide"
+   },
+   {
+    "claim_sha256": "738d3fb75afff2f711394609633ccbc2e6711feba76152e0291fc951d00ce333",
+    "label": "redheffer-2-narrow"
+   },
+   {
+    "claim_sha256": "75cb29853f92ad426a614e1469326222cc3ea9cedd6a52a2b68283eb94dcc565",
+    "label": "cubic_osc-2-narrow"
+   },
+   {
+    "claim_sha256": "ec1c71867857a28ff814ffcdee99a1c3619fe210676e4df48b7cd28def871cb7",
+    "label": "birthdeath-2-narrow"
+   },
+   {
+    "claim_sha256": "1d19ed5b961cd04c600519a0b90382fc5e6ad202ee657232937027f27882f878",
+    "label": "tournament-2-narrow"
+   },
+   {
+    "claim_sha256": "edf3bd9edbef4f7922d5f2b619183637d720f1c20915f469f1a8e695ccbeaae4",
+    "label": "vandermonde-2-narrow"
+   },
+   {
+    "claim_sha256": "94a717f551df228181560c4893b3e1d48a75927b8ab1c277e8343df0f142142c",
+    "label": "rankone-2-narrow"
+   },
+   {
+    "claim_sha256": "3005aa1f6612d37c758d9d807f01e14a155ca61917708f44cf666a004c7548c2",
+    "label": "delay_loop-2-narrow"
+   },
+   {
+    "claim_sha256": "f1ee3acd04f3d6e94f3c338a2e5775950c78ea580f152b61cb699e6cd83af16a",
+    "label": "dense7-2-narrow"
+   },
+   {
+    "claim_sha256": "084e2e0269731458a26826a5983146e6b9ebdc41d9f054037f3fafcbbf53dbaa",
+    "label": "redheffer-2-shifted"
+   },
+   {
+    "claim_sha256": "cdf1aba32658273ddcf252ede6ef9d5acb6d95bf52da37e03e0c83eb34d0dceb",
+    "label": "cubic_osc-2-shifted"
+   },
+   {
+    "claim_sha256": "41c5999379c70c62a3845fab6dfa4eade86491d1b6947b8d0b18baab8d6c33e3",
+    "label": "birthdeath-2-shifted"
+   },
+   {
+    "claim_sha256": "031e1e45319b1fbb2180f52bf327b7bb8cfb0ed223e6411ed735eae15d7c833b",
+    "label": "tournament-2-shifted"
+   },
+   {
+    "claim_sha256": "740038219696e275f81f846f69501ccd0256a675559fe8bb670b636196b151c0",
+    "label": "vandermonde-2-shifted"
+   },
+   {
+    "claim_sha256": "7d0e6173a9cb38d5bafb8c256bcfcaaba4ad0cd59f1880e6faa571f35e8ac8a0",
+    "label": "rankone-2-shifted"
+   },
+   {
+    "claim_sha256": "19c096ab34ca7c12562a55b7e323523fd1a89cdba0a70a9a70f12f26598797e7",
+    "label": "delay_loop-2-shifted"
+   },
+   {
+    "claim_sha256": "ea9a055455084a33cf71923fe56071314de01904c817564d07054f032fc396fc",
+    "label": "dense7-2-shifted"
+   },
+   {
+    "claim_sha256": "92dc0032f307cd00235d36b3c99f0a67b0fdd310d7f870b9988fd2afdb40f741",
+    "label": "redheffer-2-coarse"
+   },
+   {
+    "claim_sha256": "2956651461ac2817cd4cf0b84dc888165a8594a3f4b1e5414dff6de5ae4ed734",
+    "label": "cubic_osc-2-coarse"
+   },
+   {
+    "claim_sha256": "36058e443e2672faa9ccf88a3a09b857144d0954a060e662514e850dc0e9a325",
+    "label": "birthdeath-2-coarse"
+   },
+   {
+    "claim_sha256": "7a02f7814546024e016dd6474445f6aa32063ce3d4a1a1f2b806a439ae8aae23",
+    "label": "tournament-2-coarse"
+   },
+   {
+    "claim_sha256": "fd4e42367f70c936a123ba62dfaf3ab06183ac82f756f3b241225d80eebfb50d",
+    "label": "vandermonde-2-coarse"
+   },
+   {
+    "claim_sha256": "2182cba5779f0380374bfa2ca436013e0bf56845b0aaea0a92c0e4f64eabff08",
+    "label": "rankone-2-coarse"
+   },
+   {
+    "claim_sha256": "282c00ecf205040b831f720c8b52031ddea0523134f24192a15167719eb97e52",
+    "label": "delay_loop-2-coarse"
+   },
+   {
+    "claim_sha256": "b66b3fa278d1979e2d62ede6a04861db68e288d6278cbe5823fac8b0b16b4f40",
+    "label": "dense7-2-coarse"
+   },
+   {
+    "claim_sha256": "cc95a0bdedbff0a89cb531b1404bf8a2f6b45ea440fa3d54c74f6973c29514ba",
+    "label": "redheffer-2-few"
+   },
+   {
+    "claim_sha256": "e0a13d2d81198df8990aa77eee631d2b7d6bccefecc3276f7a59abf5875ebadf",
+    "label": "cubic_osc-2-few"
+   },
+   {
+    "claim_sha256": "155d543301bde1b2c3daa962fd5a2f6d87deaacd518843473095b5986e865e45",
+    "label": "birthdeath-2-few"
+   },
+   {
+    "claim_sha256": "acb465b40754e27b140647cfe1dfed16fb867d4e77cb9268c66662e32218c0e0",
+    "label": "tournament-2-few"
+   },
+   {
+    "claim_sha256": "9af78f0262c253c5aeb823f2b093893d86bfba02237455242dc6efb4c57c683c",
+    "label": "vandermonde-2-few"
+   },
+   {
+    "claim_sha256": "fd8692dbec0874b5728030e1466be06ca1333ff691d82f45d34e7e9c51c43c5f",
+    "label": "rankone-2-few"
+   },
+   {
+    "claim_sha256": "99ae8d235a5907df76216fc9f678ad8a4c8a6473ce732718ef2c9f699b9b8e70",
+    "label": "delay_loop-2-few"
+   },
+   {
+    "claim_sha256": "c7826ca34dd9ce7874d487c5b1ed61382f02ea54b1f91bcb747a407ccf5367d0",
+    "label": "dense7-2-few"
+   },
+   {
+    "claim_sha256": "deb8541eb321de3307ec86f860c4e3ba5695bed0fed9bc4a63d0e0cf31b3a0aa",
+    "label": "redheffer-3-wide"
+   },
+   {
+    "claim_sha256": "9489607b0bc15f8d73b2801fdaef7b9cb6bebbd7bc3ef7346541d105ad3fcded",
+    "label": "cubic_osc-3-wide"
+   },
+   {
+    "claim_sha256": "46065cf0e954138cb0105255d478357e77c07e89dcc136b051e081778d5d4ed2",
+    "label": "birthdeath-3-wide"
+   },
+   {
+    "claim_sha256": "96cc049d77bfb7e474e11e7296b96cd3d29b5b91203d6e9aec3414ba0c123bad",
+    "label": "tournament-3-wide"
+   },
+   {
+    "claim_sha256": "fa235268c1d722c23eaa6f4008abf35390b9fd4af4517bbfd491ff395c28ca30",
+    "label": "vandermonde-3-wide"
+   },
+   {
+    "claim_sha256": "9c2d1bf6c69d23ff2ec139fcee0dca78c032f27ad67d7b216e79df6b3b351701",
+    "label": "rankone-3-wide"
+   },
+   {
+    "claim_sha256": "4c80a5ccb9f13b7a7a01538b792206fa85d810bd1aa8172f54c3c7406b2a96e3",
+    "label": "delay_loop-3-wide"
+   },
+   {
+    "claim_sha256": "a54ee816a401b67472986bdbf7894aa3dbd832a3b77aa9c56cb2c70e88563ef6",
+    "label": "dense7-3-wide"
+   },
+   {
+    "claim_sha256": "d3056e9ab678a83ec6940fd2130b9ca5f8285cfde00163c6bfaf14cb0ebc41bf",
+    "label": "redheffer-3-narrow"
+   },
+   {
+    "claim_sha256": "4501a1c527003c423e5a7f9017af5ddca0c61bd789e728677aec1306b3e5a070",
+    "label": "cubic_osc-3-narrow"
+   },
+   {
+    "claim_sha256": "5d792fe54088d92128a7ee1cee759cbc0c59db51f302d12ad6278ed0924cb219",
+    "label": "birthdeath-3-narrow"
+   },
+   {
+    "claim_sha256": "4ebdf465fe6266f876153a758f2dab1edd3b699f1cd1c0bd0dc08340090e955c",
+    "label": "tournament-3-narrow"
+   },
+   {
+    "claim_sha256": "d9be907984f9656c10929f52712c940d107ed515035a7ec70b79a71b884476fd",
+    "label": "vandermonde-3-narrow"
+   },
+   {
+    "claim_sha256": "740b66d19665824d2cbe5dfd1405350d99180756da03324e5078f328ab689e08",
+    "label": "rankone-3-narrow"
+   },
+   {
+    "claim_sha256": "ed368be1799ca503b4c09c63aaacd66794d436d7b7e5877598abc0dd62c1f71f",
+    "label": "delay_loop-3-narrow"
+   },
+   {
+    "claim_sha256": "45960f33402d5289ab8c1e6c345bbe28f134e992303d84afa27abdff849ca265",
+    "label": "dense7-3-narrow"
+   },
+   {
+    "claim_sha256": "b045b3648be35ac965b163e5a789019f8cef91fa7e21219a632ff3932ad1964d",
+    "label": "redheffer-3-shifted"
+   },
+   {
+    "claim_sha256": "08d37502c6743ca1db0c0e9d315b8098d3a4d2f91816231f9ae377d079691273",
+    "label": "cubic_osc-3-shifted"
+   },
+   {
+    "claim_sha256": "1d43b0fd864f4e41bb23190e2328f312b10f6f679a29bb3fa47540c1a115a53f",
+    "label": "birthdeath-3-shifted"
+   },
+   {
+    "claim_sha256": "2e7a72b0a61c2d7641319cccb0f11bc80e0ff3b16ba6cf4f525c4a86c7d6eb40",
+    "label": "tournament-3-shifted"
+   },
+   {
+    "claim_sha256": "31143a3e9c26366608e99762270243f015e1c58db082b5282ffaddaea952d550",
+    "label": "vandermonde-3-shifted"
+   },
+   {
+    "claim_sha256": "0269ea66bb5a142d52c741dcac0aafea2e5f39f34f6984e7460428a28bc424ad",
+    "label": "rankone-3-shifted"
+   },
+   {
+    "claim_sha256": "cce285f50aaf615f58006a823dfeb0020d08bfe7a56e0941197b6e47c96f0dd4",
+    "label": "delay_loop-3-shifted"
+   },
+   {
+    "claim_sha256": "ce6a645d79b50a4d0182b1e3c1ad179daee9b50a94a4b47a5cd7723a610bbb2d",
+    "label": "dense7-3-shifted"
+   },
+   {
+    "claim_sha256": "3f99e01f15c0db4738ec32228e4d208992c90c9e7738614daf554ef3c638e2a2",
+    "label": "redheffer-3-coarse"
+   },
+   {
+    "claim_sha256": "1ee023509ad585b7c489c1cde4801c81cdce1f04a9c39e19a7bcc638945102e3",
+    "label": "cubic_osc-3-coarse"
+   },
+   {
+    "claim_sha256": "9f3efa343d1c238fe81629176b8b3f332340d3feeb419cbb5404a52071099038",
+    "label": "birthdeath-3-coarse"
+   },
+   {
+    "claim_sha256": "1c6e6242df77ed6b8e76d0a5fe20086e5accf4fe82fac9b9d4b29228718412d5",
+    "label": "tournament-3-coarse"
+   },
+   {
+    "claim_sha256": "55eb46664ffeafda8a28d9542a84600b1020bba9a41eb21f08fb9482b4141d52",
+    "label": "vandermonde-3-coarse"
+   },
+   {
+    "claim_sha256": "4acaee093ffbbee436d631acd58105966983f7301e8ce59dd2e09893b3afa3e2",
+    "label": "rankone-3-coarse"
+   },
+   {
+    "claim_sha256": "9d2ea6ef608e9def861db22e062717284bacb5a29a72d53a38ee7623658d60bb",
+    "label": "delay_loop-3-coarse"
+   },
+   {
+    "claim_sha256": "9fce842462fe2ce35adb9a6807fbaad22edcd3d01ce446835dcc45f251bee595",
+    "label": "dense7-3-coarse"
+   },
+   {
+    "claim_sha256": "482b3d0c32aee76a414e412bc0b596afcd030ba6ac4037e6bbcfec509c865411",
+    "label": "redheffer-3-few"
+   },
+   {
+    "claim_sha256": "23ec1a11da56fabca0355d6541d81619ce7f9053bf0107a9ae6b69ae30a34141",
+    "label": "cubic_osc-3-few"
+   },
+   {
+    "claim_sha256": "7d0fc33bd0667d0b5034129b0cbf19e84fbda6b07c9428a38cddb2afff737990",
+    "label": "birthdeath-3-few"
+   },
+   {
+    "claim_sha256": "d2409ea4d2c8aa9ec59e803b9b2d4790003d912a1e65190be3c8d27be72f4bdd",
+    "label": "tournament-3-few"
+   },
+   {
+    "claim_sha256": "8921010775bcc2860634b0a36b84ebca9375ec0520f6661cfd33027a46787603",
+    "label": "vandermonde-3-few"
+   },
+   {
+    "claim_sha256": "5de32c1d8016b01115308bfdce4093469ac15941f2e7cac8b3205560b9026b01",
+    "label": "rankone-3-few"
+   },
+   {
+    "claim_sha256": "408984e1735d5c68795200d7a7e2d7a30ef39bf5df2cebb707196a0ccebde2db",
+    "label": "delay_loop-3-few"
+   },
+   {
+    "claim_sha256": "e3c241615f400ea777b1d8aa073e582299df11aa8a559137e95f91f3485c8ee8",
+    "label": "dense7-3-few"
+   },
+   {
+    "claim_sha256": "dd44d0f080274c8e8e055605ba97f6c773b9267c509e1575d1433762363ec3d9",
+    "label": "redheffer-5-wide"
+   },
+   {
+    "claim_sha256": "31ec145eec616299b036fcc83eda2a8f9a3f792e63e2a01a10db15021288429f",
+    "label": "cubic_osc-5-wide"
+   },
+   {
+    "claim_sha256": "080a52ebde8553f770b60a84c815efa4c81bfb0276229348f9c15ab6f919a24e",
+    "label": "birthdeath-5-wide"
+   },
+   {
+    "claim_sha256": "2202e4745cd56e782aea798cd4432c2b05b669d7d908d76374b485b98c7f4b9a",
+    "label": "tournament-5-wide"
+   },
+   {
+    "claim_sha256": "ed59726124c4ec5f13aecdc89be27a44f1044e0c3f7042fb5c278bf0720651f8",
+    "label": "vandermonde-5-wide"
+   },
+   {
+    "claim_sha256": "863c3a58d5a323c4dc75c7612b47ae33e9a80d32ebdb3207b9d30f23c282e35d",
+    "label": "rankone-5-wide"
+   },
+   {
+    "claim_sha256": "bf6cf1b15fdfe9d071a0e4ae51846e9cdded8eddf8edc10b301fa835494e4a8c",
+    "label": "delay_loop-5-wide"
+   },
+   {
+    "claim_sha256": "83023b1b6fd331ed482d769bd26e21404f6c699b9d0bc2155720a31a3188d3bb",
+    "label": "dense7-5-wide"
+   },
+   {
+    "claim_sha256": "3e66294bbc4fc74415afd357cf6b7cabcf896640cbad429eb0161600606f8477",
+    "label": "redheffer-5-narrow"
+   },
+   {
+    "claim_sha256": "1c3121165e1507adc67a41cdabbcc5c1a42270b1e8c118955617888f7d34f041",
+    "label": "cubic_osc-5-narrow"
+   },
+   {
+    "claim_sha256": "9d2f86c736dd3b74d8819b86117ccb658b5d5097405c588ee3f7092eb264653e",
+    "label": "birthdeath-5-narrow"
+   },
+   {
+    "claim_sha256": "252c85eaa19b715defd7205301fb51a49f0e8e861c999fc0c899c43be8427244",
+    "label": "tournament-5-narrow"
+   },
+   {
+    "claim_sha256": "d8f219c33abbb318dcc700e943eaae390a79486d2715bb598bc32f24e52a9a4c",
+    "label": "vandermonde-5-narrow"
+   },
+   {
+    "claim_sha256": "3073de11d8ead85fcf6d28f718e9b8302479d5e7e5b3ea0482f9b8ccd649c755",
+    "label": "rankone-5-narrow"
+   },
+   {
+    "claim_sha256": "b8ac0cf6a90b76c204003b1ef06a63d88e23adda819c30d95819d91771dbc45c",
+    "label": "delay_loop-5-narrow"
+   },
+   {
+    "claim_sha256": "3264c1966b842da50c682409e96eb83785dc80ccaff645ee2929df0c649e4983",
+    "label": "dense7-5-narrow"
+   },
+   {
+    "claim_sha256": "68de955c9ad4ddd99f8c95f1bd6edc2edc942d10a724cdff65d71a1898bf58b6",
+    "label": "redheffer-5-shifted"
+   },
+   {
+    "claim_sha256": "a579b71253c5096bed798724b9bd796567f7bd5d8187967abf96de95f2d36819",
+    "label": "cubic_osc-5-shifted"
+   },
+   {
+    "claim_sha256": "6969b0a27c14294d50e20d70a534837c2e2d6b5fa59ba56bd90a47cc7455ccf9",
+    "label": "birthdeath-5-shifted"
+   },
+   {
+    "claim_sha256": "66dbe18d4f99bc9342db519ded8687fea38983aa812f3240cc94f6941704841f",
+    "label": "tournament-5-shifted"
+   },
+   {
+    "claim_sha256": "e22c8e0eaed403372a3c2295b6cff6b611ae77eef308a1e365ebb8f47fa0d306",
+    "label": "vandermonde-5-shifted"
+   },
+   {
+    "claim_sha256": "370b575b796d57b1c802b2a5311fffbd73aa63136d190343ac826adedc615742",
+    "label": "rankone-5-shifted"
+   },
+   {
+    "claim_sha256": "aec79059cea0538c5cd82ae538922e7b7877f0498f20b230182e46c5b7fe8cb2",
+    "label": "delay_loop-5-shifted"
+   },
+   {
+    "claim_sha256": "650286aa5ae459444dc69bfac49adda8a798184ea825d7e4e755d0f42267fc4a",
+    "label": "dense7-5-shifted"
+   },
+   {
+    "claim_sha256": "9d28ac38a9c528425b08e547bdb66e5cc68ce9915dadce3a3ece9a955beb094e",
+    "label": "redheffer-5-coarse"
+   },
+   {
+    "claim_sha256": "b00f89efea3af58f33c275af00041f22b0c2344c57cb2db1301d96b8618e16cd",
+    "label": "cubic_osc-5-coarse"
+   },
+   {
+    "claim_sha256": "dcb42a8ef5ccc9d6889ed6063419d03d739d01435f255c77d9bad91ccc7d2a7b",
+    "label": "birthdeath-5-coarse"
+   },
+   {
+    "claim_sha256": "8c885eddea239b60cc9795d6b5323da29d00804247387b2c8a01f1cec484c83c",
+    "label": "tournament-5-coarse"
+   },
+   {
+    "claim_sha256": "b1d3a76450c946aa30f0aebfb943e925e25d7b9666ef8e843841f478a99a8ebb",
+    "label": "vandermonde-5-coarse"
+   },
+   {
+    "claim_sha256": "194cca8211b58eb56ed58522e00d3a175347f32490edbd10fc84cbe1fed20299",
+    "label": "rankone-5-coarse"
+   },
+   {
+    "claim_sha256": "b4a8810b6b9c5808604685215e32506340f07d6eb3ed3dcc4b011b20d3916577",
+    "label": "delay_loop-5-coarse"
+   },
+   {
+    "claim_sha256": "d460b7eda3e6b9d8c271d85cd1bfe03266798f546b91fed2148871ae9f0c6eac",
+    "label": "dense7-5-coarse"
+   },
+   {
+    "claim_sha256": "1d4ba9dad78e5ebea3420a4e29b4e9594ee9c20d37f884451e09ad023fb93117",
+    "label": "redheffer-5-few"
+   },
+   {
+    "claim_sha256": "1665f5600d1dd97921505d2f6fa4bd7a72e1e828f3532f3f298aff5c4fe873bf",
+    "label": "cubic_osc-5-few"
+   },
+   {
+    "claim_sha256": "03520c858ad31a0e3a64e0dadc2d7ea4ead037fabb43d8154f1adeb212395715",
+    "label": "birthdeath-5-few"
+   },
+   {
+    "claim_sha256": "2fbc24e8b56f2ba05323680e061e889425d76998e50a3b338d95f3b1bb5d1588",
+    "label": "tournament-5-few"
+   },
+   {
+    "claim_sha256": "b210d5f75cacbfad34fd1523d39d18cb5f511c01b817b5ffb6396bf106fe2380",
+    "label": "vandermonde-5-few"
+   },
+   {
+    "claim_sha256": "299fb945f0e80ffce0376dbb5729a409760db0ef46adb6cf08112d35ae44eff7",
+    "label": "rankone-5-few"
+   },
+   {
+    "claim_sha256": "3dedf5ab467b87a7251df73ada89408d0b033d398197810263d405ce508d149e",
+    "label": "delay_loop-5-few"
+   },
+   {
+    "claim_sha256": "3e87258d7bc8d7b3bb1eef4f868186fb257a8334718ab6484e36c9a42027d8fd",
+    "label": "dense7-5-few"
+   },
+   {
+    "claim_sha256": "9f3022d8a31701b98aaefeee29d6be7bde52e71ed3ebbefb2e1999db3239931d",
+    "label": "redheffer-8-wide"
+   },
+   {
+    "claim_sha256": "a86c2a3463a1d6b4f3e02e86fff4b6c0201191b42029b6505abb935a6c00aed2",
+    "label": "cubic_osc-8-wide"
+   },
+   {
+    "claim_sha256": "b85b1e9941c64b3ce25248403c5d6f26cc2f46bd6bd95a94d4300e6de698e010",
+    "label": "birthdeath-8-wide"
+   },
+   {
+    "claim_sha256": "560c1aa6177fcd01bd1446f6dac2779fee82c14a0e43310c89f831d4e5218e93",
+    "label": "tournament-8-wide"
+   },
+   {
+    "claim_sha256": "e97b2ed4432edf002c7b0bf0051b3126e6a5882f20a04f98457955f20be94e46",
+    "label": "vandermonde-8-wide"
+   },
+   {
+    "claim_sha256": "6fcebd1a6f115faa33ac7752ddb3695fced2290f9283fda8cb970e9845dc6b40",
+    "label": "rankone-8-wide"
+   },
+   {
+    "claim_sha256": "823e9c49b864ebc33930464f7ced1f65d79c206486a60344fa47a5ab8bd03c36",
+    "label": "delay_loop-8-wide"
+   },
+   {
+    "claim_sha256": "0f2e84c5a6df96e7a33170c20d7a36ca35bad785fdf3d2d9dba2d9d6492093ca",
+    "label": "dense7-8-wide"
+   },
+   {
+    "claim_sha256": "f76f52be0b23386e7f74f78317c83bb763b45e545f4266abe08aa27b9d9a59ec",
+    "label": "redheffer-8-narrow"
+   },
+   {
+    "claim_sha256": "4f8f66c4ad95a1ed7b3dd588053e976d2c60a75d5a776c33c29b9cffe36012ea",
+    "label": "cubic_osc-8-narrow"
+   },
+   {
+    "claim_sha256": "176b0081808f7dd4e60fd5115d2e6ccedbedbeeae72fdd568de75c7c22de15d8",
+    "label": "birthdeath-8-narrow"
+   },
+   {
+    "claim_sha256": "f193973d8c25a67fa994b7802edb9ec27f3f7b4aa53b83edd5b32e966b03a7ff",
+    "label": "tournament-8-narrow"
+   },
+   {
+    "claim_sha256": "43cad2b32c4596094b915b5b65e63c6e4e803839969bd2c29a210f793836c1a9",
+    "label": "vandermonde-8-narrow"
+   },
+   {
+    "claim_sha256": "cb1f322e95ada833caedf1c12c05c009cddc3ffc373fef0fe566b2a0924e01bf",
+    "label": "rankone-8-narrow"
+   },
+   {
+    "claim_sha256": "7860697cb159651bedd5a4b5310d12e234821ba22c28e9c719a0aca09f682419",
+    "label": "delay_loop-8-narrow"
+   },
+   {
+    "claim_sha256": "65f4de3df019c03560e4352fe3ad4f84be8dd526f444ea867b6950b3dedf1ed8",
+    "label": "dense7-8-narrow"
+   },
+   {
+    "claim_sha256": "94e729676ede513ab569a9ad8603250a3ba5fa66978a4287007576942a7cd086",
+    "label": "redheffer-8-shifted"
+   },
+   {
+    "claim_sha256": "8feadd4cca789ad0a899af11a22c6c82c627fdd2a954ff62a5e98f405a04f903",
+    "label": "cubic_osc-8-shifted"
+   },
+   {
+    "claim_sha256": "0938576b740fedd8c2bb359440d1e0014bd1835da7ede728ba8fadd98013c2e5",
+    "label": "birthdeath-8-shifted"
+   },
+   {
+    "claim_sha256": "8279200409f50c674e5801eaf9cb7a3aa76a9aac8ffe6758b043880810d738b9",
+    "label": "tournament-8-shifted"
+   },
+   {
+    "claim_sha256": "e29337fd5308b071e9bd93c24ff4b8d4a3bb4c4ba3941743e7ca11759030b966",
+    "label": "vandermonde-8-shifted"
+   },
+   {
+    "claim_sha256": "e5ec0bebdd3cdca6f8b0a4d32d1d4c0adc643ba6ca3f6c0da66d9fadd0f10fc4",
+    "label": "rankone-8-shifted"
+   },
+   {
+    "claim_sha256": "4b362ec55b87acf91d9284e819fa6cf2edba2fd5f722dfc20f40a319291c9589",
+    "label": "delay_loop-8-shifted"
+   },
+   {
+    "claim_sha256": "bec6f80c938e2515f6f026974c5d637867513b41637aaf98e8372fde1e32d8eb",
+    "label": "dense7-8-shifted"
+   },
+   {
+    "claim_sha256": "ca629e205449122cd0ca6ba287bbd09424d85ae7b019bb120b026ac78733acc8",
+    "label": "redheffer-8-coarse"
+   },
+   {
+    "claim_sha256": "63ad5fe36f3539ee449b8edab1ef8490820507b153ca02c6c4af359aca71d3d1",
+    "label": "cubic_osc-8-coarse"
+   },
+   {
+    "claim_sha256": "20a160e924025e23996857072bcc796b7b6d5221373eb77a9a8265b12b826c5d",
+    "label": "birthdeath-8-coarse"
+   },
+   {
+    "claim_sha256": "c62f9b9f2afb860ddbeaa71bc45370f44b8781ba7215a1549ece89706d77a45e",
+    "label": "tournament-8-coarse"
+   },
+   {
+    "claim_sha256": "cd3a3c1caef87d5c99b18c73e7ae03186eb1e066833d4c54c8f1ba5146c3892d",
+    "label": "vandermonde-8-coarse"
+   },
+   {
+    "claim_sha256": "4a53d118604b835af7f89732b87d0efb122d9b283abdba16121d6b0f30bdb4f1",
+    "label": "rankone-8-coarse"
+   },
+   {
+    "claim_sha256": "d3702fd8e29ae7cbcb55e0ff106ace0f64eab23815e5e0ae5ad1578b1ff76482",
+    "label": "delay_loop-8-coarse"
+   },
+   {
+    "claim_sha256": "9694fbf54abd2c1a7e7a10682bfb3142e8e03b4f9dba9c3306d10ab669f803e9",
+    "label": "dense7-8-coarse"
+   },
+   {
+    "claim_sha256": "be58134a15821adf00991c805311acaf581f5d3a570d1c9744cc3bf22cd503ae",
+    "label": "redheffer-8-few"
+   },
+   {
+    "claim_sha256": "1bed09eb8dae1dc87776649a24a1eff1b962f75d0fb366da0d4d5cce532a0786",
+    "label": "cubic_osc-8-few"
+   },
+   {
+    "claim_sha256": "6a561d37c08641c513fd9995031169e0909d460996a367a82b6a83dc908714ee",
+    "label": "birthdeath-8-few"
+   },
+   {
+    "claim_sha256": "ddfd2c9d17b2f0c6cd03194c95008b9d0c384bd7e2b11e45e24f140c1a91303a",
+    "label": "tournament-8-few"
+   },
+   {
+    "claim_sha256": "c0e3f831bfb2eb32e0ab64db5c1016b68756d6f4c5def761402abba8445afb5a",
+    "label": "vandermonde-8-few"
+   },
+   {
+    "claim_sha256": "636a21fe484dd95deb63d7ac62633de47a9101bdda78373233ffab356a7d22ea",
+    "label": "rankone-8-few"
+   },
+   {
+    "claim_sha256": "aab8dcb7cf43511dda660cee73be122e2540b2a50a08e97f0ef9ef47d55736d0",
+    "label": "delay_loop-8-few"
+   },
+   {
+    "claim_sha256": "a0623e4e2552f3ecd93d47f744013654a6573908967ccef385e456467c9f3efa",
+    "label": "dense7-8-few"
+   }
+  ]
+ },
+ "design_sha256": "ae245dfd089681c926fbf7d1855ff5a2cccde88ea948266608c30272bb706339",
+ "hypotheses": [
+  {
+   "falsified_if": "one plan that does not",
+   "id": "H1",
+   "kind": "universal",
+   "name": "completion",
+   "statement": "Every plan of the planned profile ends COMPLETE within the delivered limits of a job."
+  },
+  {
+   "falsified_if": "one rejection, one other reason, one different answer or one such pair",
+   "id": "H2",
+   "kind": "universal",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate, no run ends for another reason than a limit of the job, every stored answer has the cells of its certificate, and no cell certified INSIDE in one plan of a claim shares area with a cell certified OUTSIDE in another."
+  },
+  {
+   "falsified_if": "one claim with a wider interval",
+   "id": "H3",
+   "kind": "universal",
+   "name": "never wider",
+   "statement": "On no claim is the interval of the planned profile wider than that of the delivered profile with the same reservation, where that completes. Not a theorem."
+  },
+  {
+   "falsified_if": "one family above 9/10",
+   "id": "H4",
+   "kind": "families",
+   "name": "effect at the same reservation",
+   "statement": "In each of the eight families the summed interval width of the planned profile is at most 9/10 of that of the delivered profile with the same reservation."
+  },
+  {
+   "falsified_if": "two families or more in which it is not",
+   "id": "H5",
+   "kind": "families",
+   "name": "one epoch instead of three",
+   "statement": "In at least seven of the eight families the summed interval width of one planned epoch is below that of three delivered epochs, which reserve three times the probes."
+  }
+ ],
+ "known": [
+  {
+   "file": "A17g4_EXPLORATION.jsonl.gz",
+   "sha256": "b9edb3b0171186270d3b4f33e34dcf232ce54f453f4d491621e158f60209a0af"
+  }
+ ],
+ "power": {
+  "H4": {
+   "at_the_threshold": 0.0034,
+   "no_effect": 0.0,
+   "pass_at_smallest_effect": 1.0,
+   "smallest_effect": 0.3
+  },
+  "H5": {
+   "no_effect": 0.035,
+   "pass_at_smallest_effect": 0.8639,
+   "smallest_effect": 0.1
+  },
+  "draws": 20000,
+  "known_families": 24,
+  "universal": {
+   "failure_rate_excluded": 0.02,
+   "pass_at_small_rate": 0.8521,
+   "pass_at_that_rate": 0.0395,
+   "rate_that_matters_little": 0.001
+  }
+ },
+ "release": "HOLD",
+ "rules": [
+  "No held-out claim was run through any search before this file was pushed.",
+  "Every row is reported; none is repeated.",
+  "A run without a result never helps the planned profile.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g4-preregistration-v1",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-31T17:18:48Z"
+}

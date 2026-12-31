@@ -1,0 +1,831 @@
+{
+ "code_sha256": {
+  "A17g4_PROFILE.json": "5f0b3c6cc204a135974a6f2234ffebc530296fb120345628823f3d3e09b730a0",
+  "a17g4_profile.py": "00b28c4da316821ab340fa67cf804743fb01d396b0c970e360d55daaa462cab8",
+  "a17g4_study.py": "7416edf4d94311080ab40d41669f0872e37e1078dedee7f21b14806c6515bb34",
+  "delivered_job": "e899ac15f8de71862019ed1742be6c6f93fdcf3216c14d2acfa80202e7ded432"
+ },
+ "consequence": "Round 1 falsified H1 and H2; its profile is not recommended. If in this round H1 to H4 are not falsified, the stage recommends the planned profile for new projects; H5 decides whether one epoch of 33 probes is recommended instead of several. Any other outcome is reported and the recommendation is withheld.",
+ "descriptive": [
+  "widths, probes, metered calls and CPU time per mode, frame, family and size",
+  "plans that do not complete, with their reasons",
+  "reservation per plan"
+ ],
+ "design": {
+  "frames": {
+   "coarse": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "3"
+   },
+   "few": {
+    "budget": 24,
+    "epsilon": "1",
+    "offset": [
+     "1/9",
+     "1/11"
+    ],
+    "radius": "2"
+   },
+   "narrow": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "1"
+   },
+   "shifted": {
+    "budget": 128,
+    "epsilon": "3/4",
+    "offset": [
+     "1/5",
+     "-1/7"
+    ],
+    "radius": "3/2"
+   },
+   "wide": {
+    "budget": 128,
+    "epsilon": "1",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "2"
+   }
+  },
+  "limits": {
+   "audit": {
+    "bits": 8192,
+    "cpu": 10,
+    "memory": 256,
+    "ops": 4000000,
+    "seconds": 20
+   },
+   "compute": {
+    "bits": 8192,
+    "cpu": 4,
+    "memory": 256,
+    "ops": 2000000,
+    "seconds": 15,
+    "work": 17
+   }
+  },
+  "modes": {
+   "delivered": {
+    "epochs": 1,
+    "planned": false,
+    "work": 33
+   },
+   "delivered_long": {
+    "epochs": 3,
+    "planned": false,
+    "work": 33
+   },
+   "planned": {
+    "epochs": 1,
+    "planned": true,
+    "work": 33
+   }
+  },
+  "plan": [
+   {
+    "claim_sha256": "01ef894e7d0482149529839de9a714fbb2ceb1f9e5fdf18c9fcb11179b8dfb0f",
+    "label": "lotkin-2-wide"
+   },
+   {
+    "claim_sha256": "d84980d2b0723f6feb54a059a2c80f8549b2bd3a07a7283d512f8034f3974e3a",
+    "label": "colleague-2-wide"
+   },
+   {
+    "claim_sha256": "035ecfa98c1310c6986507341607b409c12125ac468d884c0bbad3696b945fe7",
+    "label": "riffle-2-wide"
+   },
+   {
+    "claim_sha256": "82ddbbf869a274142659b8603f654ceaf55f848e352a85d6abea877e759613a9",
+    "label": "edge_damped-2-wide"
+   },
+   {
+    "claim_sha256": "7e919d0c661f3d214094300b27505c8e1a640ee9894ef9362448b88fae2b9404",
+    "label": "ginzburg-2-wide"
+   },
+   {
+    "claim_sha256": "4f3f54d2063bf981c2d331e1ead3e2a79e76830f9e2df2f4b6b3580f23cc32dc",
+    "label": "smoke_q-2-wide"
+   },
+   {
+    "claim_sha256": "f95c1c93b55a02d3d3d5e4a9b70a1fcd1cf05e54fcd36368aeceb62550c64e34",
+    "label": "triangular-2-wide"
+   },
+   {
+    "claim_sha256": "d06ef2f3eb0b902deddc2dea98bfe9ca38903f387b1a8dc6793bd4535fd77220",
+    "label": "dense8-2-wide"
+   },
+   {
+    "claim_sha256": "133798a4f35f555b8813a75b29fffd4843cbf60259105115058f4ac21d434227",
+    "label": "lotkin-2-narrow"
+   },
+   {
+    "claim_sha256": "0c7feaeb3295f25a592e8de1f2e974ec658607b851b2ca62c9448fddf375b121",
+    "label": "colleague-2-narrow"
+   },
+   {
+    "claim_sha256": "05178fce9ab6fe3024f8d7f5060f3bd301a9f400ec39e543400999b7f49fb9ff",
+    "label": "riffle-2-narrow"
+   },
+   {
+    "claim_sha256": "a09de5636bfc3655471f68a026107681f8cac3f615518f6c7c982e974a57fc85",
+    "label": "edge_damped-2-narrow"
+   },
+   {
+    "claim_sha256": "d03fbb18b60b74468f7cf9f6ced35d7dff88e5c2de6e691bba759de9b8716bd5",
+    "label": "ginzburg-2-narrow"
+   },
+   {
+    "claim_sha256": "1cb9cbb2ce93e017951ffbaf31b21ab333704c0cd4620b104a40b5d60a7b8c8d",
+    "label": "smoke_q-2-narrow"
+   },
+   {
+    "claim_sha256": "672ea3eb3507272de952e3e5ea27bc7f96508b7e65eb19676bed64d8124c67a0",
+    "label": "triangular-2-narrow"
+   },
+   {
+    "claim_sha256": "cfb425181cc51b4020b0fffe69e5628584f797bf54fd80cea26b0ffc6455ae86",
+    "label": "dense8-2-narrow"
+   },
+   {
+    "claim_sha256": "05c55a19fe54dbe5c1976cba6ae04be24f52b56335683846e20a542bead062ee",
+    "label": "lotkin-2-shifted"
+   },
+   {
+    "claim_sha256": "08c93bc49b2c70f5cc5113db4ecb85f6b34d236afd3fde00ff8e23416a25aee1",
+    "label": "colleague-2-shifted"
+   },
+   {
+    "claim_sha256": "bd3c614129c676879deb3fd8c04f7f9fa95d34ee804834131f494a4559ccfd76",
+    "label": "riffle-2-shifted"
+   },
+   {
+    "claim_sha256": "58d4c65d5124a641ad313577de78cbfe5389b72ba2d244d36c3a1b02239516cf",
+    "label": "edge_damped-2-shifted"
+   },
+   {
+    "claim_sha256": "3cdf4644bf590f590090a6b2532a7699dbeaac31942eff82f756764903284328",
+    "label": "ginzburg-2-shifted"
+   },
+   {
+    "claim_sha256": "2ecf651e24521b6c1fcc890f8a6c95799903fc1cfc6d86cdc28edf9dff2fe665",
+    "label": "smoke_q-2-shifted"
+   },
+   {
+    "claim_sha256": "01bd3279828c260579cff728dccdabb10da56f7dde7bd10836ef1b09f41b4f41",
+    "label": "triangular-2-shifted"
+   },
+   {
+    "claim_sha256": "39339949a7e8ad8508f24f51eca012db5cc9d7720cd0fed0b1d6d7bad8b6ce64",
+    "label": "dense8-2-shifted"
+   },
+   {
+    "claim_sha256": "c23fc1ffbfe36544ecbee26b1e30eeaacc06d152e9ec99c65e96bf0f664c0683",
+    "label": "lotkin-2-coarse"
+   },
+   {
+    "claim_sha256": "97bfb6381271fb49177781c767df7b94a56466de0e20efc0b792fdbb829f4c58",
+    "label": "colleague-2-coarse"
+   },
+   {
+    "claim_sha256": "43d69ce111cdb4d6975d5b3fa03c37d4e7712f5d311dd32f9d50f2b2ba9ceb9a",
+    "label": "riffle-2-coarse"
+   },
+   {
+    "claim_sha256": "e484676a15a9aaa5cd44d797db14856f57df80026bf02de5c4ffd289f1030272",
+    "label": "edge_damped-2-coarse"
+   },
+   {
+    "claim_sha256": "aea78d25f8cb7a98c578c35a5db8bac8b13194d32f78711cf760a689947b4721",
+    "label": "ginzburg-2-coarse"
+   },
+   {
+    "claim_sha256": "c0b3d55b167ac3d75f5ea776a576dfd7a1d47aa1252e6072cf43ff8b1285783e",
+    "label": "smoke_q-2-coarse"
+   },
+   {
+    "claim_sha256": "98e9d1141201d99b847f58378c605473e00d9f4a3f758887794e4c023170152f",
+    "label": "triangular-2-coarse"
+   },
+   {
+    "claim_sha256": "82689fadc0ecbf4a09497b0c9eeb0ef7cf95cc0931fbe45d1baa9bc7f9ec80c7",
+    "label": "dense8-2-coarse"
+   },
+   {
+    "claim_sha256": "e47e20527035489b07dbbe6d9013e753211ea82c612694a633b1afce3d2c2d26",
+    "label": "lotkin-2-few"
+   },
+   {
+    "claim_sha256": "d1ca7db7535c06ad5b8c5347fe2bd790ab2998b9e0c9fce8dac56f84b73a637b",
+    "label": "colleague-2-few"
+   },
+   {
+    "claim_sha256": "a1a257edfb311264479519d2a772348aa27a70fffc6a01eb89baf7f3370dc5af",
+    "label": "riffle-2-few"
+   },
+   {
+    "claim_sha256": "97ef79224241de8a03afc631a759b45f40509fd69eb4bede1c290aefc9aeb00d",
+    "label": "edge_damped-2-few"
+   },
+   {
+    "claim_sha256": "ac19bd5fa17862dc8697953a77efb9a351a1728a7f5467a1e55b6d95d03d3604",
+    "label": "ginzburg-2-few"
+   },
+   {
+    "claim_sha256": "c6ba25abf95959d8621b1eb8c7557d460339c15d97c87d103040916e0e11708a",
+    "label": "smoke_q-2-few"
+   },
+   {
+    "claim_sha256": "a9b9a121e16b036dbf8aa1b8b7b834dc57215469c8415f9fb5d5036094391a31",
+    "label": "triangular-2-few"
+   },
+   {
+    "claim_sha256": "a8bee8dd12bcff6cd36248d2cd0c0900f2ddc702f6cb15f009ce4667f7e2009c",
+    "label": "dense8-2-few"
+   },
+   {
+    "claim_sha256": "285d908acebf20da41bdcd069483f8538d2079c585732b204ca0602b521e3683",
+    "label": "lotkin-3-wide"
+   },
+   {
+    "claim_sha256": "168a696caae503b10fc483697b89f9bae16b0002da84ad952fd0513f7e3a3e72",
+    "label": "colleague-3-wide"
+   },
+   {
+    "claim_sha256": "8c58bfc3d980cc2a07e4192cd22f799d0cf20a38b35165def2de8e3cb4fbfe2b",
+    "label": "riffle-3-wide"
+   },
+   {
+    "claim_sha256": "55522b5d01f7e8621398504344df16543c31f088289e4281535ef04d8a7d1fd7",
+    "label": "edge_damped-3-wide"
+   },
+   {
+    "claim_sha256": "1827d6e0615ab94647e374a25c2550aa6bc9a02018ba9aa810e483d314a74a2c",
+    "label": "ginzburg-3-wide"
+   },
+   {
+    "claim_sha256": "7df235c9f9cf5494c7e51050f875e5b3e17c570e69b161470c0acb0ebf794a05",
+    "label": "smoke_q-3-wide"
+   },
+   {
+    "claim_sha256": "7403a3473b6441a4725c67066d54459e33d9516d31482eb754c40d508bd9cb14",
+    "label": "triangular-3-wide"
+   },
+   {
+    "claim_sha256": "5ebc2f886088fac59f8b4e35a7b5d6e5c3de3bc1a8128f79af1a37bb26752a6e",
+    "label": "dense8-3-wide"
+   },
+   {
+    "claim_sha256": "7a2cd996352c3841bfda7a4eb12e02be9b471f0fd42b8d7b13f69c641e4046bd",
+    "label": "lotkin-3-narrow"
+   },
+   {
+    "claim_sha256": "9f4948ffb141c99dbaf6602cff9b897e6c0e00035f0baab25fc1b396378fc3d4",
+    "label": "colleague-3-narrow"
+   },
+   {
+    "claim_sha256": "d9431473f1a50cd735bf0563a8126275db19a1006a425026b761b93420ce0d65",
+    "label": "riffle-3-narrow"
+   },
+   {
+    "claim_sha256": "0d1e7d684ccdfb4c03568efd4d25f89926ecef575358939d803167a156fb7dcb",
+    "label": "edge_damped-3-narrow"
+   },
+   {
+    "claim_sha256": "00065f86681b9ca70ebb5b8dc2649174ab340e4f331f4204cc883f56d14b37b1",
+    "label": "ginzburg-3-narrow"
+   },
+   {
+    "claim_sha256": "5b22c0c681d7e189cf79a53eb721cdcf6e91557265f78a4e75ad256b17be3c72",
+    "label": "smoke_q-3-narrow"
+   },
+   {
+    "claim_sha256": "cdc69a1e741c504064c57312a6b4de2f28f61921b0f94c23962ff7ef3263597a",
+    "label": "triangular-3-narrow"
+   },
+   {
+    "claim_sha256": "2b8b3d505d0a2034830b6fdb33c86de56fbe221a389c7450ac5ef7e058824622",
+    "label": "dense8-3-narrow"
+   },
+   {
+    "claim_sha256": "6317a871e38ac36301c19d80ee6cf1529ae096ed41ce008c4c83973918746f24",
+    "label": "lotkin-3-shifted"
+   },
+   {
+    "claim_sha256": "c311a2648cc90be538c66e1fac2574dfd0824314075300e8b5dd649d990495f6",
+    "label": "colleague-3-shifted"
+   },
+   {
+    "claim_sha256": "631a534666f7e7550abc681b81a76083b4dd4080fe8cfab743e2ef06e3d588b7",
+    "label": "riffle-3-shifted"
+   },
+   {
+    "claim_sha256": "dbd04a4873d0fc52919971239e2b6e30bca7e34075743c5a3395f69d4975eb1f",
+    "label": "edge_damped-3-shifted"
+   },
+   {
+    "claim_sha256": "6abb53eb3ffe5b27c32b57ebc3c413c646e881d77193bf3b85df6b218c75850a",
+    "label": "ginzburg-3-shifted"
+   },
+   {
+    "claim_sha256": "9bd56d7881f3059bf96c5e69a1ac125fb93afc314f975122192738b9610fc29b",
+    "label": "smoke_q-3-shifted"
+   },
+   {
+    "claim_sha256": "44fc416f51316f86af2a62838c55f3587990c8687447ddd24344cdf32abd738c",
+    "label": "triangular-3-shifted"
+   },
+   {
+    "claim_sha256": "1560115e5ef8a241486750397907f13d069654ebd97f31da3a935fc069a796a7",
+    "label": "dense8-3-shifted"
+   },
+   {
+    "claim_sha256": "322f7b165291757f199527e672345de21e571b26d3f8301a337af6e12660530f",
+    "label": "lotkin-3-coarse"
+   },
+   {
+    "claim_sha256": "8706a94ababed0e8a2f21cdb5e5761c585c1b5da95c666eb92ccc0402e15327e",
+    "label": "colleague-3-coarse"
+   },
+   {
+    "claim_sha256": "079b244a3d806ee0a009b08198c6453878ee318d9e9f9c67aa695852a7d4c2c7",
+    "label": "riffle-3-coarse"
+   },
+   {
+    "claim_sha256": "5e05a4729bfb8b15db58301a30eb6200d6c7c60c630a2c38fbad4b8ed25d23d9",
+    "label": "edge_damped-3-coarse"
+   },
+   {
+    "claim_sha256": "6359074ec5659f1dea57324c7407a3187cc58a5b7b77fd24ab78567833c13f09",
+    "label": "ginzburg-3-coarse"
+   },
+   {
+    "claim_sha256": "940b3c86220352e386770c60573de1fd840fa6dc0ca9c69fdc825eaa6c9ce4dd",
+    "label": "smoke_q-3-coarse"
+   },
+   {
+    "claim_sha256": "1cc2707e6ab1ee1ab8df0007d99529d8d382cd75acb8f1bd2ff66c1a019e8a51",
+    "label": "triangular-3-coarse"
+   },
+   {
+    "claim_sha256": "df1e6713168b689ad4c118d79fecaeb96c1c4d6e235d2faf5e30e802e5ddcbdf",
+    "label": "dense8-3-coarse"
+   },
+   {
+    "claim_sha256": "798546e28f13a36ccadeeeb54e26d893b3dbcb094ee99a7ec3b4c34ea678cdac",
+    "label": "lotkin-3-few"
+   },
+   {
+    "claim_sha256": "b0edb1fb04f990a79a55f47694d923592736c1d39617709d2530d5dffdd15ca7",
+    "label": "colleague-3-few"
+   },
+   {
+    "claim_sha256": "698957ef9a040456485ce8247373202121449178dd727d1fbd5d7f2f1463d229",
+    "label": "riffle-3-few"
+   },
+   {
+    "claim_sha256": "77b8d0589471372f55441984a01d2b94a1fc164eb8c0126dd02a55d1a770a4f9",
+    "label": "edge_damped-3-few"
+   },
+   {
+    "claim_sha256": "087f6e2773bc9aad86d55bbdcab062f335b02d898b28ce3513426bfac909ae10",
+    "label": "ginzburg-3-few"
+   },
+   {
+    "claim_sha256": "09d9ad47e06e7f5c3224d90fb39821f11a4b626485040344bbb5e8f10d25f625",
+    "label": "smoke_q-3-few"
+   },
+   {
+    "claim_sha256": "f1a52abe7ad36dfd08971d62d88030abefd2376e0d69d819bdef414af562f00b",
+    "label": "triangular-3-few"
+   },
+   {
+    "claim_sha256": "8ed7ba7aa4924c4a17ca127f86ee5f62a959cf778a310c54368968530d883e95",
+    "label": "dense8-3-few"
+   },
+   {
+    "claim_sha256": "58118336f846f45b07fbf0f423f7939b3996230b1e7be6891eb658cc0f720b79",
+    "label": "lotkin-5-wide"
+   },
+   {
+    "claim_sha256": "03c29faf243030c05fe54b62072a16a917eaf17d7fcf22fa6c5502830882492d",
+    "label": "colleague-5-wide"
+   },
+   {
+    "claim_sha256": "cdc6bb96ab2144f604de111b042b04aefd2521832b8fb30b68f0d943863663b0",
+    "label": "riffle-5-wide"
+   },
+   {
+    "claim_sha256": "f17dd2b1f3e46aadcf7d319e12b2c94f2c6c98f58f0e13d27d54140b18d8a8bb",
+    "label": "edge_damped-5-wide"
+   },
+   {
+    "claim_sha256": "9d3370297bbd949a3ce96c899aae740e147b74e98c9cb8e5f521c822fc0470db",
+    "label": "ginzburg-5-wide"
+   },
+   {
+    "claim_sha256": "81100b3e2c1a7f74933b2223a91702fd8666e98d6c3aa1778ccd836544fae158",
+    "label": "smoke_q-5-wide"
+   },
+   {
+    "claim_sha256": "64ed64391fa6aea86cc2998a094fa40d1146a56ad060386e0ca9413d6646e9dc",
+    "label": "triangular-5-wide"
+   },
+   {
+    "claim_sha256": "2102509f612c338ec5c135815443c53f826fb689e57a9dc577446db6904d2590",
+    "label": "dense8-5-wide"
+   },
+   {
+    "claim_sha256": "caf6e2b688c6672ec2c7c4bfeb0bda025f48bab7d11de003c3c80abba76375c0",
+    "label": "lotkin-5-narrow"
+   },
+   {
+    "claim_sha256": "d55a549b8b0acd0288d59af0c3345c7af56781ce44b0d1dec24dd8efd9a3e120",
+    "label": "colleague-5-narrow"
+   },
+   {
+    "claim_sha256": "1e061817a462a07abf9c22d30c66bb84780cf455b20a8c090a9c3c81c255ab31",
+    "label": "riffle-5-narrow"
+   },
+   {
+    "claim_sha256": "fdd35ae01ab6dbb8af2713979bfe9b97002790de0f156e13a674a4e368609db0",
+    "label": "edge_damped-5-narrow"
+   },
+   {
+    "claim_sha256": "9eee77f5ab6d42e38fa3c5659c7d33af9336c9ef5a341c445e26247eba102382",
+    "label": "ginzburg-5-narrow"
+   },
+   {
+    "claim_sha256": "9ed321aedc731c0cabe1908bec640ecdd8ff4534686a64c6254448ac24171e78",
+    "label": "smoke_q-5-narrow"
+   },
+   {
+    "claim_sha256": "080751f270aa0307b76136eb8c2bb7ed659c53b534f08a27e6314dcc9a239530",
+    "label": "triangular-5-narrow"
+   },
+   {
+    "claim_sha256": "1294385dae0e579d8a775f4e92e900a3ee1ea90c1ee3f784cac8b5982594c45e",
+    "label": "dense8-5-narrow"
+   },
+   {
+    "claim_sha256": "f2c7eb3e9913e5b583e2e6d93ee97ed0abcd17d2296705e34bc748133945d8cc",
+    "label": "lotkin-5-shifted"
+   },
+   {
+    "claim_sha256": "5dfe11f0dce62b737f38b5c9c47ad3a6c198a49655de69af22821b438d43ba7c",
+    "label": "colleague-5-shifted"
+   },
+   {
+    "claim_sha256": "5173fba028fa16407e445625bcca552df4e00e014eb1624cbbb720f1d031cd8c",
+    "label": "riffle-5-shifted"
+   },
+   {
+    "claim_sha256": "2edbefcce784a16394f8af3db614f3e88191f1979fd5b361c9fb61aa5a463cdc",
+    "label": "edge_damped-5-shifted"
+   },
+   {
+    "claim_sha256": "3601476e2465c2798716288d90ac38ffe99011b26db48da2fc243b97bcab728e",
+    "label": "ginzburg-5-shifted"
+   },
+   {
+    "claim_sha256": "5ccd61509d45b546dc234a87ee96ae8d046c0db39d0d4973325b66d05ac27fa7",
+    "label": "smoke_q-5-shifted"
+   },
+   {
+    "claim_sha256": "879b14766b528c27dd6b1c05cdf13b82474ec39686278b611d80cd7ed74b0830",
+    "label": "triangular-5-shifted"
+   },
+   {
+    "claim_sha256": "248c00b24b7dd72d4ede01cceb60fd5439ebb9ca581c76e2c796299cf11bade0",
+    "label": "dense8-5-shifted"
+   },
+   {
+    "claim_sha256": "9dc5dd189a442c0764b316cfd0c9dc48ef5c299cbdadea9d76249e0240c28bda",
+    "label": "lotkin-5-coarse"
+   },
+   {
+    "claim_sha256": "9e9e44b3f721299acf5079578dad6e99b0b9249d6fefc51c12671518016dc90f",
+    "label": "colleague-5-coarse"
+   },
+   {
+    "claim_sha256": "401c622211ce00dc3d98ea8982796cda2a5acb36822ba4ed755258323c00d3e8",
+    "label": "riffle-5-coarse"
+   },
+   {
+    "claim_sha256": "9494ca5b9b790e057b6a572fe81a65f824e5f334b13f36948b4ef40e2acae605",
+    "label": "edge_damped-5-coarse"
+   },
+   {
+    "claim_sha256": "1d46d8c413b4c858b38e322e3b4a3ebc177f97947316ae6783bea285ae6c3c90",
+    "label": "ginzburg-5-coarse"
+   },
+   {
+    "claim_sha256": "53d93867f73834060c78cc5c393b7d24de5b76ce292f85ac2de34dd89ebfc3c7",
+    "label": "smoke_q-5-coarse"
+   },
+   {
+    "claim_sha256": "d94c7b6bebf13dd6bdb2782aab57cc458570499821ea48163e73771a6fc48275",
+    "label": "triangular-5-coarse"
+   },
+   {
+    "claim_sha256": "f6e6eb455ba3339cdeee00b626bcf270df3505788452d4f85f5570dfdb7592f1",
+    "label": "dense8-5-coarse"
+   },
+   {
+    "claim_sha256": "6eb994a33f9984135b7f14041c50e4a321cb560dafdb9ff234a14706b3dc21ed",
+    "label": "lotkin-5-few"
+   },
+   {
+    "claim_sha256": "86af3690c926c1dfae6c4aa7464f077e6be369c1608b9038d8deb64a24f417b7",
+    "label": "colleague-5-few"
+   },
+   {
+    "claim_sha256": "6ce16ecef557746b26b34282568fe4982e589e039a7d7573ecd0f18696fde245",
+    "label": "riffle-5-few"
+   },
+   {
+    "claim_sha256": "ecb604acab7459a0f3cfb6a172132df8d8f18eb946bee232b2ac508a4121bad4",
+    "label": "edge_damped-5-few"
+   },
+   {
+    "claim_sha256": "eb4ca923942fbeb3ed0d89a45efcb3b8d9c4fd18e73c5703daed945de7ed97a0",
+    "label": "ginzburg-5-few"
+   },
+   {
+    "claim_sha256": "6324bed147463ed1c95ce15db88ed5991c04e0437ad6ab6941d54d7998d9e378",
+    "label": "smoke_q-5-few"
+   },
+   {
+    "claim_sha256": "18c061960c83ce5689b878b99a15fa04cb21223d48022bebf4cee574f5c6bd2c",
+    "label": "triangular-5-few"
+   },
+   {
+    "claim_sha256": "a82f733541471a71fbf035398a81196b72cf0b6c6f922fdad66f37e576efba4a",
+    "label": "dense8-5-few"
+   },
+   {
+    "claim_sha256": "11125e738648f704094788410075863a54f00cc9791358b078867736cd6fea1e",
+    "label": "lotkin-8-wide"
+   },
+   {
+    "claim_sha256": "73e3c3d55b810e58269147a552137dc14b6d6ab3246ea823f2faea5d703ce371",
+    "label": "colleague-8-wide"
+   },
+   {
+    "claim_sha256": "1269741d0ccf60917c22e20a9827fe859559a0ec730f93023ccb82bf058d7007",
+    "label": "riffle-8-wide"
+   },
+   {
+    "claim_sha256": "886de18ff2421468d6d4bd09dd04e4ec80ae846668844fa96859497f67b9af35",
+    "label": "edge_damped-8-wide"
+   },
+   {
+    "claim_sha256": "8ffe8be8dfe9e48fec071b73f5bc34ffd74686ea52ac7c9520dbcc07f97a35af",
+    "label": "ginzburg-8-wide"
+   },
+   {
+    "claim_sha256": "5850337ab7a8c374a1254a1097a5b4e0e4537c01573d0af73358268ec5d25bcc",
+    "label": "smoke_q-8-wide"
+   },
+   {
+    "claim_sha256": "2e68dbd0f8e278016867620ab5e131aa20fbe2374a24fac39e58ac230247b129",
+    "label": "triangular-8-wide"
+   },
+   {
+    "claim_sha256": "f672bb663913415558578215dc387912411a4f6bfdcbaf4c891b2b4caaa51bc5",
+    "label": "dense8-8-wide"
+   },
+   {
+    "claim_sha256": "a601db24bfb9d3e17cb1f617602291cb8295d2887f343c4615c1803c31e41e29",
+    "label": "lotkin-8-narrow"
+   },
+   {
+    "claim_sha256": "558090017399a535ec114098d8b1228bb4faab8d4a3e9e5a4113a6edfe57ceca",
+    "label": "colleague-8-narrow"
+   },
+   {
+    "claim_sha256": "a1bbaad48a2b09a5e9d8875871551fe3aa5d35ba91959a20b980df49e4adf825",
+    "label": "riffle-8-narrow"
+   },
+   {
+    "claim_sha256": "520381e4a59dbf004071e7a9eff83af49086dfce5e1eb29c0ee5da4760510ad1",
+    "label": "edge_damped-8-narrow"
+   },
+   {
+    "claim_sha256": "5bc27fc7856398359c9255c5564419ef9dc95a7fde2250a5e3e87d4064231730",
+    "label": "ginzburg-8-narrow"
+   },
+   {
+    "claim_sha256": "82e09c20d1f86cd15470b2a2c3dbff7d99f4137e1335de29d254004287b1a087",
+    "label": "smoke_q-8-narrow"
+   },
+   {
+    "claim_sha256": "56553808247b6736b8dd333a7c318a7d9910ce247b5926e62107ee60027fe6d5",
+    "label": "triangular-8-narrow"
+   },
+   {
+    "claim_sha256": "36aa4400d97b53875a4ed41fff6ee75fdc9ec40f0d58a20880df4ffcbacaaa18",
+    "label": "dense8-8-narrow"
+   },
+   {
+    "claim_sha256": "b97c6feb987f205102f9bd76710f46971b93e3cb18cdd69529825878921e6e02",
+    "label": "lotkin-8-shifted"
+   },
+   {
+    "claim_sha256": "f4c44566ea5d036bd8cf4fec5e682fa56f6f6c52e37f0770a056c384fbbcd58e",
+    "label": "colleague-8-shifted"
+   },
+   {
+    "claim_sha256": "d4c07a1336b896155541fdaac4748c086ad008eaf1df32c8334f3c3286ba23e0",
+    "label": "riffle-8-shifted"
+   },
+   {
+    "claim_sha256": "60ded650abc7ea36865a550c353642998eada1786a0feff83aa6d6fbc8e7facc",
+    "label": "edge_damped-8-shifted"
+   },
+   {
+    "claim_sha256": "cc4dbb3e0584f39bd6156b928e8d77fabc80a9913f9fc9401a1625968f72e429",
+    "label": "ginzburg-8-shifted"
+   },
+   {
+    "claim_sha256": "661fa6d0eb911331273cba5f33eb21553778408f9716cef6338de518f9e4be5c",
+    "label": "smoke_q-8-shifted"
+   },
+   {
+    "claim_sha256": "2718c02cc96a4d485af20ac0355ef6d0b435e359914818a395aa1dbaa3a9f307",
+    "label": "triangular-8-shifted"
+   },
+   {
+    "claim_sha256": "c6e907b0b2616864fa79a2999839f804ae824b9fae359eae8f974f49c6cd7a52",
+    "label": "dense8-8-shifted"
+   },
+   {
+    "claim_sha256": "a5eb9c9818cc0fad900d1c18d37b9d1edba1f753e121019040d80dd2af4f14d1",
+    "label": "lotkin-8-coarse"
+   },
+   {
+    "claim_sha256": "c0fff51596724c391593fac25eea0d8372ec61453c1e372f9cb565991f74e593",
+    "label": "colleague-8-coarse"
+   },
+   {
+    "claim_sha256": "c7d9975c4645e426d9aedda877042997ed3b7645a39d941f39f8efea6c2f4482",
+    "label": "riffle-8-coarse"
+   },
+   {
+    "claim_sha256": "db06f034526ee0c522c43d56ffe607da83216f92cfe863eca0be474b386ddb0c",
+    "label": "edge_damped-8-coarse"
+   },
+   {
+    "claim_sha256": "dec20914cbedae3252d90ac18254d2c88d0152a56d01f70e907377082e4b36f1",
+    "label": "ginzburg-8-coarse"
+   },
+   {
+    "claim_sha256": "b1d9a109369b84ee0382afb92f727d2083057772fc747a0e06bfcee4aca8f47d",
+    "label": "smoke_q-8-coarse"
+   },
+   {
+    "claim_sha256": "1c5a5e1429e760f4faa721eae8bcb36d687bfb155b2e193fa09522024de26864",
+    "label": "triangular-8-coarse"
+   },
+   {
+    "claim_sha256": "4dcbc65e5bb2b7650f51741a09fbd3f1912361bfe22c0751af8846255a7c6043",
+    "label": "dense8-8-coarse"
+   },
+   {
+    "claim_sha256": "e52869897cf656daf09c11077af123c0e067fa2329db818355dd1322448ac028",
+    "label": "lotkin-8-few"
+   },
+   {
+    "claim_sha256": "6e363cd1dedd678544a3c3711bff34cb088da96e828b1df6e6c834d960628a9f",
+    "label": "colleague-8-few"
+   },
+   {
+    "claim_sha256": "e29ac32195f4690f4889e790bf9a2fe04780ab9590d40ac70a09230202f8bd69",
+    "label": "riffle-8-few"
+   },
+   {
+    "claim_sha256": "ad3ad7601c68c01327d158a979169ffbf9d7e0db64a8dd8342dadab47f79d78c",
+    "label": "edge_damped-8-few"
+   },
+   {
+    "claim_sha256": "37afa358e2968df9842588fa1876aec5759c7ef40ed8538fecf15ff8e8be122c",
+    "label": "ginzburg-8-few"
+   },
+   {
+    "claim_sha256": "c58013bdff56edb224c91b9251e21dbc3864ffa004e14ac5b37d41a5d441556d",
+    "label": "smoke_q-8-few"
+   },
+   {
+    "claim_sha256": "87b2f5f0dca51227f04cdcbd0b456a57248d927d75a4a1aaa104ae0505d8ea59",
+    "label": "triangular-8-few"
+   },
+   {
+    "claim_sha256": "0a7633b6165545d27b1c1e3ed254433d34db41e34d493ce867cdfd930c9dd7da",
+    "label": "dense8-8-few"
+   }
+  ]
+ },
+ "design_sha256": "30287f3096c7a6b991b5a4c4f8908a26a6028a30b521fa9cd4ee230dc75e5c79",
+ "hypotheses": [
+  {
+   "falsified_if": "one plan that does not",
+   "id": "H1",
+   "kind": "universal",
+   "name": "completion",
+   "statement": "Every plan of the planned profile ends COMPLETE within the delivered limits of a job."
+  },
+  {
+   "falsified_if": "one rejection, one other reason, one different answer or one such pair",
+   "id": "H2",
+   "kind": "universal",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate, no run ends for another reason than a limit of the job, every stored answer has the cells of its certificate, and no cell certified INSIDE in one plan of a claim shares area with a cell certified OUTSIDE in another."
+  },
+  {
+   "falsified_if": "one claim with a wider interval",
+   "id": "H3",
+   "kind": "universal",
+   "name": "never wider",
+   "statement": "On no claim is the interval of the planned profile wider than that of the delivered profile with the same reservation, where that completes. Not a theorem."
+  },
+  {
+   "falsified_if": "one family above 9/10",
+   "id": "H4",
+   "kind": "families",
+   "name": "effect at the same reservation",
+   "statement": "In each of the eight families the summed interval width of the planned profile is at most 9/10 of that of the delivered profile with the same reservation."
+  },
+  {
+   "falsified_if": "two families or more in which it is not",
+   "id": "H5",
+   "kind": "families",
+   "name": "one epoch instead of three",
+   "statement": "In at least seven of the eight families the summed interval width of one planned epoch is below that of three delivered epochs, which reserve three times the probes."
+  }
+ ],
+ "known": [
+  {
+   "file": "A17g4_PREREGISTRATION.json",
+   "sha256": "f4eb056ffb2f6624507251449012d71064c1c393badbe1bb8be12e1f51b2e905"
+  },
+  {
+   "file": "A17g4_EXPLORATION.jsonl.gz",
+   "sha256": "b9edb3b0171186270d3b4f33e34dcf232ce54f453f4d491621e158f60209a0af"
+  },
+  {
+   "file": "A17g4_HELDOUT_1.jsonl.gz",
+   "sha256": "29f342a1300f7ed48574bf67c9cd028e9c5063a2c6564fd5b825f7495479a1fd"
+  },
+  {
+   "file": "A17g4_EVALUATION_1.json",
+   "sha256": "9b9bb8ff5097f7888775f47c2c692a03b21c06450c301fa517c5938dfec1f233"
+  },
+  {
+   "file": "A17g4_REVISIT.json",
+   "sha256": "75f2052b79a2835952b8dbe23fe1ffc1c24e0b1c9b81ee580cdda3f1ae6ac861"
+  }
+ ],
+ "power": {
+  "H4": {
+   "at_the_threshold": 0.0034,
+   "no_effect": 0.0,
+   "pass_at_smallest_effect": 1.0,
+   "smallest_effect": 0.3
+  },
+  "H5": {
+   "no_effect": 0.035,
+   "pass_at_smallest_effect": 0.8639,
+   "smallest_effect": 0.1
+  },
+  "draws": 20000,
+  "known_families": 24,
+  "universal": {
+   "failure_rate_excluded": 0.02,
+   "pass_at_small_rate": 0.8521,
+   "pass_at_that_rate": 0.0395,
+   "rate_that_matters_little": 0.001
+  }
+ },
+ "release": "HOLD",
+ "round": 2,
+ "rules": [
+  "No held-out claim was run through any search before this file was pushed.",
+  "Every row is reported; none is repeated.",
+  "A run without a result never helps the planned profile.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g4-preregistration-v1",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-31T17:35:11Z"
+}

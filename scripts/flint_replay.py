@@ -7,11 +7,14 @@ of that is used. With M(z) = zI - A and H(z) = M(z)*M(z) - eps^2 I, and balls th
             H(z) is positive definite for every z in the cell, so sigma_min(zI-A) > eps.
   INSIDE    v is close to the last singular vector at the centre. If |M(z)v|^2 - eps^2 |v|^2 is negative, then
             sigma_min(zI-A) < eps for every z in the cell. Any v is allowed, so v itself needs no proof.
+            Where the entries of A differ by many powers of ten, no fixed v serves for a part of useful size. Then v(z) = adj(M(z))u
+            is tried, with u close to the last left singular vector at the centre. M(z)v(z) = det(M(z))u, so it is enough that
+            |det(M(z))|^2 |u|^2 - eps^2 |adj(M(z))u|^2 is negative. Both are polynomials in z.
 
 If neither is seen, the cell is halved, down to a fixed depth. Balls prove "smaller" and "greater", never "equal". So where
 sigma_min equals eps exactly at a corner of an INSIDE cell, a small part at that corner stays without a proof here. For such a part
-the equality is shown in rational arithmetic, and the cell is counted as "touching", not as proven again. An OUTSIDE cell
-with such a corner would be wrong.
+the equality is shown in rational arithmetic, and the cell is counted as "touching", not as proven again. The parts without a proof
+have to lie within a thousandth of the sides of the cell from such a point. An OUTSIDE cell with such a corner would be wrong.
 
 An OUTSIDE cell can also come very close: at a corner of some delivered cells sigma_min^2 is only 3e-21 above eps^2. Halving with balls
 does not get there. The parts that are left get a sharper argument. On a part with half sides r and s, H(z) is at least the
@@ -43,9 +46,11 @@ from fractions import Fraction
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent / "engine"
-DELIVERED = 3690  # different certificates in engine/; a stage that adds some has to change this number
-DEPTH, PARTS = 24, 1024  # of the halving of one cell: how often, and how many parts may be open at a time
-CLOSER = 120  # how often the parts that are left of an OUTSIDE cell may be halved for the argument with the four corners
+DELIVERED = 7477  # different certificates in engine/; a stage that adds some has to change this number
+DEPTH, PARTS = 64, 1024  # of the halving of one cell: how often, and how many parts may be open at a time
+BITS = 192  # precision of the balls for ordinary claims
+NEAR = Fraction(1, 1000)  # of the sides of a cell: all that may stay without a proof around a point where sigma_min equals eps
+CLOSER = 400  # how often the parts that are left of an OUTSIDE cell may be halved for the argument with the four corners
 FRESH = [("companion", 4), ("grcar", 4), ("kahan", 4), ("perturbed_jordan", 3), ("hatano_nelson", 3), ("householder", 3)]
 
 
@@ -78,15 +83,23 @@ def area(b):
 def claim_of(o):
     a = [[tuple(map(Fraction, x)) for x in row] for row in o["matrix"]]
     eps, b = Fraction(o["epsilon"]), tuple(map(Fraction, o["domain"]))
-    if not (a and all(len(row) == len(a) for row in a) and eps > 0 and len(b) == 4 and b[0] < b[1] and b[2] < b[3]):
-        raise ValueError("not a claim: a square matrix, eps > 0 and a domain with an area are needed")
+    if not (a and all(len(row) == len(a) for row in a) and eps >= 0 and len(b) == 4 and b[0] < b[1] and b[2] < b[3]):
+        raise ValueError("not a claim: a square matrix, eps >= 0 and a domain with an area are needed")
     return a, eps, b
 
 
+def precision(a, eps, domain):
+    """Bits for the balls: BITS while the numbers of a claim are of similar size. An elimination can lose the ratio of the largest to
+    the smallest of them about twice for each row, so claims with a greater ratio get more. Too few bits would only leave cells undecided."""
+    size = lambda x: x.numerator.bit_length() - x.denominator.bit_length()
+    sizes = [size(abs(x)) for x in [y for row in a for z in row for y in z] + [eps, domain[1] - domain[0], domain[3] - domain[2]] if x]
+    return BITS + 2 * len(a) * max(0, max(sizes) - min(sizes) - 40)
+
+
 class Balls:
-    def __init__(self, a, eps):
+    def __init__(self, a, eps, bits=BITS):
         import flint
-        flint.ctx.prec = 192
+        flint.ctx.prec = bits
         self.arb, self.acb, self.mat = flint.arb, flint.acb, flint.acb_mat
         self.q = lambda x: flint.arb(flint.fmpq(x.numerator, x.denominator))
         self.n = n = len(a)
@@ -126,7 +139,7 @@ class Balls:
             square = lambda x: x.real * x.real + x.imag * x.imag
             w = m * v + v * d
             value = sum((square(w[i, 0]) - self.e2.real * square(v[i, 0]) for i in range(self.n)), self.arb(0))
-            return "INSIDE" if value < 0 else None
+            return "INSIDE" if value < 0 or self.adjugate(m, d) else None
         # H(z) = M*M - eps^2 I + conj(d) M + d M* + |d|^2 I with M = M(c). Balls grow when they are combined often, so H(z) is
         # first multiplied by P from the left and P* from the right, P close to the inverse of L. P is lower triangular with
         # ones on the diagonal, whatever its other entries are, so it is regular, and it is exact: only d has a radius.
@@ -136,6 +149,31 @@ class Balls:
         slope = p * m * star(p) * d.conjugate()
         h = p * centre * star(p) + slope + star(slope) + p * star(p) * self.acb(half + self.arb(0, half.upper()))
         return "OUTSIDE" if self.eliminate(h)[0] else None
+
+    def adjugate(self, m, d):
+        """True if v(z) = adj(m + dI)u shows sigma_min < eps for every d in the ball (see the top of the file)."""
+        n, minus = self.n, -m
+        u = self.last_vector(m * m.conjugate().transpose())
+        if u is None:
+            return False
+        det, adj = [self.acb(1)], [u]  # coefficients of the powers of d, highest first, by the recursion of Faddeev and LeVerrier
+        matrix = self.one
+        for k in range(1, n + 1):
+            product = minus * matrix
+            det.append(-sum((product[i, i] for i in range(n)), self.acb(0)) / k)
+            if k < n:
+                matrix = product + self.one * det[-1]
+                adj.append(matrix * u)
+        value = lambda c: self.horner(c, d)
+        square = lambda x: x.real * x.real + x.imag * x.imag
+        length = lambda v: sum(map(square, v), self.arb(0))
+        return bool(square(value(det)) * length([u[i, 0] for i in range(n)]) - self.e2.real * length([value([a[i, 0] for a in adj]) for i in range(n)]) < 0)
+
+    def horner(self, coefficients, d):
+        value = self.acb(0)
+        for c in coefficients:
+            value = value * d + c
+        return value
 
     def corners(self, b):
         """True if H is positive definite on the closed part b, by its values at the four corners (see the top of the file)."""
@@ -183,8 +221,8 @@ class Balls:
             if level == depth or len(left) > PARTS:
                 break
             parts = halves(left)
-        touching = [any(self.equal((x, y)) for x in part[:2] for y in part[2:]) for part in left]
-        if want == "OUTSIDE" and any(touching):
+        equal = [z for z in {(x, y) for part in left for x in part[:2] for y in part[2:]} if self.equal(z)]
+        if want == "OUTSIDE" and equal:
             return "contradicted"
         if want == "OUTSIDE":
             for _ in range(CLOSER):
@@ -194,7 +232,9 @@ class Balls:
                 if len(left) > PARTS:
                     break
                 left = halves(left)
-        return "touching" if all(touching) and want == "INSIDE" else "undecided"
+        # Next to a point where sigma_min equals eps, balls fail on neighbouring parts too if the boundary runs along a side.
+        near = lambda part, z: all(max(abs(v - z[i]) for v in part[2 * i : 2 * i + 2]) <= NEAR * (b[2 * i + 1] - b[2 * i]) for i in (0, 1))
+        return "touching" if all(any(near(part, z) for z in equal) for part in left) else "undecided"
 
 
 def digest(o):
@@ -204,7 +244,7 @@ def digest(o):
 def check(o, certificate, depth=DEPTH):
     """The figures for a claim and its partition certificate. "good" needs that no decided cell is contradicted or undecided."""
     a, eps, domain = claim_of(o)
-    balls = Balls(a, eps)
+    balls = Balls(a, eps, precision(a, eps, domain))
     leaves = [(leaf["path"], leaf["proof"]["tag"], leaf["proof"]["method"]) for leaf in certificate["leaves"]]
     sums, methods, found = Counter(), Counter(), dict(proven=[], close=[], touching=[], undecided=[], contradicted=[])
     for path, tag, method in leaves:

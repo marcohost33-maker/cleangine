@@ -10,6 +10,7 @@ from collections import Counter
 from fractions import Fraction as F
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[2]
 ENGINE = REPO / "engine"
@@ -50,9 +51,19 @@ class Delivered(unittest.TestCase):
     def test_what_is_no_claim(self):
         o = json.loads((ENGINE / "a14_examples" / "claim.json").read_text(encoding="utf-8"))
         R.claim_of(o)
-        for wrong in (dict(epsilon="-1/2"), dict(epsilon="0"), dict(domain=["1", "1", "0", "1"]), dict(domain=["0", "1", "1", "0"]),
+        self.assertEqual(R.claim_of(o | dict(epsilon="0"))[1], 0)  # the contract of a claim allows it
+        for wrong in (dict(epsilon="-1/2"), dict(domain=["1", "1", "0", "1"]), dict(domain=["0", "1", "1", "0"]),
                       dict(domain=["0", "1"]), dict(matrix=[]), dict(matrix=o["matrix"][:1])):
             self.assertRaises(ValueError, R.claim_of, o | wrong)
+
+    def test_precision(self):
+        """Ordinary claims keep 192 bits, and a ratio of 10^60 between the numbers of a claim gets more."""
+        o = json.loads((ENGINE / "a14_examples" / "claim.json").read_text(encoding="utf-8"))
+        self.assertEqual(R.precision(*R.claim_of(o)), 192)
+        a, eps, domain = R.claim_of(o)
+        a[0][0] = (a[0][0][0] + 10**60, a[0][0][1])
+        self.assertGreater(R.precision(a, eps, domain), 192 + 2 * len(a) * 150)
+        self.assertEqual(R.precision([[(F(0), F(0))]], F(0), domain), 192)
 
 
 @unittest.skipUnless(FLINT, "python-flint is not installed")
@@ -112,8 +123,55 @@ class Replay(unittest.TestCase):
         self.assertEqual(balls.replay(beyond, "OUTSIDE", R.DEPTH), "contradicted")  # OUTSIDE says greater than eps on the closed cell
         self.assertEqual(balls.replay(across, "INSIDE", R.DEPTH), "contradicted")
         self.assertEqual(balls.replay((one, F(2), one + F(1, 50), F(2)), "OUTSIDE", R.DEPTH), "proven")
-        self.assertEqual(balls.replay(inside, "INSIDE", 0), "touching")
+        self.assertEqual([balls.replay(inside, "INSIDE", depth) for depth in (0, 18, 22)], ["undecided", "undecided", "touching"])  # a thousandth of the sides
         self.assertEqual(R.Balls(a, F(999, 1000)).replay(inside, "INSIDE", 3), "undecided")
+
+    def test_the_boundary_runs_along_a_side(self):
+        """A delivered cell. Beside the part with the corner on the boundary another one stays open at every depth, and it has no such corner."""
+        a, b = [[(F(0), F(1, 2)), (F(1), F(0))], [(F(1), F(0)), (F(0), F(-1, 2))]], (F(-3, 4), F(-1, 2), F(-1, 2), F(0))
+        balls = R.Balls(a, F(1, 2))
+        self.assertTrue(balls.equal((b[1], b[2])))
+        self.assertEqual(balls.replay(b, "INSIDE", R.DEPTH), "touching")
+        self.assertEqual(balls.replay(b, "OUTSIDE", R.DEPTH), "contradicted")
+        self.assertEqual(R.Balls(a, F(499, 1000)).replay(b, "INSIDE", R.DEPTH), "contradicted")
+
+    def test_one_vector_does_not_serve(self):
+        """Entries 1 and 100000. The last singular vector turns within the cell, adj(M(z))u turns with it. On the cell sigma_min is between 0.9 and 1.01."""
+        a, b = [[(F(0), F(0)), (F(1), F(0))], [(F(10**5), F(0)), (F(3, 2), F(0))]], (F(-1), F(1), F(-1), F(1))
+        large, small = R.Balls(a, F(101, 100)), R.Balls(a, F(9, 10))
+        self.assertEqual([large.replay(b, "INSIDE", 0), large.replay(b, "OUTSIDE", 0)], ["proven", "contradicted"])
+        with mock.patch.object(R.Balls, "adjugate", lambda *_: False):
+            self.assertEqual(large.replay(b, "INSIDE", 6), "undecided")
+        self.assertEqual([small.replay(b, "OUTSIDE", 6), small.replay(b, "INSIDE", 6)], ["proven", "contradicted"])
+
+    def test_numbers_of_very_different_size(self):
+        """Delivered random claims. An eigenvalue 10^-13 beside a cell of size 10^16 needs 170 halvings, one inside a cell with entries up to 10^28 needs 45."""
+        for name, bounds, tag, limit in (("A17g4_RANGE.jsonl.gz", ["0", "25" + "0" * 30], "OUTSIDE", "CLOSER"), ("A17g4_RANGE_2.jsonl.gz", ["36", "36"], "INSIDE", "DEPTH")):
+            rows = [json.loads(x) for x in gzip.decompress((ENGINE / name).read_bytes()).splitlines()]
+            found = [(r["claim"], v["certificate"]) for r in rows if "runs" in r and r["claim"]["epsilon"] in ("0", "1/100000000") for v in r["runs"].values() if v.get("certificate", {}).get("interval") == bounds]
+            self.assertTrue(found)
+            self.assertTrue(all(R.check(*x)["good"] for x in found))
+            with mock.patch.object(R, "CLOSER", 120):
+                self.assertFalse(all(R.check(*x, **({} if limit == "CLOSER" else dict(depth=24)))["good"] for x in found))
+
+    def test_adjugate_against_the_exact_test_of_the_engine(self):
+        """What adj(M(z))u proves on a part, against the exact test of the engine at 49 points of it."""
+        rng, seen = random.Random(17), Counter()
+        number = lambda: F(rng.randint(-6, 6), rng.randint(1, 4)) * rng.choice((1, 1, 1000))
+        for _ in range(300):
+            n = rng.randint(1, 4)
+            a = [[(number(), number()) for _ in range(n)] for _ in range(n)]
+            k, side = rng.randrange(n), F(rng.randint(1, 8), 4)
+            b, eps = (a[k][k][0] - side / 3, a[k][k][0] + side, a[k][k][1] - side, a[k][k][1] + side / 2), F(rng.randint(1, 60), 8)
+            balls, q = R.Balls(a, eps), SimpleNamespace(n=n, a=a, eps=eps)
+            c = balls.acb(balls.q((b[0] + b[1]) / 2), balls.q((b[2] + b[3]) / 2))
+            d = balls.acb(balls.arb(0, balls.q((b[1] - b[0]) / 2).upper()), balls.arb(0, balls.q((b[3] - b[2]) / 2).upper()))
+            got = balls.adjugate(balls.one * c - balls.a, d)
+            points = [(b[0] + F(i, 6) * (b[1] - b[0]), b[2] + F(j, 6) * (b[3] - b[2])) for i in range(7) for j in range(7)]
+            if got:
+                self.assertFalse(any(K.positive(K.gram(q, z, F(0))) for z in points))
+            seen[got] += 1
+        self.assertGreater(min(seen.values()), 40, seen)
 
     def test_equal_against_the_exact_test_of_the_engine(self):
         """sigma_min = eps: H is not positive definite for eps, but for every smaller one. Diagonal matrices give many such points."""
