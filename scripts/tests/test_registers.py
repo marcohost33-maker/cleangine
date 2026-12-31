@@ -79,8 +79,8 @@ class Registers(unittest.TestCase):
         self.assertEqual({k: v for k, v in found.items() if len(v) != 1}, {})
         # All that there are, so that a new entry, a lost one and a wrong number are all noticed. F31 is a duplicate of F22 and
         # retired; F73 to F80, M59 and M60 were reserved and never used.
-        formulas = set(range(1, 103)) - {31, *range(73, 81)}
-        methods = set(range(1, 100)) - {59, 60}
+        formulas = set(range(1, 104)) - {31, *range(73, 81)}
+        methods = set(range(1, 102)) - {59, 60}
         self.assertEqual(set(found), {f"CG-F{i:02}" for i in formulas} | {f"CG-M{i:02}" for i in methods})
 
     def test_code_and_checks_exist(self):

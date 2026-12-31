@@ -142,8 +142,8 @@ class OneClaim(unittest.TestCase):
 
 def rows(name): return [json.loads(x) for x in gzip.decompress((ROOT / name).read_bytes()).splitlines()]
 def file(name): return json.loads((ROOT / name).read_text())
-ROUNDS = ((1, 'round1', 'A17g4_PREREGISTRATION.json'), (2, 'round2', 'A17g4_PREREGISTRATION_2.json'), (3, 'round3', 'A17g4_PREREGISTRATION_3.json'), (4, 'round4', 'A17g4_PREREGISTRATION_4.json'))
-VERDICTS = {1: dict(H1='FALSIFIED', H2='FALSIFIED', H3='INCONCLUSIVE', H4='NOT_FALSIFIED', H5='NOT_FALSIFIED'), 2: dict.fromkeys(ALL, 'NOT_FALSIFIED'), 3: dict.fromkeys(ALL, 'NOT_FALSIFIED'), 4: {**dict.fromkeys(ALL, 'NOT_FALSIFIED'), 'H2': 'FALSIFIED'}}
+ROUNDS = ((1, 'round1', 'A17g4_PREREGISTRATION.json'), (2, 'round2', 'A17g4_PREREGISTRATION_2.json'), (3, 'round3', 'A17g4_PREREGISTRATION_3.json'), (4, 'round4', 'A17g4_PREREGISTRATION_4.json'), (5, 'heldout', 'A17g4_PREREGISTRATION_5.json'))
+VERDICTS = {1: dict(H1='FALSIFIED', H2='FALSIFIED', H3='INCONCLUSIVE', H4='NOT_FALSIFIED', H5='NOT_FALSIFIED'), 2: dict.fromkeys(ALL, 'NOT_FALSIFIED'), 3: dict.fromkeys(ALL, 'NOT_FALSIFIED'), 4: {**dict.fromkeys(ALL, 'NOT_FALSIFIED'), 'H2': 'FALSIFIED'}, 5: dict.fromkeys(ALL, 'NOT_FALSIFIED')}
 
 
 class Stored(unittest.TestCase):
@@ -164,6 +164,7 @@ class Stored(unittest.TestCase):
     def test_verdicts_follow_from_the_facts(self):
         for i, part, _ in ROUNDS:
             z = file(f'A17g4_EVALUATION_{i}.json'); family = {Y.label(x): x['family'] for x in Y.plan(part)}; facts = {x['label']: x for x in z['facts']}; self.assertEqual(z['hypotheses'], VERDICTS[i]); self.assertEqual(Y.judge(facts, list(family), family), VERDICTS[i]); self.assertEqual(z['total'], Y.plain(Y.totals(z['facts'])))
+            if i == 5: self.assertEqual(z['shares'], Y.plain(Y.shares(z['facts'])))                                 # new in round 5
 
     def test_facts_follow_from_the_rows(self):
         """Every tenth row and each row with a run that did not complete is verified again, with both verifiers."""
@@ -174,8 +175,8 @@ class Stored(unittest.TestCase):
 
     def test_a_certificate_comes_out_again(self):
         """The same certificate from the same probes. The count of calls may differ by a few: see 'The count of calls' in A17g4_AUDIT.md."""
-        x = {v['label']: v for v in rows('A17g4_HELDOUT_4.jsonl.gz') if v['schema'] == Y.ROW}
-        for k in ('far-3-wide', 'dwarf-5-coarse', 'hatano-2-few'):
+        x = {v['label']: v for v in rows('A17g4_HELDOUT_5.jsonl.gz') if v['schema'] == Y.ROW}
+        for k in ('remote-3-wide', 'columns-5-coarse', 'webgraph-2-few'):
             r = Y.attempt(x[k]['claim'], 'planned'); old = x[k]['runs']['planned']; self.assertEqual((r['certificate'], r['probes']), (old['certificate'], old['probes'])); self.assertTrue(all(abs(r['calls'][v] - old['calls'][v]) <= 100 for v in Y.ROLES))
 
     def test_revisit(self):

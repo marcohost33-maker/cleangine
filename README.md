@@ -47,8 +47,8 @@ Release gates from [`engine/A17g_RELEASE_GATES.json`](engine/A17g_RELEASE_GATES.
 [`formal/`](formal/README.md) cover the Bernstein bound, the integer root, the test by pivots, the step to real matrices and the
 cells. That is mathematics in the form the code uses, no proof of the code. FLINT agrees with the reference on the corpus of
 A11, and [`scripts/flint_replay.py`](scripts/flint_replay.py) computes the delivered partition certificates a second time with ball
-arithmetic and a different argument: of the 56 752 decided cells of 4678 certificates (all 4672 delivered ones in the format of A9, and 6 new) 56 699 are
-confirmed, 53 up to a corner where σmin equals ε exactly, which balls cannot decide, and none is
+arithmetic and a different argument: of the 78 468 decided cells of 7483 certificates (all 7477 delivered ones in the format of A9, and 6 new) 78 385 are
+confirmed, 83 up to a thousandth around a point where σmin equals ε exactly, which balls cannot decide, and none is
 contradicted. The gate file of A17g stays as it is.
 
 **No production release.** Results are mathematical statements about synthetic benchmark matrices.
@@ -144,10 +144,11 @@ proves, without trusting the forecast, how much any other batch could have broug
 
 **Stage A17g4** (additive, an option, [`engine/A17g4_README.md`](engine/A17g4_README.md)) puts the planned search of A17g2j into jobs, workspaces, the
 planner and the project ledger ([`docs/ADR-009`](docs/ADR-009_planned-search-as-a-profile.md)). `a17g4_profile.py run` in front of a delivered command starts it in
-a directory derived from the delivered files with six short replacements; every digest is recorded, and the two profiles refuse each other's things. A first
-registered round falsified "every plan completes" by one of 160 claims. The search now ends with a certificate before the calls of a job run out. In the second round,
-on 160 claims of eight other matrix families, every plan completes and the interval is 64 % narrower at the same reservation, 37 % narrower than with
-three delivered epochs, and never wider; the verifiers need more time for it. The stage closes no gate above.
+a directory derived from the delivered files with six short replacements; every digest is recorded, and the two profiles refuse each other's things. Five
+registered rounds with 160 claims each and two samples of 400 random claims, with the limits of a job. The first round falsified "every plan completes", the fourth could not name why one
+delivered plan had failed; after each of the first four the search was corrected, and the fifth was registered as the last. In it 160 of 160
+plans complete, the interval is 64 % narrower at the same reservation, 44 % narrower than with three delivered epochs, and never wider; the verifiers need more time for it. But one of 400 random claims with very
+long numbers was lost, so by its own registered rule the stage recommends nothing: the profile is an option. The stage closes no gate above.
 
 **Stage A17g3b** ([candidate](engine/A17g3b_README.md), HOLD) tracks project limits and case starts.
 The Git reader validates the state chain before recovery. A single start after recovery remains a test
@@ -313,7 +314,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2k | which epsilon next: a forecast of the cells of a run, every batch tried, advice with exact replay; registered comparison of four rules with one falsified hypothesis |
 | A17g3 | project ledger, first version; superseded by A17g3b, do not use |
 | A17g3b | project ledger: single-use activation, fixed project limits, Git state continuity under review (HOLD); erratum for A17g3 |
-| A17g4 | the planned search in jobs, workspaces and projects as a derived profile; a search that ends before the calls run out; two registered rounds, the first with two falsified hypotheses |
+| A17g4 | the planned search in jobs, workspaces and projects as a derived profile; a search that ends before the calls or seconds of a job run out; five registered rounds with three falsified hypotheses in two of them, and twice 400 random claims over all allowed inputs |
 
 ## Limits worth knowing
 

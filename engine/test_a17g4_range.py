@@ -5,7 +5,7 @@ from unittest import mock
 import a17g4_range as R
 from cg_contract import F, Invalid, canonical, parse, sha
 
-ROOT = R.ROOT; ROWS = ROOT / 'A17g4_RANGE.jsonl.gz'
+ROOT = R.ROOT
 
 
 def run(read=True, width='1', limit=True):
@@ -68,23 +68,35 @@ class Rows(unittest.TestCase):
             head = json.loads((d / 'rows').read_text().splitlines()[0]); head['code_sha256']['a17g4_range.py'] = '0' * 64; (d / 'old').write_text(json.dumps(head) + '\n' + json.dumps(row) + '\n'); self.assertRaisesRegex(Invalid, 'STUDY_HEADER', R.main, ['--part', 'evaluate', '--of', 'explore', '--rows', str(d / 'old'), '--out', str(d / 'e2')])
 
 
-def rows(): return [json.loads(x) for x in gzip.decompress(ROWS.read_bytes()).splitlines()]
+def rows(s): return [json.loads(x) for x in gzip.decompress((ROOT / f'A17g4_RANGE{s}.jsonl.gz').read_bytes()).splitlines()]
+def evaluation(s): return json.loads((ROOT / f'A17g4_RANGE_EVALUATION{s}.json').read_text())
+
+
+SAMPLES = (('', 'first', dict(R1='NOT_FALSIFIED', R2='NOT_FALSIFIED', R3='NOT_FALSIFIED')), ('_2', 'heldout', dict(R1='FALSIFIED', R2='NOT_FALSIFIED', R3='NOT_FALSIFIED')))
 
 
 class Stored(unittest.TestCase):
+    """Both samples. A17g4_RANGE*.* belongs to the program of round 4, *_2 to the one that is delivered."""
     def test_belong_together(self):
-        reg = json.loads((ROOT / 'A17g4_RANGE_PREREGISTRATION.json').read_text()); z = json.loads((ROOT / 'A17g4_RANGE_EVALUATION.json').read_text()); x = rows(); heads = [v for v in x if v['schema'] == R.HEADER]; data = [v for v in x if v['schema'] == R.ROW]; self.assertEqual(len(heads) + len(data), len(x))
-        self.assertEqual({v['registration_sha256'] for v in heads}, {sha((ROOT / 'A17g4_RANGE_PREREGISTRATION.json').read_bytes())}); self.assertTrue(all(v['code_sha256'] == reg['code_sha256'] and v['started_utc'] >= reg['written_utc'] for v in heads)); self.assertEqual((z['headers'], z['code_sha256']), (heads, reg['code_sha256']))
-        self.assertEqual({v['label']: sha(canonical(v['claim'])) for v in data}, {v['label']: v['claim_sha256'] for v in reg['design']['plan']}); self.assertEqual((len(data), z['counted'], z['missing'], z['outside']), (400, 400, [], [])); self.assertEqual(z['files'], [dict(file=ROWS.name, sha256=sha(ROWS.read_bytes()))])
+        for s, _, _ in SAMPLES:
+            name = ROOT / f'A17g4_RANGE_PREREGISTRATION{s}.json'; reg = json.loads(name.read_text()); z = evaluation(s); x = rows(s); heads = [v for v in x if v['schema'] == R.HEADER]; data = [v for v in x if v['schema'] == R.ROW]
+            with self.subTest(name.name):
+                self.assertEqual(len(heads) + len(data), len(x)); self.assertEqual({v['registration_sha256'] for v in heads}, {sha(name.read_bytes())}); self.assertTrue(all(v['code_sha256'] == reg['code_sha256'] and v['started_utc'] >= reg['written_utc'] for v in heads)); self.assertEqual((z['headers'], z['code_sha256']), (heads, reg['code_sha256']))
+                self.assertEqual({v['label']: sha(canonical(v['claim'])) for v in data}, {v['label']: v['claim_sha256'] for v in reg['design']['plan']}); self.assertEqual((len(data), z['counted'], z['missing'], z['outside']), (400, 400, [], [])); f = ROOT / f'A17g4_RANGE{s}.jsonl.gz'; self.assertEqual(z['files'], [dict(file=f.name, sha256=sha(f.read_bytes()))])
 
     def test_verdicts_follow_from_the_facts(self):
-        z = json.loads((ROOT / 'A17g4_RANGE_EVALUATION.json').read_text()); v = R.judge({x['label']: x for x in z['facts']}, [x['label'] for x in R.plan('first')]); self.assertEqual({k: z[k] for k in v}, R.plain(v)); self.assertEqual(z['hypotheses'], dict.fromkeys(('R1', 'R2', 'R3'), 'NOT_FALSIFIED'))
+        for s, part, verdict in SAMPLES: z = evaluation(s); v = R.judge({x['label']: x for x in z['facts']}, [x['label'] for x in R.plan(part)]); self.assertEqual({k: z[k] for k in v}, R.plain(v)); self.assertEqual(z['hypotheses'], verdict)
+
+    def test_the_lost_claim(self):
+        """R1 fell by one claim: the search took 2 s, but the numbers are so long that the second verifier needs 2.6 times as long for a call as the forecast assumes."""
+        self.assertEqual(evaluation('_2')['lost'], ['second-043-shifted8-44']); x = next(v for v in rows('_2') if v.get('label') == 'second-043-shifted8-44')['runs']; why = x['planned']['diagnosis']; self.assertEqual(why, 'NOT_REPRODUCED:CPU_US:3959952:OF:4000000'); self.assertTrue(R.Y.limit(why)); self.assertEqual(x['delivered']['status'], 'COMPLETE')
 
     def test_facts_follow_from_the_rows(self):
         """Every tenth row and each one with a run that did not complete is verified again, with both verifiers."""
-        facts = {x['label']: x for x in json.loads((ROOT / 'A17g4_RANGE_EVALUATION.json').read_text())['facts']}; x = [v for v in rows() if v['schema'] == R.ROW]
-        for v in [*x[::10], *(v for v in x if any(r['status'] != 'COMPLETE' for r in v['runs'].values()))]:
-            with self.subTest(v['label']): self.assertEqual(R.plain(R.inspect(v)), facts[v['label']])
+        for s, _, _ in SAMPLES:
+            facts = {x['label']: x for x in evaluation(s)['facts']}; x = [v for v in rows(s) if v['schema'] == R.ROW]
+            for v in [*x[::10], *(v for v in x if any(r['status'] != 'COMPLETE' for r in v['runs'].values()))]:
+                with self.subTest(v['label']): self.assertEqual(R.plain(R.inspect(v)), facts[v['label']])
 
     def test_registration_2(self):
         p = ROOT / 'A17g4_RANGE_PREREGISTRATION_2.json'; r = json.loads(p.read_text()); self.assertEqual(R.registered(p), sha(p.read_bytes())); self.assertEqual((r['hypotheses'], r['power']), (R.plain(R.HYPOTHESES), R.plain(R.power()))); self.assertEqual(len(r['design']['plan']), 400)
