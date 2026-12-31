@@ -5,11 +5,17 @@ For every planned claim three plans of a17c_sweep, each in its own processes wit
   planned         1 epoch  of 33 probes, planned profile: the same reservation
   delivered_long  3 epochs of 33 probes, delivered profile: the most epochs a plan can have
 
-Two rounds. In round 1 (commit 0f78963, files *_1 and A17g4_PREREGISTRATION.json) H1 and H2 were falsified. The profile then got the
-search a17g4_search and this file a better `diagnose`; rules, modes and frames stayed. Round 2 has eight other families.
+Three rounds, each with eight new families; rules, modes and frames stayed.
+  Round 1 (commit 0f78963, files *_1, A17g4_PREREGISTRATION.json) falsified H1 and H2. The profile got the search a17g4_search, and
+  `diagnose` runs the audits as well.
+  Round 2 (commit db1a2ca, files *_2) falsified nothing. An independent review then found jobs that the search of round 2 lost and the
+  delivered one did not: matrices with entries of very different size. No study had such a claim, because all of them scale their matrices
+  (a17g2d_families.normalise). The profile got a17g4_shadow and a search that also counts the calls of the plan and of the verifiers.
+  Round 3 is that search. Four of its families are scaled as before, four (UNSCALED) are used as written.
 
   --part explore       claims of earlier studies through the same commands. Not evidence.
-  --part revisit       the planned profile again on every claim known before round 2, compared with the stored rows. Not evidence.
+  --part scaled        four badly scaled families like the ones of the review, through the same commands. Not evidence.
+  --part revisit       the planned profile again on every claim known before round 3, compared with the stored rows. Not evidence.
   --part preregister   design, hypotheses, decision rules, power and code digests. Pushed before the first held-out run.
   --part heldout       refuses to start unless design and code equal the registration.
   --part evaluate      reads rows, verifies every certificate again with both verifiers and applies the decision rules.
@@ -30,6 +36,7 @@ import a17c_sweep as S
 import a17g2h_study as T
 import a17g2j_study as O
 import a17g4_profile as Q
+import a17g4_shadow as W
 import a9_partition as V
 from cg_contract import F, Invalid, area, canonical, load, need, parse, sha
 
@@ -41,8 +48,11 @@ ROLES = ('generate', 'verify', 'independent')
 FRAMES = {k: {x: y for x, y in v.items() if x != 'work'} for k, v in O.FRAMES.items()}
 EXPLORATION = dict(families=('perturbed_jordan', 'frank', 'lesp', 'dense'), sizes=(2, 3, 5, 8))
 ROUND1 = dict(families=('redheffer', 'cubic_osc', 'birthdeath', 'tournament', 'vandermonde', 'rankone', 'delay_loop', 'dense7'), sizes=(2, 3, 5, 8))
-HELDOUT = dict(families=('lotkin', 'colleague', 'riffle', 'edge_damped', 'ginzburg', 'smoke_q', 'triangular', 'dense8'), sizes=(2, 3, 5, 8))
-STORED = ('A17g4_EXPLORATION.jsonl.gz', 'A17g4_HELDOUT_1.jsonl.gz')      # rows of this study known before round 2
+ROUND2 = dict(families=('lotkin', 'colleague', 'riffle', 'edge_damped', 'ginzburg', 'smoke_q', 'triangular', 'dense8'), sizes=(2, 3, 5, 8))
+SCALED = dict(families=('stiff', 'superdiag', 'graded', 'mixed'), sizes=(2, 3, 5, 8))
+HELDOUT = dict(families=('riemann', 'gear', 'toeppen', 'kahan_q', 'rates', 'decades', 'slow_fast', 'spawners'), sizes=(2, 3, 5, 8))
+UNSCALED = (*SCALED['families'], 'rates', 'decades', 'slow_fast', 'spawners')      # as written, frames around 0 instead of the mean of the diagonal
+STORED = ('A17g4_EXPLORATION.jsonl.gz', 'A17g4_HELDOUT_1.jsonl.gz', 'A17g4_HELDOUT_2.jsonl.gz', 'A17g4_SCALED.jsonl.gz')      # rows of this study known before round 3
 KNOWN = tuple(f'A17g2j_HELDOUT_{i}.jsonl.gz' for i in (1, 2, 3))
 SAME = F(9, 10); FAMILIES = 7; SMALL = dict(H4=.30, H5=.10); DRAWS = 20000
 
@@ -81,24 +91,46 @@ def raw(family, n):
         w = [(F(1), F(0))]
         for _ in range(n): a, b = w[-1]; w.append(((3 * a - 4 * b) / 5, (4 * a + 3 * b) / 5))
         return fill(lambda i, j: w[i + 1] if i == j else (1 if j == i + 1 or (i, j) == (n - 1, 0) else 0, 0))
-    need(family in ('triangular', 'dense7', 'dense8'), 'STUDY_FAMILY'); g = T.lcg(dict(triangular=20270101, dense7=20261231, dense8=20270202)[family] + n)
+    if family == 'riemann': return fill(lambda i, j: (i + 1 if (j + 2) % (i + 2) == 0 else -1, 0))
+    if family == 'gear': return fill(lambda i, j: ((abs(i - j) == 1) + ((i, j) == (0, n - 1)) - ((i, j) == (n - 1, 0)), 0))
+    if family == 'toeppen': return fill(lambda i, j: ({-2: 1, -1: -10, 1: 10, 2: 1}.get(j - i, 0), 0))
+    if family == 'kahan_q': return fill(lambda i, j: (F(3, 5) ** i * (1 if i == j else F(-4, 5) if j > i else 0), 0))              # sine 3/5, cosine 4/5
+    if family == 'rates':                                                            # chain of reactions with rates 10^i there and 10^i / 2 back: columns sum to 0
+        a = [[F(0)] * n for _ in range(n)]
+        for i in range(n - 1): r = F(10) ** i; a[i + 1][i] += r; a[i][i] -= r; a[i][i + 1] += r / 2; a[i + 1][i + 1] -= r / 2
+        return fill(lambda i, j: (a[i][j], 0))
+    if family == 'decades': return fill(lambda i, j: ((-1) ** i * (10 ** i - 1), 0) if i == j else (1, 0) if j > i else (0, F(1, 2)))     # a diagonal over n decades, moderate coupling
+    if family == 'slow_fast':                                                        # (n+1)/2 slow variables, each fast one follows a slow one within 10^-3 to 10^-5
+        s = (n + 1) // 2; fast = lambda j: 10 ** (3 + (j - s) % 3)
+        return fill(lambda i, j: (F(-1, 2) if i == j else 1 if j == i + 1 or j == s + i % (n - s) else 0, 0) if i < s else (-fast(i) if i == j else F(fast(i), 2) if j == i - s else 0, 0))
+    if family == 'spawners': return fill(lambda i, j: (F(10 ** j, 2) if i == 0 else F(1, 10) if i == j + 1 else 0, 0))                    # many eggs, few survivors
+    if family == 'stiff': return fill(lambda i, j: (-10 ** 5 if i == n - 1 else F(-i, 2), 0) if i == j else (1 if j == i + 1 or (i, j) == (n - 1, 0) else F(1, 4) if j == i - 1 else 0, 0))
+    if family == 'superdiag': return fill(lambda i, j: (i if i == j else 10 ** 4 if j == i + 1 else 0, 0))
+    need(family in ('triangular', 'dense7', 'dense8', 'graded', 'mixed'), 'STUDY_FAMILY'); g = T.lcg(dict(triangular=20270101, dense7=20261231, dense8=20270202, graded=20270303, mixed=20270404)[family] + n)
+    if family == 'graded': e = [next(g) % 7 for _ in range(n)]; return fill(lambda i, j: (F(next(g) % 13 - 6, 2) * F(10) ** (e[i] - e[j]), 0))
+    if family == 'mixed': k = next(g) % (n * n); return fill(lambda i, j: (F(10) ** 5 if i * n + j == k and i != j else F(next(g) % 9 - 4, 2), 0))
     if family == 'triangular': return fill(lambda i, j: (0, 0) if i > j else tuple(F(next(g) % 13 - 6, 6 if i == j else 2) for _ in 'xy'))
     return [[(F(next(g) % 13 - 6, 3), F(next(g) % 13 - 6, 3)) for _ in range(n)] for _ in range(n)]
 
 
-def matrix(family, n): return O.matrix(family, n) if family in EXPLORATION['families'] else [[[str(x), str(y)] for x, y in r] for r in T.D.normalise(raw(family, n))]
+def matrix(family, n): return O.matrix(family, n) if family in EXPLORATION['families'] else [[[str(x), str(y)] for x, y in r] for r in (raw(family, n) if family in UNSCALED else T.D.normalise(raw(family, n)))]
 
 
 def claim(family, n, frame):
     f = FRAMES[frame]; a = matrix(family, n); r = F(f['radius'])
-    c = [F(round(4 * sum(F(a[i][i][k]) for i in range(n)) / n), 4) + F(f['offset'][k]) for k in (0, 1)]
+    c = [(0 if family in UNSCALED else F(round(4 * sum(F(a[i][i][k]) for i in range(n)) / n), 4)) + F(f['offset'][k]) for k in (0, 1)]
     return dict(schema='cg-a3-claim-v1', matrix=a, epsilon=f['epsilon'], domain=[str(v) for v in (c[0] - r, c[0] + r, c[1] - r, c[1] + r)], depth=6, budget=f['budget'], target_unknown='1/3')
 
 
 def plan(part):
     """Planned claims in a fixed order that spreads the sizes over the shards."""
-    p = dict(explore=EXPLORATION, round1=ROUND1, heldout=HELDOUT)[part]
+    p = dict(explore=EXPLORATION, round1=ROUND1, round2=ROUND2, scaled=SCALED, heldout=HELDOUT)[part]
     return [dict(family=f, n=n, frame=k, claim=claim(f, n, k)) for n in p['sizes'] for k in FRAMES for f in p['families']]
+
+
+def boundary(x):
+    """Does the boundary of the pseudospectrum pass through the domain? Signs on a grid of 9 x 9 points, in floating point."""
+    s = W.Shadow(parse(x['claim'])); return {1, -1} <= {s.sign(16 * i, 16 * j) for i in range(9) for j in range(9)}
 
 
 label = T.label; plain = T.plain
@@ -271,9 +303,9 @@ def files(names): return [dict(file=f, sha256=sha((ROOT / f).read_bytes())) for 
 def registration(known):
     d = plain(design('heldout')); need(not known_claims() & {x['claim_sha256'] for x in d['plan']}, 'STUDY_CLAIM_KNOWN'); need(len({x['claim_sha256'] for x in d['plan']}) == len(d['plan']), 'STUDY_CLAIM_TWICE')
     return dict(schema=REGISTRATION, release='HOLD', status='REGISTERED_BEFORE_HELDOUT_RUNS', written_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), design=d, design_sha256=sha(canonical(d)), code_sha256=code(),
-                round=2, known=files(known), hypotheses=list(HYPOTHESES), power=power(), descriptive=list(DESCRIPTIVE),
-                consequence='Round 1 falsified H1 and H2; its profile is not recommended. If in this round H1 to H4 are not falsified, the stage recommends the planned profile for new projects; H5 decides whether one epoch of 33 probes is recommended instead of several. Any other outcome is reported and the recommendation is withheld.',
-                rules=['No held-out claim was run through any search before this file was pushed.', 'Every row is reported; none is repeated.', 'A run without a result never helps the planned profile.', 'A deviation is recorded in a later file, never by editing this one.'])
+                round=3, known=files(known), boundary={f: sum(boundary(x) for x in plan('heldout') if x['family'] == f) for f in HELDOUT['families']}, hypotheses=list(HYPOTHESES), power=power(), descriptive=list(DESCRIPTIVE),
+                consequence='Round 1 falsified H1 and H2, and a review found lost jobs after round 2; those profiles are not recommended. If in this round H1 to H4 are not falsified, the stage recommends the planned profile for new projects; H5 decides whether one epoch of 33 probes is recommended instead of several. Any other outcome is reported and the recommendation is withheld.',
+                rules=['No held-out claim was run through any search before this file was pushed. The families were chosen with the count `boundary`: in how many of its 20 claims the boundary passes through the domain, from floating-point signs on a grid of 81 points.', 'Every row is reported; none is repeated.', 'A run without a result never helps the planned profile.', 'A deviation is recorded in a later file, never by editing this one.'])
 
 
 def registered(path):
@@ -293,10 +325,10 @@ def load_rows(files):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('--part', required=True, choices=('explore', 'revisit', 'preregister', 'heldout', 'evaluate')); p.add_argument('--out', required=True, type=Path)
-    p.add_argument('--registration', type=Path); p.add_argument('--shard', default='1/1'); p.add_argument('--rows', nargs='*', type=Path, default=[]); p.add_argument('--of', choices=('explore', 'heldout'), default='heldout')
+    p.add_argument('--part', required=True, choices=('explore', 'scaled', 'revisit', 'preregister', 'heldout', 'evaluate')); p.add_argument('--out', required=True, type=Path)
+    p.add_argument('--registration', type=Path); p.add_argument('--shard', default='1/1'); p.add_argument('--rows', nargs='*', type=Path, default=[]); p.add_argument('--of', choices=('explore', 'scaled', 'heldout'), default='heldout')
     a = p.parse_args(argv); i, k = map(int, a.shard.split('/')); need(1 <= i <= k, 'STUDY_SHARD')
-    if a.part == 'preregister': body = registration(('A17g4_PREREGISTRATION.json', *STORED, 'A17g4_EVALUATION_1.json', 'A17g4_REVISIT.json'))
+    if a.part == 'preregister': body = registration(('A17g4_PREREGISTRATION.json', 'A17g4_PREREGISTRATION_2.json', *STORED, 'A17g4_EVALUATION_1.json', 'A17g4_EVALUATION_2.json', 'A17g4_REVISIT.json', 'A17g4_REVISIT_2.json'))
     elif a.part == 'revisit': body = revisit()
     elif a.part == 'evaluate':
         need(a.rows, 'STUDY_ROWS'); heads, rows = load_rows(a.rows); body = evaluate(rows, a.of); body['headers'] = heads

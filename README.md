@@ -47,8 +47,8 @@ Release gates from [`engine/A17g_RELEASE_GATES.json`](engine/A17g_RELEASE_GATES.
 [`formal/`](formal/README.md) cover the Bernstein bound, the integer root, the test by pivots, the step to real matrices and the
 cells. That is mathematics in the form the code uses, no proof of the code. FLINT agrees with the reference on the corpus of
 A11, and [`scripts/flint_replay.py`](scripts/flint_replay.py) computes the delivered partition certificates a second time with ball
-arithmetic and a different argument: of the 47 313 decided cells of 3696 certificates (all 3690 delivered ones in the format of A9, and 6 new) 47 270 are
-confirmed, 43 up to a corner where σmin equals ε exactly, which balls cannot decide, and none is
+arithmetic and a different argument: of the 56 752 decided cells of 4678 certificates (all 4672 delivered ones in the format of A9, and 6 new) 56 699 are
+confirmed, 53 up to a corner where σmin equals ε exactly, which balls cannot decide, and none is
 contradicted. The gate file of A17g stays as it is.
 
 **No production release.** Results are mathematical statements about synthetic benchmark matrices.
@@ -141,6 +141,13 @@ anything is proved, and the batch that is expected to help all epsilons most is 
 it reaches 99.8 % of the best possible gain; the width rule in use reaches 88.7 %, an average batch 82.6 %. After the runs a second program
 proves, without trusting the forecast, how much any other batch could have brought at most: on these decisions the choice has at least 88 % of that. One of seven hypotheses,
 "never below the average batch", was falsified by one decision. The advice starts nothing; the stage closes no gate above.
+
+**Stage A17g4** (additive, an option, [`engine/A17g4_README.md`](engine/A17g4_README.md)) puts the planned search of A17g2j into jobs, workspaces, the
+planner and the project ledger ([`docs/ADR-009`](docs/ADR-009_planned-search-as-a-profile.md)). `a17g4_profile.py run` in front of a delivered command starts it in
+a directory derived from the delivered files with six short replacements; every digest is recorded, and the two profiles refuse each other's things. A first
+registered round falsified "every plan completes" by one of 160 claims. The search now ends with a certificate before the calls of a job run out. In the second round,
+on 160 claims of eight other matrix families, every plan completes and the interval is 64 % narrower at the same reservation, 37 % narrower than with
+three delivered epochs, and never wider; the verifiers need more time for it. The stage closes no gate above.
 
 **Stage A17g3b** ([candidate](engine/A17g3b_README.md), HOLD) tracks project limits and case starts.
 The Git reader validates the state chain before recovery. A single start after recovery remains a test
@@ -237,7 +244,7 @@ python -B grid_verify.py   examples/companion-8.json cert.json
 
 Stage-specific workflows (workspace ledger, resume, transfer, adaptive design) are documented in the stage
 READMEs: [`A17d`](engine/A17d_README.md), [`A17e`](engine/A17e_README.md), [`A17f`](engine/A17f_README.md),
-[`A17g`](engine/A17g_README.md), [`A17g3b`](engine/A17g3b_README.md). Benchmark scripts regenerate measurement files: run them in a working copy.
+[`A17g`](engine/A17g_README.md), [`A17g3b`](engine/A17g3b_README.md), [`A17g4`](engine/A17g4_README.md). Benchmark scripts regenerate measurement files: run them in a working copy.
 
 ## Repository layout
 
@@ -256,6 +263,7 @@ engine/              A3 ... A17g, byte-identical delivery (code, tests, examples
   A17g2k_SHA256SUMS  manifest of the additive stage A17g2k
   A17g3_SHA256SUMS   manifest of the additive stage A17g3 (superseded)
   A17g3b_SHA256SUMS  manifest of the additive stage A17g3b
+  A17g4_SHA256SUMS   manifest of the additive stage A17g4
   A*_README.md       per-stage documentation
   A*_AUDIT.md        per-stage audit and falsification notes
   A*_PR_NR.tsv       positive and negative results per stage
@@ -269,6 +277,7 @@ docs/ADR-005_...     better vectors in a second search, accepted for the partiti
 docs/ADR-006_...     accepted: single-use activation and a project-wide resource contract (A17g3, A17g3b)
 docs/ADR-007_...     a planned search and a proven bound for the partition certificate (A17g2j)
 docs/ADR-008_...     which epsilon to compute next, chosen by forecast (A17g2k)
+docs/ADR-009_...     proposed: the planned search in jobs and workspaces, as a profile of its own (A17g4)
 docs/registers/      the rest of the formula and method register (F32-F54, M21-M41, M84, M86), the 28 controls and their topics
 docs/models/         small checked models behind design documents, no engine code
 docs/ROADMAP.md      report priorities against the repository state
@@ -304,6 +313,7 @@ ci/                  host_bound_tests.txt, engine_manifest.sha256, stage_manifes
 | A17g2k | which epsilon next: a forecast of the cells of a run, every batch tried, advice with exact replay; registered comparison of four rules with one falsified hypothesis |
 | A17g3 | project ledger, first version; superseded by A17g3b, do not use |
 | A17g3b | project ledger: single-use activation, fixed project limits, Git state continuity under review (HOLD); erratum for A17g3 |
+| A17g4 | the planned search in jobs, workspaces and projects as a derived profile; a search that ends before the calls run out; two registered rounds, the first with two falsified hypotheses |
 
 ## Limits worth knowing
 

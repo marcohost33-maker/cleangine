@@ -1,11 +1,11 @@
 """Tests of the planned-search profile. Commands run as users run them: in their own process, in a private copy."""
-import ast, contextlib, io, json, os, shutil, signal, subprocess, sys, tempfile, time, unittest
+import ast, contextlib, gzip, io, json, os, shutil, signal, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 from unittest import mock
-import a10_arithmetic as M, a14_checker, a15_job as J, a17g2j_run as R, a17g2j_search, a17g3b_project as P, a17g4_profile as Q, a17g4_search as N
+import a10_arithmetic as M, a14_checker, a15_job as J, a17g2j_run as R, a17g2j_search, a17g3b_project as P, a17g4_profile as Q, a17g4_search as N, a17g4_shadow as X, a17g4_study as Y
 from a9_partition import verify
 from a17g3b_anchor import LocalAnchor
-from cg_contract import F, Invalid, canonical, load
+from cg_contract import F, Invalid, canonical, load, parse
 from test_a17g3b_anchor import server
 G, W, S = P.G, P.W, P.G.S
 K, SK, DK = b'p' * 32, b'g' * 32, b'n' * 32
@@ -96,7 +96,7 @@ class Directory(unittest.TestCase):
             for name, broken in (('check', mock.patch.object(Q, 'check', side_effect=Invalid('PROFILE_CHANGED'))), ('write', mock.patch.object(Path, 'write_bytes', side_effect=OSError('full')))):
                 with self.subTest(name), broken: self.assertRaises((Invalid, OSError), Q.build, t / 'y')
             self.assertEqual(sorted(p.name for p in t.iterdir()), ['l', 'x'])
-        self.assertEqual({p.stat().st_mode & 0o777 for p in DIR.rglob('*') if p.is_file()}, {0o444})
+        self.assertEqual({p.stat().st_mode & 0o777 for p in DIR.rglob('*') if p.is_file()}, {0o444}); self.assertEqual(DIR.stat().st_mode & 0o777, 0o700)
 
     def test_another_delivery_is_refused(self):
         """A changed source file never becomes a profile, whether the change is in an edited line or elsewhere."""
@@ -132,6 +132,25 @@ class Commands(unittest.TestCase):
         note, p = self.fake(body); end = time.monotonic() + 30
         while not (note.exists() and note.read_text()) and time.monotonic() < end: time.sleep(.01)
         os.killpg(p.pid, signal.SIGINT); p.communicate(timeout=30); self.assertEqual((p.returncode, note.read_text(), self.left(note)), (7, 'files there', []))
+
+    def test_termination_is_passed_on(self):
+        """SIGTERM goes to one process only. The command gets it, may end in its own way, and nothing is left."""
+        ready = 'import signal,sys,time,pathlib\nn=pathlib.Path(sys.argv[1]);me=pathlib.Path(__file__)\n'
+        for body, status, text in ((ready + 'n.write_text("ready");time.sleep(60)', 143, 'ready'), (ready + 'def f(*_):n.write_text("files there" if me.exists() else "files gone");sys.exit(7)\nsignal.signal(signal.SIGTERM,f);n.write_text("ready");time.sleep(60)', 7, 'files there')):
+            note, p = self.fake(body); end = time.monotonic() + 30
+            while not (note.exists() and note.read_text()) and time.monotonic() < end: time.sleep(.01)
+            p.send_signal(signal.SIGTERM); p.communicate(timeout=30); self.assertEqual((p.returncode, note.read_text(), self.left(note)), (status, text, []))
+
+    def test_signals_while_the_command_starts_and_after_it(self):
+        real = subprocess.Popen; seen = []; before = [signal.signal(n, f) for n, f in ((signal.SIGTERM, lambda *_: seen.append('mine')), (signal.SIGINT, lambda *_: seen.append('mine')))]; mine = [signal.getsignal(n) for n in (signal.SIGTERM, signal.SIGINT)]
+        def start(*a, **k): os.kill(os.getpid(), signal.SIGTERM); return real([sys.executable, '-c', 'import time;time.sleep(30)'], **k)
+        try:
+            with mock.patch.object(subprocess, 'Popen', start): self.assertEqual(Q.run('a17g_cli', []), -signal.SIGTERM)
+            self.assertEqual((seen, [signal.getsignal(n) for n in (signal.SIGTERM, signal.SIGINT)]), ([], mine))
+        finally: signal.signal(signal.SIGTERM, before[0]); signal.signal(signal.SIGINT, before[1])
+
+    def test_the_interpreter_is_isolated(self):
+        note, p = self.fake('import sys,pathlib;f=sys.flags;pathlib.Path(sys.argv[1]).write_text(str([f.ignore_environment,f.no_site,f.no_user_site,f.dont_write_bytecode]))'); p.communicate(); self.assertEqual(note.read_text(), '[1, 1, 1, 1]')
 
     def test_foreign_modules_are_not_seen(self):
         d = Path(tempfile.mkdtemp(dir=BASE))
@@ -202,10 +221,13 @@ class CallLimit(unittest.TestCase):
         return mock.patch.object(a17g2j_search, 'classify', f)
 
     def test_same_as_the_delivered_search(self):
-        for o in (JORDAN, case('1/8', 'companion-4'), {**case('1/3'), 'budget': 9}):
+        """The same certificates here. Over all stored claims the study counts how often: A17g4_REVISIT_2.json."""
+        few = lambda t: (t['epoch_probes_reported'], t['plan']['status'], t['plan']['refused'])
+        for o in (JORDAN, {**case('1/3'), 'budget': 9}, known('dense8-3-coarse')):
             old = new = None
             for work in (7, 7, 33):
-                a, b = a17g2j_search.generate(o, work, old), N.generate(o, work, new); self.assertEqual(a, b); m = Meter(10 ** 9); self.assertEqual(N.generate(o, work, new, m), a); self.assertEqual(m.limit, 10 ** 9); old, new = a[0], b[0]
+                a, b = a17g2j_search.generate(o, work, old), N.generate(o, work, new); self.assertEqual((a[0], few(a[1])), (b[0], few(b[1]))); m = Meter(10 ** 9); self.assertEqual(N.generate(o, work, new, m), b); self.assertEqual(m.limit, 10 ** 9); old, new = a[0], b[0]
+        o = case('1/8', 'companion-4'); a, b = (f(o, 7)[0]['interval'] for f in (a17g2j_search.generate, N.generate)); self.assertLess(F(b[1]) - F(b[0]), F(a[1]) - F(a[0]))        # three of the seven probes were vain hopes for the bank
 
     def test_calls_run_out(self):
         full, t = N.generate(JORDAN, 33); probes = t['epoch_probes_reported']; self.assertGreater(probes, 12); wide = None
@@ -221,6 +243,7 @@ class CallLimit(unittest.TestCase):
         first, _ = N.generate(JORDAN, 5); m = Meter(3999 + N.RESERVE)
         with self.priced(m, 1000): c, t = N.generate(JORDAN, 33, first, m)
         self.assertEqual((t['plan']['status'], t['epoch_probes_reported'], c['parent']), ('CALL_LIMIT', 3, first['digest'])); verify(JORDAN, c, first)
+        self.assertRaisesRegex(Invalid, 'INTERVAL|DIGEST', N.generate, JORDAN, 33, {**first, 'interval': ['0', '1']}, m)        # a parent is checked before it is used
 
     def test_only_this_limit_ends_the_search(self):
         for error in ('ARITHMETIC_BIT_BOUND', 'NONEXACT_OPERAND'):
@@ -230,23 +253,172 @@ class CallLimit(unittest.TestCase):
         with self.priced(Meter(10), 1000): self.assertRaises(M.ArithmeticLimit, N.generate, JORDAN, 33)
 
     def test_a_job_that_the_delivered_search_loses(self):
-        """With 100 000 calls the delivered job ends without a result and the planned one with a certificate, checked twice as always."""
-        o = {**case('1/8', 'companion-4')}; p = BASE / 'c4'; p.write_bytes(canonical(o)); total = dict(probes=99, cpu_s=99, wall_s=99, arithmetic_calls=99000000); self.assertRaisesRegex(Invalid, 'WORKER_ERROR:2:ArithmeticLimit: ARITHMETIC_OP_LIMIT', J.execute, p, BASE / 'j4', 33, ops=100000, total=total)
-        v = inside('import a15_job as J\nr=J.execute(a[0],a[1],33,ops=100000,total=json.loads(a[2]))\nv=[r["last_status"],json.loads(Path(a[1]).read_bytes())["events"][0]]', p, BASE / 'k4', json.dumps(total)); self.assertEqual(v[0], 'COMMITTED'); seen = v[1]['observations']
-        self.assertLess(0, seen['generator_telemetry']['epoch_probes_reported']); self.assertLess(seen['generator_telemetry']['epoch_probes_reported'], 33); self.assertTrue(100000 - N.RESERVE <= seen['generate']['arithmetic']['method_calls'] <= 100000 - N.RESERVE * 3 // 4); verify(o, v[1]['certificate'])
+        """With 70 000 calls the delivered job ends without a result and the planned one with a certificate, checked twice as always."""
+        o = {**case('1/8', 'companion-4')}; p = BASE / 'c4'; p.write_bytes(canonical(o)); total = dict(probes=99, cpu_s=99, wall_s=99, arithmetic_calls=99000000); self.assertRaisesRegex(Invalid, 'WORKER_ERROR:2:ArithmeticLimit: ARITHMETIC_OP_LIMIT', J.execute, p, BASE / 'j4', 33, ops=70000, total=total)
+        v = inside('import a15_job as J\nr=J.execute(a[0],a[1],33,ops=70000,total=json.loads(a[2]))\nv=[r["last_status"],json.loads(Path(a[1]).read_bytes())["events"][0]]', p, BASE / 'k4', json.dumps(total)); self.assertEqual(v[0], 'COMMITTED'); seen = v[1]['observations']
+        self.assertLess(0, seen['generator_telemetry']['epoch_probes_reported']); self.assertLess(seen['generator_telemetry']['epoch_probes_reported'], 33); self.assertTrue(70000 - N.RESERVE <= seen['generate']['arithmetic']['method_calls'] <= 70000 - N.RESERVE * 3 // 4); verify(o, v[1]['certificate'])
 
     def test_reserve(self):
-        """What comes after the last cell is a small part of the reserve, also with many leaves (a claim of depth 6 has at most 64)."""
-        code = '''import a10_arithmetic as M, a17g4_search as N
-m = M.Meter(20000000, 8192); last = []; real = N.P.classify
+        """What comes after the last cell is a twentieth of the reserve, also with many leaves (a claim of depth 6 has at most 64)."""
+        code = WORKER + '''last = []; real = N.P.classify
 def f(*x): z = real(*x); last.append(m.count); return z
-with M.guarded(m):
-    import a10_integer, a12_poly, a15_cache
-    for x in (a10_integer, a12_poly, a15_cache): x.install(m)
-    N.P.classify = f; c, t = N.generate(json.loads(a[0]), 129, None, m)
+N.P.classify = f; m = M.Meter(20000000, 8192)
+with worker(m): c, t = N.generate(json.loads(a[0]), 129, None, m)
 v = [m.count - last[-1], len(c['leaves'])]'''
-        import a17g4_study as Y
-        spent = [inside(code, json.dumps({**x['claim'], 'budget': 128})) for x in Y.plan('round1') if Y.label(x) in ('rankone-2-wide', 'vandermonde-2-wide', 'birthdeath-2-coarse')]; self.assertGreater(max(n for _, n in spent), 40); self.assertLess(max(x for x, _ in spent), N.RESERVE // 5)
+        spent = [inside(code, json.dumps({**x['claim'], 'budget': 128})) for x in Y.plan('round1') if Y.label(x) in ('rankone-2-wide', 'vandermonde-2-wide', 'birthdeath-2-coarse')]; self.assertGreater(max(n for _, n in spent), 40); self.assertLess(20 * max(x for x, _ in spent), N.RESERVE)
+
+
+WORKER = '''import a10_arithmetic as M, a17g4_search as N
+from contextlib import contextmanager
+@contextmanager
+def worker(m):
+    with M.guarded(m):
+        import a10_integer, a12_poly, a15_cache
+        for x in (a10_integer, a12_poly, a15_cache): x.install(m)
+        yield
+'''
+
+
+def known(name): return next(x['claim'] for p in ('scaled', 'round1', 'round2') for x in Y.plan(p) if Y.label(x) == name)
+
+
+class BadlyScaled(unittest.TestCase):
+    """Entries of very different size: where the search of round 2 lost jobs that the delivered search does not lose, and hoped in vain."""
+    def search(self, o, limit=2000000, change='', work=33):
+        """The search of a worker, then both verifiers with the same limit."""
+        return inside(WORKER + change + '''
+m = M.Meter(int(a[1]), 8192); o = json.loads(a[0])
+with worker(m): c, t = N.generate(o, int(a[2]), None, m)
+v = dict(certificate=c, plan=t['plan'], probes=t['epoch_probes_reported'], calls=m.count, limit=m.limit)''', json.dumps(o), limit, work)
+
+    def checked(self, o, c, limit=2000000):
+        out = []
+        for mode in ('verify', 'independent'):
+            out.append(inside('''import a10_arithmetic as M
+m = M.Meter(int(a[2]), 8192)
+with M.guarded(m):
+    import a10_integer; a10_integer.install(m)
+    if a[3] == 'verify': import a11_native, a9_partition as V; a11_native.install(m)
+    else: import a14_checker as V
+    try: v = V.verify(json.loads(a[0]), json.loads(a[1]))['interval']
+    except M.ArithmeticLimit as e: v = str(e)''', json.dumps(o), json.dumps(c), limit, mode))
+        return out
+
+    def test_a_job_that_only_the_delivered_search_finished(self):
+        """The first finding of the review, with the limits of a job: planning alone used up the calls."""
+        o = known('stiff-5-wide'); p = BASE / 'stiff'; p.write_bytes(canonical(o)); total = dict(probes=99, cpu_s=99, wall_s=99, arithmetic_calls=99000000); old = J.execute(p, BASE / 'stiff-j', 33, total=total)
+        new = inside('import a15_job as J\nv=J.execute(a[0],a[1],33,total=json.loads(a[2]))', p, BASE / 'stiff-k', json.dumps(total)); a, b = (F(x['interval'][1]) - F(x['interval'][0]) for x in (old, new)); self.assertLess(b, a)
+        loose = self.search(o, change='N.W.NEAR = 1e-9; N.W.TIES = 1\nN.W.Shadow.clear = lambda s, x, y, h: N.L.Shadow.clear(s, x, y, h)\n'); self.assertEqual((loose['plan']['status'], loose['probes']), ('CALL_LIMIT', 0))         # and with the ties of round 2 the net alone would save the job, not its result
+
+    def test_ties_have_a_price_limit(self):
+        o = known('stiff-3-wide'); o['matrix'][2][2] = ['-1' + '0' * 15, '0']; z = self.search(o)['plan']; one = 400; share = (2000000 - N.RESERVE) / X.TIES; self.assertGreater(z['ties']['unsettled'], 0); self.assertLess(z['ties']['calls'], share + one); self.assertGreaterEqual(z['ties']['calls'], share); self.assertEqual(z['refused']['OUTSIDE'], 0)
+        few = self.search(o, 100000); self.assertLess(few['plan']['ties']['calls'], 10000 + one)
+        s = X.Shadow(parse(o)); [s.tag(k) for k in N.L.every(6)]; self.assertEqual(s.unsettled, 0); self.assertGreater(len(s.ties), z['ties']['settled'])       # without a meter all are settled
+
+    def test_a_tie_is_settled_once_and_exactly(self):
+        q = parse({**known('stiff-3-wide'), 'matrix': [[[str(-10 ** 15 * (i == j == 2) + (i != j)), '0'] for j in range(3)] for i in range(3)]}); s = X.Shadow(q, (), Meter(1000)); s.paid = 100
+        self.assertEqual([s.clear(F(x), F(0), F(0)) for x in (3, 1, -1)], [True, False, False]); self.assertEqual((s.unsettled, s.ties), (3, {}))        # beyond the price limit: the sign in floating point, right here (eigenvalues 1, -1 and a far one)
+        o = known('tournament-2-narrow'); q = parse(o); s = X.Shadow(q); n = []; real = X.G.schur
+        def schur(h): n.append(len(h)); return real(h)
+        with mock.patch.object(X.G, 'schur', schur): tags = {k: s.tag(k) for k in N.L.every(6)}
+        self.assertEqual(n.count(2), len(s.ties)); self.assertGreater(len(s.ties), 5); d = a17g2j_search.L.Shadow(q); self.assertEqual(tags, {k: d.tag(k) for k in N.L.every(6)})
+        for (x, y, h), v in s.ties.items(): self.assertEqual(v, X.G.schur(X.G.gram(q, (F(*x), F(*y)), F(*h))) is None)
+
+    def test_hopes_for_the_bank_are_the_tests_of_the_classifier(self):
+        """The image of poly_cert.prove and coupled_bernstein.prove in floating point: no box is given up that they certify, and nearly none is hoped for that they refuse."""
+        both = same = 0; only = dict(P=0, B=0, both=0)
+        for name in ('graded-3-coarse', 'superdiag-3-wide', 'mixed-3-coarse', 'birthdeath-3-few', 'rankone-5-wide'):
+            q = parse(known(name)); basis = N.P.a8_basis.propose(q); bank = N.P.PG.candidates(q, canonical(basis) if basis is not None else None); s = X.Shadow(q, bank)
+            for k in N.L.every(q.depth)[::11]:
+                b = N.L.box(q, k); f = tuple(map(float, b)); p, r = (any(t.prove(q, b, w) for w in bank) for t in (N.P.P, N.P.B)); only['both' if p and r else 'P' if p else 'B'] += p or r; self.assertTrue(s.polynomial(k) or not (p or r))
+                for w, v in zip(bank, s.vectors):
+                    for image, exact in ((s.bounded(v, f), N.P.P.prove(q, b, w)), (s.bernstein(v, f), N.P.B.prove(q, b, w))): self.assertTrue(image or not exact, (name, k)); both += exact; same += image == exact
+        self.assertGreater(both, 300); self.assertGreater(same, 2100); self.assertGreater(min(only['B'], only['both']), 0, only)
+        q = parse({**known('stiff-3-wide'), 'matrix': [[[x, '0'] for x in r] for r in [['3', '-750000', '-100000'], ['-1/1000000', '-1', '1/40'], ['-3/400000', '20', '2']]], 'epsilon': '1/2', 'domain': ['-4', '4', '-4', '4']}); w = N.P.PG.candidates(q); k = (2, 1, 4, 8); b = N.L.box(q, k)       # rare: a box that only poly_cert certifies
+        self.assertEqual([any(t.prove(q, b, x) for x in w) for t in (N.P.P, N.P.B)], [True, False]); self.assertTrue(X.Shadow(q, w).polynomial(k)); q, bank = parse(known(name)), bank
+        s.tests = X.TESTS; r = X.Shadow(q, bank); d = a17g2j_search.L.Shadow(q, bank); K = N.L.every(q.depth); self.assertEqual([s.polynomial(k) for k in K], [d.polynomial(k) for k in K]); self.assertNotEqual([r.polynomial(k) for k in K], [d.polynomial(k) for k in K]); self.assertEqual(s.tests, X.TESTS); self.assertGreater(r.tests, 0)
+
+    def test_fewer_vain_probes(self):
+        o = known('stiff-2-wide'); c, t = N.generate(o, 33); d, u = a17g2j_search.generate(o, 33); self.assertLess(t['plan']['refused']['INSIDE'], u['plan']['refused']['INSIDE']); self.assertLess(F(c['interval'][1]) - F(c['interval'][0]), F(d['interval'][1]) - F(d['interval'][0]))
+
+    def test_every_limit_gives_a_checked_certificate(self):
+        """Whatever the limit of calls: the search ends with a certificate, and both verifiers finish with the same limit."""
+        seen = set()
+        for name, limits in (('stiff-5-wide', (30000, 60000, 90000, 200000)), ('mixed-3-coarse', (20001, 25000, 40000)), ('graded-5-few', (90000, 250000)), ('mixed-5-coarse', (300000,)), ('tournament-8-narrow', (500000, 1200000))):
+            o = known(name)
+            for limit in limits:
+                with self.subTest(name, limit=limit): z = self.search(o, limit); seen.add(z['plan']['status']); self.assertLessEqual(z['calls'], limit); self.assertEqual(self.checked(o, z['certificate'], limit), [z['certificate']['interval']] * 2)
+        self.assertLessEqual({'CALL_LIMIT', 'VERIFIER_LIMIT'}, seen)
+
+
+class Bill(unittest.TestCase):
+    """What the verifiers need for a certificate, bounded before it is sealed."""
+    def test_prices(self):
+        """Each price is measured again on dense matrices, for both verifiers: never below, and not far above the dearest one."""
+        code = '''import a10_arithmetic as M, a17g4_study as Y
+from cg_contract import F, canonical, parse
+import a8_basis, poly_generate as PG, a17g2h_search as S, a17g2j_plan as L, a9_partition as V, a14_checker as I, cg_verify, poly_cert, coupled_bernstein, a10_integer, a11_native
+import random
+n = int(a[0]); g = random.Random(n); r = lambda: str(F(g.choice([-1, 1]) * g.randint(1, 97), g.choice([89, 97, 101, 103])))
+o = lambda A, d, e: dict(schema='cg-a3-claim-v1', matrix=A, domain=d, epsilon=e, depth=6, budget=64, target_unknown='1/3'); A = [[[r(), r()] for _ in range(n)] for _ in range(n)]
+far, near = o(A, ['1000/7', '1007/7', '500/3', '521/3'], '1/7'), o(A, ['-3', '4', '-7/2', '7/2'], '100'); U = [[F(x) for x in row] for row in PG.householder_hint(n)]; N = [[F(2, 7) if i == j else F(i + 1, 7) if j == i + 1 else F(0) for j in range(n)] for i in range(n)]
+chain = o([[[str(sum(U[i][k] * N[k][l] * U[j][l] for k in range(n) for l in range(n))), '0'] for j in range(n)] for i in range(n)], ['-3', '4', '-7/2', '7/2'], '1/3'); v = {}
+caches = [f for x in (cg_verify, poly_cert, coupled_bernstein, I) for f in vars(x).values() if hasattr(f, 'cache_clear')]
+bank = {k: (lambda b: list(reversed(PG.candidates(parse(x), canonical(b) if b is not None else None))))(a8_basis.propose(parse(x))) for k, x in (('BASE', near), ('BASIS', chain))}
+grid = [L.key(''.join(p)) for p in __import__('itertools').product('01', '23', '01', '23', '01', '23')]; names = [''.join(p) for p in __import__('itertools').product('01', '23', '01', '23', '01', '23')]
+for mode in 'VI':
+    m = M.Meter(20000000, 32768)
+    with M.guarded(m):
+        k = a10_integer.install(m); caches.append(k['real_gram'])
+        if mode == 'V': a11_native.install(m)
+        def cost(f, fresh=True):
+            if fresh: [c.cache_clear() for c in caches]
+            b = m.count; f(); return m.count - b
+        q, p = parse(far), parse(near); b0, b1 = L.box(q, (2, 0, 2, 0)), L.box(p, (2, 0, 2, 0)); w = dict(tag='INSIDE', method='VECTOR', witness=[[f'{i + 1}/97', f'{2 * i + 1}/89'] for i in range(n)])
+        leaf = lambda q, b, x: cost(lambda: cg_verify.check_leaf(q, b, x) if mode == 'V' else I.leaf(q, b, x, None)); again = lambda q, b, x: cost(lambda: cg_verify.check_leaf(q, b, x), False)
+        for t in ('AFFINE', 'BERNSTEIN22'):
+            x = dict(tag='OUTSIDE', method=t); y = leaf(q, b0, x); v[mode + t] = y if mode == 'I' else again(q, b0, x)
+            if mode == 'V': v['CORNER'] = (y - v[mode + t]) / 4
+        v[mode + 'VECTOR'] = leaf(p, b1, w)
+        def ask(f):
+            try: f()
+            except ValueError: pass
+        for t, f in (('POLY_VECTOR', poly_cert), ('COUPLED_BERNSTEIN', coupled_bernstein)):
+            for c in bank['BASE']:          # every vector of the bank; the verifier with caches has read it before
+                [x.cache_clear() for x in caches]; z = I.witness(p, canonical(c)); poly_cert._prepared(p, canonical(c))
+                v[mode + t] = max(v.get(mode + t, 0), cost(lambda: f.prove(p, b1, c) if mode == 'V' else ask(lambda: I.leaf(p, b1, dict(tag='INSIDE', method=t, proof=0), [z])), False))
+        for t, x in (('BASE', near), ('BASIS', chain)): s = S.seal(x, parse(x), bank[t], {k: dict(tag='UNKNOWN', method='NONE') for k in names}, None); v[mode + t] = cost(lambda: (V if mode == 'V' else I).verify(x, s))
+'''
+        for n in range(1, 9):
+            v = inside(code, n, folder=Q.ROOT); i = n - 1
+            with self.subTest(n=n):
+                self.assertEqual(v['CORNER'], N.CORNER[i])
+                for t in N.SHARED: self.assertEqual((v['V' + t], v['I' + t]), (N.SHARED[t][i], N.ALONE[t][i]))
+                for t in N.EITHER: x = max(v['V' + t], v['I' + t]); self.assertLessEqual(x, N.EITHER[t][i]); self.assertGreater(x, N.EITHER[t][i] * (.95 if n > 4 else .3))
+                for t, y in (('BASE', N.BASE), ('BASIS', N.BASIS)): x = max(v['V' + t], v['I' + t]); self.assertLessEqual(x, y[i]); self.assertGreater(x, y[i] * .95)
+
+    def test_enough_for_every_stored_certificate(self):
+        """The calls that both verifiers needed in the runs of the study, at most the bill."""
+        n = 0
+        for f in Y.STORED:
+            for r in map(json.loads, gzip.decompress((Q.ROOT / f).read_bytes()).splitlines()):
+                for m in ('planned', 'delivered') if 'runs' in r else ():
+                    x = r['runs'][m]
+                    if x['status'] != 'COMPLETE': continue
+                    c = x['certificate']; bill = N.bill(parse(r['claim']), c['bank'], {N.L.key(y['path']): y['proof'] for y in c['leaves'] if y['proof']['tag'] != 'UNKNOWN'}); n += 1; self.assertGreaterEqual(bill, max(x['calls']['verify'], x['calls']['independent']), (r['label'], m))
+        self.assertGreater(n, 900)
+
+    def test_corners(self):
+        self.assertEqual(N.corners((1, 1, 0, 0), 2), {(2, 0), (4, 0), (2, 4), (4, 4)}); q = parse(JORDAN); n = q.n - 1; out = dict(tag='OUTSIDE', method='AFFINE'); cells = {(3, i, 3, j): out for i in range(8) for j in range(8)}
+        self.assertEqual(N.bill(q, [dict(basis=None)], cells), (64 * N.SHARED['AFFINE'][n] + 81 * N.CORNER[n] + N.BASE[n]) * 101 // 100)
+        o = case('1/8', 'companion-4'); pairs = {(6, 3 * i + s, 6, 2 * j): out for i in range(12) for j in range(2) for s in (0, 1)}      # 48 cells, 144 corners: more than the verifier keeps
+        self.assertEqual(N.bill(parse(o), [dict(basis='x')], pairs), (48 * N.SHARED['AFFINE'][3] + 192 * N.CORNER[3] + N.BASIS[3]) * 101 // 100)
+
+    def test_a_proof_that_costs_too_much_is_not_used(self):
+        """With a parent the verifiers check both certificates: the old one takes its part of the limit."""
+        first, _ = N.generate(JORDAN, 5); q = parse(JORDAN); proven = lambda c: {N.L.key(x['path']): x['proof'] for x in c['leaves'] if x['proof']['tag'] != 'UNKNOWN'}; old = N.bill(q, first['bank'], proven(first))
+        c, t = N.generate(JORDAN, 33, first, Meter(10 ** 9)); full = N.bill(q, c['bank'], proven(c)); self.assertEqual(t['plan']['status'], 'CONFIRMED'); self.assertEqual(N.generate(JORDAN, 33, first, Meter(old + full))[0], c)
+        d, t = N.generate(JORDAN, 33, first, Meter(old + full - 1)); self.assertEqual(t['plan']['status'], 'VERIFIER_LIMIT'); self.assertLess(len(proven(d)), len(proven(c))); self.assertLessEqual(old + N.bill(q, d['bank'], proven(d)), old + full - 1); verify(JORDAN, d, first)
 
 
 class Project(unittest.TestCase):

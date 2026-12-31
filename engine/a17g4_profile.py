@@ -14,6 +14,7 @@ workspaces are stored. The digest of every file is recorded in A17g4_PROFILE.jso
 
 The two profiles refuse each other's plans, jobs and workspaces. Limits, reservations and both verifiers are the same.
 The contents do not depend on the place: `run` uses a new private directory each time and removes it afterwards.
+Whoever imports from a directory made by `build` should do so with `python -B`: a __pycache__ in it is an unknown entry for `check`.
 Trusted local use, as in all stages: `check` finds accidents, not somebody who writes to DIR while a command runs.
 """
 from pathlib import Path
@@ -23,7 +24,8 @@ from cg_contract import canonical, load, need, sha
 ROOT = Path(__file__).resolve().parent
 RECORD = 'A17g4_PROFILE.json'; SCHEMA = 'cg-a17g4-profile-v1'; PLAN = 'cg-a17g4-plan-v1'
 COMMANDS = ('a17c_sweep', 'a17d_workspace', 'a17e_cli', 'a17f_cli', 'a17g_cli', 'a17g3b_cli')
-PLANNED = ('a17g2h_search.py', 'a17g2h_vector.py', 'a17g2j_plan.py', 'a17g2j_search.py', 'a17g2j_vector.py', 'a17g4_search.py')
+PLANNED = ('a17g2h_search.py', 'a17g2h_vector.py', 'a17g2j_plan.py', 'a17g2j_search.py', 'a17g2j_vector.py', 'a17g4_search.py',
+           'a17g4_shadow.py')
 EDITS = {        # file: (delivered text, text of this profile), each delivered text exactly once in its file
     'a15_job.py': (("SCHEMA='cg-a15-job-v1';PROFILE='RESERVE_THREE_WORKERS_DUAL_VERIFY_V1'", "SCHEMA='cg-a17g4-job-v1';PROFILE='RESERVE_THREE_WORKERS_DUAL_VERIFY_PLANNED_SEARCH_V1'"),
                    ("'a9_search.py',", ''.join(f"'{n}'," for n in PLANNED))),
@@ -90,10 +92,18 @@ def build(folder):
 def run(command, args):
     """Exit status of one delivered command line in a new private copy of the profile."""
     need(command in COMMANDS, 'PROFILE_COMMAND')
+    child = []; ended = []
+
+    def stop(*_): ended.append(1); [p.terminate() for p in child]
     with tempfile.TemporaryDirectory(prefix='cg-a17g4-') as d:
-        file = build(Path(d) / 'profile') / f'{command}.py'; before = signal.signal(signal.SIGINT, lambda *_: None)      # Ctrl-C reaches the command itself; its files must stay until it has ended
-        try: return subprocess.Popen([sys.executable, '-ESsB', str(file), *args]).wait()
-        finally: signal.signal(signal.SIGINT, before)
+        file = build(Path(d) / 'profile') / f'{command}.py'
+        before = {signal.SIGINT: signal.signal(signal.SIGINT, lambda *_: None), signal.SIGTERM: signal.signal(signal.SIGTERM, stop)}     # Ctrl-C reaches the command itself, SIGTERM is passed on; its files must stay until it has ended
+        try:
+            child.append(subprocess.Popen([sys.executable, '-ESsB', str(file), *args]))
+            if ended: stop()                                                                    # the signal came while the command was started
+            return child[0].wait()
+        finally:
+            for n, f in before.items(): signal.signal(n, f)
 
 
 def adopt(plan):
