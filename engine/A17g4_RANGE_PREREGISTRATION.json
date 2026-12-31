@@ -1,0 +1,1670 @@
+{
+ "code_sha256": {
+  "A17g4_PROFILE.json": "41dbeeb89cc77e3e01e71608e6f4c01d075beb2772371cdce59ed0ca7f344d93",
+  "a17g4_profile.py": "bbebf3b428fde2b38a27a5b69445203d78e8d6220d36d56250e95baeb47a1c7b",
+  "a17g4_range.py": "6edfa932d33b466bdecd6122aee4e0c70b1ab3073c48440cfe09f8e7027526c7",
+  "a17g4_study.py": "52714545c5e881c5d3a104b79608c5d45379a218081757282a450552b6085b7e",
+  "delivered_job": "e899ac15f8de71862019ed1742be6c6f93fdcf3216c14d2acfa80202e7ded432"
+ },
+ "design": {
+  "modes": {
+   "delivered": {
+    "epochs": 1,
+    "planned": false,
+    "work": 33
+   },
+   "planned": {
+    "epochs": 1,
+    "planned": true,
+    "work": 33
+   }
+  },
+  "plan": [
+   {
+    "claim_sha256": "14963e0b6cbc4b6a5e5760718c11ad7da01d55ca0686414966b8626ef2866ab0",
+    "label": "heldout-000-triangular3-12"
+   },
+   {
+    "claim_sha256": "3571d93ec0b112397bc0b08629715755c765911c3145b543fc06aefb2dc696b9",
+    "label": "heldout-001-free2-22"
+   },
+   {
+    "claim_sha256": "07cec27c826f916d15e9809c6cdc3bf83cd35ac3e6b98469741a720f8f62d204",
+    "label": "heldout-002-shifted3-44"
+   },
+   {
+    "claim_sha256": "ebc22c4a2e5075877e2c2ca880e460ffbff27f2ae7075b9a60609d04bb295796",
+    "label": "heldout-003-shifted4-12"
+   },
+   {
+    "claim_sha256": "10e42c45be6795cdfd91b45826c0014191e811dc337789aff9e1e9124fb515b2",
+    "label": "heldout-004-shifted2-4"
+   },
+   {
+    "claim_sha256": "d0f80e766a0ed6081ff6666ffee83d00718f8e5fae12d5bd82f719b136600470",
+    "label": "heldout-005-free2-22"
+   },
+   {
+    "claim_sha256": "911f3ec650118ab5f1ecdb835675d790536830a0d1786532183e66a348115925",
+    "label": "heldout-006-free4-22"
+   },
+   {
+    "claim_sha256": "6528c18c1a5cd6b57e4aee733f97289b877b4f16c6ddfb8bdcf60700f0629e62",
+    "label": "heldout-007-triangular3-12"
+   },
+   {
+    "claim_sha256": "315013e347387c915d0915aa43cc5a8bd88e804e85931ec82b2ff4fe520045f4",
+    "label": "heldout-008-graded5-4"
+   },
+   {
+    "claim_sha256": "2e6b13ff65a0ef71255d25e3582f0b118e54618c2bd94f3ec8514e7c9376a61d",
+    "label": "heldout-009-uniform2-4"
+   },
+   {
+    "claim_sha256": "f948610cd39211c10680133548432d862574a4557b810a4506b62206b5112740",
+    "label": "heldout-010-graded2-22"
+   },
+   {
+    "claim_sha256": "87ba22a606dce864c7eb2d99796cd4b7b22bfcc9eb5515915a93d6014b0b760e",
+    "label": "heldout-011-shifted4-22"
+   },
+   {
+    "claim_sha256": "a02e8a61a4de9fa50337e0ee6610e250e10a2ea6edde315cd34e3e147fde14e5",
+    "label": "heldout-012-shifted6-44"
+   },
+   {
+    "claim_sha256": "6c79f079a12166cab190a47fae8defa39aae411c6eaeacff62ba890579521d4d",
+    "label": "heldout-013-triangular3-4"
+   },
+   {
+    "claim_sha256": "296aa71333274a45589f7b709d27ec26b5a29769fcd52cde33c828356b8c1225",
+    "label": "heldout-014-triangular4-12"
+   },
+   {
+    "claim_sha256": "7be6cd8d88945ac7711309c646dd86980d29298ea3c77abcffcc412ec98683cd",
+    "label": "heldout-015-uniform2-4"
+   },
+   {
+    "claim_sha256": "9ad3929b443e95cbe2ff6a0a7edd23a70a978a97e6be5ee99eef463d10624e5f",
+    "label": "heldout-016-shifted5-1"
+   },
+   {
+    "claim_sha256": "55666e9fbe814161c8b850be489e535de21d2cd8d44c60de35c1da182955e5c0",
+    "label": "heldout-017-free4-12"
+   },
+   {
+    "claim_sha256": "fc99c2c301215e34461d55ae9b718c557f6460f52d35e3d020aa3d8c45096679",
+    "label": "heldout-018-free3-1"
+   },
+   {
+    "claim_sha256": "a1ef255cdcfa355b1b30050a0a36bc7456ccb0d32b7ecc9b290d88c960366e54",
+    "label": "heldout-019-shifted5-1"
+   },
+   {
+    "claim_sha256": "22733a55a8aaad6c2f561f41f3c1a4b1f92c93a5e538b6dee1b8168916190d1b",
+    "label": "heldout-020-triangular8-4"
+   },
+   {
+    "claim_sha256": "a702ee9544cc094f5b05282476945448bb684d2880ed6ff6006581f988afb3f1",
+    "label": "heldout-021-graded2-22"
+   },
+   {
+    "claim_sha256": "7ec27f9964c9f4aacc3b6fbfff552af8193ac9716979074e070e4b92695c1ad7",
+    "label": "heldout-022-uniform4-1"
+   },
+   {
+    "claim_sha256": "8576b89e89ec853c81d75f71cc0dbcbc847d1b3502cfe8fe11c1c5b2e31bfab0",
+    "label": "heldout-023-graded4-4"
+   },
+   {
+    "claim_sha256": "1c82700626eff442dd0b38be5831f9d9b7bed6c3f01fd309fdbd5f6f81ca989e",
+    "label": "heldout-024-shifted5-12"
+   },
+   {
+    "claim_sha256": "8c225213556141bc86ab33a00aa41a39d5ebe592298454f33e5b452ffc6d5bb0",
+    "label": "heldout-025-uniform3-44"
+   },
+   {
+    "claim_sha256": "8145583bf675cba79ca14e3e1c844ac7061c0cba7b6148573ce0dacb88fc2cbd",
+    "label": "heldout-026-graded2-1"
+   },
+   {
+    "claim_sha256": "6c456d41c898d2610abc3985685813372b4062124cd7618bca277117665d1ac1",
+    "label": "heldout-027-triangular3-44"
+   },
+   {
+    "claim_sha256": "b3eb7cc5cceccaf7c5e719b64ec194dba548357f7c35f20631206f0d375c2313",
+    "label": "heldout-028-free2-44"
+   },
+   {
+    "claim_sha256": "dede7898c900e6b81fcff6d477856fb30644c2b503e91850aa645265bb4f4623",
+    "label": "heldout-029-uniform4-1"
+   },
+   {
+    "claim_sha256": "516b67c13ee9930d4bf771563c4ff5345401a52e265c18e6b4523cbc9301d283",
+    "label": "heldout-030-uniform8-4"
+   },
+   {
+    "claim_sha256": "69033fc8faf02c37f3f7327df30ac8ab22d0b8cfbeab232846dab06ce3813eb5",
+    "label": "heldout-031-shifted4-22"
+   },
+   {
+    "claim_sha256": "b9bd8dbfe8f4660a868c41dc496aacac19ef74db1b3782c2d7d07bdf2ec01946",
+    "label": "heldout-032-graded2-44"
+   },
+   {
+    "claim_sha256": "5a4e8453c6bcbefad6e6d52f3ff3419dbdf77c3fc6c4cfb70cac4c45fcee7597",
+    "label": "heldout-033-uniform3-4"
+   },
+   {
+    "claim_sha256": "e3bf591707c25474a37a5d843f4693086cdba838c72c9588edbbcf8a9576e8aa",
+    "label": "heldout-034-free5-12"
+   },
+   {
+    "claim_sha256": "91e3c6985bec4b8ab613c0ee7ec84699e4199be11789c03cd9c3924e9b456272",
+    "label": "heldout-035-triangular4-1"
+   },
+   {
+    "claim_sha256": "3480fd19e06068aafa83c13d0a38e54481a08776bc096fe2f981ca4c56507794",
+    "label": "heldout-036-triangular2-12"
+   },
+   {
+    "claim_sha256": "a4c06f06fb4c7a897997078b391925973bb9b7f086a349b07b47dc365954613e",
+    "label": "heldout-037-uniform4-1"
+   },
+   {
+    "claim_sha256": "b2f1669a02df8e4bfd684a39daf7397c28fe1504a9e81add89ec53dc9a73220a",
+    "label": "heldout-038-free4-4"
+   },
+   {
+    "claim_sha256": "69db6dd4f8719a3f105bd5b731402e08ffab6e2cf0615bc9a6a5b3c30a0e02fc",
+    "label": "heldout-039-uniform8-22"
+   },
+   {
+    "claim_sha256": "8ca27116a70fd25ff46de2f924d2bb0d97858232c095c4210b177c10383fe3ab",
+    "label": "heldout-040-free3-12"
+   },
+   {
+    "claim_sha256": "bc74303db23343c5e6d68688f48129fb8c58327bd4ee605f1f6ba41ed25ff247",
+    "label": "heldout-041-triangular2-22"
+   },
+   {
+    "claim_sha256": "7f562a52976adb7454f947cda11f6a2c2f4c6a68d4fc7a2036b64cf68f60dd05",
+    "label": "heldout-042-uniform4-1"
+   },
+   {
+    "claim_sha256": "7eafffcaea75504c09d1acd055bda8c8c7efc14f3190764990967e7d6f678460",
+    "label": "heldout-043-shifted6-4"
+   },
+   {
+    "claim_sha256": "9dd7ed8072979783c9f53a1ce298f123c07d5cd693b7ef1b8d52bfdcdf963cd7",
+    "label": "heldout-044-triangular3-44"
+   },
+   {
+    "claim_sha256": "cf9694fa69e09fba748bccc6540886605ea4b5cbc116156161499fe4aebb8fd7",
+    "label": "heldout-045-shifted6-22"
+   },
+   {
+    "claim_sha256": "1d9bbab02ce519a39ed44459d18e9400e549104bef5526ba59041a2c104e4f2b",
+    "label": "heldout-046-uniform2-4"
+   },
+   {
+    "claim_sha256": "14486590db9830e8469ae7138db8ba94471046ec3e9b056b6bfbbe162501619c",
+    "label": "heldout-047-free8-44"
+   },
+   {
+    "claim_sha256": "f34a14d4a9e884a6f51babb4faf1e14c03535832db9d91edeaad2130b97c9696",
+    "label": "heldout-048-graded3-12"
+   },
+   {
+    "claim_sha256": "a8cc523e4044c77b63fc2600ff4cb4eba2194761c030374f459689858a92964a",
+    "label": "heldout-049-graded3-1"
+   },
+   {
+    "claim_sha256": "714f74f744763e84d680544b127cb2bb27a1ecaebc6f836c734f1002f21bec8a",
+    "label": "heldout-050-shifted2-22"
+   },
+   {
+    "claim_sha256": "f79dba084858e111ad5098d5626df66eef17e587954bbc88db38679634796322",
+    "label": "heldout-051-uniform6-12"
+   },
+   {
+    "claim_sha256": "063972178e354502d0d0e80f106cbbeec505bc089521ffd304560a9389a52c86",
+    "label": "heldout-052-uniform3-1"
+   },
+   {
+    "claim_sha256": "68a82666a3eeeb1ce22f319e78862f8965a167273457c97dd95ec89b1878a71d",
+    "label": "heldout-053-free4-1"
+   },
+   {
+    "claim_sha256": "d37a260a699617bd0f915a94eb6fd792cb1e2ee4bc9887ce76de9fe79ff80b26",
+    "label": "heldout-054-uniform3-22"
+   },
+   {
+    "claim_sha256": "45a6dab663d3d4196b1ab535452876ef5b9ca949b157cf9ddc24e7a7944c8e02",
+    "label": "heldout-055-shifted5-1"
+   },
+   {
+    "claim_sha256": "cf17f15e18eddf23746849a353b181963ab88fcecdd0ff05d141f060a1a9bb3d",
+    "label": "heldout-056-triangular8-4"
+   },
+   {
+    "claim_sha256": "e5d50042d10e0ec9fd846af32c84bcf4d43bd82117ed3bbc296c6997ed5b5dab",
+    "label": "heldout-057-shifted8-12"
+   },
+   {
+    "claim_sha256": "016aad73fd8c9aca78e2d0082620a8e2aa1036792040d547721121b7899b64d5",
+    "label": "heldout-058-shifted8-4"
+   },
+   {
+    "claim_sha256": "8233c8317f40d7526ae136aef1cfa896f709e2c4949e6c6fb8637865ec38f420",
+    "label": "heldout-059-graded3-22"
+   },
+   {
+    "claim_sha256": "a60cf8c68d62c108502019ef537d8961e2c0acad09547e4eee9db3d64c42cffc",
+    "label": "heldout-060-uniform2-1"
+   },
+   {
+    "claim_sha256": "ac16600c0a753c093261865369b36b39bd76e964cddf4b00afa9cfd7f15a8dcf",
+    "label": "heldout-061-shifted6-44"
+   },
+   {
+    "claim_sha256": "99d1f18f86cd6fb878b83952ea5f50397a9a4d676750a06d8b0f7802f47afe39",
+    "label": "heldout-062-shifted4-4"
+   },
+   {
+    "claim_sha256": "284f3d88267c3821bc97b5a1a99924d28c005482a831e5b853e6af5e6fbcb5f6",
+    "label": "heldout-063-shifted6-1"
+   },
+   {
+    "claim_sha256": "9136526349b530fdc7ff2a7ea2f9e1285faa06329bbc945ff24e45a4c82206d6",
+    "label": "heldout-064-free2-22"
+   },
+   {
+    "claim_sha256": "12a48b82f0c52519282e05869f5aeffaf34b556607b30c0a19aa89e2663e13ac",
+    "label": "heldout-065-free2-1"
+   },
+   {
+    "claim_sha256": "d939bcc0b72b4e45484d62f8f6ee482c822c35e28cc8eb1480c8dec59f946c9b",
+    "label": "heldout-066-graded4-22"
+   },
+   {
+    "claim_sha256": "420e3d52b535bea8cea37c2a05836097e31c4a5ecc3f85832f5f51e5b7ac11b9",
+    "label": "heldout-067-triangular2-12"
+   },
+   {
+    "claim_sha256": "d5e56ce2fc9a90a3c6317015e16a609bce02d912dd73cc936ba290fcb17b1f0b",
+    "label": "heldout-068-triangular2-44"
+   },
+   {
+    "claim_sha256": "48fc134764598ab9355413bfce0b8ade34afacc625490255e67b18d4cedec9e5",
+    "label": "heldout-069-triangular2-1"
+   },
+   {
+    "claim_sha256": "6e2febf523dbf14b838b0aeebf51016c5e9bfea6aa8d429cb82af00f992602fa",
+    "label": "heldout-070-graded6-44"
+   },
+   {
+    "claim_sha256": "330ac10fcabdeed2de9c6203671ba6df40fadef0b7e2d5befc58d1283da89ef9",
+    "label": "heldout-071-shifted3-22"
+   },
+   {
+    "claim_sha256": "6494e36c990a2666448fc523cba18669fa67ca278e981cb5e192e3ff29ef3404",
+    "label": "heldout-072-triangular4-4"
+   },
+   {
+    "claim_sha256": "2dc2d0e41e223e4073fe0516a327f201fdf93f70a8e9e2fe2637a96685f885b5",
+    "label": "heldout-073-shifted2-12"
+   },
+   {
+    "claim_sha256": "4ebe9aaf73b9e0bf2f5c435a9e4e77e4e20a83743404b80385670b210e031b21",
+    "label": "heldout-074-shifted6-22"
+   },
+   {
+    "claim_sha256": "55fda520a7b34e79311e0814c0c7b914ccc3c89eb57bae7fd1d7afbbd59df4ae",
+    "label": "heldout-075-triangular4-12"
+   },
+   {
+    "claim_sha256": "204aa5a4e72aa2b5d6d6ef9e70c143063de98c10360c094702c8c457e81ae752",
+    "label": "heldout-076-uniform2-12"
+   },
+   {
+    "claim_sha256": "78d0e8a4f90d6b88702d80dee29a80e7c685c6d70c98f9b701f60a445038f7a6",
+    "label": "heldout-077-uniform3-4"
+   },
+   {
+    "claim_sha256": "767e31810172449d77c0532aefc48ba7af226b449ccc430d30bf85dee601ffef",
+    "label": "heldout-078-shifted6-12"
+   },
+   {
+    "claim_sha256": "c5c4130bee9f00fe6d284674ee65fa9e5ccd699211622aa04e57781badb1e4b8",
+    "label": "heldout-079-triangular8-44"
+   },
+   {
+    "claim_sha256": "30153fd70db4f2c237ac79f48eb5afdeaaaf2c5df710cdd66e7a44cc3bac7d9b",
+    "label": "heldout-080-uniform5-22"
+   },
+   {
+    "claim_sha256": "7cb713ab5c3d4668efbe99981c9490f6fdd437b34da8d2f7c05f3b97b0031c1f",
+    "label": "heldout-081-shifted4-22"
+   },
+   {
+    "claim_sha256": "d819cdba3cabaa58db2b2cb74b0b6537639c28b973cd7f18d27fc38e9189cbea",
+    "label": "heldout-082-free2-4"
+   },
+   {
+    "claim_sha256": "9f6864780f12c76be901389d8fe93da6b3763ddb5db70f21ef065dd7ad04f4d3",
+    "label": "heldout-083-free3-1"
+   },
+   {
+    "claim_sha256": "d4cb3d1ddc81f3357e6088d56300d19fb189ff9a3c6729e2c8f2648d2d4c806a",
+    "label": "heldout-084-shifted3-1"
+   },
+   {
+    "claim_sha256": "e445b440f06b848ec88903780d29fbe9d79e37a838f56c73d3091d61c2b19367",
+    "label": "heldout-085-shifted3-44"
+   },
+   {
+    "claim_sha256": "0c91104b73b088342ec8e6b23875127a84406d59455eec95f341b2926994363e",
+    "label": "heldout-086-free4-12"
+   },
+   {
+    "claim_sha256": "b7d47fcb459500f18aff87052c56a744e1537bba94a40639bc5b823acd44c77a",
+    "label": "heldout-087-uniform2-12"
+   },
+   {
+    "claim_sha256": "ae502b27d09895d58d3d1b32ed3b6bb099c27cafcea431757f8b48b9d26ccada",
+    "label": "heldout-088-uniform3-44"
+   },
+   {
+    "claim_sha256": "3373aaf798f36d2ae239a3f74d28f301cc9b6a6669b03362b8a9fd3917efe96a",
+    "label": "heldout-089-shifted2-22"
+   },
+   {
+    "claim_sha256": "28e990e217b7c990310ca6e48296fb52b88d369ba1a7fe1d50ec1dd0a0567c6c",
+    "label": "heldout-090-graded5-1"
+   },
+   {
+    "claim_sha256": "a12ee8f824e3dfe7be7e70ef1ac71c4adc8a35d9bd22b5cd61f8d57d5b4e0ac4",
+    "label": "heldout-091-free4-1"
+   },
+   {
+    "claim_sha256": "768d34b6109bbb2f6b0c63a1efe5e5a9b302dd43d78a2f0d5cf3f76a24a6d979",
+    "label": "heldout-092-uniform3-4"
+   },
+   {
+    "claim_sha256": "3d2de2e4da0ec4463f1f2ed8a97df9e15e57fccec657a031223a1614cc71a8ac",
+    "label": "heldout-093-uniform4-1"
+   },
+   {
+    "claim_sha256": "ae0b0565ee3ee9c5186d61b1dd946a6b9fd0a5d4fd5b61784a1fa40be81afcd0",
+    "label": "heldout-094-free6-4"
+   },
+   {
+    "claim_sha256": "e63af20aadb437a10b614ed63ca76dd5d4fe32a3147a4270416ec8f66125c81a",
+    "label": "heldout-095-free3-1"
+   },
+   {
+    "claim_sha256": "a515d59f4001c627c3aba8833a7c500c3a9cd1711d62f0794fc0e18073275435",
+    "label": "heldout-096-graded3-1"
+   },
+   {
+    "claim_sha256": "9600411b670790f3c4322057c4704dcbf1472f47c3f2f863bfa6a0045576d2b9",
+    "label": "heldout-097-triangular2-22"
+   },
+   {
+    "claim_sha256": "f024bc38fa599b9f41dac0c59905e5e51dc0c66a0b7635fd488ed93b8633c434",
+    "label": "heldout-098-graded2-12"
+   },
+   {
+    "claim_sha256": "0f061140d300501dadc1cb177c35a87890bfe9f7fb7602c3e482bb932cbacc5a",
+    "label": "heldout-099-triangular2-4"
+   },
+   {
+    "claim_sha256": "e9f6518919fc440bc5dc7a13df563d77fa1d66b755862652b0b297aca5ea2076",
+    "label": "heldout-100-graded2-4"
+   },
+   {
+    "claim_sha256": "f20739ceb73b1004b3cec1baa5d6e14ba68b95d51fa3abac58cd50e47ea2370d",
+    "label": "heldout-101-uniform8-22"
+   },
+   {
+    "claim_sha256": "a23daef3589aa99bc29d766d0dc34a911d51b45832df7753bb8aa2e4c10c4144",
+    "label": "heldout-102-graded3-1"
+   },
+   {
+    "claim_sha256": "326b68c7fd38bc74541e5e5b0b2b1bc3501bbb6e7afe3fa80363b94fcd02ab7c",
+    "label": "heldout-103-triangular4-1"
+   },
+   {
+    "claim_sha256": "dee9cf7d4ce5e0334656b873fe15defcd00f34018a28ba17886454501d314d86",
+    "label": "heldout-104-free8-4"
+   },
+   {
+    "claim_sha256": "ac5376faa0c63ef7cfd13cb4eeb3f1837bc9dc87ba4a367b86b08cd27ccb57c4",
+    "label": "heldout-105-triangular4-1"
+   },
+   {
+    "claim_sha256": "43776495290d76f774c3431f8ef309dc977d79653f952c2655c4d8266ba258db",
+    "label": "heldout-106-triangular2-4"
+   },
+   {
+    "claim_sha256": "3fef87af4eac36c1b457ccc58d73d6e551a30c1aff5ee5569501c770fe516cf4",
+    "label": "heldout-107-shifted3-22"
+   },
+   {
+    "claim_sha256": "47e67b1cf72346f55f08cd3112c11ef038f7b99d56f8f81bf3614b36b34b355d",
+    "label": "heldout-108-free4-12"
+   },
+   {
+    "claim_sha256": "f3a71f66576bedf5dcef8c81180e96471361349bc09765efcd76d8578db76a4d",
+    "label": "heldout-109-shifted5-12"
+   },
+   {
+    "claim_sha256": "d29d6de6f6434765c363534a57860c163c999118bdb60343c1f7bc702da7cb73",
+    "label": "heldout-110-free2-4"
+   },
+   {
+    "claim_sha256": "f1a1dbde54c27118d9eba7ac4e25c2ab9f1344b4ab6d66fc18b6ac96eb432f21",
+    "label": "heldout-111-free2-44"
+   },
+   {
+    "claim_sha256": "9ceff2b84866877185878420b330132b02e9cee83720aaa4564df72546a179f4",
+    "label": "heldout-112-uniform6-44"
+   },
+   {
+    "claim_sha256": "1db56847bb5ce4b7b1699fa733e4663b08d164d2d92db53722ed81fd8b1e418e",
+    "label": "heldout-113-graded2-22"
+   },
+   {
+    "claim_sha256": "99b4cb3bab928d3c570d205bb04a2c3f13473e709986ad55102589229d46b68a",
+    "label": "heldout-114-uniform4-4"
+   },
+   {
+    "claim_sha256": "441de5c3bac32042c90f8cfa57227c46f2cf24d9225691fa375fda302859e7ac",
+    "label": "heldout-115-triangular6-1"
+   },
+   {
+    "claim_sha256": "4c57079363d4615ad707148b5554db1a5ee9e2473420d38a29af7bc0afd9d8ab",
+    "label": "heldout-116-shifted3-44"
+   },
+   {
+    "claim_sha256": "a126bb6551d1853a5b0bd99ad68633c9c79bac44b2cade23239818bdbaaa9d78",
+    "label": "heldout-117-graded4-22"
+   },
+   {
+    "claim_sha256": "c367d9def913e2741703089094cc8ef4c5cb0708a08b1fae1d7620f111fbfb66",
+    "label": "heldout-118-free2-22"
+   },
+   {
+    "claim_sha256": "352ae6c68cb4fb43abdba0f4fbd528bdc871a9f36bdfe39c1116be9d4841ed78",
+    "label": "heldout-119-shifted2-4"
+   },
+   {
+    "claim_sha256": "f8d63323a98e42538520496051b447ca95960bd3065a1da84b361c9dd43c38ce",
+    "label": "heldout-120-free4-4"
+   },
+   {
+    "claim_sha256": "411440fb65cd0c2f41061b856d98b369b15222808d4e94138818aba6d8c39a4e",
+    "label": "heldout-121-uniform4-44"
+   },
+   {
+    "claim_sha256": "004029c717abb28c5c5098efcc96721ea99d26409910b0322ca821efb72b4f15",
+    "label": "heldout-122-shifted4-22"
+   },
+   {
+    "claim_sha256": "8dc2909d062b8c0007f868f154faac3be7d42fa0f039fb317b34108eecc16229",
+    "label": "heldout-123-free5-1"
+   },
+   {
+    "claim_sha256": "020ca620d81bc2d4e75723f85f6ee85dc13b8b8826b55b3c059a59abcce7263b",
+    "label": "heldout-124-shifted3-4"
+   },
+   {
+    "claim_sha256": "34b9b266eda806b66e54456b3d35939ba93707fd56f3790e7176f29d953733eb",
+    "label": "heldout-125-uniform2-4"
+   },
+   {
+    "claim_sha256": "668ac66808d7c845b5c74a45be7b62a862bf5e5434d6957f75a640a372642426",
+    "label": "heldout-126-free5-12"
+   },
+   {
+    "claim_sha256": "2d4924d5eef681017d3761c19376c74ff1ea79522b87f87b59abf4651487e7d7",
+    "label": "heldout-127-triangular4-12"
+   },
+   {
+    "claim_sha256": "09c2e3b070d141ecda711a170c7804b26ba729d72ddbed6546da2631afa647d6",
+    "label": "heldout-128-graded4-22"
+   },
+   {
+    "claim_sha256": "ff50e2def5c02c2ac783935efd9772d4044ebb3b2d7005fbdc94b3685bf9c65f",
+    "label": "heldout-129-graded2-22"
+   },
+   {
+    "claim_sha256": "c15f2269789fce5a69ebddf5cd44cb0db34b9918f1da381bc203166f847b83cb",
+    "label": "heldout-130-uniform3-4"
+   },
+   {
+    "claim_sha256": "db6613dae1d11ba0a80559dd0d549a9d0a4ae316e678a6e3c2b19916babe03c2",
+    "label": "heldout-131-triangular3-22"
+   },
+   {
+    "claim_sha256": "73ac0e0db5b98ea4ef37108ce294908b36cd9dc72746cfc5176936ea54fc7841",
+    "label": "heldout-132-triangular5-12"
+   },
+   {
+    "claim_sha256": "82176914bea00803c360c221005a845df45f651ad8da82cc499dc5291af8b6d0",
+    "label": "heldout-133-free3-44"
+   },
+   {
+    "claim_sha256": "90ccf471abf8835e59f37ac0f7bee2ab87d97a81451eed7a9d9fa4ca037d99bf",
+    "label": "heldout-134-uniform3-1"
+   },
+   {
+    "claim_sha256": "a756db598acee1cee7526a404ee5b7fba7a411c56df3e8f0e5d1a29b4799d28c",
+    "label": "heldout-135-graded2-12"
+   },
+   {
+    "claim_sha256": "b03289f1c3dbdbd306edfe4f0a74ce269be0753e33b04412c4521a5c90a50a7f",
+    "label": "heldout-136-shifted4-1"
+   },
+   {
+    "claim_sha256": "db0049171df16aa89bcac9e6085a1db32ff688b1e1b290ddb3990c3ace53babe",
+    "label": "heldout-137-free5-22"
+   },
+   {
+    "claim_sha256": "102c3cb5838a7c6496e3aa35b225994aa6b73eb0e51895eb5bd860b69b1f65ea",
+    "label": "heldout-138-free2-44"
+   },
+   {
+    "claim_sha256": "4aaac6383c66ddf7737cf70ec256eb0a0c13ea9b84a0d16e42583a4c36be7dc5",
+    "label": "heldout-139-uniform6-22"
+   },
+   {
+    "claim_sha256": "6ad9342ebc58d020100978969f424e100e407b90a751550f0c28529823daa178",
+    "label": "heldout-140-shifted3-44"
+   },
+   {
+    "claim_sha256": "24312f52a43b826c080959d32598b91bac70716259875292de1acfae0b7dfb58",
+    "label": "heldout-141-shifted3-1"
+   },
+   {
+    "claim_sha256": "aad5714b05dfbb781c87ee1c7bbaa102d56412bbf00164f7347182f24bf24090",
+    "label": "heldout-142-triangular3-44"
+   },
+   {
+    "claim_sha256": "8c90c46573ca808b9770697958e586e8d56207f744566fbfeeccb0e98a88e3be",
+    "label": "heldout-143-free4-22"
+   },
+   {
+    "claim_sha256": "c36874d9535828ce3636223b53483f3f3f1bb7d86862e92ede7343a5b670d2f4",
+    "label": "heldout-144-shifted6-1"
+   },
+   {
+    "claim_sha256": "89715cdf44327197d586db69f5154ec6ce967b04554d1fe7eaee3f30667ed9e8",
+    "label": "heldout-145-uniform3-22"
+   },
+   {
+    "claim_sha256": "551773a3ef5228ec524aa84cd299d2a7b10c8527df7819c826381b3ae3bd601e",
+    "label": "heldout-146-uniform3-4"
+   },
+   {
+    "claim_sha256": "e3ee328fd6afca7980217f5050a2a5747fc44538b06548dd5431a6f436aa61bf",
+    "label": "heldout-147-shifted6-44"
+   },
+   {
+    "claim_sha256": "1b34b6d762506501bdf6355c01a0143325a428113a5f4c6007320144e7e8317c",
+    "label": "heldout-148-triangular3-22"
+   },
+   {
+    "claim_sha256": "1fe5d26e0a1bbf8a5752dabf6c4bfea2da5008ba460482d703c18e7aff309dea",
+    "label": "heldout-149-triangular2-4"
+   },
+   {
+    "claim_sha256": "72ee709248182640de8c40507cc996abac8aca8cbd61516202aacd6b5c3505c2",
+    "label": "heldout-150-graded3-1"
+   },
+   {
+    "claim_sha256": "f2fdbd082acf0a583194c3c8e9006950b275ceff09660aa46ddd48a4243e70b9",
+    "label": "heldout-151-uniform3-4"
+   },
+   {
+    "claim_sha256": "7564b951b682aacd4c7eee6a867417642e0365a91f1b24a94a78785896b1f788",
+    "label": "heldout-152-free2-22"
+   },
+   {
+    "claim_sha256": "720280cdd61420b05fe6655af0d322efc2391266dda52152c3cbfbbe4fcebdc1",
+    "label": "heldout-153-triangular8-1"
+   },
+   {
+    "claim_sha256": "f17bec5252e552d9b56dae9bbfdab8154465d78e7a5071213fb13a94cfcd1f25",
+    "label": "heldout-154-shifted6-4"
+   },
+   {
+    "claim_sha256": "3a57e3ba94b44bfd0f433cdd14271a63fd93f234d4b404dc69967288d2502285",
+    "label": "heldout-155-shifted4-1"
+   },
+   {
+    "claim_sha256": "3c1b0a30abf29fd969f30da55907f24beebdf0866b4cef802a572be7dfefb9dc",
+    "label": "heldout-156-free2-1"
+   },
+   {
+    "claim_sha256": "ef200d72e978511d3e64470daefc939861d2ddef2bce30747d4cfd667f90e1e0",
+    "label": "heldout-157-graded2-44"
+   },
+   {
+    "claim_sha256": "39f1a3b96b143c4d080e983587acf6114e3193ec62f5ff6dc077c29b0eb1db45",
+    "label": "heldout-158-triangular4-1"
+   },
+   {
+    "claim_sha256": "8c26f2872b3287a3a30afc7a2dc4cbc66108692eacddb4a92f3151a4977d1334",
+    "label": "heldout-159-uniform4-44"
+   },
+   {
+    "claim_sha256": "c4657ed5a53ed03176e61b2ca687643299444e6dca3d580433c21d518a193abb",
+    "label": "heldout-160-uniform2-4"
+   },
+   {
+    "claim_sha256": "25c8f781ed0d99e7e880d111737adfaf266b638c70dfa5cb94415fcdfcd09b77",
+    "label": "heldout-161-uniform4-4"
+   },
+   {
+    "claim_sha256": "f79453c8cde74576285dcca4fd207d085597fecc887883330bfdfd2c63e8a11b",
+    "label": "heldout-162-shifted4-12"
+   },
+   {
+    "claim_sha256": "c9fca068acb99e8ffd080df6b32db0554a21566bb62d0424e83ba38679959fcf",
+    "label": "heldout-163-free8-12"
+   },
+   {
+    "claim_sha256": "43bba2a66285d2ea9112593cd9ff58e69685b2cd4b0a973188d30f7c9f6f14f7",
+    "label": "heldout-164-graded8-1"
+   },
+   {
+    "claim_sha256": "a812e099ad2a925f2004e5265bfb4fecf3e5b9ce54e12a6118db67d56510aac3",
+    "label": "heldout-165-shifted4-4"
+   },
+   {
+    "claim_sha256": "2ad0d42f61169752717baed3347c43e7c22f88cf6cc2571773566a9ba17f9a51",
+    "label": "heldout-166-free5-12"
+   },
+   {
+    "claim_sha256": "a463bbebed7be0213c1eea2b5e4eba5dc77d524c0226d26f084bfffee4058845",
+    "label": "heldout-167-graded2-22"
+   },
+   {
+    "claim_sha256": "d2f59e195740ba1db9ad46cecf80fcb62aa8d27c1523a8721521a5ae3674dde5",
+    "label": "heldout-168-uniform2-44"
+   },
+   {
+    "claim_sha256": "545dd33af2d3780ba50b2df4c5cfd79329a35685da97f2a858ebbafbeac58efe",
+    "label": "heldout-169-triangular4-22"
+   },
+   {
+    "claim_sha256": "aae3d3b7df2c4ca50ec646a5b769934848b8019e42dd85425428c28f2014e74f",
+    "label": "heldout-170-shifted2-12"
+   },
+   {
+    "claim_sha256": "f2199efd3454e5164c8f6344316ca8398eae9160c1af3133689b15e7a8f37215",
+    "label": "heldout-171-shifted2-44"
+   },
+   {
+    "claim_sha256": "355076d6440e70c64cad0f80e3a615fa04f2fadc5296b36aa8a171ec83fc5d36",
+    "label": "heldout-172-graded8-4"
+   },
+   {
+    "claim_sha256": "f883836fefb5f5f315020daa2a9fb9a7ac4d76a6be4b639d2c4272202ca2f653",
+    "label": "heldout-173-triangular3-1"
+   },
+   {
+    "claim_sha256": "22f46b260e2cb7168f2a15df65d1f2eb9e39b16c48a21866693c77cbf11cbc69",
+    "label": "heldout-174-free2-4"
+   },
+   {
+    "claim_sha256": "763e79d8437795bbbd7e3068d72f9e01f68837f0a15176d549b3984e8a258ae9",
+    "label": "heldout-175-uniform2-1"
+   },
+   {
+    "claim_sha256": "99dff5fd10fc232c4695bf8567043813901d362a4f16cf9bca836c2c450bee39",
+    "label": "heldout-176-uniform5-4"
+   },
+   {
+    "claim_sha256": "b972881da49c064d26251e45c860f8727172aac0300017edb9b9fb036cf7208e",
+    "label": "heldout-177-uniform3-4"
+   },
+   {
+    "claim_sha256": "77e41cd8fc08c4b783c2bd3747af6dad21256b1f92b2785fa99526c704918282",
+    "label": "heldout-178-triangular6-4"
+   },
+   {
+    "claim_sha256": "eb1d9a37d94cc285b6d685e20c582c2623dc40b36cd1e84b301fe004e9e9b60f",
+    "label": "heldout-179-uniform5-44"
+   },
+   {
+    "claim_sha256": "891bbf5c723c646a9eeb6e9cbe161573dc027ca662177af6dfcd128ed539a2d5",
+    "label": "heldout-180-shifted2-44"
+   },
+   {
+    "claim_sha256": "2b3a5f713ee001ceeb3d6d1bf9fa8e17b6e351d4219d5f2250ecef87a1a3ca9a",
+    "label": "heldout-181-free5-1"
+   },
+   {
+    "claim_sha256": "5d0ee50b6e50c0db6ac7b92fc760c4562e33ea2407cea81c795f5f2a3c65972a",
+    "label": "heldout-182-shifted3-44"
+   },
+   {
+    "claim_sha256": "ea4649d49921abaf17b0cd12cb30c64aa6106184e3c67aa42890127ecd844378",
+    "label": "heldout-183-graded6-22"
+   },
+   {
+    "claim_sha256": "d12cea7fa1daf7fdd0c111fbffa413806862f4e9657fe576af4132ff39e75716",
+    "label": "heldout-184-graded8-4"
+   },
+   {
+    "claim_sha256": "f7dda05b9c4f343004b19ec6aec9474d1a55d173b3aa2008f7376f7167bbdfab",
+    "label": "heldout-185-triangular2-1"
+   },
+   {
+    "claim_sha256": "65928bb116a97309c9e8f8135e370658f46af5e45eeaa95cd5b7415560fa24ed",
+    "label": "heldout-186-free4-4"
+   },
+   {
+    "claim_sha256": "f3657a794f29cceaf68a3d6f1fcbf3081f45d351edc6e3f77dc8e8c9a75722ee",
+    "label": "heldout-187-uniform6-1"
+   },
+   {
+    "claim_sha256": "9d14b831e4079e08a0a0e9717964779a4d8b6f42ed88e47bf277c9501667c2ab",
+    "label": "heldout-188-graded4-12"
+   },
+   {
+    "claim_sha256": "2ccf8e48497b03cd4b91dc8fefbc89e5e1a478e5aa3de37c8b847a37da2e4f3e",
+    "label": "heldout-189-free4-1"
+   },
+   {
+    "claim_sha256": "a12230eefbfef9460f66009fdf03b3644754e55b1eab369310f56d08bfeb3d6f",
+    "label": "heldout-190-uniform3-12"
+   },
+   {
+    "claim_sha256": "83a8576059aa4ccff89a32e54ff2b7cbc7f97db528fe5d5397027c5029ef56f6",
+    "label": "heldout-191-uniform5-1"
+   },
+   {
+    "claim_sha256": "040bca9a1b485d50e48b3f22c21b68c693fad280227f3253673a6ca0da230de7",
+    "label": "heldout-192-shifted8-12"
+   },
+   {
+    "claim_sha256": "88f099a75174652dee56cc819356a5a9239cd9e702c917f13da33d6d817aad55",
+    "label": "heldout-193-free3-44"
+   },
+   {
+    "claim_sha256": "9e78a783f1f33f9205de8370695c057c2cf5d53335e55bdf075a8feea02546d1",
+    "label": "heldout-194-triangular4-12"
+   },
+   {
+    "claim_sha256": "7e8505d45a7f22d206c4247809380bc80f2670bb212815640f2b7348217cc9c7",
+    "label": "heldout-195-free3-22"
+   },
+   {
+    "claim_sha256": "fae1d5327359059b54472390a2815b0cd45a1f16f52b765c09cf9c544a5d7585",
+    "label": "heldout-196-shifted4-1"
+   },
+   {
+    "claim_sha256": "9afa41611361a6b57c69a59c8ff1b45078dd015cf96c1d33b0b64c207a4b82dc",
+    "label": "heldout-197-graded2-22"
+   },
+   {
+    "claim_sha256": "7f4ac39c3ba809779c7f14d08ec85fee7e1535b52916971bb392366c08e6bf78",
+    "label": "heldout-198-shifted6-12"
+   },
+   {
+    "claim_sha256": "60f2638642c9e95fc651a87781d8dc843d21d975c5c1d91d28f46bbdcec9687c",
+    "label": "heldout-199-shifted6-22"
+   },
+   {
+    "claim_sha256": "edf2f158af17986747df0ce8d4cc4e6abf4694994eeed5c122ad14c98cfe03f1",
+    "label": "heldout-200-uniform3-12"
+   },
+   {
+    "claim_sha256": "7b089ff7a76ea5210cc01e2813af0703b94a2db4198a57722b2c53496b825627",
+    "label": "heldout-201-uniform8-44"
+   },
+   {
+    "claim_sha256": "1ecf0c72554d81c636cf036ea4caaeb9ae69fca1effe2280294f209eeef3b07a",
+    "label": "heldout-202-shifted8-22"
+   },
+   {
+    "claim_sha256": "aee52401544381a5ced826f50d8d544d2c0cad6a385d42f4c4f23a1a446655a8",
+    "label": "heldout-203-free4-1"
+   },
+   {
+    "claim_sha256": "576702fde1cdb976153ba9d1162fbf1dee5e37fd65462014772947058ba2c11f",
+    "label": "heldout-204-uniform6-1"
+   },
+   {
+    "claim_sha256": "774cee7639f02fc6809d44d7d3f6301bc7360f23ba647c3f988262e6ebc021a8",
+    "label": "heldout-205-shifted3-4"
+   },
+   {
+    "claim_sha256": "51bab5d6f75f38ae6ca1cd55e220fbf9187f7ef1fbfabf096b6deed0d6e416f6",
+    "label": "heldout-206-uniform8-44"
+   },
+   {
+    "claim_sha256": "9248a7d56e9d0603c072449216342d4dcf37baa784bc248c426fbaccfe6a47d0",
+    "label": "heldout-207-graded4-22"
+   },
+   {
+    "claim_sha256": "1ca4248e5c8d94660d782b6405c57649eacbba43b035e0978cd977afd47c8600",
+    "label": "heldout-208-free3-1"
+   },
+   {
+    "claim_sha256": "b1893fe24a01ed9ddd091a383ca338cb4c517a22f4c2d48f3de4405061b1428d",
+    "label": "heldout-209-shifted2-22"
+   },
+   {
+    "claim_sha256": "88b9b069ec97045dc305f0d51b078bc6bc3c0fd0e17f77d46a5c39179d980a4e",
+    "label": "heldout-210-free5-12"
+   },
+   {
+    "claim_sha256": "2d7ed2bbd242a8dc59c683c539281e289af2ed59e14aa3d12ad9562a0237b60f",
+    "label": "heldout-211-graded8-1"
+   },
+   {
+    "claim_sha256": "9daa5d393dea0d1ceb0bb92535262024956818d795ef2a44eb2c97934c8103c3",
+    "label": "heldout-212-triangular3-12"
+   },
+   {
+    "claim_sha256": "fcf64253b4bdfc4e248fa852b94bbaab35d06e1abb6c5f001f97c56f0867f5cc",
+    "label": "heldout-213-triangular2-1"
+   },
+   {
+    "claim_sha256": "af95530108713f99b222bd384f2038ba20f1c02e88a34c3084dfb8eef5dc5820",
+    "label": "heldout-214-shifted4-12"
+   },
+   {
+    "claim_sha256": "126ffa7c37def28d24a419da9fe361edf6a5196592386ded1de715ae150254ba",
+    "label": "heldout-215-graded3-4"
+   },
+   {
+    "claim_sha256": "68b01525870cb8bb3530c84a0afb0f74d07adf6ccaca2b1d763620ea5bd039ca",
+    "label": "heldout-216-graded3-4"
+   },
+   {
+    "claim_sha256": "912d2f2af247e3a995049cd4d57f0997fc6df2f59bf782d725d52320f6b9bcb7",
+    "label": "heldout-217-graded3-4"
+   },
+   {
+    "claim_sha256": "42de21486c84af15376c0f5c4256f477e87ca12991b427960aeccfa30b304ead",
+    "label": "heldout-218-free4-1"
+   },
+   {
+    "claim_sha256": "8fa12d0f2c06e82125d119664324312d0fdcc8127d00c5c06815fab29ebf5b91",
+    "label": "heldout-219-uniform2-1"
+   },
+   {
+    "claim_sha256": "a9892afdcf953e3b84aa3dad1b075465645de0b33fdd0b72739119f65dff0753",
+    "label": "heldout-220-free5-22"
+   },
+   {
+    "claim_sha256": "85dfc70af536684b27c8fca108436b4b59a7de116bd239efa8bc05507e13454d",
+    "label": "heldout-221-free2-44"
+   },
+   {
+    "claim_sha256": "20e8a12b2f282c755707f76537699aa1ca59dbe23d167c8fe54a377c6d0b2cd3",
+    "label": "heldout-222-graded8-1"
+   },
+   {
+    "claim_sha256": "899998fb5cb47e807d67d74e9549dd1e5d06fd0f95e84d472af25f88cedd0ca8",
+    "label": "heldout-223-graded2-1"
+   },
+   {
+    "claim_sha256": "6471d051995a1d2ba2fb0bd0d8a4e858dbfb73c7b0b735b99996190f94de777a",
+    "label": "heldout-224-uniform3-4"
+   },
+   {
+    "claim_sha256": "a7c36944e479e58f5e46314979212064fe9bed73879429e69fcb805e4da9395d",
+    "label": "heldout-225-graded4-22"
+   },
+   {
+    "claim_sha256": "8cc220bcb176733cb9a9ba4396ad887ff9ed58b857a45286bc4cb91926857547",
+    "label": "heldout-226-uniform6-12"
+   },
+   {
+    "claim_sha256": "94307b1f914865a0d6ec5083dab5c8de724a499565525dc56315bd90cf1755d6",
+    "label": "heldout-227-triangular4-22"
+   },
+   {
+    "claim_sha256": "2d88326265e12c3caefa83808de2aed1db3ced48fb6791c4b661c7b1b0b05fd9",
+    "label": "heldout-228-shifted2-4"
+   },
+   {
+    "claim_sha256": "0ae80da9e8b48d5e15c60625a7337b9684c962b33a0bb50fac476f1ce50e3348",
+    "label": "heldout-229-shifted4-12"
+   },
+   {
+    "claim_sha256": "9a1c818377e3f3bdd9a6034717c1e8f8fccfdcfa1fd6aa3acf0cdb246443c287",
+    "label": "heldout-230-triangular8-4"
+   },
+   {
+    "claim_sha256": "bdb6a86bf18f1213ae09c86bc962176d02f888b8ad168338f9207812e4212a82",
+    "label": "heldout-231-uniform5-22"
+   },
+   {
+    "claim_sha256": "9214f9ac9c3b640a5c187dbbb4e3d541f11a46b2e2ff11b68887444ac443ade0",
+    "label": "heldout-232-graded8-44"
+   },
+   {
+    "claim_sha256": "466d10e2d60f58ee2c024e39d0b5be708bde234f5611a3164b1a3f660ddb97c8",
+    "label": "heldout-233-triangular3-1"
+   },
+   {
+    "claim_sha256": "72338c393f68b689c301dc1218824586ba6c23c17e22a93514589fed3a18fe1e",
+    "label": "heldout-234-uniform3-1"
+   },
+   {
+    "claim_sha256": "9d4ff06ab0ba6fba5d5fd5b19c99b793b375617324868d2a961a77c3f6386a74",
+    "label": "heldout-235-shifted8-4"
+   },
+   {
+    "claim_sha256": "ed2d6b9f9ab9abbf381d6006636f9dcb4d0c7d423677781b9e89aa25ec0f81f3",
+    "label": "heldout-236-shifted3-4"
+   },
+   {
+    "claim_sha256": "5f99a5122b055ae36342d17a5dacb04a0424e78dc35e3f7f0c064e7e1738ee8d",
+    "label": "heldout-237-graded2-12"
+   },
+   {
+    "claim_sha256": "6015289e23a5f1b7a809fba0a3b72947db0c0607b6839b2b0821daa962d622a8",
+    "label": "heldout-238-graded6-4"
+   },
+   {
+    "claim_sha256": "12722b462ccb27f4f06c5593a42d906d4adb78eb151212e4bb653cae98394f98",
+    "label": "heldout-239-shifted3-44"
+   },
+   {
+    "claim_sha256": "b5bc894c51a1c3edba22c3e03be68a2885e711cea313f93ac7018d477b96971b",
+    "label": "heldout-240-triangular2-22"
+   },
+   {
+    "claim_sha256": "8d431a5bc31d1ec70bff39625c815f7537f3e644b670082a1c29eddb5579e255",
+    "label": "heldout-241-uniform5-22"
+   },
+   {
+    "claim_sha256": "b65ddb03736d251b26a4dd6b5326d9622756a78fb93fbe11fe329c8f3ca96d00",
+    "label": "heldout-242-uniform3-22"
+   },
+   {
+    "claim_sha256": "08fbfb099b764689d01dd126afe1f20dc724611e2529d5103659c40719569fe3",
+    "label": "heldout-243-free4-22"
+   },
+   {
+    "claim_sha256": "e793b998a92dfd34b09bf8c10cb848d6dd14246ad4d1c18b8412391269a090f9",
+    "label": "heldout-244-shifted2-12"
+   },
+   {
+    "claim_sha256": "092528bfae6afd861bf22a58b3902a3e6caeca5d022aff10a02911f59d357773",
+    "label": "heldout-245-shifted2-44"
+   },
+   {
+    "claim_sha256": "2274dc2de664a0f1815b619a685d0b8805b20ffaaf04dc89aafdc1eea259568e",
+    "label": "heldout-246-triangular4-4"
+   },
+   {
+    "claim_sha256": "7fab91423afd58d4dc9dd9a532d6a0cfed5b5479c5b86f6f196139d431f5435c",
+    "label": "heldout-247-uniform2-12"
+   },
+   {
+    "claim_sha256": "1e305f1d2384e5abc7857e9d49eb30baac8775d9570b3547f3c7044272e6ff5a",
+    "label": "heldout-248-free4-1"
+   },
+   {
+    "claim_sha256": "2e01ffbf95b7c9d34984a46105455c24b0c42cf40c58a96ae48ab3d2a56b52c4",
+    "label": "heldout-249-triangular2-1"
+   },
+   {
+    "claim_sha256": "69c91f1b16912c8a4e3692df782ad0d4216168023c2c08c4c7c5425440c914b3",
+    "label": "heldout-250-uniform5-12"
+   },
+   {
+    "claim_sha256": "ec6b24bcab7e399652d9d6eb28550ec97788423894a533a09dedbba1b647d949",
+    "label": "heldout-251-shifted4-1"
+   },
+   {
+    "claim_sha256": "874a56c1e7c469a40706d0a0d348af5b3626c46201f16cf372e31d4b65c685b1",
+    "label": "heldout-252-free8-1"
+   },
+   {
+    "claim_sha256": "7546c40030f1d574e28d87bce59f34bea3966036946a2942e9f83a24f91d8f2c",
+    "label": "heldout-253-uniform6-1"
+   },
+   {
+    "claim_sha256": "898ccdcaffc3ce1b472e4d3e53b198230aaaa55b6594a9dbe79bc8f9212a74de",
+    "label": "heldout-254-free3-22"
+   },
+   {
+    "claim_sha256": "c6c77b89553f4c70ecf284c6abb47d9b4b3efaac9dcde6e533247a7ff8186fa1",
+    "label": "heldout-255-shifted2-1"
+   },
+   {
+    "claim_sha256": "8edc7acf088f03b5acaa33032729e307b21f195398cbceae089e72180fbddeac",
+    "label": "heldout-256-graded3-12"
+   },
+   {
+    "claim_sha256": "580540d7c2c1673e27e0e25d6f80a2b423e17ad9d782121a7e0947869ad98d31",
+    "label": "heldout-257-graded3-1"
+   },
+   {
+    "claim_sha256": "a9c7c2d74baf6071da41fac4fe7c2fc17639274f13673dedab8ddb49714cbd22",
+    "label": "heldout-258-triangular4-22"
+   },
+   {
+    "claim_sha256": "bc078b5f4d086be38612cf8ae1bec6220d21ae01d89dffbc30bbb56360dfaa85",
+    "label": "heldout-259-graded8-44"
+   },
+   {
+    "claim_sha256": "6032eeaa574af44ced7b3f86773cc0b1962e96454703893e9f7e7f18b6184be1",
+    "label": "heldout-260-free3-12"
+   },
+   {
+    "claim_sha256": "41573990e2eab74c65a31d814a4e984cbd29d418854708f03f40a74d8545eea1",
+    "label": "heldout-261-graded3-4"
+   },
+   {
+    "claim_sha256": "13ef158ae53a9c967c7a94728247a54f07ef2e16919483aaf45b622408bb666a",
+    "label": "heldout-262-triangular4-44"
+   },
+   {
+    "claim_sha256": "49d87030aeaffa7638ed80873929f6c600a7adfd481a2f992529052f1f394d09",
+    "label": "heldout-263-free2-22"
+   },
+   {
+    "claim_sha256": "4ee2000519a999b327319d51a05a13deccea962fdebb9d6081c73c1262362072",
+    "label": "heldout-264-triangular2-1"
+   },
+   {
+    "claim_sha256": "b5dc7786f34a766403820be6c3ff72fc56439fdf3f4321387a642e3f11660605",
+    "label": "heldout-265-graded6-12"
+   },
+   {
+    "claim_sha256": "705c3c62587cac5db92c410c6b499a873b588a452b2c50dcc764735040bfd7a2",
+    "label": "heldout-266-free5-12"
+   },
+   {
+    "claim_sha256": "291583cd78681d1c1081f2aa6748fd850c7c5d985b07a92bf25275ad71ac31af",
+    "label": "heldout-267-uniform4-1"
+   },
+   {
+    "claim_sha256": "84a3f1d22b35014658d927e1c5d0026845eac64f272ca674630325f807d27270",
+    "label": "heldout-268-triangular8-1"
+   },
+   {
+    "claim_sha256": "8ff50be150804210f409dd1c129b22e828f9ccfdb380f8da9df7d79925a513ee",
+    "label": "heldout-269-graded4-12"
+   },
+   {
+    "claim_sha256": "eebdea790003f949ad321c07326ec4d901807f2af84527f671c16d433770217c",
+    "label": "heldout-270-uniform3-12"
+   },
+   {
+    "claim_sha256": "b044b00dd679dfb663400a4d927747e68d42d2dff1978ae3b7d1b3ff8ff32e6d",
+    "label": "heldout-271-graded8-4"
+   },
+   {
+    "claim_sha256": "91b9d11cfe91daca448fdea2488884b6bc280e8e612df34d96e4477f202fbacd",
+    "label": "heldout-272-uniform3-4"
+   },
+   {
+    "claim_sha256": "e9ce23fcdba0a99eef282c1fbfad7fdd2e43b9bb80b651493d51f2c9d67d694d",
+    "label": "heldout-273-triangular2-44"
+   },
+   {
+    "claim_sha256": "7f3fdeb47ac317a1819b3e762a115cb88651d9cd9dccd5d633bb2aa5a717397c",
+    "label": "heldout-274-uniform3-22"
+   },
+   {
+    "claim_sha256": "cf354da88ecf32c46aa72e6100f8cff36bb1b5686e8213aa0f5c1dbfc241a58c",
+    "label": "heldout-275-uniform3-22"
+   },
+   {
+    "claim_sha256": "e5ebec5e3198d106f4108603b16ae0802e89dc23b6c78d3870657c29a5f7eb24",
+    "label": "heldout-276-uniform2-4"
+   },
+   {
+    "claim_sha256": "5dc9ddb55a9f2a9589054d4523e89116e067590a3b3636451ee1f81961b7a331",
+    "label": "heldout-277-graded4-44"
+   },
+   {
+    "claim_sha256": "ed514d133b6b3a2df0564e0ab6dda1e5b7a10945f1a5495b8b78e349c5e55904",
+    "label": "heldout-278-triangular3-1"
+   },
+   {
+    "claim_sha256": "a7dcc3e416533fd4a314d247eb16a945ce4bf1d96357265d5e95f334b88d6be2",
+    "label": "heldout-279-shifted2-12"
+   },
+   {
+    "claim_sha256": "e9be2d0d11c588b935b58ba8e22460f5cc77126b2ff6fa4ebd778ca80d0bcdfe",
+    "label": "heldout-280-graded5-12"
+   },
+   {
+    "claim_sha256": "66f27000e878e2ca7400af26c45d7f7800fe53223d4ad6ed4cd2a6c569ebef6b",
+    "label": "heldout-281-triangular6-22"
+   },
+   {
+    "claim_sha256": "41bd9dd00dda456aa48b95267476c581c7930c160acb04eac924a93b80f53571",
+    "label": "heldout-282-triangular2-44"
+   },
+   {
+    "claim_sha256": "ae16320c4d98d1a99cb82c55ae2e555e8f58898064c57bc06c27a4c1f1a00b39",
+    "label": "heldout-283-triangular2-44"
+   },
+   {
+    "claim_sha256": "f375a16fa9a77c52dd00cafff7e8a60c1628437b3d5bc3651cdcde04ca6bb171",
+    "label": "heldout-284-uniform4-12"
+   },
+   {
+    "claim_sha256": "5d6fe1913dd5d0f83847b0f71de6f50a50b6e8f9d9894aa03fe3c02243392030",
+    "label": "heldout-285-shifted4-4"
+   },
+   {
+    "claim_sha256": "2eec1554fc49f93ffb3eb2b159a00e3c65f14ba4443d6ea407b63afb44bc6b1f",
+    "label": "heldout-286-free2-12"
+   },
+   {
+    "claim_sha256": "0fb080e86bb6fb3dd227f814e1c1fed933d8e7d215c4f2d0eb2ce6715160f76e",
+    "label": "heldout-287-shifted3-4"
+   },
+   {
+    "claim_sha256": "14f28d4c5f74d1b96727eb0f4a4f803147154ae0086dc09733fae6ca610b41b1",
+    "label": "heldout-288-free6-12"
+   },
+   {
+    "claim_sha256": "c67edeb18a8faeda12344f2492a14fc8bc863aa3155255d2d015d4fab45292a1",
+    "label": "heldout-289-free6-22"
+   },
+   {
+    "claim_sha256": "3608e4389e1cae9d57abc185cd76121dfe3a055031b589f2cd5b735836e630d5",
+    "label": "heldout-290-uniform4-12"
+   },
+   {
+    "claim_sha256": "3ec4aaa1f48181708595513ebec3ab2c2f58a56d3b5d11856d81f6e2b098347f",
+    "label": "heldout-291-graded4-1"
+   },
+   {
+    "claim_sha256": "de5651f21014be08c56b261124cb8f6cff3abeb406105bcfdaca5af6c43d60e3",
+    "label": "heldout-292-shifted5-4"
+   },
+   {
+    "claim_sha256": "b193e98b9cc7b4a414adf2c5e7fa343c7c5c747ac9a0b17a6cd769fd46d61f0c",
+    "label": "heldout-293-shifted3-12"
+   },
+   {
+    "claim_sha256": "e504b5adc6cedaea57ba51a8ed81db825a776c4a0890c771d6cee6da006d233c",
+    "label": "heldout-294-triangular6-22"
+   },
+   {
+    "claim_sha256": "581bbd8c96057ed3818a0f0eb27a91786ae77a6b66b201e5a4daf0314421818a",
+    "label": "heldout-295-graded4-1"
+   },
+   {
+    "claim_sha256": "fbbdcc1dc3b0a4f2ef919bb1993930eb8bd0009d725822b008df524964e18b0c",
+    "label": "heldout-296-free3-22"
+   },
+   {
+    "claim_sha256": "6651c35118197004419c73c96532e8a127fff15c240b9d54eb1b4d96224d1755",
+    "label": "heldout-297-triangular5-4"
+   },
+   {
+    "claim_sha256": "adf68aeaefd35835fc7051118149f110a510f5fee027b8c3f7a3fc5a19a84dd0",
+    "label": "heldout-298-uniform6-22"
+   },
+   {
+    "claim_sha256": "1c30975aab87cc656fab6aab09c89fa7539686edd659c947c4af3156ffbca7b4",
+    "label": "heldout-299-free8-22"
+   },
+   {
+    "claim_sha256": "14263041d91a7b55de97320583e680e5c5d9ca2b7554948d6d1edd8788bfffbb",
+    "label": "heldout-300-triangular3-12"
+   },
+   {
+    "claim_sha256": "ee92c886dba2e1dc4147b2b7be1bec4f3f6307b75ccb9994ab3d41b6ccc7ff45",
+    "label": "heldout-301-free8-12"
+   },
+   {
+    "claim_sha256": "c7a59008603de7c0b5cfb0d5ab53b5fb15e2b9a4d07c3a39e776cc553e61f60b",
+    "label": "heldout-302-graded3-12"
+   },
+   {
+    "claim_sha256": "065d69df3cdf9ae35a708f18f78cf4f748677a54ae824791b9f40168654ad2a6",
+    "label": "heldout-303-triangular4-1"
+   },
+   {
+    "claim_sha256": "608922b9fa3f5cc530cf283add5624bfb29908ce7409c448f287aa7205d3cd48",
+    "label": "heldout-304-graded4-22"
+   },
+   {
+    "claim_sha256": "ecb067cdeab95e677121a55b3334e00a98bdcb7f692588cc351de9389bdc0e29",
+    "label": "heldout-305-free6-44"
+   },
+   {
+    "claim_sha256": "300b4970c1dd9bf02d0e86c05f0a9660b69173f993b3f998e9bf83b5bcaf1ed6",
+    "label": "heldout-306-free3-22"
+   },
+   {
+    "claim_sha256": "c16fb5ad0795535669c9122ed0bf4743151e46baf336fc59d7c61799fbbadda9",
+    "label": "heldout-307-triangular2-12"
+   },
+   {
+    "claim_sha256": "bc86558562d3929a8eb327533b006748d975195f05dede29bf465430118acb42",
+    "label": "heldout-308-uniform6-44"
+   },
+   {
+    "claim_sha256": "a011bcd90d295923b8ed3de614b23d5efde1e70e79592e6fda9b3f78352f1d27",
+    "label": "heldout-309-triangular2-4"
+   },
+   {
+    "claim_sha256": "a92707869e2bc161be65474901c41b4ccdb881a2e20de48c015debb470fad275",
+    "label": "heldout-310-free5-4"
+   },
+   {
+    "claim_sha256": "6422e18642d9bb2e4eb72aec118b6152b8abeb527a1586c3e6df99e0f8ffb4af",
+    "label": "heldout-311-free4-1"
+   },
+   {
+    "claim_sha256": "1a7ee0f015646096be8ca73fb726220591f31be771c3b44c0fe826206f45fdfc",
+    "label": "heldout-312-shifted2-44"
+   },
+   {
+    "claim_sha256": "392e43eaa17ec93a9a89ede44e5236c4ae793f5cda9c2f31c65bd68eabd50b7e",
+    "label": "heldout-313-shifted6-1"
+   },
+   {
+    "claim_sha256": "86354bdd71aa377b6a48afca8b6790c247bf72e8741e1e281935d149ca7803fc",
+    "label": "heldout-314-shifted5-1"
+   },
+   {
+    "claim_sha256": "146ec972045fc9e5b43d9cb4c99a3da0d52ea7d97d7dce83a79aceeae80d0f54",
+    "label": "heldout-315-free4-4"
+   },
+   {
+    "claim_sha256": "9ca3fcc679b08532226105a43907ee8b24c50e15a126cf780d802f127b69620e",
+    "label": "heldout-316-uniform8-4"
+   },
+   {
+    "claim_sha256": "6477e4c84b763213c68d2057e04f5cef12c5539d300815f53bec0b09162aee10",
+    "label": "heldout-317-graded3-12"
+   },
+   {
+    "claim_sha256": "bfc0ea9568d9e246df28ee2d7119bbbc0503d9fc6daa82c9b13832361f9825f3",
+    "label": "heldout-318-shifted8-44"
+   },
+   {
+    "claim_sha256": "2a4e92a015466c4012b0967e10aa9df8e12404dc950cd0b44789f3b3ae976d2d",
+    "label": "heldout-319-shifted4-44"
+   },
+   {
+    "claim_sha256": "ce5c21b84a4bcd8a0b8040c9b2711034a74b12ad4f0139090eda9c6373439169",
+    "label": "heldout-320-triangular3-4"
+   },
+   {
+    "claim_sha256": "fd241ac353ce3ae62e2db213f39f6816e4199e06a3ba041e1c15233aaec628f6",
+    "label": "heldout-321-free3-1"
+   },
+   {
+    "claim_sha256": "d6882a61b5c5b2300543351054864f833bd796c174d72cbf10abc2b3b533ba02",
+    "label": "heldout-322-free2-4"
+   },
+   {
+    "claim_sha256": "95d298c91298fc5278cb5afb1db906615cfe0a2c11dbcd6eae89e05da0dd4239",
+    "label": "heldout-323-triangular8-1"
+   },
+   {
+    "claim_sha256": "9a8d92d444da117c9c435b7ffe19f7b27db8196a0e75b428da82d4c28cbe1ebb",
+    "label": "heldout-324-graded5-22"
+   },
+   {
+    "claim_sha256": "949dff0c1622ee13369f770ad094a3eba7183cdaf6c39069f70237512b3024f7",
+    "label": "heldout-325-free2-44"
+   },
+   {
+    "claim_sha256": "728ddeef443c7d2caa44d5ece90bcb92299fda6a55100e877a1a99b1dc9aafe3",
+    "label": "heldout-326-triangular2-12"
+   },
+   {
+    "claim_sha256": "3faf2b47ef5d22f70c289f80eb604c3ac12c58eebb4724d21ed92ec9d13b7d9e",
+    "label": "heldout-327-triangular5-1"
+   },
+   {
+    "claim_sha256": "3ff45cc1538bc7fdb30e0c2920a2bbeb8d28b5e32df2da9d90b1e9cb0893cdf5",
+    "label": "heldout-328-graded3-44"
+   },
+   {
+    "claim_sha256": "28a1338c225930a2daa29857a5c335c0d711d542758059579ac16133de3a35ca",
+    "label": "heldout-329-shifted2-22"
+   },
+   {
+    "claim_sha256": "8515118323c820a991cf579d40bca7780adc3768fdf7710bf8723fe7d3ac927a",
+    "label": "heldout-330-uniform3-12"
+   },
+   {
+    "claim_sha256": "99712c864343ec8a9d2e91835fbc429cacfb9de8175073ff2d511b828525ea31",
+    "label": "heldout-331-triangular5-1"
+   },
+   {
+    "claim_sha256": "877442782257861d7d4d2b21ba6c7a52a06342e8533eeb70a248e3e121fe50b2",
+    "label": "heldout-332-free3-44"
+   },
+   {
+    "claim_sha256": "2075b75de2160b3c95aaddb80f8d0c6bbf8e8b6d1a482a8b3f097c41696a84c5",
+    "label": "heldout-333-triangular4-44"
+   },
+   {
+    "claim_sha256": "727324e8bf2c0aef4d469eb14b319d7fafb7d21d8a861f62110d6f3d27fe9bf7",
+    "label": "heldout-334-shifted3-12"
+   },
+   {
+    "claim_sha256": "20bb0e01aab77ee401cefb6c67dc1475b8d129923c0bd9e246a757da6517e106",
+    "label": "heldout-335-uniform4-44"
+   },
+   {
+    "claim_sha256": "9c756f3d944c1ea569e62738adf8352793616d5a365c0be21608409fcbd2eace",
+    "label": "heldout-336-free4-12"
+   },
+   {
+    "claim_sha256": "3d67b3b6d73dd6c5245886fc0032cd6ddaedfc82e8cf68574ab5c1ae2c0ab1cd",
+    "label": "heldout-337-uniform8-22"
+   },
+   {
+    "claim_sha256": "21577fc76beb2116a3939f7a01756bbf8f1558d467b9eae5055fee38077a9e47",
+    "label": "heldout-338-shifted3-4"
+   },
+   {
+    "claim_sha256": "82f0bc5b035b01b01710aa3139600deb8a754cab6976a9040f2a48575ef54096",
+    "label": "heldout-339-uniform3-44"
+   },
+   {
+    "claim_sha256": "7a33d594007a4462a5974c0914dbd2d2dde360c11429bbd9a073ad58e0c33172",
+    "label": "heldout-340-graded8-4"
+   },
+   {
+    "claim_sha256": "ee22bce2df13e9b3f298b9c3921763e82585e05d1beaae063cd41740c28b767e",
+    "label": "heldout-341-shifted4-22"
+   },
+   {
+    "claim_sha256": "ef9c79263eb09a0f2231d20d8a10f2c6f7ee9fc3c0c09c7a18f8d2d78895a944",
+    "label": "heldout-342-triangular6-4"
+   },
+   {
+    "claim_sha256": "eb8f731d5a5bbea67aae173fc45425badac5e1cce78ee313523f0c956234f70b",
+    "label": "heldout-343-shifted3-22"
+   },
+   {
+    "claim_sha256": "1c57b7b7618a80266859e7baeb9b87b6284e851daca4e845df3a8ae739580c84",
+    "label": "heldout-344-triangular3-1"
+   },
+   {
+    "claim_sha256": "d42d2ba9c8c333e56066e6aa9607768269dc3fe47b29f7c923074af0875d7be4",
+    "label": "heldout-345-triangular2-12"
+   },
+   {
+    "claim_sha256": "4676221555c1e9bb0a3fcf6a4dae0d0608cd0ae999650fa80702f2963215a93d",
+    "label": "heldout-346-uniform4-12"
+   },
+   {
+    "claim_sha256": "591b62a5de4f83e8744621e6f32b3cd11a6de8e62d6ecaabb47512ee6126f51d",
+    "label": "heldout-347-shifted4-1"
+   },
+   {
+    "claim_sha256": "54e5be7e15972c2c73561c12da7b33f4abb7ba194426e60e1562203c1cb1c09a",
+    "label": "heldout-348-triangular6-12"
+   },
+   {
+    "claim_sha256": "dd946649e5d2dd58718d55a0e156fea9c34042dc5ec0356297e758ddbdf9a62c",
+    "label": "heldout-349-graded4-44"
+   },
+   {
+    "claim_sha256": "99b62583d9f31091b9ce87d3e38d7ac20759fbbd448e39847061c9fc98e75b51",
+    "label": "heldout-350-shifted6-22"
+   },
+   {
+    "claim_sha256": "4f9c3b0158d513908ac69bc94d0e57058b6fb0562e87abb4bfbdfa0318b399d6",
+    "label": "heldout-351-free2-44"
+   },
+   {
+    "claim_sha256": "7cdef34839bf1ed9ddd915d576d365a1261d62e1bf1cd53c62290af1a72db961",
+    "label": "heldout-352-uniform8-1"
+   },
+   {
+    "claim_sha256": "9e65b97dae4ab089f59ca4d0977eec4ba48b8f67463f371e4a454320ed328454",
+    "label": "heldout-353-triangular3-22"
+   },
+   {
+    "claim_sha256": "b0897899f94c799147db6d497488853660f069ec6dd9bbeb6dea2c8ad2ceaf37",
+    "label": "heldout-354-triangular6-4"
+   },
+   {
+    "claim_sha256": "7b279e0e36f9d9a39049d1cae7d49828cf096a910f2c2aae435c90adb34f1d1c",
+    "label": "heldout-355-graded8-22"
+   },
+   {
+    "claim_sha256": "543d4e3b236b61fd1a59ddbc45626e3d3b3925e97e88ecd5cb7fbfe4ebf06471",
+    "label": "heldout-356-shifted2-12"
+   },
+   {
+    "claim_sha256": "42a0888a679b6be7c248d6d006997c6b03adf95defe706f92a64103f75618d12",
+    "label": "heldout-357-free3-4"
+   },
+   {
+    "claim_sha256": "ca8629653d56fa07745b28957b56f4efc2b2ea8804b92717cd5eafd9fbb01ea5",
+    "label": "heldout-358-free2-44"
+   },
+   {
+    "claim_sha256": "f7dc60b887507b775583ce02316b7d6348d40c4ac99487685906d063b477cec8",
+    "label": "heldout-359-triangular2-1"
+   },
+   {
+    "claim_sha256": "a7065aefaf9f7d9f58d296a0680b9d23a63ff2d7657e950b66779c168ae84beb",
+    "label": "heldout-360-graded4-22"
+   },
+   {
+    "claim_sha256": "cb89faf1bf20e0c29b58fa312eefc341285d5187aaae27355204b8f6ec7f0b07",
+    "label": "heldout-361-shifted8-12"
+   },
+   {
+    "claim_sha256": "1d855676e7f1554019054bc66f0bb9fcd0b059a39a5a104ed753d6acd3a77751",
+    "label": "heldout-362-uniform4-4"
+   },
+   {
+    "claim_sha256": "d1f8ed55e7a2411a85150120ec3356bbff33ff5186cb11c61293b78f208a6769",
+    "label": "heldout-363-shifted4-4"
+   },
+   {
+    "claim_sha256": "b4521d640a238872f2ac49db493b7e8fe3e17a076cd4ae233ec4cecb6a68df17",
+    "label": "heldout-364-shifted4-1"
+   },
+   {
+    "claim_sha256": "90ddca9c4872c2e8adb737e60355b96a13f573d8781bf8ed626df7d66b748cdb",
+    "label": "heldout-365-free2-4"
+   },
+   {
+    "claim_sha256": "0a97d2518ca88d70968432c6ff799372544de2893a70012c8c362e486607e736",
+    "label": "heldout-366-shifted4-4"
+   },
+   {
+    "claim_sha256": "381ef8f6dc4f5d6709fa580eaf6efa4b30c889dcc672424b6e5e52de6dc3cb01",
+    "label": "heldout-367-uniform4-1"
+   },
+   {
+    "claim_sha256": "2b9ef3274facfa3920984c29e88eeb087a65fcfbd3e1bcd296dc10a58e9a1d5e",
+    "label": "heldout-368-triangular2-1"
+   },
+   {
+    "claim_sha256": "f689e93dab0379460450f02e16bbbda7cb917b72404bec21d0688fafef4764f1",
+    "label": "heldout-369-uniform2-22"
+   },
+   {
+    "claim_sha256": "8c5e877acceabb2704ec8cf788c2734a293b93e1a9fd543be174347fdc24adc6",
+    "label": "heldout-370-free2-44"
+   },
+   {
+    "claim_sha256": "c38a5af4fcb159aceb94a700ad49e30ba1669cfdda37d5848165c553e9c9da49",
+    "label": "heldout-371-shifted2-12"
+   },
+   {
+    "claim_sha256": "8d959684e24f9ab41dfe5ab5b32d120db6ec29fd04070a2e46eac638b8edfc5f",
+    "label": "heldout-372-free2-1"
+   },
+   {
+    "claim_sha256": "5302792c5565821df19a9cea56d5480b301dd94d14ea1589209e7163221f7b81",
+    "label": "heldout-373-triangular3-1"
+   },
+   {
+    "claim_sha256": "3893c2bd681302b04d82be75a799b2f0047e3cf2b8d64c8068ef2d6df33cca73",
+    "label": "heldout-374-uniform5-22"
+   },
+   {
+    "claim_sha256": "5fa43626c87590fa9214244e323546d811126b66cd5aacd1beddee58326a850f",
+    "label": "heldout-375-shifted4-22"
+   },
+   {
+    "claim_sha256": "3e230cf0d7aa8a8e7a496f479db5eef5a394c4d68cf9954d815aef9ebb52ba85",
+    "label": "heldout-376-triangular4-12"
+   },
+   {
+    "claim_sha256": "c246690df365a7e371b3cac4a547f4a90a2a2619ccd2b6ef184d2ccf5585d2f5",
+    "label": "heldout-377-uniform3-44"
+   },
+   {
+    "claim_sha256": "b160972a83bc51c6870ddb48546a528f421510cd406a032ed83c7b57c34dd77e",
+    "label": "heldout-378-shifted5-12"
+   },
+   {
+    "claim_sha256": "dadce3d106ab30406c69822e653d60ea5ea4874471c9e8746d7b7b206a395c7c",
+    "label": "heldout-379-triangular3-1"
+   },
+   {
+    "claim_sha256": "d866d968a5379f1578e8d1423568d32cbb5c48be6877e3a0effb55e2d614a639",
+    "label": "heldout-380-free4-22"
+   },
+   {
+    "claim_sha256": "647d6a4d58ac79c859a09779a1029249e341705476bceec133e0b124b9efd2b2",
+    "label": "heldout-381-triangular3-1"
+   },
+   {
+    "claim_sha256": "30643c64f4d2d288b240994ad60304678b1040d49017e4866ac86007d1e22715",
+    "label": "heldout-382-shifted4-12"
+   },
+   {
+    "claim_sha256": "cd4b5e188993200b3d5cc68a7d7a68917d4854bc29bb0282cc2097234a601de7",
+    "label": "heldout-383-triangular4-1"
+   },
+   {
+    "claim_sha256": "ecde215fb0a65ef5ff12b82acd8cd560789d0ecb4aa6afbf05e229c8c45ead6c",
+    "label": "heldout-384-graded6-22"
+   },
+   {
+    "claim_sha256": "001a497387fb1c6ad1f2b2f3bdf7f81c7a0ff0e4bb94d9831d78da6e50260ada",
+    "label": "heldout-385-triangular3-44"
+   },
+   {
+    "claim_sha256": "51e6bc5de95664177c84c5bbf25367c32552a983aeddc632c71d5a687e5bc58f",
+    "label": "heldout-386-graded5-1"
+   },
+   {
+    "claim_sha256": "e12329198a873586f2a7de8f68f6bfdcce0c9612d077c03d47d1360f6249ae17",
+    "label": "heldout-387-free5-4"
+   },
+   {
+    "claim_sha256": "a963b540466c16303cf03d38738c393b7f5f16925930127cc70367b214ff22e9",
+    "label": "heldout-388-graded6-22"
+   },
+   {
+    "claim_sha256": "6a059adf9c30210a7ab9532994971ead1293b4a20052b015a98b575623f08f88",
+    "label": "heldout-389-free2-4"
+   },
+   {
+    "claim_sha256": "7e04ddc14eb92d4bbcc5009f746b8a5b98af006de27c4bfa730543887ad9b5f0",
+    "label": "heldout-390-graded4-1"
+   },
+   {
+    "claim_sha256": "97f7e10f2e7c9782c5166005a70c17a9e490ef17cc1238eb39ddf913c5ba40d1",
+    "label": "heldout-391-uniform5-12"
+   },
+   {
+    "claim_sha256": "cab446584f1ecb529d219041f39670ddc9d0976fb0f2c09f914055938e0a9bd7",
+    "label": "heldout-392-free8-1"
+   },
+   {
+    "claim_sha256": "6b88d1f30d78845dce3dbce3a8803ee51e116c67ec34dcc7e4a4bacb66a8afe7",
+    "label": "heldout-393-uniform5-22"
+   },
+   {
+    "claim_sha256": "24ca5000d47e9f12ecb419e77e5595fd5f9a0b1a691278c7df337ff11428453a",
+    "label": "heldout-394-uniform2-44"
+   },
+   {
+    "claim_sha256": "fb8e4af69c630af0010343b43addd8e07eb2d17fcb801bd571be045f7b992dfd",
+    "label": "heldout-395-free2-22"
+   },
+   {
+    "claim_sha256": "6993665c3f200f31383b3ec4fc1505fcf376de175ed915139007ef4e5450edd6",
+    "label": "heldout-396-shifted8-1"
+   },
+   {
+    "claim_sha256": "2d8f3e3c032291d7d9407b58bfba6a4d41e1e9cd2170274a7ef30fe8088fcd50",
+    "label": "heldout-397-triangular3-44"
+   },
+   {
+    "claim_sha256": "8cbdfb45d6448058fd32c5a06413656f9022b3de2db547d6aeea94eb5797ca94",
+    "label": "heldout-398-graded3-1"
+   },
+   {
+    "claim_sha256": "b3a161fa328dd359f00fc89be77fcd81ed91ce4d75b90ed5fcd0bc2a78a0aa6e",
+    "label": "heldout-399-shifted2-4"
+   }
+  ]
+ },
+ "design_sha256": "a0646aeed75e0856c94d7f10372bfd080bb22f721ac904686509a19145841963",
+ "hypotheses": [
+  {
+   "falsified_if": "one claim that it does not",
+   "id": "R1",
+   "name": "nothing lost",
+   "statement": "The planned profile completes every claim that the delivered profile completes with the same reservation."
+  },
+  {
+   "falsified_if": "one rejection, one other reason or one such pair",
+   "id": "R2",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate, no plan fails for another reason than a limit of the job, and no cell certified INSIDE by one profile shares area with a cell certified OUTSIDE by the other."
+  },
+  {
+   "falsified_if": "5 claims or more",
+   "id": "R3",
+   "name": "hardly ever wider",
+   "statement": "On at most 4 claims is the interval of the planned profile wider than that of the delivered profile."
+  }
+ ],
+ "power": {
+  "R1_R2": {
+   "pass_at_small_rate": 0.8187,
+   "pass_at_that_rate": 0.0492,
+   "rate_excluded": 0.0075,
+   "rate_that_matters_little": 0.0005
+  },
+  "R3": {
+   "pass_at_small_rate": 0.9478,
+   "pass_at_that_rate": 0.0278,
+   "rate_excluded": 0.025,
+   "rate_that_matters_little": 0.005
+  }
+ },
+ "release": "HOLD",
+ "rules": [
+  "No claim of this design was run through any search before this file was pushed.",
+  "Every row is reported; none is repeated.",
+  "The consequence is the one of A17g4_PREREGISTRATION_4.json.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g4-range-preregistration-v1",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-31T19:56:43Z"
+}

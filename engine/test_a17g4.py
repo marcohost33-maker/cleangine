@@ -1,8 +1,8 @@
 """Tests of the planned-search profile. Commands run as users run them: in their own process, in a private copy."""
-import ast, contextlib, gzip, io, json, os, shutil, signal, subprocess, sys, tempfile, time, unittest
+import ast, contextlib, gzip, io, json, os, random, shutil, signal, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 from unittest import mock
-import a10_arithmetic as M, a14_checker, a15_job as J, a17g2j_run as R, a17g2j_search, a17g3b_project as P, a17g4_profile as Q, a17g4_search as N, a17g4_shadow as X, a17g4_study as Y
+import a10_arithmetic as M, a14_checker, a9_search, a17g4_range as C, a15_job as J, a17g2j_run as R, a17g2j_search, a17g3b_project as P, a17g4_profile as Q, a17g4_search as N, a17g4_shadow as X, a17g4_study as Y
 from a9_partition import verify
 from a17g3b_anchor import LocalAnchor
 from cg_contract import F, Invalid, canonical, load, parse
@@ -256,7 +256,7 @@ class CallLimit(unittest.TestCase):
         """With 70 000 calls the delivered job ends without a result and the planned one with a certificate, checked twice as always."""
         o = {**case('1/8', 'companion-4')}; p = BASE / 'c4'; p.write_bytes(canonical(o)); total = dict(probes=99, cpu_s=99, wall_s=99, arithmetic_calls=99000000); self.assertRaisesRegex(Invalid, 'WORKER_ERROR:2:ArithmeticLimit: ARITHMETIC_OP_LIMIT', J.execute, p, BASE / 'j4', 33, ops=70000, total=total)
         v = inside('import a15_job as J\nr=J.execute(a[0],a[1],33,ops=70000,total=json.loads(a[2]))\nv=[r["last_status"],json.loads(Path(a[1]).read_bytes())["events"][0]]', p, BASE / 'k4', json.dumps(total)); self.assertEqual(v[0], 'COMMITTED'); seen = v[1]['observations']
-        self.assertLess(0, seen['generator_telemetry']['epoch_probes_reported']); self.assertLess(seen['generator_telemetry']['epoch_probes_reported'], 33); self.assertTrue(70000 - N.RESERVE <= seen['generate']['arithmetic']['method_calls'] <= 70000 - N.RESERVE * 3 // 4); verify(o, v[1]['certificate'])
+        self.assertLess(0, seen['generator_telemetry']['epoch_probes_reported']); self.assertLess(seen['generator_telemetry']['epoch_probes_reported'], 33); self.assertLessEqual(seen['generate']['arithmetic']['method_calls'], 70000 - N.RESERVE * 3 // 4); self.assertLessEqual(max(seen[r]['arithmetic']['method_calls'] for r in ('verify', 'independent')), 70000); verify(o, v[1]['certificate'])
 
     def test_reserve(self):
         """What comes after the last cell is a twentieth of the reserve, also with many leaves (a claim of depth 6 has at most 64)."""
@@ -280,6 +280,37 @@ def worker(m):
 
 
 def known(name): return next(x['claim'] for p in ('scaled', 'round1', 'round2') for x in Y.plan(p) if Y.label(x) == name)
+
+
+class ProcessorTime(unittest.TestCase):
+    """A search that knows the CPU seconds of its worker. Found after round 3, where one job had used 3.9985 of its 4 s."""
+    def timed(self, name, clock, seconds=4, previous='null'):
+        """The search of a worker with a clock made by hand: `clock` is an expression in i, the number of the reading."""
+        return inside(WORKER + f'''import itertools
+i = itertools.count(); N.seconds = lambda: {seconds}; N.process_time = lambda: (lambda i: {clock})(next(i)); m = M.Meter(2000000, 8192); bank = []; real = N.W.Shadow
+def shadow(*x): z = real(*x); bank.append(m.count); return z
+N.W.Shadow = shadow; o, old = json.loads(a[0]), json.loads(a[1])
+with worker(m): c, t = N.generate(o, 33, old, m)
+q = N.parse(o); v = dict(certificate=c, plan=t['plan'], probes=t['epoch_probes_reported'], bank=bank[0], bill=N.bill(q, c['bank'], {{N.L.key(x['path']): x['proof'] for x in c['leaves'] if x['proof']['tag'] != 'UNKNOWN'}}))''', json.dumps(known(name)), previous)
+
+    def test_time_runs_out(self):
+        """Each reading is 0.05 s after the last, but for the first two: the longest probe takes 0.05 s, and none begins later than 0.1 s before 7/8 of the time."""
+        o = known('tournament-3-wide'); full = self.timed('tournament-3-wide', '0.0'); self.assertNotEqual(full['plan']['status'], 'TIME_LIMIT'); self.assertGreater(full['probes'], 9)
+        for seconds, probes in ((1, 8), (.5, 3), (.1, 1), (.05, 0)):
+            z = self.timed('tournament-3-wide', '0.05 * max(i - 1, 0)', seconds); self.assertEqual(z['plan']['status'], 'TIME_LIMIT'); self.assertEqual(z['probes'], probes); self.assertEqual(verify(o, z['certificate'])['interval'], a14_checker.verify(o, z['certificate'])['interval'])
+        self.assertEqual(self.timed('tournament-3-wide', '0.05 * max(i - 1, 0)', None)['certificate'], full['certificate'])
+        with mock.patch.object(N, 'seconds', lambda: 1e-9): self.assertEqual(N.generate(o, 9), N.generate(o, 9, None, None)); self.assertEqual(N.generate(o, 9)[1]['plan']['status'], 'WORK_LIMIT')        # only the worker of a job has a meter and needs a net
+
+    def test_forecast_for_the_verifiers(self):
+        """The bank took 1 s here and the verifiers may use 3 of their 4 s: three times its calls. With a fast clock the forecast changes nothing."""
+        slow, fast = '1.0 * (i > 0)', '0.001 * (i > 0)'; z = self.timed('birthdeath-5-wide', slow); self.assertEqual(z['plan']['status'], 'VERIFIER_LIMIT'); self.assertGreater(z['probes'], 3); self.assertLessEqual(z['bill'], 3 * z['bank'])
+        full = self.timed('birthdeath-5-wide', fast); self.assertGreater(full['bill'], 3 * z['bank']); self.assertEqual(full['certificate'], self.timed('birthdeath-5-wide', '0.0', None)['certificate'])
+        self.assertNotEqual(self.timed('birthdeath-5-wide', slow, previous=json.dumps(z['certificate']))['plan']['status'], 'VERIFIER_LIMIT')        # a later epoch makes no bank: no forecast
+
+    def test_limit_of_the_worker(self):
+        """The seconds are those the worker sets. A search that needs more of them on most hosts ends by itself and is not killed."""
+        self.assertEqual(inside('import resource, a17g4_search as N\nv = [N.seconds()]\nresource.setrlimit(resource.RLIMIT_CPU, (7, 7)); v.append(N.seconds())')[1], 7)
+        p = BASE / 'slow'; p.write_bytes(canonical(known('tournament-8-narrow'))); r = subprocess.run([sys.executable, '-ESsB', str(DIR / 'a15_worker.py'), 'generate', '256', '2', str(8 * 1024 ** 2), '2000000', '8192', str(p), '-', '33'], capture_output=True); self.assertEqual(r.returncode, 0, r.stderr); verify(known('tournament-8-narrow'), json.loads(r.stdout)['result']['certificate'])
 
 
 class BadlyScaled(unittest.TestCase):
@@ -308,21 +339,76 @@ with M.guarded(m):
         """The first finding of the review, with the limits of a job: planning alone used up the calls."""
         o = known('stiff-5-wide'); p = BASE / 'stiff'; p.write_bytes(canonical(o)); total = dict(probes=99, cpu_s=99, wall_s=99, arithmetic_calls=99000000); old = J.execute(p, BASE / 'stiff-j', 33, total=total)
         new = inside('import a15_job as J\nv=J.execute(a[0],a[1],33,total=json.loads(a[2]))', p, BASE / 'stiff-k', json.dumps(total)); a, b = (F(x['interval'][1]) - F(x['interval'][0]) for x in (old, new)); self.assertLess(b, a)
-        loose = self.search(o, change='N.W.NEAR = 1e-9; N.W.TIES = 1\nN.W.Shadow.clear = lambda s, x, y, h: N.L.Shadow.clear(s, x, y, h)\n'); self.assertEqual((loose['plan']['status'], loose['probes']), ('CALL_LIMIT', 0))         # and with the ties of round 2 the net alone would save the job, not its result
+        loose = self.search(o, change='class Old(N.L.Shadow): ties = (); unsettled = tests = 0\nN.W.Shadow = Old\n'); self.assertEqual((loose['plan']['status'], loose['probes']), ('CALL_LIMIT', 0))         # with the shadow of round 2 the net alone would save the job, not its result
 
-    def test_ties_have_a_price_limit(self):
-        o = known('stiff-3-wide'); o['matrix'][2][2] = ['-1' + '0' * 15, '0']; z = self.search(o)['plan']; one = 400; share = (2000000 - N.RESERVE) / X.TIES; self.assertGreater(z['ties']['unsettled'], 0); self.assertLess(z['ties']['calls'], share + one); self.assertGreaterEqual(z['ties']['calls'], share); self.assertEqual(z['refused']['OUTSIDE'], 0)
-        few = self.search(o, 100000); self.assertLess(few['plan']['ties']['calls'], 10000 + one)
-        s = X.Shadow(parse(o)); [s.tag(k) for k in N.L.every(6)]; self.assertEqual(s.unsettled, 0); self.assertGreater(len(s.ties), z['ties']['settled'])       # without a meter all are settled
+    def test_exact_signs(self):
+        """The integers give the sign of G.schur, for real and complex matrices, all half widths and both directions; and the shadow says 1 or -1 only where it is right."""
+        g = random.Random(4); seen = {}
+        for x in [x for x in C.plan('explore') if x['n'] < 6][:24] + [dict(claim=known(n)) for n in ('smoke_q-3-wide', 'tournament-5-narrow', 'ginzburg-3-few')]:
+            q = parse(x['claim']); s = X.Shadow(q); e = X.Exact(q); x0, x1, y0, y1 = q.domain; k = 2 << q.depth
+            for _ in range(12):
+                u, w = g.randrange(k + 1), g.randrange(k + 1); a, way, axis = g.randrange(q.depth + 1), g.choice((-1, 0, 1)), g.randrange(2); half, step = (s.hy, e.dy) if axis else (s.hx, e.dx); d = way * ((y1 - y0 if axis else x1 - x0) / (2 << a)) ** 2
+                real = X.L.G.schur(X.L.G.gram(q, (x0 + u * (x1 - x0) / k, y0 + w * (y1 - y0) / k), d)) is None; self.assertEqual(e.positive(u, w, way * (step << (q.depth - a)) ** 2), real)
+                f = s.definite(u, w, s.e2 + way * half ** 2 / 4 ** a, s.e2 + half ** 2 / 4 ** a); self.assertIn(f, (0, 1 if real else -1)); seen[f, real] = seen.get((f, real), 0) + 1
+                self.assertEqual(s.clear(u, w, *[(axis, a)] * (way != 0), way=way or 1), real)
+        self.assertGreater(min(seen[1, True], seen[-1, False]), 60); self.assertGreater(sum(n for (f, _), n in seen.items() if f == 0), 3)
 
-    def test_a_tie_is_settled_once_and_exactly(self):
-        q = parse({**known('stiff-3-wide'), 'matrix': [[[str(-10 ** 15 * (i == j == 2) + (i != j)), '0'] for j in range(3)] for i in range(3)]}); s = X.Shadow(q, (), Meter(1000)); s.paid = 100
-        self.assertEqual([s.clear(F(x), F(0), F(0)) for x in (3, 1, -1)], [True, False, False]); self.assertEqual((s.unsettled, s.ties), (3, {}))        # beyond the price limit: the sign in floating point, right here (eigenvalues 1, -1 and a far one)
-        o = known('tournament-2-narrow'); q = parse(o); s = X.Shadow(q); n = []; real = X.G.schur
-        def schur(h): n.append(len(h)); return real(h)
-        with mock.patch.object(X.G, 'schur', schur): tags = {k: s.tag(k) for k in N.L.every(6)}
-        self.assertEqual(n.count(2), len(s.ties)); self.assertGreater(len(s.ties), 5); d = a17g2j_search.L.Shadow(q); self.assertEqual(tags, {k: d.tag(k) for k in N.L.every(6)})
-        for (x, y, h), v in s.ties.items(): self.assertEqual(v, X.G.schur(X.G.gram(q, (F(*x), F(*y)), F(*h))) is None)
+    def test_margin(self):
+        """Too close to call is what differs by about 1e-13 of the column, not more; and the rounding of eps^2 less the half widths counts too."""
+        flat = dict(known('stiff-2-wide'), matrix=[[['1', '0'], ['0', '0']], [['0', '0'], ['2000', '0']]], domain=['-1', '1', '-1', '1']); s = X.Shadow(parse(flat)); self.assertEqual([s.definite(64, 64, 1 + d, 1) for d in (-1e-10, -1e-15, 1e-15, 1e-10)], [1, 0, 0, -1])
+        o = dict(flat, matrix=[[['0', '0']] * 2] * 2, epsilon='41/9', domain=['-1', '1', '-40/9', '40/9']); s = X.Shadow(parse(o)); self.assertLess(s.e2 - s.hx ** 2 - s.hy ** 2, 0); self.assertFalse(s.clear(64, 64, (0, 0), (1, 0), way=-1))        # exactly 0, in floating point a little less
+
+    def test_few_metered_calls(self):
+        """The signs cost none; what is counted are the sides of the boxes, a dozen calls for each."""
+        q = parse(known('dense7-8-coarse')); m = M.Meter(2000000, 8192)
+        with M.guarded(m): s = X.Shadow(q); made = m.count; [s.sign(i, j) for i in range(0, 129, 16) for j in range(0, 129, 16)]; signs = m.count; [s.tag(k) for k in N.L.every(6)]
+        self.assertLess(made, 20); self.assertEqual(signs, made); self.assertLess(m.count, 13 * 769)
+
+    def test_ties_have_a_budget(self):
+        o = known('tournament-2-narrow'); q = parse(o); s = X.Shadow(q); tags = {k: s.tag(k) for k in N.L.every(6)}; self.assertGreater(len(s.ties), 5); self.assertEqual(s.unsettled, 0); d = a17g2j_search.L.Shadow(q); self.assertEqual(tags, {k: d.tag(k) for k in N.L.every(6)})
+        with mock.patch.object(X.Exact, 'positive', side_effect=AssertionError): self.assertEqual({k: s.tie(*k[:2], (), 1, k[2]) for k in s.ties}, s.ties)        # settled once
+        two = X.Shadow(parse({**o, 'matrix': [[['0', '0'], ['1', '0']], [['1', '0'], ['0', '0']]], 'epsilon': '2', 'domain': ['-2', '2', '-1', '1']}))       # one point, three half widths: 1 against 4, 4 - 4 and 4 - 1
+        self.assertEqual([two.tie(64, 64, x, -1, 4. - y) for x, y in (((), 0), (((0, 0),), 4), (((1, 0),), 1))], [False, True, False])
+        with mock.patch.object(X, 'TIES', 3 * s.exact.price):
+            few = X.Shadow(q); [few.tag(k) for k in N.L.every(6)]; self.assertEqual(len(few.ties), 3); self.assertGreater(few.unsettled, 0)
+        with mock.patch.object(X, 'TIES', 0):                                       # then the sign in floating point, right here: eigenvalues 1 and -1, eps 1
+            none = X.Shadow(parse({**o, 'matrix': [[['0', '0'], ['1', '0']], [['1', '0'], ['0', '0']]], 'epsilon': '1/2', 'domain': ['-2', '2', '-2', '2']})); self.assertEqual([none.tie(t, 64, (), 1, .25) for t in (0, 32, 64)], [True, False, True]); self.assertEqual((none.unsettled, none.ties), (3, {}))
+        big = X.Exact(parse(next(x['claim'] for x in C.plan('explore') if x['n'] == 8 and x['span'] == 44))).price; self.assertGreater(big, 3 * X.Exact(parse(known('tournament-8-wide'))).price); self.assertGreater(X.TIES / X.Exact(parse(known('tournament-8-wide'))).price, 5000)
+
+    def test_exact_before_it_is_rounded(self):
+        """Differences keep their digits beside large numbers, and nothing leaves the range of floating point on the way."""
+        a = F(10) ** 40 + F(1, 3); self.assertEqual((X.apart(a, F(10) ** 40), X.apart(-a, -F(10) ** 40), X.apart(a, a), X.apart(a, F(10) ** 40, 3)), (1 / 3, -1 / 3, 0.0, 1 / 24)); m, e = X.split(10 ** 900, 3); self.assertTrue(.5 <= m <= 2); self.assertEqual(X.split(0, 7)[0], 0)
+        p = [(F(1, 3), F(-2)), (F(10) ** 60, F(0)), (F(0), F(5, 7)), (F(-1), F(1, 10 ** 50))]; c = F(10) ** 9 + F(1, 7), F(-3, 11); t = X.moved(p, c, -4); w = F(3, 5), F(-1, 2); mul, add = X.P.mul, X.P.add
+        z = add(c, (w[0] / 16, w[1] / 16)); exact = (F(0), F(0)); near = (F(0), F(0))
+        for x in reversed(p): exact = add(mul(exact, z), x)
+        for x in reversed(t): near = add(mul(near, w), tuple(F(m) * F(2) ** e for m, e in x))
+        for x, y in zip(exact, near): self.assertLess(abs(x - y), abs(x) / 10 ** 14)
+
+    def test_numbers_beyond_floating_point(self):
+        """Found after round 3: the squares of the coefficients of a vector ended the search with an OverflowError. The delivered search has no such numbers."""
+        for n, e in ((8, 25), (8, 46), (4, 46)):
+            o = dict(known('stiff-2-wide'), matrix=[[[str(i + 1 if i == j else 10 ** e if j == i + 1 else 0), '0'] for j in range(n)] for i in range(n)], domain=['-4', str(n + 4), '-6', '6'], epsilon='1/2')
+            with self.subTest(n=n, e=e): z = self.search(o); self.assertEqual(self.checked(o, z['certificate']), [z['certificate']['interval']] * 2); self.assertGreater(z['plan']['tests'], 0)
+        big = {**known('tournament-3-wide')}; small = {**big}
+        for o, k in ((big, F(10) ** 40), (small, F(1, 10 ** 40))): o['matrix'] = [[[str(k * F(v)) for v in x] for x in r] for r in o['matrix']]; o['epsilon'] = str(k * F(o['epsilon'])); o['domain'] = [str(k * F(v)) for v in o['domain']]
+        tags = [[X.Shadow(parse(o)).tag(k) for k in N.L.every(6)] for o in (known('tournament-3-wide'), big, small)]; self.assertEqual(tags[0], tags[1]); self.assertEqual(tags[0], tags[2])
+        q = parse(known('birthdeath-3-few')); s = X.Shadow(q, N.P.PG.candidates(q)); inf = float('inf'); self.assertRaises(OverflowError, X.within, inf); self.assertRaises(OverflowError, X.within, inf - inf); self.assertEqual(X.within(1.5), 1.5)
+        for e, usable in ((100, True), (200, False)):                              # v = 1 + z / 10^e, r = 0: the square of the leading coefficient must be a number
+            v = s.scaled(([[(F(1), F(0)), (F(1, 10 ** e), F(0))]], [[(F(0), F(0))]], [[(F(-10 ** e), F(0))]], [None]), (F(0), F(0)), 0); self.assertEqual(v[0][0][1] is not None, usable); self.assertTrue(s.bounded(v, s.edges((0, 0, 0, 0))))
+        for m in (F(10) ** 400, F(1, 10 ** 400)):                                 # a common factor of vector and residual is no reason to leave the range
+            v = s.scaled(([[(m, F(0)), (m, F(0))]], [[(m / 100, F(0))]], [None], [None]), (F(0), F(0)), 0); self.assertTrue(all(s.bounded(v, b) and s.bernstein(v, b) for b in [(-.1, .1, -.1, .1)]))
+        inside_ = next(k for k in N.L.every(6) if s.polynomial(k))
+        with mock.patch.object(X.Shadow, 'bounded', side_effect=OverflowError): self.assertTrue(s.polynomial(inside_))                    # the nine points decide
+        self.assertRaises(OverflowError, s.bounded, ([([inf], None)], [([1.0], None)]), s.edges(inside_)); self.assertRaises(OverflowError, s.bernstein, ([([inf], None)], [([1.0], None)]), s.edges(inside_))
+
+    def test_a_small_domain_beside_a_large_entry(self):
+        """Found after round 3: all signs were noise, 20 of 33 hopes in vain, and the interval wider than the delivered one."""
+        o = dict(known('stiff-2-wide'), matrix=[[['-600', '0'], ['-1/125000000000', '0']], [['0', '0'], ['94000', '0']]], epsilon='1/200000000', domain=['-6000000001/10000000', '-5999999999/10000000', '-1/10000000', '1/10000000'], budget=64)
+        q = parse(o); bank = N.P.PG.candidates(q); s, d = X.Shadow(q, bank), a17g2j_search.L.Shadow(q, bank); wrong = [0, 0]
+        for k in N.L.every(6):
+            real = N.P.classify(q, bank, N.L.box(q, k), N.S.counters())['tag'] != 'UNKNOWN'
+            for i, x in enumerate((s, d)): wrong[i] += (x.tag(k) in ('INSIDE', 'OUTSIDE')) != real
+        self.assertEqual(wrong[0], 0); self.assertGreater(wrong[1], 50); wide = lambda c: F(c['interval'][1]) - F(c['interval'][0]); self.assertLessEqual(wide(N.generate(o, 33)[0]), wide(a9_search.generate(o, 33)[0])); self.assertGreater(wide(a17g2j_search.generate(o, 33)[0]), wide(a9_search.generate(o, 33)[0]))
 
     def test_hopes_for_the_bank_are_the_tests_of_the_classifier(self):
         """The image of poly_cert.prove and coupled_bernstein.prove in floating point: no box is given up that they certify, and nearly none is hoped for that they refuse."""
@@ -330,9 +416,10 @@ with M.guarded(m):
         for name in ('graded-3-coarse', 'superdiag-3-wide', 'mixed-3-coarse', 'birthdeath-3-few', 'rankone-5-wide'):
             q = parse(known(name)); basis = N.P.a8_basis.propose(q); bank = N.P.PG.candidates(q, canonical(basis) if basis is not None else None); s = X.Shadow(q, bank)
             for k in N.L.every(q.depth)[::11]:
-                b = N.L.box(q, k); f = tuple(map(float, b)); p, r = (any(t.prove(q, b, w) for w in bank) for t in (N.P.P, N.P.B)); only['both' if p and r else 'P' if p else 'B'] += p or r; self.assertTrue(s.polynomial(k) or not (p or r))
+                b = N.L.box(q, k); f = s.edges(k); p, r = (any(t.prove(q, b, w) for w in bank) for t in (N.P.P, N.P.B)); only['both' if p and r else 'P' if p else 'B'] += p or r; self.assertTrue(s.polynomial(k) or not (p or r))
                 for w, v in zip(bank, s.vectors):
                     for image, exact in ((s.bounded(v, f), N.P.P.prove(q, b, w)), (s.bernstein(v, f), N.P.B.prove(q, b, w))): self.assertTrue(image or not exact, (name, k)); both += exact; same += image == exact
+                m = [all(s.works(*x) >> i & 1 for x in s.lattice(k)) for i in range(len(bank))]; before = s.tests; s.polynomial(k); self.assertEqual(s.tests - before, sum(m))         # only the vectors that work at the nine points are tested
         self.assertGreater(both, 300); self.assertGreater(same, 2100); self.assertGreater(min(only['B'], only['both']), 0, only)
         q = parse({**known('stiff-3-wide'), 'matrix': [[[x, '0'] for x in r] for r in [['3', '-750000', '-100000'], ['-1/1000000', '-1', '1/40'], ['-3/400000', '20', '2']]], 'epsilon': '1/2', 'domain': ['-4', '4', '-4', '4']}); w = N.P.PG.candidates(q); k = (2, 1, 4, 8); b = N.L.box(q, k)       # rare: a box that only poly_cert certifies
         self.assertEqual([any(t.prove(q, b, x) for x in w) for t in (N.P.P, N.P.B)], [True, False]); self.assertTrue(X.Shadow(q, w).polynomial(k)); q, bank = parse(known(name)), bank

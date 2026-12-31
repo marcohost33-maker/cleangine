@@ -49,18 +49,20 @@ class Rules(unittest.TestCase):
 
 class Design(unittest.TestCase):
     def test_new_matrices(self):
-        p = Y.plan('heldout'); used = {f for m in (Y.O, Y.T) for x in ('EXPLORATION', 'ROUND1', 'ROUND2', 'HELDOUT') for f in getattr(m, x, {}).get('families', ())} | {f for x in (Y.ROUND1, Y.ROUND2, Y.SCALED) for f in x['families']}
+        p = Y.plan('heldout'); used = {f for m in (Y.O, Y.T) for x in ('EXPLORATION', 'ROUND1', 'ROUND2', 'HELDOUT') for f in getattr(m, x, {}).get('families', ())} | {f for x in (Y.ROUND1, Y.ROUND2, Y.ROUND3, Y.SCALED) for f in x['families']}
         import a17g2k_study as K
         self.assertEqual(len({Y.label(x) for x in p}), 160); self.assertFalse(set(Y.HELDOUT['families']) & (used | set(K.HELDOUT['families']))); [parse(x['claim']) for x in p]; self.assertEqual(len({canonical(x['claim']['matrix']) for x in p}), 32)
 
     def test_scaled_and_as_written(self):
-        """Every study before had matrices with a Gershgorin radius of at most 2 around 0. Half of the last families are used as they are."""
-        size = lambda x: max(sum(abs(F(v)) for z in r for v in z) for r in x['claim']['matrix']); big = {}
-        for part in ('round1', 'round2', 'scaled', 'heldout'):
+        """Every study before had matrices with a Gershgorin radius of at most 2 around 0. Since round 3 half of the families are used as they are."""
+        size = lambda x: max(sum(abs(F(v)) for z in r for v in z) for r in x['claim']['matrix']); big = {}; one = lambda part, k: next(x['claim'] for x in Y.plan(part) if Y.label(x) == k)
+        for part in ('round1', 'round2', 'round3', 'scaled', 'heldout'):
             for x in Y.plan(part): big[x['family']] = max(size(x), big.get(x['family'], 0))
-        self.assertEqual({f for f, v in big.items() if v >= 1000}, set(Y.UNSCALED)); self.assertLess(max(v for f, v in big.items() if f not in Y.UNSCALED), 5); self.assertEqual(len(set(Y.UNSCALED) & set(Y.HELDOUT['families'])), 4)
-        x = next(x for x in Y.plan('heldout') if Y.label(x) == 'rates-3-shifted'); self.assertEqual(x['claim']['matrix'][2], [['0', '0'], ['10', '0'], ['-5', '0']]); self.assertEqual(x['claim']['domain'], ['-13/10', '17/10', '-23/14', '19/14'])
-        self.assertEqual([Y.boundary(next(x for x in Y.plan('heldout') if Y.label(x) == k)) for k in ('spawners-2-wide', 'spawners-3-wide')], [True, False])
+        self.assertEqual({f for f, v in big.items() if v >= 1000 or v < F(1, 10 ** 20)}, set(Y.UNSCALED)); self.assertLess(max(v for f, v in big.items() if f not in Y.UNSCALED), 5); self.assertEqual([len(set(Y.UNSCALED) & set(p['families'])) for p in (Y.ROUND3, Y.HELDOUT)], [4, 4])
+        x = one('round3', 'rates-3-shifted'); self.assertEqual(x['matrix'][2], [['0', '0'], ['10', '0'], ['-5', '0']]); self.assertEqual(x['domain'], ['-13/10', '17/10', '-23/14', '19/14'])
+        x = one('heldout', 'far-2-few'); self.assertEqual(x['domain'], ['1111111084/9', '1111111120/9', '-10864197552/11', '-10864197508/11']); self.assertLess(max(abs(F(x['matrix'][i][i][k]) - c) for i in (0, 1) for k, c in enumerate(Y.PLACE['far'])), 2)
+        x = one('heldout', 'dwarf-3-narrow'); self.assertEqual((x['epsilon'], x['domain'][1]), ('1/2' + '0' * 30, '1/1' + '0' * 30))
+        self.assertEqual([Y.boundary(next(x for x in Y.plan('round3') if Y.label(x) == k)) for k in ('spawners-2-wide', 'spawners-3-wide')], [True, False])
 
     def test_registration_refuses(self):
         with mock.patch.object(Y, 'known_claims', return_value={sha(canonical(Y.plan('heldout')[7]['claim']))}): self.assertRaisesRegex(Invalid, 'STUDY_CLAIM_KNOWN', Y.registration, [])
@@ -132,12 +134,12 @@ class OneClaim(unittest.TestCase):
 
 def rows(name): return [json.loads(x) for x in gzip.decompress((ROOT / name).read_bytes()).splitlines()]
 def file(name): return json.loads((ROOT / name).read_text())
-ROUNDS = ((1, 'round1', 'A17g4_PREREGISTRATION.json'), (2, 'round2', 'A17g4_PREREGISTRATION_2.json'))
-VERDICTS = {1: dict(H1='FALSIFIED', H2='FALSIFIED', H3='INCONCLUSIVE', H4='NOT_FALSIFIED', H5='NOT_FALSIFIED'), 2: dict.fromkeys(ALL, 'NOT_FALSIFIED')}
+ROUNDS = ((1, 'round1', 'A17g4_PREREGISTRATION.json'), (2, 'round2', 'A17g4_PREREGISTRATION_2.json'), (3, 'round3', 'A17g4_PREREGISTRATION_3.json'))
+VERDICTS = {1: dict(H1='FALSIFIED', H2='FALSIFIED', H3='INCONCLUSIVE', H4='NOT_FALSIFIED', H5='NOT_FALSIFIED'), 2: dict.fromkeys(ALL, 'NOT_FALSIFIED'), 3: dict.fromkeys(ALL, 'NOT_FALSIFIED')}
 
 
 class Stored(unittest.TestCase):
-    """The files of both rounds. Round 1 was evaluated by the code of commit 0f78963, which its digests name; its rules are the present ones."""
+    """The files of the rounds. Each was evaluated by the code of its own commit, which its digests name; the rules are the present ones."""
     def test_belong_together(self):
         for i, part, name in ROUNDS:
             with self.subTest(round=i):
@@ -147,9 +149,9 @@ class Stored(unittest.TestCase):
                 self.assertEqual({v['label']: sha(canonical(v['claim'])) for v in data}, {v['label']: v['claim_sha256'] for v in reg['design']['plan']}); self.assertEqual((len(data), z['counted'], z['missing'], z['outside']), (160, 160, [], []))
                 for k in reg['known']: self.assertEqual(k['sha256'], sha((ROOT / k['file']).read_bytes()))
 
-    def test_registration_3(self):
-        reg = file('A17g4_PREREGISTRATION_3.json'); self.assertEqual(Y.registered(ROOT / 'A17g4_PREREGISTRATION_3.json'), sha((ROOT / 'A17g4_PREREGISTRATION_3.json').read_bytes())); self.assertEqual(reg['hypotheses'], list(Y.HYPOTHESES)); self.assertEqual(reg['power'], Y.power())
-        self.assertEqual([file(n)['hypotheses'] for _, _, n in ROUNDS], [reg['hypotheses']] * 2); self.assertEqual(reg['known'], Y.files([k['file'] for k in reg['known']])); self.assertLessEqual({*Y.STORED, 'A17g4_REVISIT_2.json'}, {k['file'] for k in reg['known']}); self.assertEqual(sum(reg['boundary'].values()), 139)
+    def test_registration_4(self):
+        name = 'A17g4_PREREGISTRATION_4.json'; reg = file(name); self.assertEqual(Y.registered(ROOT / name), sha((ROOT / name).read_bytes())); self.assertEqual(reg['hypotheses'], list(Y.HYPOTHESES)); self.assertEqual(reg['power'], Y.power())
+        self.assertEqual([file(n)['hypotheses'] for _, _, n in ROUNDS[:3]], [reg['hypotheses']] * 3); self.assertEqual(reg['known'], Y.files([k['file'] for k in reg['known']])); self.assertLessEqual({*Y.STORED, 'A17g4_REVISIT_3.json'}, {k['file'] for k in reg['known']}); self.assertEqual(sum(reg['boundary'].values()), 142)
 
     def test_verdicts_follow_from_the_facts(self):
         for i, part, _ in ROUNDS:
@@ -163,15 +165,15 @@ class Stored(unittest.TestCase):
                 with self.subTest(v['label'], round=i): self.assertEqual(Y.plain(Y.inspect(v)), facts[v['label']])
 
     def test_a_certificate_comes_out_again(self):
-        """The same certificate from the same probes. The count of calls may differ by a few: see 'The count of calls' in A17g4_AUDIT.md."""
+        """The same certificate from the same probes. The search needs fewer calls than in round 2, whose shadow was metered, and the count may differ by a few: see 'The count of calls' in A17g4_AUDIT.md."""
         x = {v['label']: v for v in rows('A17g4_HELDOUT_2.jsonl.gz') if v['schema'] == Y.ROW}
         for k in ('smoke_q-2-wide', 'dense8-5-narrow'):
-            r = Y.attempt(x[k]['claim'], 'planned'); old = x[k]['runs']['planned']; self.assertEqual((r['certificate'], r['probes']), (old['certificate'], old['probes'])); self.assertTrue(all(abs(r['calls'][v] - old['calls'][v]) <= 100 for v in Y.ROLES))
+            r = Y.attempt(x[k]['claim'], 'planned'); old = x[k]['runs']['planned']; self.assertEqual((r['certificate'], r['probes']), (old['certificate'], old['probes'])); self.assertTrue(all(r['calls'][v] <= old['calls'][v] + 100 for v in Y.ROLES))
 
     def test_revisit(self):
         """What each correction did to the claims known at that time: no claim is wider than before, and what was lost is there."""
         wide = lambda c: F(c['interval'][1]) - F(c['interval'][0]); old = {(r['label'], sha(canonical(r['claim']))): r for f in Y.STORED for r in rows(f) if 'runs' in r}
-        for name, claims, other, files in (('A17g4_REVISIT.json', 240, 1, Y.STORED[:2]), ('A17g4_REVISIT_2.json', 480, 8, Y.STORED)):
+        for name, claims, other, files in (('A17g4_REVISIT.json', 240, 1, Y.STORED[:2]), ('A17g4_REVISIT_2.json', 480, 8, Y.STORED[:4]), ('A17g4_REVISIT_3.json', 640, 15, Y.STORED)):
             z = file(name); self.assertEqual((z['claims'], z['complete'], z['same'], len(z['other'])), (claims, claims, claims - other, other)); self.assertEqual(z['files'], Y.files(files)); lost = []
             for x in z['other']:
                 with self.subTest(name, label=x['label']):
@@ -179,7 +181,7 @@ class Stored(unittest.TestCase):
                     if 'certificate' in x['before']: self.assertLessEqual(wide(c), wide(x['before']['certificate']))
                     else: lost.append(x['label']); self.assertLessEqual(x['now']['calls']['generate'], 2000000 - 15000)
             self.assertEqual(lost, ['tournament-8-narrow'])
-        self.assertEqual(file('A17g4_REVISIT.json')['code_sha256'], file('A17g4_PREREGISTRATION_2.json')['code_sha256']); self.assertEqual(z['code_sha256'], Y.code())
+        for a, b in (('', 2), ('_2', 3), ('_3', 4)): self.assertEqual(file(f'A17g4_REVISIT{a}.json')['code_sha256'], file(f'A17g4_PREREGISTRATION_{b}.json')['code_sha256'])
 
 
 if __name__ == '__main__': unittest.main()

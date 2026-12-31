@@ -3,9 +3,10 @@
 Status: additive (docs/ADR-002), RELEASE HOLD. Implements `docs/ADR-009` and answers the question of `docs/ADR-007`. No delivered file, verifier, limit
 or ledger rule changed, and nothing uses the new profile by itself. The stage closes no gate of `A17g_RELEASE_GATES.json`.
 
-> **Under way.** An independent review of the state after round 2 found jobs that the planned search loses and the delivered one does not: matrices with
-> entries of very different size. The search was corrected (`a17g4_search.py`, `a17g4_shadow.py`), and round 3 is registered in `A17g4_PREREGISTRATION_3.json`,
-> not run. The text below is the one of round 2 and will be replaced with the result of round 3. Until then it recommends nothing.
+> **Under way.** Round 3 (`A17g4_EVALUATION_3.json`, the program of commit `32562a2`) falsified nothing. Random claims over all inputs that a job admits then found what no family had
+> shown: a job lost because numbers left the range of floating point, intervals wider than the delivered ones for small domains beside large entries, and a search that had used 3.9985 of its
+> 4 s of CPU time. The search is corrected (`a17g4_search.py`, `a17g4_shadow.py`). Round 4 (`A17g4_PREREGISTRATION_4.json`) and a study with 400 random claims
+> (`A17g4_RANGE_PREREGISTRATION.json`) are registered, not run. The text below is the one of round 2 and will be replaced with their results. Until then it recommends nothing.
 
 ## In short
 

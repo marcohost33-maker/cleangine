@@ -1,0 +1,877 @@
+{
+ "boundary": {
+  "batch": 20,
+  "dwarf": 17,
+  "far": 20,
+  "feedforward": 20,
+  "giant": 20,
+  "hatano": 20,
+  "helmholtz": 20,
+  "steep": 5
+ },
+ "code_sha256": {
+  "A17g4_PROFILE.json": "41dbeeb89cc77e3e01e71608e6f4c01d075beb2772371cdce59ed0ca7f344d93",
+  "a17g4_profile.py": "bbebf3b428fde2b38a27a5b69445203d78e8d6220d36d56250e95baeb47a1c7b",
+  "a17g4_study.py": "52714545c5e881c5d3a104b79608c5d45379a218081757282a450552b6085b7e",
+  "delivered_job": "e899ac15f8de71862019ed1742be6c6f93fdcf3216c14d2acfa80202e7ded432"
+ },
+ "consequence": "Round 1 falsified H1 and H2. After round 2 a review and after round 3 random claims found jobs that the planned search lost and the delivered one did not; those profiles are not recommended, whatever their rounds showed. If in this round H1 to H4 are not falsified, and R1 to R3 of A17g4_RANGE_PREREGISTRATION.json are not either, the stage recommends the planned profile for new projects; H5 decides whether one epoch of 33 probes is recommended instead of several. Any other outcome is reported and the recommendation is withheld.",
+ "descriptive": [
+  "widths, probes, metered calls and CPU time per mode, frame, family and size",
+  "plans that do not complete, with their reasons",
+  "reservation per plan"
+ ],
+ "design": {
+  "frames": {
+   "coarse": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "3"
+   },
+   "few": {
+    "budget": 24,
+    "epsilon": "1",
+    "offset": [
+     "1/9",
+     "1/11"
+    ],
+    "radius": "2"
+   },
+   "narrow": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "1"
+   },
+   "shifted": {
+    "budget": 128,
+    "epsilon": "3/4",
+    "offset": [
+     "1/5",
+     "-1/7"
+    ],
+    "radius": "3/2"
+   },
+   "wide": {
+    "budget": 128,
+    "epsilon": "1",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "2"
+   }
+  },
+  "limits": {
+   "audit": {
+    "bits": 8192,
+    "cpu": 10,
+    "memory": 256,
+    "ops": 4000000,
+    "seconds": 20
+   },
+   "compute": {
+    "bits": 8192,
+    "cpu": 4,
+    "memory": 256,
+    "ops": 2000000,
+    "seconds": 15,
+    "work": 17
+   }
+  },
+  "modes": {
+   "delivered": {
+    "epochs": 1,
+    "planned": false,
+    "work": 33
+   },
+   "delivered_long": {
+    "epochs": 3,
+    "planned": false,
+    "work": 33
+   },
+   "planned": {
+    "epochs": 1,
+    "planned": true,
+    "work": 33
+   }
+  },
+  "plan": [
+   {
+    "claim_sha256": "ca641308cbbd7bde4a3e1700b3688c01270ef55837489574daec9221ab11edfc",
+    "label": "hatano-2-wide"
+   },
+   {
+    "claim_sha256": "abf45a1b4e2175954210ef7823dc0f851ce2e4337df5144a47384c96eeded259",
+    "label": "batch-2-wide"
+   },
+   {
+    "claim_sha256": "fd06f2c9c9d0fc20e5898aed83ea279f010ffd3fa0aa00b895ffb730a6699140",
+    "label": "helmholtz-2-wide"
+   },
+   {
+    "claim_sha256": "9336cfb9dafb773f4963871e6f87019b4d7caa9fe28df88dc9fa8ad0598d9bc9",
+    "label": "feedforward-2-wide"
+   },
+   {
+    "claim_sha256": "eac28f95703fdee2b2554f89a847db2973fbcd52ca584e6471e2f9e8f9bd060f",
+    "label": "far-2-wide"
+   },
+   {
+    "claim_sha256": "a813ba5ad829ef63b7d4ef24cd3350f8890e1dff7a62d363e542e19fd4cc4f90",
+    "label": "giant-2-wide"
+   },
+   {
+    "claim_sha256": "cbf0547fbec3f4851690fae4c0f45e6fc8085dba77347ac14d9744a3aac34fd6",
+    "label": "dwarf-2-wide"
+   },
+   {
+    "claim_sha256": "0030e05c74e32eb4bf0cb694cf481df92fff334d1f9af499793e04e25e5301c3",
+    "label": "steep-2-wide"
+   },
+   {
+    "claim_sha256": "4e1884fb527bddb8724c1a02a58a0327eb5d0ec0f271d089d991090c51ccf639",
+    "label": "hatano-2-narrow"
+   },
+   {
+    "claim_sha256": "edd6f645add63b64720b42489081bb01be40398a17f7c8bb677cb5b761251ab7",
+    "label": "batch-2-narrow"
+   },
+   {
+    "claim_sha256": "b016e1e06478c0c6ddd1aac54da73a1788af5d2271e2b5f7a01e8beb1caaea62",
+    "label": "helmholtz-2-narrow"
+   },
+   {
+    "claim_sha256": "f96bfb339e4b46642936705c4e037d65fafa3a5657eadfc4e46881bf44d2cae1",
+    "label": "feedforward-2-narrow"
+   },
+   {
+    "claim_sha256": "33e5ddce56164e337e629d81c1adc7b419986ee5cf6119cfce3adbe39730e076",
+    "label": "far-2-narrow"
+   },
+   {
+    "claim_sha256": "93301886bb450e05a2e1d3ff9f1189c81de8ae88b58007a3a3bb4f75d0701f67",
+    "label": "giant-2-narrow"
+   },
+   {
+    "claim_sha256": "f45b3c6694404d48aaf25f2ff6b96ddc4b301878a549437f851b105108dc90ee",
+    "label": "dwarf-2-narrow"
+   },
+   {
+    "claim_sha256": "d903f55c97d47adda541ca72b84dfe2123287ddb55318490b3437462ac7d3d5b",
+    "label": "steep-2-narrow"
+   },
+   {
+    "claim_sha256": "b7005cc901f76518cdad60d935d9b5d5f9c0a661382442bb26e2880ad189dcbc",
+    "label": "hatano-2-shifted"
+   },
+   {
+    "claim_sha256": "f6ae399a946d3155362f060542d716e128e46300b0d993fe9943a1c8757371d6",
+    "label": "batch-2-shifted"
+   },
+   {
+    "claim_sha256": "0e8639cfe36246d4ea3e97103c0c94826b89ff4940834783c6c4b55ae5a9eb6f",
+    "label": "helmholtz-2-shifted"
+   },
+   {
+    "claim_sha256": "0bd7c0d1cf0ee9dfda8ec4d5407f1fab3cf595716093a396e8c07ad5fd4f9a5c",
+    "label": "feedforward-2-shifted"
+   },
+   {
+    "claim_sha256": "aa114281cce7a127cfda3b4be074a51b40512fc4a37dafe37476bf8e962b544b",
+    "label": "far-2-shifted"
+   },
+   {
+    "claim_sha256": "14fac7da00f9a67a1dafa78f83998dab2ad2aad652d19d238dd1b78019f1a597",
+    "label": "giant-2-shifted"
+   },
+   {
+    "claim_sha256": "e4583e288dbebf8d82e2aa0cee87f71b7a5fac0b4dd1c0ce70c0d6c6c966e995",
+    "label": "dwarf-2-shifted"
+   },
+   {
+    "claim_sha256": "b06bebe617bb0b46d2716a46c951b768d5961c32f3a16a6cda8e3a5856685686",
+    "label": "steep-2-shifted"
+   },
+   {
+    "claim_sha256": "e674502d53c71b218279b1775e0713ff67ce33d42af8cf611cdef4b063aa6c76",
+    "label": "hatano-2-coarse"
+   },
+   {
+    "claim_sha256": "096ca99f9cff148ce06736bf1ecc539f4152ba59bfcb21b9aacacd32b70b4bde",
+    "label": "batch-2-coarse"
+   },
+   {
+    "claim_sha256": "9cd6ffc453e9fd9779619a43422c1f4ce3bd582037db1736cceb481c73a46481",
+    "label": "helmholtz-2-coarse"
+   },
+   {
+    "claim_sha256": "c93df0e59bbefc09688870a24d5549b8fc7aaa3aa3d6e15b3f768cb38f33d30e",
+    "label": "feedforward-2-coarse"
+   },
+   {
+    "claim_sha256": "113da84e977843dab3bf39f02da059af5e1de8f91c2e9f46b85a680d23f1cac3",
+    "label": "far-2-coarse"
+   },
+   {
+    "claim_sha256": "14ecf13246b62b972b1ad4921f3a90afb66fedf3fe5ffde77f14339e035c192f",
+    "label": "giant-2-coarse"
+   },
+   {
+    "claim_sha256": "12c82de73d8a93deef256a3f163f2ca67c6bf45e86ed03ccf577e5830cff99d4",
+    "label": "dwarf-2-coarse"
+   },
+   {
+    "claim_sha256": "727dbe9ecc509b26c71f1d0b7a3ff9b738cf3b810af0ded6a6db5df3bf45e90d",
+    "label": "steep-2-coarse"
+   },
+   {
+    "claim_sha256": "824bd1816d273e17c6806c9b491d3b59edaedd447ed9e753423b62ee357396f0",
+    "label": "hatano-2-few"
+   },
+   {
+    "claim_sha256": "f57a60daaeb61ec576c2d3e2c3bfbba34f3d7567926d283eb4a726ff9813683d",
+    "label": "batch-2-few"
+   },
+   {
+    "claim_sha256": "e71efd541dd7a69248c5d190672ff82cb42a28bdca5554157825b91394afd6bf",
+    "label": "helmholtz-2-few"
+   },
+   {
+    "claim_sha256": "a721c1b2744af72f6dff47abcca08fcee6a4eb606e7010dcda3a37a73e7badff",
+    "label": "feedforward-2-few"
+   },
+   {
+    "claim_sha256": "332c7b6e1a7eccdf310cbd6df224380f131d932140cdbcb6d3e56c9ae05ae49b",
+    "label": "far-2-few"
+   },
+   {
+    "claim_sha256": "6494433759fbc4638fc35d4758cd40ecc3aa8cb712fba1773ed9ba3667adb89d",
+    "label": "giant-2-few"
+   },
+   {
+    "claim_sha256": "c8f6431139341a0b057a4a1c99deb40f65c523228535f5396596e6516e12f55d",
+    "label": "dwarf-2-few"
+   },
+   {
+    "claim_sha256": "ffa1893a8abb9ccf87b92d1c933be97e40ebd16bfd3f29f7b274872b4d4971dd",
+    "label": "steep-2-few"
+   },
+   {
+    "claim_sha256": "b88b22f4d1818c7233aff7a3260db3422904f6ea7c3ef7be23990920ec18ad5e",
+    "label": "hatano-3-wide"
+   },
+   {
+    "claim_sha256": "fec6faeaec91b98f494203ad0ebd19f8675a0468e63a449d9c979af6f329fb3f",
+    "label": "batch-3-wide"
+   },
+   {
+    "claim_sha256": "56307a2a1292d9031e189c13c7ed71a0e313b736a33d62eae87a328fed8c7424",
+    "label": "helmholtz-3-wide"
+   },
+   {
+    "claim_sha256": "b2c8e96b0c1c07fd21663c4d72930e0f2c32832bb59bea368d5cc11921999410",
+    "label": "feedforward-3-wide"
+   },
+   {
+    "claim_sha256": "a6b8e8008f53bdb397180b6b9624fa0326548993938b47c269bedd5149b27283",
+    "label": "far-3-wide"
+   },
+   {
+    "claim_sha256": "ec99486cdd6cc13064fb783e63cf731570f3d984947deb54dd90e5a7b4ce7afd",
+    "label": "giant-3-wide"
+   },
+   {
+    "claim_sha256": "ede14dd89ddf1bc822cbc92b72e069be63b29df1e9bb8ebd27a1aa80a25f4da2",
+    "label": "dwarf-3-wide"
+   },
+   {
+    "claim_sha256": "639812dee52f5bd70f8f873cfa54018b1ce5c89c79d76663554b65640d0d2559",
+    "label": "steep-3-wide"
+   },
+   {
+    "claim_sha256": "76fee4fe104808580dcbf0d773d8d134f915d725fe92ff51f487c4c32b6e8ecb",
+    "label": "hatano-3-narrow"
+   },
+   {
+    "claim_sha256": "f04c8c197d3206d51ee7a43d10d2627078ac7e382aa3c74ef111be93f9679f7c",
+    "label": "batch-3-narrow"
+   },
+   {
+    "claim_sha256": "795f1da0949405e044892270d83d072f7f4be08cd1942e8cc220a929caf06e6a",
+    "label": "helmholtz-3-narrow"
+   },
+   {
+    "claim_sha256": "2a61ac439d9b8b7009802b3ef98bc72bb42f968138171deca794d8301c17a290",
+    "label": "feedforward-3-narrow"
+   },
+   {
+    "claim_sha256": "5985b15fdbaa2435c466627e4a6c8dda76980cfbc1cf56f9e28ad676d2f668c4",
+    "label": "far-3-narrow"
+   },
+   {
+    "claim_sha256": "cbaa953e4fa595aa0f92bac0ac74b48d469082f3afc3c2a928e220d4f2e79fca",
+    "label": "giant-3-narrow"
+   },
+   {
+    "claim_sha256": "2bcd4435cf2362ec00014f1d0cbb2808fa0d9041be582528892cdd4e2d6b0993",
+    "label": "dwarf-3-narrow"
+   },
+   {
+    "claim_sha256": "51f57eb32780f8fe8e23dc777d556fdaa8e753a4161c05feafb60dfb6fa64b8b",
+    "label": "steep-3-narrow"
+   },
+   {
+    "claim_sha256": "f9486ac16a259aaa6e77ade3e04d1e7dfa02b306bc51e223f35302744d6b43ac",
+    "label": "hatano-3-shifted"
+   },
+   {
+    "claim_sha256": "bf1005bf2257c48db592f2c043662a28a19c5b5eac10a570b5a2fd5f7574e1d3",
+    "label": "batch-3-shifted"
+   },
+   {
+    "claim_sha256": "530480b5a0cb3599918204061e4e67354636833fb738f4817c838ace48a05c8e",
+    "label": "helmholtz-3-shifted"
+   },
+   {
+    "claim_sha256": "3ac503e87cdbdf988d3094fe96e8773702b881e45fe57619689f6acbc0e7b764",
+    "label": "feedforward-3-shifted"
+   },
+   {
+    "claim_sha256": "bf17c51beaf1b43609e7c5aef413a2d21dd85ff42fef1d21a389ae1426d1d226",
+    "label": "far-3-shifted"
+   },
+   {
+    "claim_sha256": "c793e0cd841b833398e47b41570ba43c9abe723b63104fe3efd6fc920504827c",
+    "label": "giant-3-shifted"
+   },
+   {
+    "claim_sha256": "b892af386c376ad1416fd1a92c2b9f4a2f96132dee05d7b75b8601f69b4ed95a",
+    "label": "dwarf-3-shifted"
+   },
+   {
+    "claim_sha256": "6ebea4ff592a47e819306a1e0941d73c281dd24c25e5653389fe38cf04e4c7e0",
+    "label": "steep-3-shifted"
+   },
+   {
+    "claim_sha256": "13f9a4506bb3d238bc0ea59ff23e5495a38271d8fc7ee7d1fd48490c7f8cda55",
+    "label": "hatano-3-coarse"
+   },
+   {
+    "claim_sha256": "a60567b0076c019d206a45128c644cc818ff937085e9d9a77d9091a83c6decbf",
+    "label": "batch-3-coarse"
+   },
+   {
+    "claim_sha256": "a8e2289a23e66b6f405598c3338db5214a96e3e05fea829812d9c3bb367c5372",
+    "label": "helmholtz-3-coarse"
+   },
+   {
+    "claim_sha256": "fe47d9658014f49cffdb60461e62beee9312406fe89c15381dd50d96ed9c87d5",
+    "label": "feedforward-3-coarse"
+   },
+   {
+    "claim_sha256": "9add5eb85ece53feb8d5bb49bdd9bfe57ff4f178351a726485da0cf6c933492d",
+    "label": "far-3-coarse"
+   },
+   {
+    "claim_sha256": "7fd3b55665fc3e2f92bbb0e998cb8453665f59d8748f3599b266187ab271415a",
+    "label": "giant-3-coarse"
+   },
+   {
+    "claim_sha256": "2bdb5fbb252409dc1a460e30058e5c0eb557c008e311ccd3d45a2bcaaeec1d19",
+    "label": "dwarf-3-coarse"
+   },
+   {
+    "claim_sha256": "d817bb591e2c0a7d609005b54f3a538f6003f243237944eb5585e19afc3461dd",
+    "label": "steep-3-coarse"
+   },
+   {
+    "claim_sha256": "4173c9178c0dfbc82d94a9a727b221351df08c969a38dcc96931309a8cd8853a",
+    "label": "hatano-3-few"
+   },
+   {
+    "claim_sha256": "4da3978195ed19ad25f859c444b2c14d9fd09d8b5917ca31081173b9b0e5bf89",
+    "label": "batch-3-few"
+   },
+   {
+    "claim_sha256": "4daed5f99bd5a4ed1ea341f86c646837a5be892aba5aae5e2d67fe6790787fc2",
+    "label": "helmholtz-3-few"
+   },
+   {
+    "claim_sha256": "3243151835bed086c429036d9c4e7504ab5342ecd4d8f6de63c12051ae5ad333",
+    "label": "feedforward-3-few"
+   },
+   {
+    "claim_sha256": "2bbc6d798c05aee5432681dbb328f8b2575174c1afda73544585874d2bf4b6c7",
+    "label": "far-3-few"
+   },
+   {
+    "claim_sha256": "7154dcd580eb2a0ada3441c492ac0a63db23a05d0c7c95d40d88551205d67143",
+    "label": "giant-3-few"
+   },
+   {
+    "claim_sha256": "b99aacbb40add3c22952be09cec5181d8da912d943e39babbb6477485220f830",
+    "label": "dwarf-3-few"
+   },
+   {
+    "claim_sha256": "f236df4711f3c1616c01e5f6a75bfe8d246d1ff8d11b100ba4a72ed3a07c9d88",
+    "label": "steep-3-few"
+   },
+   {
+    "claim_sha256": "5eae80e271c073d602e885df864d21d10762cfefd950c00809af68216c8c0633",
+    "label": "hatano-5-wide"
+   },
+   {
+    "claim_sha256": "196e8d8ffebcb012cf19f724e870714eca39cdbb6bc06b851bcc825d135c9157",
+    "label": "batch-5-wide"
+   },
+   {
+    "claim_sha256": "03e49f19378ed58617f77e3ea6d3e141e1fd9c6ef4a247aff08e081cb6bcf356",
+    "label": "helmholtz-5-wide"
+   },
+   {
+    "claim_sha256": "24fe79b802b42ba7f1a72878700e220b3bc14404f220f75ad868649c4b1cbaf5",
+    "label": "feedforward-5-wide"
+   },
+   {
+    "claim_sha256": "bf8617bcdf2303596f045318d0c3eeed5b210a93a9ddcb203a0cbff2ef57f3e2",
+    "label": "far-5-wide"
+   },
+   {
+    "claim_sha256": "4b3589ea363dbc2a88b5522dfd459d27d2ed8be7b8f7c679c6aaa89524dc1867",
+    "label": "giant-5-wide"
+   },
+   {
+    "claim_sha256": "dec1b5161dc50dfbebeee5852a876607462e1087ffb6e56c07ec8e1ddaf07cb7",
+    "label": "dwarf-5-wide"
+   },
+   {
+    "claim_sha256": "28acb496a3a872b1529be107f5a6ff59b01c2dbebcf3ba420dbdeff0662c5096",
+    "label": "steep-5-wide"
+   },
+   {
+    "claim_sha256": "4994cba5cceeb4c5195f5b767dee754497a7e166c93bafd47ffbcb51cac66d8b",
+    "label": "hatano-5-narrow"
+   },
+   {
+    "claim_sha256": "2a30deb916be1bb1e06a81b4c335ca4411458fa804f4da74e60da87b1de70617",
+    "label": "batch-5-narrow"
+   },
+   {
+    "claim_sha256": "f617b7fa9688999d387e52d5d8dae34d9dcd76b3734c15866c5e6eaf3cffa03a",
+    "label": "helmholtz-5-narrow"
+   },
+   {
+    "claim_sha256": "b87cee514943981e02b79fe5dc00529bc3369e55dce15e0d2ef463356db1d7e5",
+    "label": "feedforward-5-narrow"
+   },
+   {
+    "claim_sha256": "dc0852a07737274f512b31e55957cfa377d973237a27c144a5b9bad5f8bfff0a",
+    "label": "far-5-narrow"
+   },
+   {
+    "claim_sha256": "bee4206044fac0ea6d750c4c1284bea9eed38bb2483346621274711f868cd89d",
+    "label": "giant-5-narrow"
+   },
+   {
+    "claim_sha256": "87ffeb0776424558c4660318f95fdb6269c8d15a967f4b40dceebc52208ae1b6",
+    "label": "dwarf-5-narrow"
+   },
+   {
+    "claim_sha256": "c8a44c8f23bb0a97833c591044c65020fd34646da428c03c8fd172224b2ff091",
+    "label": "steep-5-narrow"
+   },
+   {
+    "claim_sha256": "fb5121a049ef0a738498459aa3aa73e6f051d94146e7ea013eb160da86d36753",
+    "label": "hatano-5-shifted"
+   },
+   {
+    "claim_sha256": "a80014e5a5b1351cab18ca0fd29caafc4af76fa3ba8bc6e470234dd332d0fed5",
+    "label": "batch-5-shifted"
+   },
+   {
+    "claim_sha256": "c6721d609f365d856e16a99ace1d211a8e477a00cb78e08764c90a25315ddd15",
+    "label": "helmholtz-5-shifted"
+   },
+   {
+    "claim_sha256": "feba633b91da994e7e58d90afd0f555f51bf28a72e57a62d6126e7179e0a515c",
+    "label": "feedforward-5-shifted"
+   },
+   {
+    "claim_sha256": "693baca02ece458e1d0b6496477323d82eb4ca264960a9ac4c633b804136d5e9",
+    "label": "far-5-shifted"
+   },
+   {
+    "claim_sha256": "93fe36548dabbe0848087da773fd4be424bec08a78d1249c2a68b5e3ce97cba9",
+    "label": "giant-5-shifted"
+   },
+   {
+    "claim_sha256": "8f0399e9e91c44509c56ac1fe27067091ce7be0647230ff2720cf15f5a2b08ed",
+    "label": "dwarf-5-shifted"
+   },
+   {
+    "claim_sha256": "d1291f7ffde824945d7bc8f7afd44270fbdd06eb20f9666caa75d8d1560c3c34",
+    "label": "steep-5-shifted"
+   },
+   {
+    "claim_sha256": "c4c429dc4d7e2e3efc9aa9f1883e57d2393c4026e189285e0f6031377642dd43",
+    "label": "hatano-5-coarse"
+   },
+   {
+    "claim_sha256": "c0d4fb6d922fde10d292e75c1a1c5d1e4e61c79a4885500997242d0f5eeeabb9",
+    "label": "batch-5-coarse"
+   },
+   {
+    "claim_sha256": "c28c63188f310b10561d2b1a302af9ec82ae75ab2f9b64dbab935634e12ea245",
+    "label": "helmholtz-5-coarse"
+   },
+   {
+    "claim_sha256": "cb458929117d18e8c384359ea51d828eba2762d7f36fda0c2e611c954f1ac11e",
+    "label": "feedforward-5-coarse"
+   },
+   {
+    "claim_sha256": "405e900a9e8eb1a1b317866857a53f1e1c4c542f4113631b7a8ccdfa6280f4e1",
+    "label": "far-5-coarse"
+   },
+   {
+    "claim_sha256": "3379985c6b2e6ae627a6876fcde95c3605073572d0bdcc025d23d12f4f0fc14e",
+    "label": "giant-5-coarse"
+   },
+   {
+    "claim_sha256": "bcd9662e7e423acede78c397b3d887844be164adf42737c23d4e5dc6902c2ae2",
+    "label": "dwarf-5-coarse"
+   },
+   {
+    "claim_sha256": "90925ecd4b74734f4faaf3c34b1d5305dab96398d6bdc44431814e8351086c27",
+    "label": "steep-5-coarse"
+   },
+   {
+    "claim_sha256": "423776f985a43a5939a093d016ff4cce9d76e5ee12803ea97c0dd0a095350b42",
+    "label": "hatano-5-few"
+   },
+   {
+    "claim_sha256": "e678267f1d1908b7e94fdc4fcdea3eefc313c7ac3d628fee72bf88ce8ba243d0",
+    "label": "batch-5-few"
+   },
+   {
+    "claim_sha256": "3125d22fd5eb60a1d57b17aa7ddd4f71d1a473c65e7c675b792493e45d6f9b7b",
+    "label": "helmholtz-5-few"
+   },
+   {
+    "claim_sha256": "bf27d09797b2e5e612bf427e927f77d8fb8d8ae976273d76d385a32d46c6f173",
+    "label": "feedforward-5-few"
+   },
+   {
+    "claim_sha256": "643a5c6e572904884242f735e09fbbaf4219a6b9013d11bb225aeef0518b41e4",
+    "label": "far-5-few"
+   },
+   {
+    "claim_sha256": "652cbf46cad5303cc091bcffa56aa35f0b70644424d98815da605ac71642012f",
+    "label": "giant-5-few"
+   },
+   {
+    "claim_sha256": "ef51fe410a8a9bdd90e5c6af7c07f7525c54b538632d99b9648e56a378c8ccda",
+    "label": "dwarf-5-few"
+   },
+   {
+    "claim_sha256": "413f5e03b6c320895dcd8f5091f89cc7a753fff26662e7a87e90ff29d011c908",
+    "label": "steep-5-few"
+   },
+   {
+    "claim_sha256": "75c758bbf9fac930026fd09f99e811add978274a27f1eddd35b8daad8238c4e3",
+    "label": "hatano-8-wide"
+   },
+   {
+    "claim_sha256": "daff3e63f1b1615ff106264bf89bb5b22ebcf1dcd6e9837c858cc6a542f2cac4",
+    "label": "batch-8-wide"
+   },
+   {
+    "claim_sha256": "fb533cbef7e1cbfd4b8251a4d2843c757baffc350b0b24678ed022a88a01b3a9",
+    "label": "helmholtz-8-wide"
+   },
+   {
+    "claim_sha256": "80223deb5d40f8e9f206227ed5e8fd0d067854f0670bd163f7a03b1cedfb6eb6",
+    "label": "feedforward-8-wide"
+   },
+   {
+    "claim_sha256": "35230965f6614a35b0cdc6b95b9e6eb97b12ba7baa101d8e47ad42dccbd051a1",
+    "label": "far-8-wide"
+   },
+   {
+    "claim_sha256": "a6923e9880db9dc88c01acb2e14b5bc42313163f6c83ad7c7cc41ae92c768af1",
+    "label": "giant-8-wide"
+   },
+   {
+    "claim_sha256": "cb14b1227776082e4f2fb8197529ad80db628c530ec6c37eeb05c2e1d7838dbf",
+    "label": "dwarf-8-wide"
+   },
+   {
+    "claim_sha256": "010d7f8c5e1da573157e12ec65f17096e818edf1f24d142981736f1702423690",
+    "label": "steep-8-wide"
+   },
+   {
+    "claim_sha256": "3b3230000f2a88bbc5d0f3ce4781d3c47d4666ab7f1da560a99ef14eb84dffb8",
+    "label": "hatano-8-narrow"
+   },
+   {
+    "claim_sha256": "0ade00b2e8cebd05899c2d8b3eb3eb8b0295d6e13f3aef3a90fddf060c7ef4bf",
+    "label": "batch-8-narrow"
+   },
+   {
+    "claim_sha256": "754c9f3c48e1dc6013aedd3d0a22ea9ec459cc09f69102b0b22fe5cbb9e9ee95",
+    "label": "helmholtz-8-narrow"
+   },
+   {
+    "claim_sha256": "0d44e4b0af6590cb8c5314ea4680fa36df95a1986e61a729da407b88d7a0e5f7",
+    "label": "feedforward-8-narrow"
+   },
+   {
+    "claim_sha256": "562b27121a9f078a4f3d53e4e9bd3df662c938eb8e330fb802ff585c3ec6b88d",
+    "label": "far-8-narrow"
+   },
+   {
+    "claim_sha256": "51e438e7affc5f12f31e3a6bdc0c6b7d586042e9852f59c6dbb1d39ca43e6b65",
+    "label": "giant-8-narrow"
+   },
+   {
+    "claim_sha256": "fc83888b828b21f08b3e012e574ea139c5cad516c418169996353a31913511a3",
+    "label": "dwarf-8-narrow"
+   },
+   {
+    "claim_sha256": "7f1c9eb2665036d4ba4b65ebb06ea02787cb2d9ae65fb92274426ee84ea07db0",
+    "label": "steep-8-narrow"
+   },
+   {
+    "claim_sha256": "05f933e475abad19c7243337e3d9e5720fec08360f337ed8c5348f3f3543bb50",
+    "label": "hatano-8-shifted"
+   },
+   {
+    "claim_sha256": "828cb99b096400c06c948de392edc62793aefd021861846059d5ed54dff676c2",
+    "label": "batch-8-shifted"
+   },
+   {
+    "claim_sha256": "af24a02922d64eff182098cab7fa71fea1908a4c58e520b05c8fbdc10eabfce5",
+    "label": "helmholtz-8-shifted"
+   },
+   {
+    "claim_sha256": "848c3d1fd1e592d3dbe184a9633bcdf2936c7c3f6649dfb6b084f609ee45565b",
+    "label": "feedforward-8-shifted"
+   },
+   {
+    "claim_sha256": "30305c218e2a94ab673db5fbcf60fe48cc6d9535c8078971db007e9c2253fe58",
+    "label": "far-8-shifted"
+   },
+   {
+    "claim_sha256": "f749864150babd5c8360b30d1d9cb5f916f10cd3314674cb6bd20dba35461a1c",
+    "label": "giant-8-shifted"
+   },
+   {
+    "claim_sha256": "8cda3b12e5b9c8c255e0c7f588c0aaf04ac35144f11f91a395e06065f26ec7c8",
+    "label": "dwarf-8-shifted"
+   },
+   {
+    "claim_sha256": "cf30514f623951892be0d4ce759f9820f2916339d035344c48601216e05d9d6e",
+    "label": "steep-8-shifted"
+   },
+   {
+    "claim_sha256": "346ba52a19a21a8f07b07df4fc573b4d15934e814849a824523ec3818d4d78c2",
+    "label": "hatano-8-coarse"
+   },
+   {
+    "claim_sha256": "4df195e01b55a404cc2c5f7e9ac8dcb3bbdb6666ece289341d2c84e2f70e84c5",
+    "label": "batch-8-coarse"
+   },
+   {
+    "claim_sha256": "806a2471bcb29ca55abfd2e1a490cbde293a2785d04bb8d992f6ce6989f28810",
+    "label": "helmholtz-8-coarse"
+   },
+   {
+    "claim_sha256": "ef17d8a92430d1b8fa4238a438ecc6a2062ecf140329fb50a4f5da8727103101",
+    "label": "feedforward-8-coarse"
+   },
+   {
+    "claim_sha256": "66d6ce1eb6ca2ef8f05bacb3e1175f2fcaefb322b68228e5dae9f2c65203856a",
+    "label": "far-8-coarse"
+   },
+   {
+    "claim_sha256": "46fc0386a3146461b1e278cc98b65d9cae40aff360516c60ffdcbd8aac32bf16",
+    "label": "giant-8-coarse"
+   },
+   {
+    "claim_sha256": "d4c0f062b6760b645644b2c0bffe8be1ef1afd389dcf8d0bb2d06d33d22fe1e6",
+    "label": "dwarf-8-coarse"
+   },
+   {
+    "claim_sha256": "936953ccb3edd55818ebaf31337fcf255a1d398580388f990b38f95d4f26d2f4",
+    "label": "steep-8-coarse"
+   },
+   {
+    "claim_sha256": "c709138572abafdd65ad6c3e4f576867a8158d17abf99933183372c8ee64bebe",
+    "label": "hatano-8-few"
+   },
+   {
+    "claim_sha256": "fa57b364a79a63683e944e83ec40a1c4e3318c5803f51e038adb79e5a7389e79",
+    "label": "batch-8-few"
+   },
+   {
+    "claim_sha256": "a41286aa94408994b2664a5699496fab3190b633874b8de72c89316b3c9a52f1",
+    "label": "helmholtz-8-few"
+   },
+   {
+    "claim_sha256": "c9074e50132c62155bf545072a2b683c3c8f6835ec520a2e52f70334fc59b673",
+    "label": "feedforward-8-few"
+   },
+   {
+    "claim_sha256": "fb9c3bd7911f6daef32d4907b7e97e0380f33195e95e9f959dc35ea72ae53586",
+    "label": "far-8-few"
+   },
+   {
+    "claim_sha256": "7d956564454357e55fd7147989d10736416f3fc3d882d882da5f71b7b39cbb9a",
+    "label": "giant-8-few"
+   },
+   {
+    "claim_sha256": "b2e139495751f793796c1cf2a2732f1e24fcf73e302b9cf5a15a05e1c1b5061b",
+    "label": "dwarf-8-few"
+   },
+   {
+    "claim_sha256": "c1dfb8c3da4fc179988b20b842aee6452b0255389bb6275c9abdc1b3db6ad195",
+    "label": "steep-8-few"
+   }
+  ]
+ },
+ "design_sha256": "7f1a111158eb239536c7ad7cc6177ba24f656159f55450f176cb325a2901f130",
+ "hypotheses": [
+  {
+   "falsified_if": "one plan that does not",
+   "id": "H1",
+   "kind": "universal",
+   "name": "completion",
+   "statement": "Every plan of the planned profile ends COMPLETE within the delivered limits of a job."
+  },
+  {
+   "falsified_if": "one rejection, one other reason, one different answer or one such pair",
+   "id": "H2",
+   "kind": "universal",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate, no run ends for another reason than a limit of the job, every stored answer has the cells of its certificate, and no cell certified INSIDE in one plan of a claim shares area with a cell certified OUTSIDE in another."
+  },
+  {
+   "falsified_if": "one claim with a wider interval",
+   "id": "H3",
+   "kind": "universal",
+   "name": "never wider",
+   "statement": "On no claim is the interval of the planned profile wider than that of the delivered profile with the same reservation, where that completes. Not a theorem."
+  },
+  {
+   "falsified_if": "one family above 9/10",
+   "id": "H4",
+   "kind": "families",
+   "name": "effect at the same reservation",
+   "statement": "In each of the eight families the summed interval width of the planned profile is at most 9/10 of that of the delivered profile with the same reservation."
+  },
+  {
+   "falsified_if": "two families or more in which it is not",
+   "id": "H5",
+   "kind": "families",
+   "name": "one epoch instead of three",
+   "statement": "In at least seven of the eight families the summed interval width of one planned epoch is below that of three delivered epochs, which reserve three times the probes."
+  }
+ ],
+ "known": [
+  {
+   "file": "A17g4_PREREGISTRATION.json",
+   "sha256": "f4eb056ffb2f6624507251449012d71064c1c393badbe1bb8be12e1f51b2e905"
+  },
+  {
+   "file": "A17g4_PREREGISTRATION_2.json",
+   "sha256": "1686b447b8da3363d90eac84df9b51bf57039c63b1a13002ea0df0f70dd9e56a"
+  },
+  {
+   "file": "A17g4_EXPLORATION.jsonl.gz",
+   "sha256": "b9edb3b0171186270d3b4f33e34dcf232ce54f453f4d491621e158f60209a0af"
+  },
+  {
+   "file": "A17g4_HELDOUT_1.jsonl.gz",
+   "sha256": "29f342a1300f7ed48574bf67c9cd028e9c5063a2c6564fd5b825f7495479a1fd"
+  },
+  {
+   "file": "A17g4_HELDOUT_2.jsonl.gz",
+   "sha256": "a6c4c0923a4235126b44635fa65e40fb519bbc1d85a3262258d3b7f961b6ab39"
+  },
+  {
+   "file": "A17g4_SCALED.jsonl.gz",
+   "sha256": "a2444b089b60c6c24d63761841dcfec52a557f27ecfd6d11446eeb18656884d2"
+  },
+  {
+   "file": "A17g4_HELDOUT_3.jsonl.gz",
+   "sha256": "13eb918eaaefe2dc01766547486369b8e09fccece14f439126f5cc3b175b754a"
+  },
+  {
+   "file": "A17g4_PREREGISTRATION_3.json",
+   "sha256": "46d08f73b7711d324e9e6ef376f837b47717ef9a109adda898f073483dee4ba0"
+  },
+  {
+   "file": "A17g4_EVALUATION_1.json",
+   "sha256": "9b9bb8ff5097f7888775f47c2c692a03b21c06450c301fa517c5938dfec1f233"
+  },
+  {
+   "file": "A17g4_EVALUATION_2.json",
+   "sha256": "f0419c5eae5dc371f67d7614379a23601bda2bd32887bbb642ad1fddf866d2cd"
+  },
+  {
+   "file": "A17g4_EVALUATION_3.json",
+   "sha256": "6d3b703e9f693e3b84d320009275c719ddea95cba00ba52331d406230a78b41a"
+  },
+  {
+   "file": "A17g4_REVISIT.json",
+   "sha256": "75f2052b79a2835952b8dbe23fe1ffc1c24e0b1c9b81ee580cdda3f1ae6ac861"
+  },
+  {
+   "file": "A17g4_REVISIT_2.json",
+   "sha256": "772644252e5a714520e9649b4669a296ea062f0d15a6a7f96ab42c86bfedcbfc"
+  },
+  {
+   "file": "A17g4_REVISIT_3.json",
+   "sha256": "0bd4d1a0a1e705d2b11995fc4a269eb7ce701d1c2f4f2f7b0ddb0b239bb40ca1"
+  }
+ ],
+ "power": {
+  "H4": {
+   "at_the_threshold": 0.0034,
+   "no_effect": 0.0,
+   "pass_at_smallest_effect": 1.0,
+   "smallest_effect": 0.3
+  },
+  "H5": {
+   "no_effect": 0.035,
+   "pass_at_smallest_effect": 0.8639,
+   "smallest_effect": 0.1
+  },
+  "draws": 20000,
+  "known_families": 24,
+  "universal": {
+   "failure_rate_excluded": 0.02,
+   "pass_at_small_rate": 0.8521,
+   "pass_at_that_rate": 0.0395,
+   "rate_that_matters_little": 0.001
+  }
+ },
+ "release": "HOLD",
+ "round": 4,
+ "rules": [
+  "No held-out claim was run through any search before this file was pushed. The families were chosen with the count `boundary`: in how many of its 20 claims the boundary passes through the domain, from floating-point signs on a grid of 81 points.",
+  "Every row is reported; none is repeated.",
+  "A run without a result never helps the planned profile.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g4-preregistration-v1",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-31T19:56:41Z"
+}
