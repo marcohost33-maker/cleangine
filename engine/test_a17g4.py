@@ -2,9 +2,10 @@
 import ast, contextlib, io, json, os, shutil, signal, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 from unittest import mock
-import a15_job as J, a17g2j_run as R, a17g3b_project as P, a17g4_profile as Q
+import a10_arithmetic as M, a14_checker, a15_job as J, a17g2j_run as R, a17g2j_search, a17g3b_project as P, a17g4_profile as Q, a17g4_search as N
+from a9_partition import verify
 from a17g3b_anchor import LocalAnchor
-from cg_contract import Invalid, canonical, load
+from cg_contract import F, Invalid, canonical, load
 from test_a17g3b_anchor import server
 G, W, S = P.G, P.W, P.G.S
 K, SK, DK = b'p' * 32, b'g' * 32, b'n' * 32
@@ -68,7 +69,7 @@ class Contents(unittest.TestCase):
     def test_a_job_binds_the_planned_search(self):
         names = inside('import a15_job as J;v=sorted(J.runtime_identity()["code_sha256"])'); self.assertLessEqual(set(Q.PLANNED), set(names)); self.assertNotIn('a9_search.py', names)
         self.assertEqual(set(names) - set(Q.PLANNED), set(J.runtime_identity()['code_sha256']) - {'a9_search.py'})
-        reached = inside('import a15_job as J,a17g2j_search;v=[n for n in sys.modules if (Path(n+".py")).is_file()]')      # everything the generator runs is bound
+        reached = inside('import a15_job as J,a17g4_search;v=[n for n in sys.modules if (Path(n+".py")).is_file()]')      # everything the generator runs is bound
         used = {m + '.py' for m in reached} - set(names); self.assertEqual(used, set())
 
 
@@ -183,6 +184,69 @@ class Search(unittest.TestCase):
     def test_two_epochs_in_a_sweep(self):
         """An epoch that finds nothing new is still a complete epoch; the reservation is spent."""
         p = Q.adopt(S.plan([('Jordan', JORDAN)], ['1/2'], 2, 17)); r = inside('import a17c_sweep as S;v=S.run(json.loads(a[0]),Path(a[1]))["records"][0]', json.dumps(p), BASE / 's2'); self.assertEqual((r['outcome'], r['epochs'], r['reserved']), ('COMPLETE', 2, p['total']))
+
+
+class Meter:
+    """Counts like the meter of a worker, at the price the test sets for each cell."""
+    def __init__(self, limit): self.limit = limit; self.count = 0
+
+
+class CallLimit(unittest.TestCase):
+    """a17g4_search is a17g2j_search as long as the calls suffice, and ends with a certificate if they do not."""
+    def priced(self, meter, price, error='ARITHMETIC_OP_LIMIT'):
+        real = a17g2j_search.classify
+        def f(*a):
+            self.assertLess(meter.count, meter.limit)        # the native kernels take limit - count as an unsigned number
+            if meter.count + price > meter.limit: meter.count = meter.limit; raise M.ArithmeticLimit(error)
+            meter.count += price; return real(*a)
+        return mock.patch.object(a17g2j_search, 'classify', f)
+
+    def test_same_as_the_delivered_search(self):
+        for o in (JORDAN, case('1/8', 'companion-4'), {**case('1/3'), 'budget': 9}):
+            old = new = None
+            for work in (7, 7, 33):
+                a, b = a17g2j_search.generate(o, work, old), N.generate(o, work, new); self.assertEqual(a, b); m = Meter(10 ** 9); self.assertEqual(N.generate(o, work, new, m), a); self.assertEqual(m.limit, 10 ** 9); old, new = a[0], b[0]
+
+    def test_calls_run_out(self):
+        full, t = N.generate(JORDAN, 33); probes = t['epoch_probes_reported']; self.assertGreater(probes, 12); wide = None
+        for cells in (0, 1, 5, 12, probes):
+            m = Meter(cells * 1000 + 999 + N.RESERVE)
+            with self.priced(m, 1000): c, t = N.generate(JORDAN, 33, None, m)
+            self.assertEqual((t['plan']['status'], t['epoch_probes_reported']), ('CALL_LIMIT', cells) if cells < probes else ('CONFIRMED', probes)); self.assertEqual(m.limit, cells * 1000 + 999 + N.RESERVE); self.assertLessEqual(m.count, m.limit - N.RESERVE)
+            self.assertEqual(verify(JORDAN, c)['interval'], a14_checker.verify(JORDAN, c)['interval']); lo, hi = map(F, c['interval']); self.assertTrue(wide is None or hi - lo <= wide); wide = hi - lo
+        self.assertEqual(c, full)
+        for limit in (1, N.RESERVE - 1, N.RESERVE):
+            m = Meter(limit)
+            with self.priced(m, 1): c, t = N.generate(JORDAN, 33, None, m); self.assertEqual((t['plan']['status'], t['epoch_probes_reported'], m.limit), ('CALL_LIMIT', 0, limit)); verify(JORDAN, c)
+        first, _ = N.generate(JORDAN, 5); m = Meter(3999 + N.RESERVE)
+        with self.priced(m, 1000): c, t = N.generate(JORDAN, 33, first, m)
+        self.assertEqual((t['plan']['status'], t['epoch_probes_reported'], c['parent']), ('CALL_LIMIT', 3, first['digest'])); verify(JORDAN, c, first)
+
+    def test_only_this_limit_ends_the_search(self):
+        for error in ('ARITHMETIC_BIT_BOUND', 'NONEXACT_OPERAND'):
+            m = Meter(N.RESERVE + 10)
+            with self.priced(m, 1000, error): self.assertRaisesRegex(M.ArithmeticLimit, error, N.generate, JORDAN, 33, None, m)
+            self.assertEqual(m.limit, N.RESERVE + 10)
+        with self.priced(Meter(10), 1000): self.assertRaises(M.ArithmeticLimit, N.generate, JORDAN, 33)
+
+    def test_a_job_that_the_delivered_search_loses(self):
+        """With 100 000 calls the delivered job ends without a result and the planned one with a certificate, checked twice as always."""
+        o = {**case('1/8', 'companion-4')}; p = BASE / 'c4'; p.write_bytes(canonical(o)); total = dict(probes=99, cpu_s=99, wall_s=99, arithmetic_calls=99000000); self.assertRaisesRegex(Invalid, 'WORKER_ERROR:2:ArithmeticLimit: ARITHMETIC_OP_LIMIT', J.execute, p, BASE / 'j4', 33, ops=100000, total=total)
+        v = inside('import a15_job as J\nr=J.execute(a[0],a[1],33,ops=100000,total=json.loads(a[2]))\nv=[r["last_status"],json.loads(Path(a[1]).read_bytes())["events"][0]]', p, BASE / 'k4', json.dumps(total)); self.assertEqual(v[0], 'COMMITTED'); seen = v[1]['observations']
+        self.assertLess(0, seen['generator_telemetry']['epoch_probes_reported']); self.assertLess(seen['generator_telemetry']['epoch_probes_reported'], 33); self.assertTrue(100000 - N.RESERVE <= seen['generate']['arithmetic']['method_calls'] <= 100000 - N.RESERVE * 3 // 4); verify(o, v[1]['certificate'])
+
+    def test_reserve(self):
+        """What comes after the last cell is a small part of the reserve, also with many leaves (a claim of depth 6 has at most 64)."""
+        code = '''import a10_arithmetic as M, a17g4_search as N
+m = M.Meter(20000000, 8192); last = []; real = N.P.classify
+def f(*x): z = real(*x); last.append(m.count); return z
+with M.guarded(m):
+    import a10_integer, a12_poly, a15_cache
+    for x in (a10_integer, a12_poly, a15_cache): x.install(m)
+    N.P.classify = f; c, t = N.generate(json.loads(a[0]), 129, None, m)
+v = [m.count - last[-1], len(c['leaves'])]'''
+        import a17g4_study as Y
+        spent = [inside(code, json.dumps({**x['claim'], 'budget': 128})) for x in Y.plan('round1') if Y.label(x) in ('rankone-2-wide', 'vandermonde-2-wide', 'birthdeath-2-coarse')]; self.assertGreater(max(n for _, n in spent), 40); self.assertLess(max(x for x, _ in spent), N.RESERVE // 5)
 
 
 class Project(unittest.TestCase):

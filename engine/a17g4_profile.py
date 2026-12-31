@@ -1,4 +1,4 @@
-"""A17g4: the delivered jobs, workspaces and project ledger with the planned search of A17g2j.
+"""A17g4: the delivered jobs, workspaces and project ledger with the planned search of A17g2j (a17g4_search).
 
     python a17g4_profile.py plan PLAN OUT           a plan of a17c_sweep, named for this profile
     python a17g4_profile.py run COMMAND [ARG ...]   a delivered command line in this profile
@@ -23,12 +23,12 @@ from cg_contract import canonical, load, need, sha
 ROOT = Path(__file__).resolve().parent
 RECORD = 'A17g4_PROFILE.json'; SCHEMA = 'cg-a17g4-profile-v1'; PLAN = 'cg-a17g4-plan-v1'
 COMMANDS = ('a17c_sweep', 'a17d_workspace', 'a17e_cli', 'a17f_cli', 'a17g_cli', 'a17g3b_cli')
-PLANNED = ('a17g2h_search.py', 'a17g2h_vector.py', 'a17g2j_plan.py', 'a17g2j_search.py', 'a17g2j_vector.py')
+PLANNED = ('a17g2h_search.py', 'a17g2h_vector.py', 'a17g2j_plan.py', 'a17g2j_search.py', 'a17g2j_vector.py', 'a17g4_search.py')
 EDITS = {        # file: (delivered text, text of this profile), each delivered text exactly once in its file
     'a15_job.py': (("SCHEMA='cg-a15-job-v1';PROFILE='RESERVE_THREE_WORKERS_DUAL_VERIFY_V1'", "SCHEMA='cg-a17g4-job-v1';PROFILE='RESERVE_THREE_WORKERS_DUAL_VERIFY_PLANNED_SEARCH_V1'"),
                    ("'a9_search.py',", ''.join(f"'{n}'," for n in PLANNED))),
-    'a15_worker.py': (('from a9_search import generate', 'from a17g2j_search import generate'),
-                      ("'telemetry':t}", "'telemetry':{k:t[k] for k in ('epoch_probes_reported','epoch_work_limit','attestation')}}")),      # the three fields a job knows
+    'a15_worker.py': (('from a9_search import generate', 'from a17g4_search import generate'),       # with the meter, to end in time; three fields, the ones a job knows
+                      ("c,t=generate(o,int(arg),old);result={'certificate':c,'telemetry':t}", "c,t=generate(o,int(arg),old,m);result={'certificate':c,'telemetry':{k:t[k] for k in ('epoch_probes_reported','epoch_work_limit','attestation')}}")),
     'a17c_sweep.py': (("SCHEMA='cg-a17c-plan-v1'; REPORT='cg-a17c-report-v1'", f"SCHEMA='{PLAN}'; REPORT='cg-a17g4-report-v1'"),),
     'a17d_workspace.py': (("SCHEMA='cg-a17d-workspace-v1'", "SCHEMA='cg-a17g4-workspace-v1'"),),
 }

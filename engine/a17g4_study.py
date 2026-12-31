@@ -5,7 +5,11 @@ For every planned claim three plans of a17c_sweep, each in its own processes wit
   planned         1 epoch  of 33 probes, planned profile: the same reservation
   delivered_long  3 epochs of 33 probes, delivered profile: the most epochs a plan can have
 
+Two rounds. In round 1 (commit 0f78963, files *_1 and A17g4_PREREGISTRATION.json) H1 and H2 were falsified. The profile then got the
+search a17g4_search and this file a better `diagnose`; rules, modes and frames stayed. Round 2 has eight other families.
+
   --part explore       claims of earlier studies through the same commands. Not evidence.
+  --part revisit       the planned profile again on every claim known before round 2, compared with the stored rows. Not evidence.
   --part preregister   design, hypotheses, decision rules, power and code digests. Pushed before the first held-out run.
   --part heldout       refuses to start unless design and code equal the registration.
   --part evaluate      reads rows, verifies every certificate again with both verifiers and applies the decision rules.
@@ -16,7 +20,8 @@ A run without a result never helps the planned profile. There it counts as the w
 the claim out of both sums if the reason is a limit of the job, found by running the same job once more by itself (`diagnose`);
 in truth such a run leaves the whole domain open. Without such a reason it counts as width 0 and as a rejection.
 """
-from math import exp, log
+from math import comb, exp, log
+from multiprocessing.pool import ThreadPool
 from pathlib import Path
 import argparse, gzip, json, os, platform, random, sqlite3, subprocess, sys, tempfile, time
 import a14_checker as I
@@ -35,7 +40,9 @@ MODES = dict(delivered=dict(planned=False, epochs=1, work=33), planned=dict(plan
 ROLES = ('generate', 'verify', 'independent')
 FRAMES = {k: {x: y for x, y in v.items() if x != 'work'} for k, v in O.FRAMES.items()}
 EXPLORATION = dict(families=('perturbed_jordan', 'frank', 'lesp', 'dense'), sizes=(2, 3, 5, 8))
-HELDOUT = dict(families=('redheffer', 'cubic_osc', 'birthdeath', 'tournament', 'vandermonde', 'rankone', 'delay_loop', 'dense7'), sizes=(2, 3, 5, 8))
+ROUND1 = dict(families=('redheffer', 'cubic_osc', 'birthdeath', 'tournament', 'vandermonde', 'rankone', 'delay_loop', 'dense7'), sizes=(2, 3, 5, 8))
+HELDOUT = dict(families=('lotkin', 'colleague', 'riffle', 'edge_damped', 'ginzburg', 'smoke_q', 'triangular', 'dense8'), sizes=(2, 3, 5, 8))
+STORED = ('A17g4_EXPLORATION.jsonl.gz', 'A17g4_HELDOUT_1.jsonl.gz')      # rows of this study known before round 2
 KNOWN = tuple(f'A17g2j_HELDOUT_{i}.jsonl.gz' for i in (1, 2, 3))
 SAME = F(9, 10); FAMILIES = 7; SMALL = dict(H4=.30, H5=.10); DRAWS = 20000
 
@@ -63,7 +70,19 @@ def raw(family, n):
     if family == 'vandermonde': return fill(lambda i, j: (F(2 * i - n + 1, n) ** j, 0))
     if family == 'rankone': return fill(lambda i, j: (F((-1) ** j, j + 1), F(i, 2) if i == j else 0))                                       # diagonal plus a matrix of rank one
     if family == 'delay_loop': return fill(lambda i, j: (-1 if i == j else 1 if i == j + 1 else F(-3, 2) if i == 0 and j == n - 1 else 0, 0) if n > 2 or i <= j else (1, 0))                # transport with delayed feedback
-    need(family == 'dense7', 'STUDY_FAMILY'); g = T.lcg(20261231 + n)
+    if family == 'lotkin': return fill(lambda i, j: (1 if i == 0 else F(1, i + j + 1), 0))
+    if family == 'colleague': return fill(lambda i, j: ((1 if i == 0 else F(1, 2)) * (abs(i - j) == 1) - (F(1, j + 1) if i == n - 1 else 0), F(j, 2 * n) if i == n - 1 else 0))        # polynomial in the Chebyshev basis
+    if family == 'riffle': return fill(lambda i, j: (F(comb(n + 1, 2 * i - j + 1) if 0 <= 2 * i - j + 1 else 0, 2 ** n), 0))                 # descents in a riffle shuffle
+    if family == 'edge_damped': return fill(lambda i, j: (-1 if i == j == n - 1 else 0, (1 if j == i + 1 else 2 if j == i - 1 else 0)))           # chain that loses energy at one end
+    if family == 'ginzburg':                                                         # -2 u' + (1 - i/2) u'' + (1 - x^2/8) u, central differences on (-3, 3)
+        h = F(6, n + 1); x = [-3 + (i + 1) * h for i in range(n)]; g = (1 / h ** 2, F(-1, 2) / h ** 2)
+        return fill(lambda i, j: (1 - x[i] ** 2 / 8 - 2 * g[0], -2 * g[1]) if i == j else (g[0] + (i - j) / h, g[1]) if abs(i - j) == 1 else (0, 0))
+    if family == 'smoke_q':                                                          # points (3+4i)^k/5^k of the circle, ones above the diagonal and in the corner
+        w = [(F(1), F(0))]
+        for _ in range(n): a, b = w[-1]; w.append(((3 * a - 4 * b) / 5, (4 * a + 3 * b) / 5))
+        return fill(lambda i, j: w[i + 1] if i == j else (1 if j == i + 1 or (i, j) == (n - 1, 0) else 0, 0))
+    need(family in ('triangular', 'dense7', 'dense8'), 'STUDY_FAMILY'); g = T.lcg(dict(triangular=20270101, dense7=20261231, dense8=20270202)[family] + n)
+    if family == 'triangular': return fill(lambda i, j: (0, 0) if i > j else tuple(F(next(g) % 13 - 6, 6 if i == j else 2) for _ in 'xy'))
     return [[(F(next(g) % 13 - 6, 3), F(next(g) % 13 - 6, 3)) for _ in range(n)] for _ in range(n)]
 
 
@@ -78,7 +97,7 @@ def claim(family, n, frame):
 
 def plan(part):
     """Planned claims in a fixed order that spreads the sizes over the shards."""
-    p = dict(explore=EXPLORATION, heldout=HELDOUT)[part]
+    p = dict(explore=EXPLORATION, round1=ROUND1, heldout=HELDOUT)[part]
     return [dict(family=f, n=n, frame=k, claim=claim(f, n, k)) for n in p['sizes'] for k in FRAMES for f in p['families']]
 
 
@@ -101,20 +120,23 @@ def tags(cells): return sha(canonical(sorted(cells)))
 
 
 DIAGNOSE = '''import json, sys
-import a15_job as J
-claim, job, epochs, limits = sys.argv[1:]; limits = json.loads(limits); r = J.reservation(**limits)
-try:
-    for i in range(int(epochs)): J.execute(claim, job, **limits, total={k: r[k] * int(epochs) for k in J.FIELDS})
-    print('NOT_REPRODUCED')
-except Exception as e: print(f'EPOCH_{i + 1}:{e}'[:300])'''
+import a15c_store as S
+db, claim, epochs, args = sys.argv[1:]; args = json.loads(args); key = b'k' * 32; head = S.init(db, key, claim, dict(probes=999, cpu_s=999, wall_s=999, arithmetic_calls=99999999))['head']
+for i in range(int(epochs)):
+    v = S.perform(db, key, S.reserve(db, key, head, args['compute'], args['audit'])['head']); head = v['head']
+    if v['status'] != 'COMMITTED':
+        with S.tx(db) as t: print(f"EPOCH_{i + 1}:{S.fetch(t, key, head)[0]['events'][-1]['evidence']}"[:300])
+        sys.exit()
+print('NOT_REPRODUCED')'''
 
 
 def diagnose(o, mode):
-    """Why a plan did not complete: the ledger keeps only the kind of the error. The same job, by itself, with the same limits."""
-    m = MODES[mode]; limits = {**load((ROOT / 'a16d_examples/compute.json').read_bytes())['args']['compute'], 'work': m['work']}
+    """Why a plan did not complete: the ledger keeps only the kind of the error. The same epochs with their audits in a store by
+    themselves, with the same limits; the store keeps the text of the error."""
+    m = MODES[mode]; args = load((ROOT / 'a16d_examples/compute.json').read_bytes())['args']; args['compute']['work'] = m['work']
     with tempfile.TemporaryDirectory(prefix='cg-a17g4-study-') as d:
         d = Path(d).resolve(); (d / 'claim').write_bytes(canonical(o)); place = Q.build(d / 'profile') if m['planned'] else ROOT
-        return subprocess.run([sys.executable, '-ESsB', '-c', DIAGNOSE, str(d / 'claim'), str(d / 'job'), str(m['epochs']), json.dumps(limits)], cwd=place, capture_output=True, text=True).stdout.strip() or 'NO_ANSWER'
+        return subprocess.run([sys.executable, '-ESsB', '-c', DIAGNOSE, str(d / 'store'), str(d / 'claim'), str(m['epochs']), json.dumps(args)], cwd=place, capture_output=True, text=True).stdout.strip() or 'NO_ANSWER'
 
 
 def limit(reason): return any(k in reason for k in T.RESOURCE)
@@ -132,6 +154,15 @@ def attempt(o, mode):
         out.update(epochs=[e['status'] for e in es], probes=sum(v['generator_telemetry']['epoch_probes_reported'] for v in seen), calls={k: sum(v[k]['arithmetic']['method_calls'] for v in seen) for k in ROLES}, cpu_us={k: sum(v[k]['child_cpu_us'] for v in seen) for k in ROLES})
         if r['outcome'] != 'COMPLETE' or x.returncode: return dict(out, status='FAILED', reason=(str(r['outcome']) + ':' + ';'.join(map(str, reasons)))[:300], diagnosis=diagnose(o, mode))
         a = r['response']; return dict(out, status='COMPLETE', certificate=next(e['certificate'] for e in reversed(es) if e['status'] == 'COMMITTED'), answer=dict(digest=a['certificate_digest'], tags=tags([c['path'], c['tag']] for c in a['data']['cells'])))
+
+
+def revisit():
+    """The planned profile on all known claims of this study: which certificates are the stored ones, and what the others are now."""
+    rows = [r for f in STORED for r in map(json.loads, O.lines(ROOT / f)) if 'runs' in r]
+    with ThreadPool(os.cpu_count()) as pool: new = pool.map(lambda r: attempt(r['claim'], 'planned'), rows, chunksize=1)
+    same = lambda r, z: z['status'] == 'COMPLETE' and z['certificate'] == r['runs']['planned'].get('certificate')
+    return dict(schema='cg-a17g4-revisit-v1', release='HOLD', scope='KNOWN_CLAIMS_NOT_EVIDENCE', code_sha256=code(), files=files(STORED), claims=len(rows), complete=sum(z['status'] == 'COMPLETE' for z in new), same=sum(map(same, rows, new)),
+                other=[dict(label=r['label'], claim=r['claim'], before={k: v for k, v in r['runs']['planned'].items() if k in ('status', 'diagnosis', 'certificate')}, now=z) for r, z in zip(rows, new) if not same(r, z)])
 
 
 def measure(x): return dict(schema=ROW, label=label(x), family=x['family'], n=x['n'], frame=x['frame'], claim=x['claim'], runs={m: attempt(x['claim'], m) for m in MODES})
@@ -230,15 +261,18 @@ def power():
 def known_claims():
     """Digests of every claim in the stored rows of the earlier studies."""
     out = set()
-    for f in sorted(ROOT.glob('A17g2*.jsonl*')): out |= {sha(canonical(r['claim'])) for r in map(json.loads, O.lines(f)) if type(r.get('claim')) is dict}
+    for f in [*sorted(ROOT.glob('A17g2*.jsonl*')), *(ROOT / f for f in STORED)]: out |= {sha(canonical(r['claim'])) for r in map(json.loads, O.lines(f)) if type(r.get('claim')) is dict}
     return out
 
 
-def registration(exploration):
+def files(names): return [dict(file=f, sha256=sha((ROOT / f).read_bytes())) for f in names]
+
+
+def registration(known):
     d = plain(design('heldout')); need(not known_claims() & {x['claim_sha256'] for x in d['plan']}, 'STUDY_CLAIM_KNOWN'); need(len({x['claim_sha256'] for x in d['plan']}) == len(d['plan']), 'STUDY_CLAIM_TWICE')
     return dict(schema=REGISTRATION, release='HOLD', status='REGISTERED_BEFORE_HELDOUT_RUNS', written_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), design=d, design_sha256=sha(canonical(d)), code_sha256=code(),
-                known=[dict(file=Path(p).name, sha256=sha(Path(p).read_bytes())) for p in exploration], hypotheses=list(HYPOTHESES), power=power(), descriptive=list(DESCRIPTIVE),
-                consequence='If H1 to H4 are not falsified, the stage recommends the planned profile for new projects; H5 decides whether one epoch of 33 probes is recommended instead of several. Any other outcome is reported and the recommendation is withheld.',
+                round=2, known=files(known), hypotheses=list(HYPOTHESES), power=power(), descriptive=list(DESCRIPTIVE),
+                consequence='Round 1 falsified H1 and H2; its profile is not recommended. If in this round H1 to H4 are not falsified, the stage recommends the planned profile for new projects; H5 decides whether one epoch of 33 probes is recommended instead of several. Any other outcome is reported and the recommendation is withheld.',
                 rules=['No held-out claim was run through any search before this file was pushed.', 'Every row is reported; none is repeated.', 'A run without a result never helps the planned profile.', 'A deviation is recorded in a later file, never by editing this one.'])
 
 
@@ -259,10 +293,11 @@ def load_rows(files):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('--part', required=True, choices=('explore', 'preregister', 'heldout', 'evaluate')); p.add_argument('--out', required=True, type=Path)
+    p.add_argument('--part', required=True, choices=('explore', 'revisit', 'preregister', 'heldout', 'evaluate')); p.add_argument('--out', required=True, type=Path)
     p.add_argument('--registration', type=Path); p.add_argument('--shard', default='1/1'); p.add_argument('--rows', nargs='*', type=Path, default=[]); p.add_argument('--of', choices=('explore', 'heldout'), default='heldout')
     a = p.parse_args(argv); i, k = map(int, a.shard.split('/')); need(1 <= i <= k, 'STUDY_SHARD')
-    if a.part == 'preregister': need(a.rows, 'STUDY_KNOWN'); body = registration(a.rows)
+    if a.part == 'preregister': body = registration(('A17g4_PREREGISTRATION.json', *STORED, 'A17g4_EVALUATION_1.json', 'A17g4_REVISIT.json'))
+    elif a.part == 'revisit': body = revisit()
     elif a.part == 'evaluate':
         need(a.rows, 'STUDY_ROWS'); heads, rows = load_rows(a.rows); body = evaluate(rows, a.of); body['headers'] = heads
         body['files'] = [dict(file=f.name, sha256=sha(f.read_bytes())) for f in a.rows]; body['code_sha256'] = code()

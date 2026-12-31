@@ -49,7 +49,7 @@ class Rules(unittest.TestCase):
 
 class Design(unittest.TestCase):
     def test_new_matrices(self):
-        p = Y.plan('heldout'); used = {f for m in (Y.O, Y.T) for x in ('EXPLORATION', 'ROUND1', 'ROUND2', 'HELDOUT') for f in getattr(m, x, {}).get('families', ())}
+        p = Y.plan('heldout'); used = {f for m in (Y.O, Y.T) for x in ('EXPLORATION', 'ROUND1', 'ROUND2', 'HELDOUT') for f in getattr(m, x, {}).get('families', ())} | set(Y.ROUND1['families'])
         import a17g2k_study as K
         self.assertEqual(len({Y.label(x) for x in p}), 160); self.assertFalse(set(Y.HELDOUT['families']) & (used | set(K.HELDOUT['families']))); [parse(x['claim']) for x in p]; self.assertEqual(len({canonical(x['claim']['matrix']) for x in p}), 32)
 
@@ -86,8 +86,12 @@ class OneClaim(unittest.TestCase):
 
     def test_a_plan_that_fails_is_a_row(self):
         """A limit of the job stops the run; the row says so, names the reason and holds no certificate."""
-        x = next(x for x in Y.plan('explore') if Y.label(x) == 'dense-8-narrow'); r = Y.attempt(x['claim'], 'delivered'); self.assertEqual((r['status'], 'certificate' in r, r['epochs']), ('FAILED', False, [])); self.assertEqual(r['diagnosis'], 'EPOCH_1:WORKER_ERROR:2:ArithmeticLimit: ARITHMETIC_OP_LIMIT'); self.assertTrue(Y.limit(r['diagnosis']))
+        x = next(x for x in Y.plan('explore') if Y.label(x) == 'dense-8-narrow'); r = Y.attempt(x['claim'], 'delivered'); self.assertEqual((r['status'], 'certificate' in r, r['epochs']), ('FAILED', False, [])); self.assertEqual(r['diagnosis'], 'EPOCH_1:Invalid:WORKER_ERROR:2:ArithmeticLimit: ARITHMETIC_OP_LIMIT'); self.assertTrue(Y.limit(r['diagnosis']))
         self.assertEqual(Y.diagnose(self.x['claim'], 'planned'), 'NOT_REPRODUCED')
+
+    def test_the_diagnosis_reaches_the_audits(self):
+        """In round 1 a third epoch was stopped by the audit that follows it, and the diagnosis of that time did not run the audits."""
+        x = next(x for x in Y.plan('round1') if Y.label(x) == 'tournament-8-coarse'); why = Y.diagnose(x['claim'], 'delivered_long'); self.assertEqual(why, 'EPOCH_3:Invalid:AUDIT_WORKER_ERROR:2:ArithmeticLimit: ARITHMETIC_OP_LIMIT'); self.assertTrue(Y.limit(why))
 
 
 if __name__ == '__main__': unittest.main()
