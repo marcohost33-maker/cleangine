@@ -50,9 +50,19 @@ class Delivered(unittest.TestCase):
     def test_what_is_no_claim(self):
         o = json.loads((ENGINE / "a14_examples" / "claim.json").read_text(encoding="utf-8"))
         R.claim_of(o)
-        for wrong in (dict(epsilon="-1/2"), dict(epsilon="0"), dict(domain=["1", "1", "0", "1"]), dict(domain=["0", "1", "1", "0"]),
+        self.assertEqual(R.claim_of(o | dict(epsilon="0"))[1], 0)  # the contract of a claim allows it
+        for wrong in (dict(epsilon="-1/2"), dict(domain=["1", "1", "0", "1"]), dict(domain=["0", "1", "1", "0"]),
                       dict(domain=["0", "1"]), dict(matrix=[]), dict(matrix=o["matrix"][:1])):
             self.assertRaises(ValueError, R.claim_of, o | wrong)
+
+    def test_precision(self):
+        """Ordinary claims keep 192 bits, and a ratio of 10^60 between the numbers of a claim gets more."""
+        o = json.loads((ENGINE / "a14_examples" / "claim.json").read_text(encoding="utf-8"))
+        self.assertEqual(R.precision(*R.claim_of(o)), 192)
+        a, eps, domain = R.claim_of(o)
+        a[0][0] = (a[0][0][0] + 10**60, a[0][0][1])
+        self.assertGreater(R.precision(a, eps, domain), 192 + 2 * len(a) * 150)
+        self.assertEqual(R.precision([[(F(0), F(0))]], F(0), domain), 192)
 
 
 @unittest.skipUnless(FLINT, "python-flint is not installed")

@@ -4,6 +4,8 @@ The families of a17g4_study are matrices of a kind that somebody would look at. 
 domain. Random claims of that kind found what three rounds with families had not: numbers beyond the range of floating point, and small domains
 beside large entries. Here 400 of them that nobody has seen, through the commands a user runs, one epoch of 33 probes in each profile.
 
+Twice: with the search of round 4 (part `first`, files A17g4_RANGE*.*) and with the corrected one of round 5 (part `heldout`, files *_2).
+
   --part explore       other random claims, to try the program. Not evidence.
   --part preregister   design, hypotheses, power and code digests. Pushed before the first held-out run.
   --part heldout       refuses to start unless design and code equal the registration.
@@ -17,7 +19,7 @@ from cg_contract import F, Invalid, area, canonical, need, parse, sha
 
 ROOT = Path(__file__).resolve().parent
 REGISTRATION = 'cg-a17g4-range-preregistration-v1'; HEADER = 'cg-a17g4-range-header-v1'; ROW = 'cg-a17g4-range-row-v1'; EVALUATION = 'cg-a17g4-range-evaluation-v1'
-MODES = ('delivered', 'planned'); PARTS = dict(explore=(20271111, 80), heldout=(20280101, 400)); KINDS = ('free', 'triangular', 'graded', 'shifted', 'uniform'); WIDER = 4
+MODES = ('delivered', 'planned'); PARTS = dict(explore=(20271111, 80, 'explore'), first=(20280101, 400, 'heldout'), heldout=(20280707, 400, 'second')); KINDS = ('free', 'triangular', 'graded', 'shifted', 'uniform'); WIDER = 4
 HYPOTHESES = (
     dict(id='R1', name='nothing lost', statement='The planned profile completes every claim that the delivered profile completes with the same reservation.', falsified_if='one claim that it does not'),
     dict(id='R2', name='soundness', statement='No verifier rejects a certificate, no plan fails for another reason than a limit of the job, and no cell certified INSIDE by one profile shares area with a cell certified OUTSIDE by the other.', falsified_if='one rejection, one other reason or one such pair'),
@@ -45,10 +47,10 @@ def claim(g):
 
 
 def plan(part):
-    seed, count = PARTS[part]; g = random.Random(seed); out = []
+    seed, count, name = PARTS[part]; g = random.Random(seed); out = []
     while len(out) < count:
         x = claim(g)
-        if x is not None: out.append(dict(x, label=f"{part}-{len(out):03}-{x['kind']}{x['n']}-{x['span']}"))
+        if x is not None: out.append(dict(x, label=f"{name}-{len(out):03}-{x['kind']}{x['n']}-{x['span']}"))
     return out
 
 
@@ -99,9 +101,9 @@ def power():
 
 
 def registration():
-    d = plain(design('heldout')); seen = {sha(canonical(x['claim'])) for x in plan('explore')}; need(len({x['claim_sha256'] for x in d['plan']} - seen - Y.known_claims()) == len(d['plan']), 'STUDY_CLAIM_KNOWN')
+    d = plain(design('heldout')); seen = {sha(canonical(x['claim'])) for p in ('explore', 'first') for x in plan(p)}; need(len({x['claim_sha256'] for x in d['plan']} - seen - Y.known_claims()) == len(d['plan']), 'STUDY_CLAIM_KNOWN')
     return dict(schema=REGISTRATION, release='HOLD', status='REGISTERED_BEFORE_HELDOUT_RUNS', written_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), design=d, design_sha256=sha(canonical(d)), code_sha256=code(), hypotheses=list(HYPOTHESES), power=power(),
-                rules=['No claim of this design was run through any search before this file was pushed.', 'Every row is reported; none is repeated.', 'The consequence is the one of A17g4_PREREGISTRATION_4.json.', 'A deviation is recorded in a later file, never by editing this one.'])
+                rules=['No claim of this design was run through any search before this file was pushed.', 'Every row is reported; none is repeated.', 'The consequence is the one of A17g4_PREREGISTRATION_5.json.', 'A deviation is recorded in a later file, never by editing this one.'])
 
 
 def registered(path):
@@ -113,7 +115,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('--part', required=True, choices=('explore', 'preregister', 'heldout', 'evaluate')); p.add_argument('--out', type=Path, required=True)
     p.add_argument('--registration', type=Path); p.add_argument('--shard', default='1/1'); p.add_argument('--rows', type=Path, nargs='*'); p.add_argument('--of', choices=tuple(PARTS), default='heldout'); a = p.parse_args(argv)
     i, k = map(int, a.shard.split('/')); need(1 <= i <= k, 'STUDY_SHARD')
-    if a.part in PARTS:
+    if a.part in ('explore', 'heldout'):
         head = dict(schema=HEADER, part=a.part, shard=a.shard, started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), code_sha256=code(), registration_sha256=None)
         if a.part == 'heldout': need(a.registration is not None, 'STUDY_REGISTRATION'); head['registration_sha256'] = registered(a.registration)
         with a.out.open('xb') as f:

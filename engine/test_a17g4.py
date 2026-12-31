@@ -213,15 +213,15 @@ class Meter:
 class CallLimit(unittest.TestCase):
     """a17g4_search is a17g2j_search as long as the calls suffice, and ends with a certificate if they do not."""
     def priced(self, meter, price, error='ARITHMETIC_OP_LIMIT'):
-        real = a17g2j_search.classify
+        real = N.classify
         def f(*a):
             self.assertLess(meter.count, meter.limit)        # the native kernels take limit - count as an unsigned number
             if meter.count + price > meter.limit: meter.count = meter.limit; raise M.ArithmeticLimit(error)
             meter.count += price; return real(*a)
-        return mock.patch.object(a17g2j_search, 'classify', f)
+        return mock.patch.object(N, 'classify', f)
 
     def test_same_as_the_delivered_search(self):
-        """The same certificates here. Over all stored claims the study counts how often: A17g4_REVISIT_2.json."""
+        """The same certificates here. Over all stored claims the study counts how often: A17g4_REVISIT_4.json."""
         few = lambda t: (t['epoch_probes_reported'], t['plan']['status'], t['plan']['refused'])
         for o in (JORDAN, {**case('1/3'), 'budget': 9}, known('dense8-3-coarse')):
             old = new = None
@@ -260,9 +260,9 @@ class CallLimit(unittest.TestCase):
 
     def test_reserve(self):
         """What comes after the last cell is a twentieth of the reserve, also with many leaves (a claim of depth 6 has at most 64)."""
-        code = WORKER + '''last = []; real = N.P.classify
+        code = WORKER + '''last = []; real = N.classify
 def f(*x): z = real(*x); last.append(m.count); return z
-N.P.classify = f; m = M.Meter(20000000, 8192)
+N.classify = f; m = M.Meter(20000000, 8192)
 with worker(m): c, t = N.generate(json.loads(a[0]), 129, None, m)
 v = [m.count - last[-1], len(c['leaves'])]'''
         spent = [inside(code, json.dumps({**x['claim'], 'budget': 128})) for x in Y.plan('round1') if Y.label(x) in ('rankone-2-wide', 'vandermonde-2-wide', 'birthdeath-2-coarse')]; self.assertGreater(max(n for _, n in spent), 40); self.assertLess(20 * max(x for x, _ in spent), N.RESERVE)
@@ -279,7 +279,7 @@ def worker(m):
 '''
 
 
-def known(name): return next(x['claim'] for p in ('scaled', 'round1', 'round2') for x in Y.plan(p) if Y.label(x) == name)
+def known(name): return next(x['claim'] for p in ('scaled', 'round1', 'round2', 'round3', 'round4') for x in Y.plan(p) if Y.label(x) == name)
 
 
 class ProcessorTime(unittest.TestCase):
@@ -409,6 +409,27 @@ with M.guarded(m):
             real = N.P.classify(q, bank, N.L.box(q, k), N.S.counters())['tag'] != 'UNKNOWN'
             for i, x in enumerate((s, d)): wrong[i] += (x.tag(k) in ('INSIDE', 'OUTSIDE')) != real
         self.assertEqual(wrong[0], 0); self.assertGreater(wrong[1], 50); wide = lambda c: F(c['interval'][1]) - F(c['interval'][0]); self.assertLessEqual(wide(N.generate(o, 33)[0]), wide(a9_search.generate(o, 33)[0])); self.assertGreater(wide(a17g2j_search.generate(o, 33)[0]), wide(a9_search.generate(o, 33)[0]))
+
+    def test_descents_end(self):
+        """Found in the rows of round 4: rows that differ by powers of 1000, up to 200 000 steps for a box, no vector. What the longest successful descent finds is found."""
+        steps = [0]; worst = N.X.Problem.worst
+        def count(g, v): steps[0] += 1; return worst(g, v)
+        with mock.patch.object(N.X.Problem, 'worst', count):
+            for name, box, low, high, found in (('rates-8-few', (3, 4, 3, 1), 12000, N.STEPS, True), ('steep-5-few', (2, 0, 4, 9), N.STEPS // 2, N.STEPS + 2000, False)):
+                q = parse(known(name)); b = N.L.box(q, box); n = N.S.counters(); steps[0] = 0; leaf = N.offer(q, b, n); used = steps[0]; self.assertEqual(leaf is not None, found); self.assertTrue(low < used < high, used); self.assertEqual((n['offered'], sum(n['results'].values())), (1, 1))
+                steps[0] = 0; self.assertEqual(N.P.offer(q, b, N.S.counters()), leaf); self.assertTrue(steps[0] == used if found else steps[0] > 5 * used)
+                steps[0] = 0; self.assertEqual(N.classify(q, [], b, n), leaf or N.S.UNKNOWN); self.assertEqual((n['offered'], steps[0]), (2, used))
+
+    def test_no_vain_hope_for_a_constant_vector(self):
+        """CG-F92 at the centre and in the middle of the four sides: no box with such a leaf is given up, and most vain hopes are."""
+        q = parse(known('steep-5-few')); s = X.Shadow(q); boxes = [k for k in N.L.every(6) if s.tag(k) in ('INSIDE', 'OPEN')]; middle = [k for k in boxes if not s.clear((2 * k[1] + 1) << (6 - k[0]), (2 * k[3] + 1) << (6 - k[2]), (0, k[0]), (1, k[2]), way=-1)]
+        left = [k for k in middle if s.vector(k)]; self.assertLess(len(left), len(middle) * 3 // 5); self.assertTrue(all(k in middle for k in boxes if s.vector(k)))
+        for k in middle:                                                           # the exact statement of A17g2h at the same four points
+            box = N.L.box(q, k); h = (box[1] - box[0]) / 2, (box[3] - box[2]) / 2; self.assertEqual(s.vector(k), not any(N.X.excluded(q, box, p) for p in ((h[0], 0), (-h[0], 0), (0, h[1]), (0, -h[1]))))
+        q = parse(known('graded-3-coarse')); s = X.Shadow(q); self.assertFalse(any(s.vector(k) for k in N.L.every(6)))       # too large for eps, all of them; for 64 only the centre tells
+        for name in ('steep-5-few', 'hatano-5-narrow', 'gear-3-few', 'far-3-wide'):
+            q = parse(known(name)); s = X.Shadow(q); c = N.generate(known(name), 33)[0]; keys = [N.L.key(x['path']) for x in c['leaves'] if x['proof'].get('method') == 'VECTOR']; self.assertTrue(keys); self.assertTrue(all(map(s.vector, keys)))
+        self.assertLess(N.generate(known('steep-5-few'), 33)[1]['plan']['refused']['INSIDE'], 6)          # 18 before
 
     def test_hopes_for_the_bank_are_the_tests_of_the_classifier(self):
         """The image of poly_cert.prove and coupled_bernstein.prove in floating point: no box is given up that they certify, and nearly none is hoped for that they refuse."""

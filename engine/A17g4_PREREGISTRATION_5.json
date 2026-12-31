@@ -1,0 +1,905 @@
+{
+ "boundary": {
+  "columns": 20,
+  "food_chain": 20,
+  "gain_loss": 20,
+  "memory": 20,
+  "remote": 20,
+  "terraces": 20,
+  "two_scales": 20,
+  "webgraph": 20
+ },
+ "code_sha256": {
+  "A17g4_PROFILE.json": "eb5dc0864872d37d69c3ed00036f804ad116188cd170af099f9ddd9d81f811d3",
+  "a17g4_profile.py": "bbebf3b428fde2b38a27a5b69445203d78e8d6220d36d56250e95baeb47a1c7b",
+  "a17g4_study.py": "b8baf69563510188fe63462ff45a3f33c77a0c83792d70f82a33cc295c7ea23f",
+  "delivered_job": "e899ac15f8de71862019ed1742be6c6f93fdcf3216c14d2acfa80202e7ded432"
+ },
+ "consequence": "Round 1 falsified H1 and H2, round 4 falsified H2. After the rounds 2, 3 and 4 the search was corrected for defects that no hypothesis had caught; those profiles are not recommended, whatever their rounds showed. If in this round H1 to H4 are not falsified, and R1 to R3 of A17g4_RANGE_PREREGISTRATION_2.json are not either, the stage recommends the planned profile for new projects; H5 decides whether one epoch of 33 probes is recommended instead of several. Any other outcome is reported and the recommendation is withheld. There is no sixth round in this stage.",
+ "descriptive": [
+  "widths, probes, metered calls and CPU time per mode, frame, family and size",
+  "plans that do not complete, with their reasons",
+  "reservation per plan"
+ ],
+ "design": {
+  "frames": {
+   "coarse": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "3"
+   },
+   "few": {
+    "budget": 24,
+    "epsilon": "1",
+    "offset": [
+     "1/9",
+     "1/11"
+    ],
+    "radius": "2"
+   },
+   "narrow": {
+    "budget": 64,
+    "epsilon": "1/2",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "1"
+   },
+   "shifted": {
+    "budget": 128,
+    "epsilon": "3/4",
+    "offset": [
+     "1/5",
+     "-1/7"
+    ],
+    "radius": "3/2"
+   },
+   "wide": {
+    "budget": 128,
+    "epsilon": "1",
+    "offset": [
+     "0",
+     "0"
+    ],
+    "radius": "2"
+   }
+  },
+  "limits": {
+   "audit": {
+    "bits": 8192,
+    "cpu": 10,
+    "memory": 256,
+    "ops": 4000000,
+    "seconds": 20
+   },
+   "compute": {
+    "bits": 8192,
+    "cpu": 4,
+    "memory": 256,
+    "ops": 2000000,
+    "seconds": 15,
+    "work": 17
+   }
+  },
+  "modes": {
+   "delivered": {
+    "epochs": 1,
+    "planned": false,
+    "work": 33
+   },
+   "delivered_long": {
+    "epochs": 3,
+    "planned": false,
+    "work": 33
+   },
+   "planned": {
+    "epochs": 1,
+    "planned": true,
+    "work": 33
+   }
+  },
+  "plan": [
+   {
+    "claim_sha256": "535fdcedce4a8ad6b79e3527813ff11e5492f2ee085943f06fefa419fe2637b8",
+    "label": "webgraph-2-wide"
+   },
+   {
+    "claim_sha256": "39d269ca793d0c056df847ca16ff6867fa97891a34783fe4c460637c15a8e45d",
+    "label": "food_chain-2-wide"
+   },
+   {
+    "claim_sha256": "5193505ecde08ef2a3271e399a687cf604d135ea1cf9add826f0ea9f6cc87446",
+    "label": "gain_loss-2-wide"
+   },
+   {
+    "claim_sha256": "2dfb8b4b0b12505ca9a8fc4b29cadf1f6b471b8fa10676b210774245c75c9c8c",
+    "label": "memory-2-wide"
+   },
+   {
+    "claim_sha256": "a8f93fc64d0c061098a8e4cea5ab2287d1eb16931c9a2b66aaae558a2c7b1fa8",
+    "label": "remote-2-wide"
+   },
+   {
+    "claim_sha256": "4141fb7ebc0f80d512f6a20dd8158c485f9d08c870d7af02678b4d8682629639",
+    "label": "columns-2-wide"
+   },
+   {
+    "claim_sha256": "8df7aeca8f0bb2caa1d2730f1297bce08339345afb03fdf927be78022ee16b3e",
+    "label": "two_scales-2-wide"
+   },
+   {
+    "claim_sha256": "f4b388bdeb92e3a4fec70607e53f8bcabe1dc433413786ebb0afbe8c55723100",
+    "label": "terraces-2-wide"
+   },
+   {
+    "claim_sha256": "bf8d3ffd15ad717d9a76915309d5336a8e9d65f3e71ef145e56f1a4d8548d4ac",
+    "label": "webgraph-2-narrow"
+   },
+   {
+    "claim_sha256": "8c542256206bb5b0a018bb3154aa01cf1f11130570512df90868868b523d92dd",
+    "label": "food_chain-2-narrow"
+   },
+   {
+    "claim_sha256": "9125f98bb7e92f7090d36eaf5b10eb5486da9e183b8b9218c5582c5532127fcb",
+    "label": "gain_loss-2-narrow"
+   },
+   {
+    "claim_sha256": "ddfb36817c7d3db71db42fe4b52aef6ccb9b282e18130a6d2a887e577b786db0",
+    "label": "memory-2-narrow"
+   },
+   {
+    "claim_sha256": "a8aba73ce66181873c742821179016b26eec5fa42535c2047dc681cdc5363028",
+    "label": "remote-2-narrow"
+   },
+   {
+    "claim_sha256": "87aa4b6b7f79d43b814111d26fa17d7e0c4fb2b5a6a876117b28775c6caf1abd",
+    "label": "columns-2-narrow"
+   },
+   {
+    "claim_sha256": "5ef6963e5ce8acaa74f378f88a9a057f5425d8d18ae97040119fa874d3399623",
+    "label": "two_scales-2-narrow"
+   },
+   {
+    "claim_sha256": "5ac7d730022491276f44bca227e21cb282b60c6e0af02a124dab5026e4151320",
+    "label": "terraces-2-narrow"
+   },
+   {
+    "claim_sha256": "5f4bf786ba8ff7d5bf5416dc490bbf2c4c4f15cf3cec36e0444ef3c96090bf30",
+    "label": "webgraph-2-shifted"
+   },
+   {
+    "claim_sha256": "03f0bc0f3cfe60d342b1fd193e0de031923d088b701959f2dc5cab8a9035aea0",
+    "label": "food_chain-2-shifted"
+   },
+   {
+    "claim_sha256": "3208b384310dad464171cfe6b1523b1aec51488be860086f2152b3b3f6319a5f",
+    "label": "gain_loss-2-shifted"
+   },
+   {
+    "claim_sha256": "6ac1c2fc77bbac91332e51a17c7a2f8237f4bb05c793a5ceb916a959eb24ebbb",
+    "label": "memory-2-shifted"
+   },
+   {
+    "claim_sha256": "4f1bfad1818ae3ac8db6ae0807c7cf21928509ec4aed76ec852670692237a306",
+    "label": "remote-2-shifted"
+   },
+   {
+    "claim_sha256": "98d98aaef8d80cd376f3c67e605aea28e42a085510479f4f8c6318dddade51e0",
+    "label": "columns-2-shifted"
+   },
+   {
+    "claim_sha256": "0613cdcba45eb24ab9f506bdb8d18d23d2a0a7d9c7273bfd15f01d0d5b6aceee",
+    "label": "two_scales-2-shifted"
+   },
+   {
+    "claim_sha256": "bdc828cf50c4b0150ecee19988a44d633c208ffc406829f8f529cdd998b2486a",
+    "label": "terraces-2-shifted"
+   },
+   {
+    "claim_sha256": "f9b048c264fe2d2af40381acb13408792c29417ab59f26bf3b55f938d11ba5d8",
+    "label": "webgraph-2-coarse"
+   },
+   {
+    "claim_sha256": "510cac4f02df9086c3f9683a05e00c97694e1f2244f5b29b5c0d7cb01b5b2e74",
+    "label": "food_chain-2-coarse"
+   },
+   {
+    "claim_sha256": "5449926da27c52a272f25e771adc22490d94b175f75235acc720ab0b24e26d7a",
+    "label": "gain_loss-2-coarse"
+   },
+   {
+    "claim_sha256": "4b5bf300c7a87d5c79a32052dd4909828fe28605b50b8714f6b48eb9eac3a669",
+    "label": "memory-2-coarse"
+   },
+   {
+    "claim_sha256": "6802f7ad4a862b5dd1705b6e006d228a30aef3490e2ad7ec84ce42d4449afcd9",
+    "label": "remote-2-coarse"
+   },
+   {
+    "claim_sha256": "ec3779b288bce2aebf91e6860791e4cee2ab003fdf376977c015486d7b7a1614",
+    "label": "columns-2-coarse"
+   },
+   {
+    "claim_sha256": "e09fabd6e471544c6277ea43747af37df6ee2f9ad1790a22a1ace673010c8c2d",
+    "label": "two_scales-2-coarse"
+   },
+   {
+    "claim_sha256": "4b818f29473c7780dea65ff7dfe09826927b4433b69501836ae3e980afac47d3",
+    "label": "terraces-2-coarse"
+   },
+   {
+    "claim_sha256": "b80ac9d98e7362f41e9b0118409813fcc71a9fa1e26eb50807a9f7d9ce240a9b",
+    "label": "webgraph-2-few"
+   },
+   {
+    "claim_sha256": "ce63b7d240e764ef6c4a90362ddf7679ccfad5c835de921706ddb2c2fd5ddbb4",
+    "label": "food_chain-2-few"
+   },
+   {
+    "claim_sha256": "3f2de34e4ea597080f8c3e4b65ded0a3ee6394f5a1b5cae34ce32bde824f8c81",
+    "label": "gain_loss-2-few"
+   },
+   {
+    "claim_sha256": "875fe49f5a2d5b34c9a784a901a88070d973c43889705c58888cccc31ade828e",
+    "label": "memory-2-few"
+   },
+   {
+    "claim_sha256": "a455eb29698f2f7c67ce71e058c55d4b8a8c9820c5a4e3bec065e6a75f9a8a7b",
+    "label": "remote-2-few"
+   },
+   {
+    "claim_sha256": "b9a1b27dffe7edc9daad50f1cac35314ecd6c41e18dc1a46f28cf3bc995b3b8a",
+    "label": "columns-2-few"
+   },
+   {
+    "claim_sha256": "ea96b32ec5b711158f0c4f68a4f8182de8525c2e3611d6a7dec5b7f029f63d53",
+    "label": "two_scales-2-few"
+   },
+   {
+    "claim_sha256": "791247eb9ec42b1318efe62ee3399eaaff6b73b8b671c650c32d36a40eaa4c6d",
+    "label": "terraces-2-few"
+   },
+   {
+    "claim_sha256": "bd5f6577b24b1c2b89a64c95de27180345a8b7ed0ff585c85fdf7e43453660bc",
+    "label": "webgraph-3-wide"
+   },
+   {
+    "claim_sha256": "ddf344a7dd04564425e32cec41fa521df0ce5900d670db06dd79ec2cd08b6904",
+    "label": "food_chain-3-wide"
+   },
+   {
+    "claim_sha256": "ceb10845af478679bbd7e00c6975cdd5080cb25c905898da88ca11224189440a",
+    "label": "gain_loss-3-wide"
+   },
+   {
+    "claim_sha256": "28af3576f1c3f3e9ce9599bd8ee1278f218f96627a7008d4123040d17b998818",
+    "label": "memory-3-wide"
+   },
+   {
+    "claim_sha256": "bcb681c4a44f5a605c24f6a6bf1856c22dbff4847cd6dee17ffee69e4a8c9493",
+    "label": "remote-3-wide"
+   },
+   {
+    "claim_sha256": "c1034d90ffb474c3585196bfd1703c82babb2ad05a2a33bd77f2bc1ba9390b6d",
+    "label": "columns-3-wide"
+   },
+   {
+    "claim_sha256": "db075902b8ec357fef72b9abb359c10b2c7d279eb314534d545fd54bdbd7c4f2",
+    "label": "two_scales-3-wide"
+   },
+   {
+    "claim_sha256": "829dcc9fff023415c2b73b41858621135df7492b762ba902247fa07c918bc7fa",
+    "label": "terraces-3-wide"
+   },
+   {
+    "claim_sha256": "b6f231e2c133b67f8da4570a928da6cd0c448f44cc44110fb5fde783de41e99c",
+    "label": "webgraph-3-narrow"
+   },
+   {
+    "claim_sha256": "3e4651f696a41c1285d66dbd610fcd7425be31388018e80c87adb3e3691b6107",
+    "label": "food_chain-3-narrow"
+   },
+   {
+    "claim_sha256": "f6698b29d537d154ec0fc46c4219238b38fbca714e97a880f6c2cf6a0cd38976",
+    "label": "gain_loss-3-narrow"
+   },
+   {
+    "claim_sha256": "c6249d8c374fa1c336d4ad472ce666368290b9c451b971a69c4c6f34ea0d9350",
+    "label": "memory-3-narrow"
+   },
+   {
+    "claim_sha256": "6b45e4a7c4f73e5a51c926b4b48fa02fe59b39caeba305894fa7c00837663c8e",
+    "label": "remote-3-narrow"
+   },
+   {
+    "claim_sha256": "32527c64234bf6a47e3c8927e29193e93f6de58366a85dc9a12221315ab55173",
+    "label": "columns-3-narrow"
+   },
+   {
+    "claim_sha256": "3b22fb690367733c544ade49b7b4d16b3e994dc78a82a7bc9e7bf744656016a1",
+    "label": "two_scales-3-narrow"
+   },
+   {
+    "claim_sha256": "2e705e4c4359d5bf5525ad7e3b701b74ff98aed38c3d76e5f250ae48b7e45fe8",
+    "label": "terraces-3-narrow"
+   },
+   {
+    "claim_sha256": "9641606ffb36a93b356b038c1a237677cea96e430cf95c20536b55027daf0f80",
+    "label": "webgraph-3-shifted"
+   },
+   {
+    "claim_sha256": "720fc33ccb88b15e4bdeb3c4bf4cf272cd7fa095532f438f8f7de18888d6e126",
+    "label": "food_chain-3-shifted"
+   },
+   {
+    "claim_sha256": "e2128891885458e9b59261b720812c419e1764ac0e99541cd244f140f38a9874",
+    "label": "gain_loss-3-shifted"
+   },
+   {
+    "claim_sha256": "7ca32552f23cbd5d38790e76428f870ccec7a009e6355eae2c9d55b4e5a642cf",
+    "label": "memory-3-shifted"
+   },
+   {
+    "claim_sha256": "1a15a1ec946f6190336a3d0bf20915a1181f762f0363fde7593694682160fa4a",
+    "label": "remote-3-shifted"
+   },
+   {
+    "claim_sha256": "3f3ca1872b47908661d6239d62f9ef2e936dd8775b600282651481edf23dfbf0",
+    "label": "columns-3-shifted"
+   },
+   {
+    "claim_sha256": "fd79a782d27fca799ebf6380b0a7ce4e10155a558e691df8d4d7b9ad4ad08497",
+    "label": "two_scales-3-shifted"
+   },
+   {
+    "claim_sha256": "1ef8b790449dbcc99f40eef88ac2a5795de60e1bb47b5a0403cdf8925333035d",
+    "label": "terraces-3-shifted"
+   },
+   {
+    "claim_sha256": "5d739357fdc0b71c94d068f14e27edb2d0db81958cf075a271fb650439ce8bc2",
+    "label": "webgraph-3-coarse"
+   },
+   {
+    "claim_sha256": "2e955c951d44301aae0e0995b3d1132a34694b701e3b3d49b7008590c7c71ad9",
+    "label": "food_chain-3-coarse"
+   },
+   {
+    "claim_sha256": "c44285ed8fb609b8a82222f9dcf22e3d15eaa4e25e1dc4674cda1ad1e3ea3092",
+    "label": "gain_loss-3-coarse"
+   },
+   {
+    "claim_sha256": "1ce5f6dc5895d52f774b65ed74befed14393fa9f15ae5712a18e7abe7f306f04",
+    "label": "memory-3-coarse"
+   },
+   {
+    "claim_sha256": "27eaa14b82ac2367dfe5379b9b2c5ce30d1591baada3e7ef51d4880a03721746",
+    "label": "remote-3-coarse"
+   },
+   {
+    "claim_sha256": "b242d65bbf5ee0008b1595862075ff32d4ec346fad5be34edc85b1f1d95bc468",
+    "label": "columns-3-coarse"
+   },
+   {
+    "claim_sha256": "241a5a466ba26c137fe6b1e00ad0a5aa8738759ffb216609606209b3f7e37bad",
+    "label": "two_scales-3-coarse"
+   },
+   {
+    "claim_sha256": "b9905e05472f144e4804fa63b62a435c1a5870d8ad697b05b79879adb86e3586",
+    "label": "terraces-3-coarse"
+   },
+   {
+    "claim_sha256": "5350145734e93e2d48c226dae37a85fe8311459313c0afa5874db5ab7c0253e8",
+    "label": "webgraph-3-few"
+   },
+   {
+    "claim_sha256": "63ec38c824a3e6ebef647747bfc7b3f3efdd42d8b2403c38a2f1c30d34fa4dba",
+    "label": "food_chain-3-few"
+   },
+   {
+    "claim_sha256": "a4089d0e5f23c6e22a0642b4da65dc5c9f2e74e0f8db7f1c80bb7ada00fce545",
+    "label": "gain_loss-3-few"
+   },
+   {
+    "claim_sha256": "2d536a9a83dfb939688fd7c94858a73b5e0c9eaaa86055fdde731d1a015d2e79",
+    "label": "memory-3-few"
+   },
+   {
+    "claim_sha256": "417d46a8a985626eef16c263ab51378d69f3127397630deffa5e688faf3dbba6",
+    "label": "remote-3-few"
+   },
+   {
+    "claim_sha256": "63f89fc55984acb42e609a31e17f898ef2bc4b9a30efef26def63e6d042465ab",
+    "label": "columns-3-few"
+   },
+   {
+    "claim_sha256": "546b02419e29ef15cbfeae01d2461b021dc818db0651bfe996be39dfd6a4d30e",
+    "label": "two_scales-3-few"
+   },
+   {
+    "claim_sha256": "f735f12b89734e2d9cdc93de3e896dd6262c757c4d07ad994bde0d5ce4b8ed70",
+    "label": "terraces-3-few"
+   },
+   {
+    "claim_sha256": "70247b7862a20f20af7440421ae1b9ab3daba3f26fce44bfc0539dc9ab99d664",
+    "label": "webgraph-5-wide"
+   },
+   {
+    "claim_sha256": "3d91590ed73041c5ed948df9726c28c03f6f660df2f988cfcbebb08b4d68c9c4",
+    "label": "food_chain-5-wide"
+   },
+   {
+    "claim_sha256": "f81db08e01b9524e21f40f92d7739713ffd9cd76041b5e47664fe918af648ddd",
+    "label": "gain_loss-5-wide"
+   },
+   {
+    "claim_sha256": "e77ee7db19cb450a5755781e3ee6008d43713ebf3137986903142c95cff9196c",
+    "label": "memory-5-wide"
+   },
+   {
+    "claim_sha256": "09cb4cdb97eec9974a5d199fb6248a2dc5d2ae8a9b1429247bf16fb54e1ad5b4",
+    "label": "remote-5-wide"
+   },
+   {
+    "claim_sha256": "fc65e53423fddca4513312287ca220cb149d1684d581d76e50dd13140792a159",
+    "label": "columns-5-wide"
+   },
+   {
+    "claim_sha256": "ce97399e513c82e8a1b1894a6713919c11d6446e3db3f3220ac41cc1e7277db2",
+    "label": "two_scales-5-wide"
+   },
+   {
+    "claim_sha256": "e7747a06f7c2aaa3d9eb180c5ff4fa72031081af1029226a4488bf92f4fd20b5",
+    "label": "terraces-5-wide"
+   },
+   {
+    "claim_sha256": "270d8de8fb73b47ee1f07b47deec1aa35244b27b2a194fa630285c3b336c6f3e",
+    "label": "webgraph-5-narrow"
+   },
+   {
+    "claim_sha256": "4484508c464113781e0c17304716f325f90859ca82f77f90717e22b59e6b93e1",
+    "label": "food_chain-5-narrow"
+   },
+   {
+    "claim_sha256": "6b293b0bdb50d018a6ca91297e6bb4f18b0ffe9d6a614494d92bdfc9f7c7f097",
+    "label": "gain_loss-5-narrow"
+   },
+   {
+    "claim_sha256": "fd77d591343e12e9602eb14114f5438e2a3709ed71757d6fd6e16002bef73333",
+    "label": "memory-5-narrow"
+   },
+   {
+    "claim_sha256": "892777b979b65b865bc6f284d920f1dd1497f758dfbdbacc03894d840c1b564c",
+    "label": "remote-5-narrow"
+   },
+   {
+    "claim_sha256": "df4099e0c4bd05b787027ab3d2e2cbc06fdcb655958a5c11d3ea00f3dd0509e4",
+    "label": "columns-5-narrow"
+   },
+   {
+    "claim_sha256": "ef4e0cfcbefafc8db260d156318669f551d160f4699dd8867f365810387af9e8",
+    "label": "two_scales-5-narrow"
+   },
+   {
+    "claim_sha256": "246eecdd37c977138890be07da9e9cfd045fe7deca02cee3001670742135a78c",
+    "label": "terraces-5-narrow"
+   },
+   {
+    "claim_sha256": "672460131654ade17cb94c2531fb600cdd7e46626cd79d57305f3edb3b119759",
+    "label": "webgraph-5-shifted"
+   },
+   {
+    "claim_sha256": "4bbdd2f94ad62fd48b540d6a338db398b47f3483fe87254b7ecb7159c6b015bc",
+    "label": "food_chain-5-shifted"
+   },
+   {
+    "claim_sha256": "4949bc718fdf160bf3a8190f3f1f060e279528641462006bb80578c18831ad98",
+    "label": "gain_loss-5-shifted"
+   },
+   {
+    "claim_sha256": "00f98519ad879fe13d2925555e1daa0945356a9cfebf6c8b59df11b19a888713",
+    "label": "memory-5-shifted"
+   },
+   {
+    "claim_sha256": "3d186e156c1f5649f2787c826c3adff132b5e09ae007a437c19fd3d3d05cd906",
+    "label": "remote-5-shifted"
+   },
+   {
+    "claim_sha256": "41799e9291a99218d5902bb5007548a112f576f72ba09b400c1ce6b2cc3d69e3",
+    "label": "columns-5-shifted"
+   },
+   {
+    "claim_sha256": "9686d5a022dff72ad7793897c7e4e5c2a3b8c83697dea35f4a2dc5816487ff38",
+    "label": "two_scales-5-shifted"
+   },
+   {
+    "claim_sha256": "131c2bf43f57f194b3b5449bda16e6a90d9ba6dd4d9115c635bd17e0ea911d6a",
+    "label": "terraces-5-shifted"
+   },
+   {
+    "claim_sha256": "e2833bdef754336d0076efb8fbc065b9d0f5d917feb668fa2c852e8ffb998be4",
+    "label": "webgraph-5-coarse"
+   },
+   {
+    "claim_sha256": "4673a513e5495a7903a35d4d3a8015ac61621e660e4666620e7c36d99c3533b4",
+    "label": "food_chain-5-coarse"
+   },
+   {
+    "claim_sha256": "8f2c55431e3cdebf5d269253fa73d4ee66143fee9a1f955806d57efe698670c4",
+    "label": "gain_loss-5-coarse"
+   },
+   {
+    "claim_sha256": "9a955467a8cf98c3164125f00bd31e29cb96473a232ebdd54745afa8ef8d36c3",
+    "label": "memory-5-coarse"
+   },
+   {
+    "claim_sha256": "3de87fb64e478899a7f194c26c28cc516bd292dc3979ca0d83e149ad059eda9a",
+    "label": "remote-5-coarse"
+   },
+   {
+    "claim_sha256": "caca4004d00bc7df340291795a84edddb0df1aabe8a9f39751b2c54df77261c2",
+    "label": "columns-5-coarse"
+   },
+   {
+    "claim_sha256": "7711294d7dc0ac3b30df2c5ec7c4e8a0b7f947e0a0efb805405d7259854b14ec",
+    "label": "two_scales-5-coarse"
+   },
+   {
+    "claim_sha256": "161f5a1bb0fa8d7ac599a80e499619351973aa735591fffbaa4ba0b0572cafe3",
+    "label": "terraces-5-coarse"
+   },
+   {
+    "claim_sha256": "aa9e6976240ae3d1385365327ca62d90af383bdea4288062f9beb28c7ad98138",
+    "label": "webgraph-5-few"
+   },
+   {
+    "claim_sha256": "74338072ad2d06e1c04cecdb7a9828db3d2eed2f7ddf5683d913f5f9105a1e16",
+    "label": "food_chain-5-few"
+   },
+   {
+    "claim_sha256": "1470377518c84dd2268c70e92883b342b41600d7b975bbf8f38e2021d11afdbc",
+    "label": "gain_loss-5-few"
+   },
+   {
+    "claim_sha256": "407a253f76912125be8580a4bf32cce9b14c1d17c3c1a0aed087291a97f1c00e",
+    "label": "memory-5-few"
+   },
+   {
+    "claim_sha256": "c30a8ca02ec8742c6a1f98267d3efba0d567312668e0b4391ade1822fb63e154",
+    "label": "remote-5-few"
+   },
+   {
+    "claim_sha256": "6ab23be16ab5eadf4be7b34e290f027290938f4d26398990e3c4fec06c17cb4c",
+    "label": "columns-5-few"
+   },
+   {
+    "claim_sha256": "b38b24fd0217595b2518b5a2796b0fcb900b1eba39e7db4225934873c5b17c16",
+    "label": "two_scales-5-few"
+   },
+   {
+    "claim_sha256": "bd22fac97a797b0dc64a7545318f69dbd959cf80056cf017c4a66969f1c665f5",
+    "label": "terraces-5-few"
+   },
+   {
+    "claim_sha256": "b393982651be1483181e004bbc5074318186c14cf9af809d9be192ec6e184cbf",
+    "label": "webgraph-8-wide"
+   },
+   {
+    "claim_sha256": "83197f41df0e8090c2fe57a2c0b377eb8a8c6a43f25e5c47c0672528db0dbb9b",
+    "label": "food_chain-8-wide"
+   },
+   {
+    "claim_sha256": "3fc7d4c6a1f82ebe4d8cc266acf9e296a272937953af6cb97a6e030671a0f836",
+    "label": "gain_loss-8-wide"
+   },
+   {
+    "claim_sha256": "c4c45979ecc62eef748fe1dba9614bf0a80a410a751335e739e581ea8f7cd3ea",
+    "label": "memory-8-wide"
+   },
+   {
+    "claim_sha256": "211026563daf91c72b54682e3e779a559b7f4f445681d965955a87f1cb3d4625",
+    "label": "remote-8-wide"
+   },
+   {
+    "claim_sha256": "cd2502d800e26d4bc341d1ebbc5bcb0315a7da4fc39dbb2051c855a60fe465d2",
+    "label": "columns-8-wide"
+   },
+   {
+    "claim_sha256": "5e36a763aa6aa05017b608c1d73c89984f5af6fee8a86ece52f1680689f16d1f",
+    "label": "two_scales-8-wide"
+   },
+   {
+    "claim_sha256": "6f5941afaf5566c2cbdffe0138aedea12cd927a32cd9f81c6011fbe94251c84e",
+    "label": "terraces-8-wide"
+   },
+   {
+    "claim_sha256": "bb5e779d376624c3ab94e4146c2b6a1c7507e5792fdeddbf3d936c872ab0a3c2",
+    "label": "webgraph-8-narrow"
+   },
+   {
+    "claim_sha256": "347b754f7fd615c747aee637260867ead6af5facb46a4ab093f07acdb68b673b",
+    "label": "food_chain-8-narrow"
+   },
+   {
+    "claim_sha256": "69452cfa0a4abd966ce07b8579426ffc0f23fff9637fe77eb600aa554c1182ef",
+    "label": "gain_loss-8-narrow"
+   },
+   {
+    "claim_sha256": "f85995888725b8a1d37e36a381ec576f06cd6eb0106f6737b7ccfe86dc626a7f",
+    "label": "memory-8-narrow"
+   },
+   {
+    "claim_sha256": "791256c1b7e6ae8dee66aa5bcd57fbad2075aa6dab5ecb5a827f6b7134276702",
+    "label": "remote-8-narrow"
+   },
+   {
+    "claim_sha256": "92c2f64333856ffaa3ed0fb8b76c66e76065a79974f88a5663dae05f86d60d1d",
+    "label": "columns-8-narrow"
+   },
+   {
+    "claim_sha256": "773f037fb96edb6803ccaa899b4e9b838fab007cfab9140951593c573a9a7563",
+    "label": "two_scales-8-narrow"
+   },
+   {
+    "claim_sha256": "1bdfe54c63494e884aa46d9c7e20d2e4d2e1bb8e97d4db66d0938ed14730d41e",
+    "label": "terraces-8-narrow"
+   },
+   {
+    "claim_sha256": "b7f89099c020712df0341e40a667e2aef535fa419f56771b557d834393c14166",
+    "label": "webgraph-8-shifted"
+   },
+   {
+    "claim_sha256": "1a885b71fd00cf3ac3d0e535a85b144bf2294b74d5ec2a5b30c049182e8a18a1",
+    "label": "food_chain-8-shifted"
+   },
+   {
+    "claim_sha256": "3e82dc88b8eb7adee8e6b88e64f5b0242d293a925cf739d0d7f2ec898aad3240",
+    "label": "gain_loss-8-shifted"
+   },
+   {
+    "claim_sha256": "f554a50c24de7e36182ec54f0a07baf863694c6a666db1ea122e4e3f4e29ca4b",
+    "label": "memory-8-shifted"
+   },
+   {
+    "claim_sha256": "a0317b4241b198860ac94a10f8056c3cc3b9a47db52acd6a4f5e59896291428c",
+    "label": "remote-8-shifted"
+   },
+   {
+    "claim_sha256": "9515b6026f02db42fcf29a6494f3166a775121132b57820b7d2e4202ed302458",
+    "label": "columns-8-shifted"
+   },
+   {
+    "claim_sha256": "f3bcab220dc690757267351dba7d5ed0c50092790e301c26fed5dc8fc94198a5",
+    "label": "two_scales-8-shifted"
+   },
+   {
+    "claim_sha256": "1e71d11b46c2b6f48949ff2dac9d1d39566f3bcd0e5bb2a8433472a86806ca67",
+    "label": "terraces-8-shifted"
+   },
+   {
+    "claim_sha256": "104376a5a11385b8b5bc06efe5680e2d8264aae9b6837428d27d8da0c8a80a82",
+    "label": "webgraph-8-coarse"
+   },
+   {
+    "claim_sha256": "8771ed0bc9e2bd208e54c2c0b0ac4c6ba710f9b5695eeab868be36a35185b8a8",
+    "label": "food_chain-8-coarse"
+   },
+   {
+    "claim_sha256": "875dd399b7def733620e740787457d654dc56a99b86a7497e20f9b7130b9113d",
+    "label": "gain_loss-8-coarse"
+   },
+   {
+    "claim_sha256": "5f11f349daae4a531dff0bc20f57ee7608ffa725220bb881e9aef56daffe3e1e",
+    "label": "memory-8-coarse"
+   },
+   {
+    "claim_sha256": "578ae336f207e8cdc7dc11293b13403e386cdb21f3f29fa89372522402012bbe",
+    "label": "remote-8-coarse"
+   },
+   {
+    "claim_sha256": "0afb02a34751d204b37e25e32d22b8ebbf319a9e8eccb150c12de31fda9bfd91",
+    "label": "columns-8-coarse"
+   },
+   {
+    "claim_sha256": "2214f7bb3647c22ea3a2d3166651e1e8699026f9f3bbf29d6a5da1140206c0a9",
+    "label": "two_scales-8-coarse"
+   },
+   {
+    "claim_sha256": "a7413e83ac775732998423988d07bea19824f0742d061d5b7ef313c448429bc2",
+    "label": "terraces-8-coarse"
+   },
+   {
+    "claim_sha256": "bed99776ec408060a19a17964cf61e067eeca155a2be89408b283957a2e70673",
+    "label": "webgraph-8-few"
+   },
+   {
+    "claim_sha256": "fbeceaf729e49ac1d9cdf11adfa1c2d4e8ba2f511dbd853d48d92c86c8164e06",
+    "label": "food_chain-8-few"
+   },
+   {
+    "claim_sha256": "3604eea1c2ec5a9bfc24510a12d5db1c74e950d34c5f6ea8f0e9c040fca5ebef",
+    "label": "gain_loss-8-few"
+   },
+   {
+    "claim_sha256": "d9f0777bf052485fba075c76560097d50273bb8d336e58f89eca013850d9cfc5",
+    "label": "memory-8-few"
+   },
+   {
+    "claim_sha256": "02d9a889bc8cea56b7752a96be05f2057430674100cec24f5fc6964ce56d4f26",
+    "label": "remote-8-few"
+   },
+   {
+    "claim_sha256": "7035fc87714564321a3a21bddcf8439a64f2357694afafabcce8aec433d34509",
+    "label": "columns-8-few"
+   },
+   {
+    "claim_sha256": "268c313e0c7f188c71079ed5fabf8e1917a89c4e964c0dd1df84536ef020be37",
+    "label": "two_scales-8-few"
+   },
+   {
+    "claim_sha256": "2e1a71cc93299a2b4290ceaef3fa413be2cb07fad8ae0925e22f5261a39749e6",
+    "label": "terraces-8-few"
+   }
+  ]
+ },
+ "design_sha256": "32b8804b7d32551effbf520005e46c8329b552287b8b4d78cc07c7bb982a1a91",
+ "hypotheses": [
+  {
+   "falsified_if": "one plan that does not",
+   "id": "H1",
+   "kind": "universal",
+   "name": "completion",
+   "statement": "Every plan of the planned profile ends COMPLETE within the delivered limits of a job."
+  },
+  {
+   "falsified_if": "one rejection, one other reason, one different answer or one such pair",
+   "id": "H2",
+   "kind": "universal",
+   "name": "soundness",
+   "statement": "No verifier rejects a certificate, no run ends for another reason than a limit of the job, every stored answer has the cells of its certificate, and no cell certified INSIDE in one plan of a claim shares area with a cell certified OUTSIDE in another."
+  },
+  {
+   "falsified_if": "one claim with a wider interval",
+   "id": "H3",
+   "kind": "universal",
+   "name": "never wider",
+   "statement": "On no claim is the interval of the planned profile wider than that of the delivered profile with the same reservation, where that completes. Not a theorem."
+  },
+  {
+   "falsified_if": "one family above 9/10",
+   "id": "H4",
+   "kind": "families",
+   "name": "effect at the same reservation",
+   "statement": "In each of the eight families the summed interval width of the planned profile is at most 9/10 of that of the delivered profile with the same reservation."
+  },
+  {
+   "falsified_if": "two families or more in which it is not",
+   "id": "H5",
+   "kind": "families",
+   "name": "one epoch instead of three",
+   "statement": "In at least seven of the eight families the summed interval width of one planned epoch is below that of three delivered epochs, which reserve three times the probes."
+  }
+ ],
+ "known": [
+  {
+   "file": "A17g4_EXPLORATION.jsonl.gz",
+   "sha256": "b9edb3b0171186270d3b4f33e34dcf232ce54f453f4d491621e158f60209a0af"
+  },
+  {
+   "file": "A17g4_HELDOUT_1.jsonl.gz",
+   "sha256": "29f342a1300f7ed48574bf67c9cd028e9c5063a2c6564fd5b825f7495479a1fd"
+  },
+  {
+   "file": "A17g4_HELDOUT_2.jsonl.gz",
+   "sha256": "a6c4c0923a4235126b44635fa65e40fb519bbc1d85a3262258d3b7f961b6ab39"
+  },
+  {
+   "file": "A17g4_SCALED.jsonl.gz",
+   "sha256": "a2444b089b60c6c24d63761841dcfec52a557f27ecfd6d11446eeb18656884d2"
+  },
+  {
+   "file": "A17g4_HELDOUT_3.jsonl.gz",
+   "sha256": "13eb918eaaefe2dc01766547486369b8e09fccece14f439126f5cc3b175b754a"
+  },
+  {
+   "file": "A17g4_HELDOUT_4.jsonl.gz",
+   "sha256": "c15e960c3b67d86804cd4483f724308f8ed83a21628af4044104a8a89384241d"
+  },
+  {
+   "file": "A17g4_RANGE.jsonl.gz",
+   "sha256": "2548612c20a88f0d40516d9478afa5ff9e6c8fba30db9e282f7ebaebfa8021f4"
+  },
+  {
+   "file": "A17g4_PREREGISTRATION.json",
+   "sha256": "f4eb056ffb2f6624507251449012d71064c1c393badbe1bb8be12e1f51b2e905"
+  },
+  {
+   "file": "A17g4_PREREGISTRATION_2.json",
+   "sha256": "1686b447b8da3363d90eac84df9b51bf57039c63b1a13002ea0df0f70dd9e56a"
+  },
+  {
+   "file": "A17g4_PREREGISTRATION_3.json",
+   "sha256": "46d08f73b7711d324e9e6ef376f837b47717ef9a109adda898f073483dee4ba0"
+  },
+  {
+   "file": "A17g4_PREREGISTRATION_4.json",
+   "sha256": "19b838c394fd0158e132a29f797c2e1e749fd73f57558fe6d6eeef7b6d2001fc"
+  },
+  {
+   "file": "A17g4_EVALUATION_1.json",
+   "sha256": "9b9bb8ff5097f7888775f47c2c692a03b21c06450c301fa517c5938dfec1f233"
+  },
+  {
+   "file": "A17g4_EVALUATION_2.json",
+   "sha256": "f0419c5eae5dc371f67d7614379a23601bda2bd32887bbb642ad1fddf866d2cd"
+  },
+  {
+   "file": "A17g4_EVALUATION_3.json",
+   "sha256": "6d3b703e9f693e3b84d320009275c719ddea95cba00ba52331d406230a78b41a"
+  },
+  {
+   "file": "A17g4_EVALUATION_4.json",
+   "sha256": "65c16a4f5ad0b7a07be731eb62e379420063e904e8a34cc20a11a7e2de3b9aae"
+  },
+  {
+   "file": "A17g4_REVISIT.json",
+   "sha256": "75f2052b79a2835952b8dbe23fe1ffc1c24e0b1c9b81ee580cdda3f1ae6ac861"
+  },
+  {
+   "file": "A17g4_REVISIT_2.json",
+   "sha256": "772644252e5a714520e9649b4669a296ea062f0d15a6a7f96ab42c86bfedcbfc"
+  },
+  {
+   "file": "A17g4_REVISIT_3.json",
+   "sha256": "0bd4d1a0a1e705d2b11995fc4a269eb7ce701d1c2f4f2f7b0ddb0b239bb40ca1"
+  },
+  {
+   "file": "A17g4_REVISIT_4.json",
+   "sha256": "70fe5e67941e72636e5352d832af22dad4dc1207a1fd71c9f63e788dec205ed4"
+  },
+  {
+   "file": "A17g4_RANGE_PREREGISTRATION.json",
+   "sha256": "c700cc78df378b9693bc5d533faf4b8d57acd6d199e443f8a85b06edd66e712c"
+  },
+  {
+   "file": "A17g4_RANGE_EVALUATION.json",
+   "sha256": "d41041ebee48c31f98b235bd4c926af1c1665ad8d3d88486ead3e630dee3222e"
+  }
+ ],
+ "power": {
+  "H4": {
+   "at_the_threshold": 0.0034,
+   "no_effect": 0.0,
+   "pass_at_smallest_effect": 1.0,
+   "smallest_effect": 0.3
+  },
+  "H5": {
+   "no_effect": 0.035,
+   "pass_at_smallest_effect": 0.8639,
+   "smallest_effect": 0.1
+  },
+  "draws": 20000,
+  "known_families": 24,
+  "universal": {
+   "failure_rate_excluded": 0.02,
+   "pass_at_small_rate": 0.8521,
+   "pass_at_that_rate": 0.0395,
+   "rate_that_matters_little": 0.001
+  }
+ },
+ "release": "HOLD",
+ "round": 5,
+ "rules": [
+  "No held-out claim was run through any search before this file was pushed. The families were chosen with the count `boundary`: in how many of its 20 claims the boundary passes through the domain, from the signs at 81 points.",
+  "Every row is reported; none is repeated.",
+  "A run without a result never helps the planned profile.",
+  "A deviation is recorded in a later file, never by editing this one."
+ ],
+ "schema": "cg-a17g4-preregistration-v1",
+ "status": "REGISTERED_BEFORE_HELDOUT_RUNS",
+ "written_utc": "2026-12-31T20:43:08Z"
+}

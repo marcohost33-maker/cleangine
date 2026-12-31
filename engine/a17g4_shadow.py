@@ -171,8 +171,10 @@ class Shadow(L.Shadow):
                 or all(self.clear(*p(s, t), *[(0, a)] * (s == 1), *[(1, b)] * (t == 1)) for s in range(3) for t in range(3)))
 
     def vector(self, k):
-        """Can a constant vector certify the box? No, if CG-F92 excludes it at the centre."""
-        a, i, b, j = k; return not self.clear((2 * i + 1) << (self.D - a), (2 * j + 1) << (self.D - b), (0, a), (1, b), way=-1)
+        """Can a constant vector certify the box? No, if CG-F92 excludes it at the centre or in the middle of a side. At p from the centre its matrix is
+        (B - p)*(B - p) + (r^2 - |p|^2 - eps^2) I, so only the half width that p leaves counts."""
+        a, i, b, j = k; u, v = 1 << (self.D - a), 1 << (self.D - b); s, t = (2 * i + 1) * u, (2 * j + 1) * v
+        return not (self.clear(s, t, (0, a), (1, b), way=-1) or any(self.clear(s + d * u, t, (1, b), way=-1) or self.clear(s, t + d * v, (0, a), way=-1) for d in (-1, 1)))
 
     def works(self, s, t):
         """The vectors v(z) of the bank with |(zI - A)v(z)| <= eps |v(z)| at this point, as bits."""

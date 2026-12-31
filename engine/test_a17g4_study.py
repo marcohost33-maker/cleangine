@@ -49,19 +49,21 @@ class Rules(unittest.TestCase):
 
 class Design(unittest.TestCase):
     def test_new_matrices(self):
-        p = Y.plan('heldout'); used = {f for m in (Y.O, Y.T) for x in ('EXPLORATION', 'ROUND1', 'ROUND2', 'HELDOUT') for f in getattr(m, x, {}).get('families', ())} | {f for x in (Y.ROUND1, Y.ROUND2, Y.ROUND3, Y.SCALED) for f in x['families']}
+        p = Y.plan('heldout'); used = {f for m in (Y.O, Y.T) for x in ('EXPLORATION', 'ROUND1', 'ROUND2', 'HELDOUT') for f in getattr(m, x, {}).get('families', ())} | {f for x in (Y.ROUND1, Y.ROUND2, Y.ROUND3, Y.ROUND4, Y.SCALED) for f in x['families']}
         import a17g2k_study as K
         self.assertEqual(len({Y.label(x) for x in p}), 160); self.assertFalse(set(Y.HELDOUT['families']) & (used | set(K.HELDOUT['families']))); [parse(x['claim']) for x in p]; self.assertEqual(len({canonical(x['claim']['matrix']) for x in p}), 32)
 
     def test_scaled_and_as_written(self):
         """Every study before had matrices with a Gershgorin radius of at most 2 around 0. Since round 3 half of the families are used as they are."""
         size = lambda x: max(sum(abs(F(v)) for z in r for v in z) for r in x['claim']['matrix']); big = {}; one = lambda part, k: next(x['claim'] for x in Y.plan(part) if Y.label(x) == k)
-        for part in ('round1', 'round2', 'round3', 'scaled', 'heldout'):
+        for part in ('round1', 'round2', 'round3', 'round4', 'scaled', 'heldout'):
             for x in Y.plan(part): big[x['family']] = max(size(x), big.get(x['family'], 0))
-        self.assertEqual({f for f, v in big.items() if v >= 1000 or v < F(1, 10 ** 20)}, set(Y.UNSCALED)); self.assertLess(max(v for f, v in big.items() if f not in Y.UNSCALED), 5); self.assertEqual([len(set(Y.UNSCALED) & set(p['families'])) for p in (Y.ROUND3, Y.HELDOUT)], [4, 4])
+        self.assertEqual({f for f, v in big.items() if v >= 1000 or v < F(1, 10 ** 20)}, set(Y.UNSCALED)); self.assertLess(max(v for f, v in big.items() if f not in Y.UNSCALED), 5); self.assertEqual([len(set(Y.UNSCALED) & set(p['families'])) for p in (Y.ROUND3, Y.ROUND4, Y.HELDOUT)], [4, 4, 4])
         x = one('round3', 'rates-3-shifted'); self.assertEqual(x['matrix'][2], [['0', '0'], ['10', '0'], ['-5', '0']]); self.assertEqual(x['domain'], ['-13/10', '17/10', '-23/14', '19/14'])
-        x = one('heldout', 'far-2-few'); self.assertEqual(x['domain'], ['1111111084/9', '1111111120/9', '-10864197552/11', '-10864197508/11']); self.assertLess(max(abs(F(x['matrix'][i][i][k]) - c) for i in (0, 1) for k, c in enumerate(Y.PLACE['far'])), 2)
-        x = one('heldout', 'dwarf-3-narrow'); self.assertEqual((x['epsilon'], x['domain'][1]), ('1/2' + '0' * 30, '1/1' + '0' * 30))
+        x = one('round4', 'far-2-few'); self.assertEqual(x['domain'], ['1111111084/9', '1111111120/9', '-10864197552/11', '-10864197508/11']); self.assertLess(max(abs(F(x['matrix'][i][i][k]) - c) for i in (0, 1) for k, c in enumerate(Y.PLACE['far'])), 2)
+        x = one('round4', 'dwarf-3-narrow'); self.assertEqual((x['epsilon'], x['domain'][1]), ('1/2' + '0' * 30, '1/1' + '0' * 30))
+        x = one('heldout', 'remote-2-narrow'); self.assertEqual([F(v) for v in x['domain']], [-10 ** 9 - F(1, 10 ** 12), -10 ** 9 + F(1, 10 ** 12), 271828182 - F(1, 10 ** 12), 271828182 + F(1, 10 ** 12)])
+        self.assertEqual({f: sum(Y.boundary(x) for x in Y.plan('heldout') if x['family'] == f) for f in Y.UNSCALED[-4:]}, dict.fromkeys(Y.UNSCALED[-4:], 20))
         self.assertEqual([Y.boundary(next(x for x in Y.plan('round3') if Y.label(x) == k)) for k in ('spawners-2-wide', 'spawners-3-wide')], [True, False])
 
     def test_registration_refuses(self):
@@ -125,7 +127,13 @@ class OneClaim(unittest.TestCase):
     def test_a_plan_that_fails_is_a_row(self):
         """A limit of the job stops the run; the row says so, names the reason and holds no certificate."""
         x = next(x for x in Y.plan('explore') if Y.label(x) == 'dense-8-narrow'); r = Y.attempt(x['claim'], 'delivered'); self.assertEqual((r['status'], 'certificate' in r, r['epochs']), ('FAILED', False, [])); self.assertEqual(r['diagnosis'], 'EPOCH_1:Invalid:WORKER_ERROR:2:ArithmeticLimit: ARITHMETIC_OP_LIMIT'); self.assertTrue(Y.limit(r['diagnosis']))
-        self.assertEqual(Y.diagnose(self.x['claim'], 'planned'), 'NOT_REPRODUCED')
+        why = Y.diagnose(self.x['claim'], 'planned'); self.assertRegex(why, r'^NOT_REPRODUCED:CPU_US:[0-9]+:OF:4000000$'); self.assertFalse(Y.limit(why))
+
+    def test_time_that_was_close_to_the_limit(self):
+        """Round 4 lost a delivered plan by its CPU time and could not name the reason, because the repeated job completed. 1.7 times its time is what the first one may have needed."""
+        self.assertEqual([Y.limit(f'NOT_REPRODUCED:CPU_US:{t}:OF:4000000') for t in (100000, 2352941, 2352942, 3900000)], [False, False, True, True]); self.assertFalse(Y.limit('NOT_REPRODUCED')); self.assertTrue(Y.limit('EPOCH_2:Invalid:WORKER_ERROR:-9:'))
+        old = {x['label']: x for x in rows('A17g4_HELDOUT_4.jsonl.gz') if x['schema'] == Y.ROW}; x = old['hatano-5-wide']; cpu = x['runs']['delivered']['cpu_us']; self.assertGreater(cpu['generate'], 9 * cpu['verify']); self.assertGreater(int(Y.diagnose(x['claim'], 'delivered').split(':')[2]), 3 * cpu['verify'])        # the slowest worker counts
+        old = old['giant-8-few']; self.assertEqual(Y.inspect(old)['rejected'], ['delivered_long'])        # the verdict of round 4 stays
 
     def test_the_diagnosis_reaches_the_audits(self):
         """In round 1 a third epoch was stopped by the audit that follows it, and the diagnosis of that time did not run the audits."""
@@ -134,8 +142,8 @@ class OneClaim(unittest.TestCase):
 
 def rows(name): return [json.loads(x) for x in gzip.decompress((ROOT / name).read_bytes()).splitlines()]
 def file(name): return json.loads((ROOT / name).read_text())
-ROUNDS = ((1, 'round1', 'A17g4_PREREGISTRATION.json'), (2, 'round2', 'A17g4_PREREGISTRATION_2.json'), (3, 'round3', 'A17g4_PREREGISTRATION_3.json'))
-VERDICTS = {1: dict(H1='FALSIFIED', H2='FALSIFIED', H3='INCONCLUSIVE', H4='NOT_FALSIFIED', H5='NOT_FALSIFIED'), 2: dict.fromkeys(ALL, 'NOT_FALSIFIED'), 3: dict.fromkeys(ALL, 'NOT_FALSIFIED')}
+ROUNDS = ((1, 'round1', 'A17g4_PREREGISTRATION.json'), (2, 'round2', 'A17g4_PREREGISTRATION_2.json'), (3, 'round3', 'A17g4_PREREGISTRATION_3.json'), (4, 'round4', 'A17g4_PREREGISTRATION_4.json'))
+VERDICTS = {1: dict(H1='FALSIFIED', H2='FALSIFIED', H3='INCONCLUSIVE', H4='NOT_FALSIFIED', H5='NOT_FALSIFIED'), 2: dict.fromkeys(ALL, 'NOT_FALSIFIED'), 3: dict.fromkeys(ALL, 'NOT_FALSIFIED'), 4: {**dict.fromkeys(ALL, 'NOT_FALSIFIED'), 'H2': 'FALSIFIED'}}
 
 
 class Stored(unittest.TestCase):
@@ -149,9 +157,9 @@ class Stored(unittest.TestCase):
                 self.assertEqual({v['label']: sha(canonical(v['claim'])) for v in data}, {v['label']: v['claim_sha256'] for v in reg['design']['plan']}); self.assertEqual((len(data), z['counted'], z['missing'], z['outside']), (160, 160, [], []))
                 for k in reg['known']: self.assertEqual(k['sha256'], sha((ROOT / k['file']).read_bytes()))
 
-    def test_registration_4(self):
-        name = 'A17g4_PREREGISTRATION_4.json'; reg = file(name); self.assertEqual(Y.registered(ROOT / name), sha((ROOT / name).read_bytes())); self.assertEqual(reg['hypotheses'], list(Y.HYPOTHESES)); self.assertEqual(reg['power'], Y.power())
-        self.assertEqual([file(n)['hypotheses'] for _, _, n in ROUNDS[:3]], [reg['hypotheses']] * 3); self.assertEqual(reg['known'], Y.files([k['file'] for k in reg['known']])); self.assertLessEqual({*Y.STORED, 'A17g4_REVISIT_3.json'}, {k['file'] for k in reg['known']}); self.assertEqual(sum(reg['boundary'].values()), 142)
+    def test_registration_5(self):
+        name = 'A17g4_PREREGISTRATION_5.json'; reg = file(name); self.assertEqual(Y.registered(ROOT / name), sha((ROOT / name).read_bytes())); self.assertEqual(reg['hypotheses'], list(Y.HYPOTHESES)); self.assertEqual(reg['power'], Y.power())
+        self.assertEqual([file(n)['hypotheses'] for _, _, n in ROUNDS[:4]], [reg['hypotheses']] * 4); self.assertEqual(reg['known'], Y.files([k['file'] for k in reg['known']])); self.assertEqual({k['file'] for k in reg['known']}, set(Y.BEFORE)); self.assertEqual(sum(reg['boundary'].values()), 160)
 
     def test_verdicts_follow_from_the_facts(self):
         for i, part, _ in ROUNDS:
@@ -165,23 +173,31 @@ class Stored(unittest.TestCase):
                 with self.subTest(v['label'], round=i): self.assertEqual(Y.plain(Y.inspect(v)), facts[v['label']])
 
     def test_a_certificate_comes_out_again(self):
-        """The same certificate from the same probes. The search needs fewer calls than in round 2, whose shadow was metered, and the count may differ by a few: see 'The count of calls' in A17g4_AUDIT.md."""
-        x = {v['label']: v for v in rows('A17g4_HELDOUT_2.jsonl.gz') if v['schema'] == Y.ROW}
-        for k in ('smoke_q-2-wide', 'dense8-5-narrow'):
-            r = Y.attempt(x[k]['claim'], 'planned'); old = x[k]['runs']['planned']; self.assertEqual((r['certificate'], r['probes']), (old['certificate'], old['probes'])); self.assertTrue(all(r['calls'][v] <= old['calls'][v] + 100 for v in Y.ROLES))
+        """The same certificate from the same probes. The count of calls may differ by a few: see 'The count of calls' in A17g4_AUDIT.md."""
+        x = {v['label']: v for v in rows('A17g4_HELDOUT_4.jsonl.gz') if v['schema'] == Y.ROW}
+        for k in ('far-3-wide', 'dwarf-5-coarse', 'hatano-2-few'):
+            r = Y.attempt(x[k]['claim'], 'planned'); old = x[k]['runs']['planned']; self.assertEqual((r['certificate'], r['probes']), (old['certificate'], old['probes'])); self.assertTrue(all(abs(r['calls'][v] - old['calls'][v]) <= 100 for v in Y.ROLES))
 
     def test_revisit(self):
-        """What each correction did to the claims known at that time: no claim is wider than before, and what was lost is there."""
+        """What each correction did to the claims known at that time: what was lost is there, and no claim is wider than before but one.
+        That one is helmholtz-8-narrow. The search stops where its forecast says that a verifier may run out of time, and the forecast is lower on a loaded host. Alone, the same program gives the old width."""
         wide = lambda c: F(c['interval'][1]) - F(c['interval'][0]); old = {(r['label'], sha(canonical(r['claim']))): r for f in Y.STORED for r in rows(f) if 'runs' in r}
-        for name, claims, other, files in (('A17g4_REVISIT.json', 240, 1, Y.STORED[:2]), ('A17g4_REVISIT_2.json', 480, 8, Y.STORED[:4]), ('A17g4_REVISIT_3.json', 640, 15, Y.STORED)):
-            z = file(name); self.assertEqual((z['claims'], z['complete'], z['same'], len(z['other'])), (claims, claims, claims - other, other)); self.assertEqual(z['files'], Y.files(files)); lost = []
+        wider = []
+        for name, claims, other, files in (('A17g4_REVISIT.json', 240, 1, Y.STORED[:2]), ('A17g4_REVISIT_2.json', 480, 8, Y.STORED[:4]), ('A17g4_REVISIT_3.json', 640, 15, Y.STORED[:5]), ('A17g4_REVISIT_4.json', 1200, 40, Y.STORED)):
+            z = file(name); failed = [x for x in z['other'] if x['now']['status'] != 'COMPLETE']; self.assertEqual((z['claims'], z['complete'], z['same'], len(z['other']), len(failed)), (claims, claims - len(failed), claims - other, other, 5 if claims == 1200 else 0)); self.assertEqual(z['files'], Y.files(files)); lost = []
             for x in z['other']:
                 with self.subTest(name, label=x['label']):
-                    before = old[x['label'], sha(canonical(x['claim']))]['runs']['planned']; c = x['now']['certificate']; self.assertEqual({k: before[k] for k in x['before']}, x['before']); self.assertEqual(Y.V.verify(x['claim'], c)['interval'], Y.I.verify(x['claim'], c)['interval'])
-                    if 'certificate' in x['before']: self.assertLessEqual(wide(c), wide(x['before']['certificate']))
+                    before = old[x['label'], sha(canonical(x['claim']))]['runs']['planned']; self.assertEqual({k: before[k] for k in x['before']}, x['before'])
+                    if x in failed: self.assertTrue(x['before']['diagnosis'].endswith('ARITHMETIC_BIT_BOUND') and x['now']['diagnosis'].endswith('ARITHMETIC_BIT_BOUND')); continue        # numbers too long for either profile
+                    c = x['now']['certificate']; self.assertEqual(Y.V.verify(x['claim'], c)['interval'], Y.I.verify(x['claim'], c)['interval'])
+                    if 'certificate' in x['before']: wider += [x['label']] * (wide(c) > wide(x['before']['certificate']))
                     else: lost.append(x['label']); self.assertLessEqual(x['now']['calls']['generate'], 2000000 - 15000)
             self.assertEqual(lost, ['tournament-8-narrow'])
-        for a, b in (('', 2), ('_2', 3), ('_3', 4)): self.assertEqual(file(f'A17g4_REVISIT{a}.json')['code_sha256'], file(f'A17g4_PREREGISTRATION_{b}.json')['code_sha256'])
+        self.assertEqual(wider, ['helmholtz-8-narrow'])
+        for a, b in (('', 2), ('_2', 3), ('_3', 4), ('_4', 5)):
+            x, y = file(f'A17g4_REVISIT{a}.json')['code_sha256'], file(f'A17g4_PREREGISTRATION_{b}.json')['code_sha256']
+            if b == 5: self.assertNotEqual(x.pop('a17g4_study.py'), y.pop('a17g4_study.py'))        # the list BEFORE was written after this run; the search is the same
+            self.assertEqual(x, y)
 
 
 if __name__ == '__main__': unittest.main()

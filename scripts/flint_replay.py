@@ -43,8 +43,9 @@ from fractions import Fraction
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent / "engine"
-DELIVERED = 4672  # different certificates in engine/; a stage that adds some has to change this number
+DELIVERED = 6389  # different certificates in engine/; a stage that adds some has to change this number
 DEPTH, PARTS = 24, 1024  # of the halving of one cell: how often, and how many parts may be open at a time
+BITS = 192  # precision of the balls for ordinary claims
 CLOSER = 120  # how often the parts that are left of an OUTSIDE cell may be halved for the argument with the four corners
 FRESH = [("companion", 4), ("grcar", 4), ("kahan", 4), ("perturbed_jordan", 3), ("hatano_nelson", 3), ("householder", 3)]
 
@@ -78,15 +79,23 @@ def area(b):
 def claim_of(o):
     a = [[tuple(map(Fraction, x)) for x in row] for row in o["matrix"]]
     eps, b = Fraction(o["epsilon"]), tuple(map(Fraction, o["domain"]))
-    if not (a and all(len(row) == len(a) for row in a) and eps > 0 and len(b) == 4 and b[0] < b[1] and b[2] < b[3]):
-        raise ValueError("not a claim: a square matrix, eps > 0 and a domain with an area are needed")
+    if not (a and all(len(row) == len(a) for row in a) and eps >= 0 and len(b) == 4 and b[0] < b[1] and b[2] < b[3]):
+        raise ValueError("not a claim: a square matrix, eps >= 0 and a domain with an area are needed")
     return a, eps, b
 
 
+def precision(a, eps, domain):
+    """Bits for the balls: BITS while the numbers of a claim are of similar size. An elimination can lose the ratio of the largest to
+    the smallest of them about twice for each row, so claims with a greater ratio get more. Too few bits would only leave cells undecided."""
+    size = lambda x: x.numerator.bit_length() - x.denominator.bit_length()
+    sizes = [size(abs(x)) for x in [y for row in a for z in row for y in z] + [eps, domain[1] - domain[0], domain[3] - domain[2]] if x]
+    return BITS + 2 * len(a) * max(0, max(sizes) - min(sizes) - 40)
+
+
 class Balls:
-    def __init__(self, a, eps):
+    def __init__(self, a, eps, bits=BITS):
         import flint
-        flint.ctx.prec = 192
+        flint.ctx.prec = bits
         self.arb, self.acb, self.mat = flint.arb, flint.acb, flint.acb_mat
         self.q = lambda x: flint.arb(flint.fmpq(x.numerator, x.denominator))
         self.n = n = len(a)
@@ -204,7 +213,7 @@ def digest(o):
 def check(o, certificate, depth=DEPTH):
     """The figures for a claim and its partition certificate. "good" needs that no decided cell is contradicted or undecided."""
     a, eps, domain = claim_of(o)
-    balls = Balls(a, eps)
+    balls = Balls(a, eps, precision(a, eps, domain))
     leaves = [(leaf["path"], leaf["proof"]["tag"], leaf["proof"]["method"]) for leaf in certificate["leaves"]]
     sums, methods, found = Counter(), Counter(), dict(proven=[], close=[], touching=[], undecided=[], contradicted=[])
     for path, tag, method in leaves:

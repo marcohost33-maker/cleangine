@@ -1,7 +1,7 @@
 """A17g4: the planned search of A17g2j for a job. It ends with a certificate that the job can check.
 
 a17g2j_search.generate knows a limit of probes. A job also gives each of its three workers a limit of metered calls and one of CPU seconds. Where
-one of them runs out, the job is lost with all its probes. `generate` is that function with four changes:
+one of them runs out, the job is lost with all its probes. `generate` is that function with five changes:
 
   1. Plan and classifier may use all calls but RESERVE. If they run out, the search stops with the status CALL_LIMIT and seals the best
      partition for what is proven. A cell without a complete proof is UNKNOWN, which is always sound.
@@ -11,6 +11,8 @@ one of them runs out, the job is lost with all its probes. `generate` is that fu
      TIME_LIMIT). The time of the verifiers is forecast from the time that the calls for the bank took here. This is the only part that depends on the host:
      where it acts, another run may end with another certificate, equally sound. Without it there would be none. Without RLIMIT_CPU it never acts.
   4. The plan uses the shadow of a17g4_shadow, which can tell the sign of a point for matrices of every size and scale.
+  5. The search for a constant vector gives up after STEPS steps on one box. In round 4 of the study it used up the seconds of a job on matrices
+     whose rows differ by powers of 1000: up to 200 000 steps for a box, and none of them found a vector.
 
 What comes before the first plan has no such net: if the calls end while the bank is made or the previous certificate is checked, the
 worker fails, as the delivered one does. A17g2j is delivered and stays as it is (docs/ADR-002, ADR-003).
@@ -18,8 +20,10 @@ worker fails, as the delivered one does. A17g2j is delivered and stays as it is 
 from contextlib import contextmanager
 from resource import RLIM_INFINITY, RLIMIT_CPU, getrlimit
 from time import process_time
+from types import FunctionType
 
 import a17g2h_search as S
+import a17g2h_vector as X
 import a17g2j_plan as L
 import a17g2j_search as P
 import a17g4_shadow as W
@@ -30,6 +34,7 @@ from cg_contract import canonical, integer, need, parse
 RESERVE = 20000        # for the last plan and the seal; test_reserve measures what is needed
 TAIL = 7 / 8           # part of the CPU seconds that plans and probes may use
 CHECK = 3 / 4          # part of the CPU seconds that the forecast for a verifier may reach
+STEPS = 20000          # vectors tried by all descents for one box; the 453 descents that found one on known claims needed up to 12 910
 
 # Metered calls of the verifiers for one leaf, n = 1..8, the dearest matrices found; test_prices measures them again.
 # A corner is paid once by a9_partition, which keeps the Gram matrices, and with every leaf by a14_checker.
@@ -55,6 +60,33 @@ def bill(q, bank, cells):
         else: x = EITHER.get(m, EITHER['VECTOR'])[n]; one += x; two += x                    # DIAGONAL and JORDAN cost less than a vector
     one += CORNER[n] * (len(points) if len(points) <= 128 else 4 * outside)                 # a9_partition keeps 128 Gram matrices
     return (max(one, two) + (BASIS if any(w['basis'] for w in bank) else BASE)[n]) * 101 // 100
+
+
+class Descent:
+    """a17g2j_vector.polish, but all descents for one box share STEPS steps."""
+    def __init__(self): self.left = STEPS
+
+    def __call__(self, g, best, others):
+        value = g.worst(best); step = 0.25
+        for _ in range(P.X.ROUNDS):
+            if not (step > 1e-6 and value > g.e2 * (1 - 1e-6) and self.left > 0): break
+            found = None; self.left -= 4 * len(others)
+            for o in others:
+                for p, q in ((step, 0.0), (-step, 0.0), (0.0, step), (0.0, -step)):
+                    w = X.mix(best, o, p, q, 1.0); f = g.worst(w)
+                    if f < value: found, value = w, f
+            if found is None: step /= 2
+            else: best = found
+        return best
+
+
+def offer(q, b, counts):
+    """a17g2j_search.offer with that descent."""
+    t = {}; p = FunctionType(X.propose.__code__, {**vars(X), 'polish': Descent()}, 'propose', X.propose.__defaults__)(q, b, t)
+    counts['offered'] += 1; counts['eigenproblems'] += t['eigenproblems']; counts['results'][t['result']] = counts['results'].get(t['result'], 0) + 1; return p
+
+
+classify = FunctionType(P.classify.__code__, {**vars(P), 'offer': offer}, 'classify')
 
 
 @contextmanager
@@ -92,7 +124,7 @@ def generate(o, work=17, previous=None, meter=None):
                     if len(exact) == work: status = 'WORK_LIMIT'; break
                     start = process_time()
                     if time and start + 2 * longest > TAIL * time: status = 'TIME_LIMIT'; break
-                    expected = hope(k); proof = P.classify(q, bank, L.box(q, k), n)
+                    expected = hope(k); proof = classify(q, bank, L.box(q, k), n)
                     if proof['tag'] != 'UNKNOWN':
                         if room is not None and bill(q, bank, {**proven, k: proof}) > room: exact[k] = S.UNKNOWN; status = 'VERIFIER_LIMIT'; break
                         proven[k] = proof

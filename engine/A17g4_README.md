@@ -3,10 +3,10 @@
 Status: additive (docs/ADR-002), RELEASE HOLD. Implements `docs/ADR-009` and answers the question of `docs/ADR-007`. No delivered file, verifier, limit
 or ledger rule changed, and nothing uses the new profile by itself. The stage closes no gate of `A17g_RELEASE_GATES.json`.
 
-> **Under way.** Round 3 (`A17g4_EVALUATION_3.json`, the program of commit `32562a2`) falsified nothing. Random claims over all inputs that a job admits then found what no family had
-> shown: a job lost because numbers left the range of floating point, intervals wider than the delivered ones for small domains beside large entries, and a search that had used 3.9985 of its
-> 4 s of CPU time. The search is corrected (`a17g4_search.py`, `a17g4_shadow.py`). Round 4 (`A17g4_PREREGISTRATION_4.json`) and a study with 400 random claims
-> (`A17g4_RANGE_PREREGISTRATION.json`) are registered, not run. The text below is the one of round 2 and will be replaced with their results. Until then it recommends nothing.
+> **Under way.** Round 4 and 400 random claims (`A17g4_EVALUATION_4.json`, `A17g4_RANGE_EVALUATION.json`, the program of commit `a13afd3`) falsified one hypothesis: H2, by a plan of the *delivered* profile that
+> failed once and completed when it was repeated. By the registered consequence that round gives no recommendation. Its rows also showed searches that spent their seconds on descents that find nothing. The search is
+> corrected (`a17g4_search.py`, `a17g4_shadow.py`), and the diagnosis of the study reads CPU times. Round 5 (`A17g4_PREREGISTRATION_5.json`) and 400 other random claims
+> (`A17g4_RANGE_PREREGISTRATION_2.json`) are registered, not run; it is the last round of this stage. The text below is the one of round 2 and will be replaced with their results. Until then it recommends nothing.
 
 ## In short
 
