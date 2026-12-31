@@ -18,8 +18,11 @@ class Layers(unittest.TestCase):
         bound = {x.split('#')[0].strip().removeprefix('engine/') for x in (L.ROOT.parent / 'ci/host_bound_tests.txt').read_text().splitlines()} - {''}; self.assertEqual({k for k, why in L.EXPECTED.items() if why == L.HOST}, bound)
 
     def test_again(self):
-        for m in ('test_a16', 'test_a17d'):
-            with self.subTest(m): self.assertEqual(L.run(m), next(x for x in RECORD['modules'] if x['module'] == m))
+        """The record was made with the optional package jsonschema. Without it test_a16 leaves out its one test of the schemas, here as in the delivered profile."""
+        try: import jsonschema
+        except ImportError: jsonschema = None
+        for m, left_out in (('test_a16', int(jsonschema is None)), ('test_a17d', 0)):
+            with self.subTest(m): self.assertEqual(L.run(m), {**next(x for x in RECORD['modules'] if x['module'] == m), 'skipped': left_out})
 
 
 if __name__ == '__main__': unittest.main()

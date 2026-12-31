@@ -116,6 +116,12 @@ checking one proven leaf with the independent verifier inside the search, at a c
 - The widths are compared on the claims that all three plans completed. In H4 and H5 a claim that the delivered profile lost is left out of both sums, which favours the delivered profile.
 - `dense7`, `dense8` and the other random families are known kinds of matrices with new seeds.
 
+## A test that knew only one machine
+
+The first CI run of the stage failed in all three test jobs, in `test_a17g4_layers.test_again` only. The test compares two modules, run again inside the profile, with `A17g4_LAYERS.json`, and that record was made with the optional
+package `jsonschema` installed. Without it, as in the test jobs, the delivered `test_a16` leaves out its test of the schemas, so one test more was skipped than recorded. The test now expects exactly that one when the package
+is missing, and none otherwise. No program and no result changed. Before the correction was pushed, the whole suite was run in virtual environments without any extra package: Python 3.12, 3.13, and 3.13 with `-O`.
+
 ## The count of calls is not quite reproducible
 
 A test that compared the calls of a repeated run failed once in a while: 45 916 instead of 45 914 for `smoke_q-2-wide`. The certificate was the same. The cause lies in the delivered
